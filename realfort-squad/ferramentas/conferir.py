@@ -17,12 +17,14 @@ with sync_playwright() as p:
     pg.evaluate("""() => { const m = document.querySelector('#mundo'); m.style.transition = 'none'; m.style.transform = 'none';   /* sem o zoom de 2,5% da paralaxe: assim a cena fica no lugar exato da foto */
       Object.keys(robo).forEach(id => { const r = robo[id]; r.presoAte = 1e15; r.rajadaAte = 0; r.proxRajada = 1e15; r.musicaAte = 0; r.semMusicaAte = 1e15; desenhar(id, 'feliz'); r.olhar.style.transition = 'none'; r.olhar.style.transform = 'none'; }); }""")
     pg.wait_for_timeout(1500)
-    tela = cv2.imdecode(np.frombuffer(pg.screenshot(), np.uint8), cv2.IMREAD_COLOR)
-    foto = cv2.imread(str(RAIZ / 'referencia/foto_original.png'))
+    # o palco mostra a foto de y = 35 para baixo (a barra de menu do Mac ficou de fora): compara só essa parte
+    tela = cv2.imdecode(np.frombuffer(pg.locator('#palco').screenshot(), np.uint8), cv2.IMREAD_COLOR)
+    foto = cv2.imread(str(RAIZ / 'referencia/foto_original.png'))[35:]
+    tela = cv2.resize(tela, (foto.shape[1], foto.shape[0]), interpolation=cv2.INTER_AREA)
     cv2.imwrite(str(SAIDA / 'sobreposto_50.png'), cv2.addWeighted(foto, .5, tela, .5, 0))
     # diferença só na cena (fora da barra de menu e do relógio), suavizada (o rosto vivo nunca é idêntico pixel a pixel)
     a = cv2.GaussianBlur(foto, (0, 0), 2).astype(int); b = cv2.GaussianBlur(tela, (0, 0), 2).astype(int)
-    dif = np.abs(a - b).mean(axis=2)[40:]
+    dif = np.abs(a - b).mean(axis=2)
     confere(dif.mean() < 8, f'parado parece a foto (diferença média {dif.mean():.1f} de 255)')
     # (2) vivo: 3 s, conta robôs com mão/tela/caneta/chave/lupa/papel mexendo
     pg.reload(); pg.wait_for_timeout(2500); pg.evaluate(ABRIR)

@@ -17,9 +17,10 @@ with sync_playwright() as p:
       Object.keys(robo).forEach(id => { const r = robo[id]; r.presoAte = 1e15; desenhar(id, 'feliz'); r.olhar.style.transition = 'none'; r.olhar.style.transform = 'none'; }); }""")
     pg.wait_for_timeout(1200)
     pg.evaluate("() => Object.keys(robo).forEach(id => { const c = robo[id].cab; c.rot = 0; c.dy = 0; c.esc = 1; posar(c); })")
-    pg.screenshot(path=str(SAIDA / 'painel_parado.png'))
+    pg.locator('#palco').screenshot(path=str(SAIDA / 'painel_parado.png'))   # foto de y = 35 para baixo
     nav.close()
 foto = cv2.imread(str(RAIZ / 'assets/cena_limpa.png')); painel = cv2.imread(str(SAIDA / 'painel_parado.png'))
+painel = np.vstack([np.zeros((35, painel.shape[1], 3), np.uint8), cv2.resize(painel, (1586, 957))])   # volta para as coordenadas da foto
 def zoom(im, x0, y0, x1, y1):
     c = cv2.resize(im[y0:y1, x0:x1], None, fx=4, fy=4, interpolation=cv2.INTER_NEAREST)
     for gx in range((x0 // 10 + 1) * 10, x1, 10): cv2.line(c, ((gx - x0) * 4, 0), ((gx - x0) * 4, c.shape[0]), (70, 70, 70), 1)

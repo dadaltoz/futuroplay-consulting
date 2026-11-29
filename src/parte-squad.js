@@ -10,8 +10,9 @@
      mostra a prévia (jeito Quick Look) e só salva se você aprovar;
    - Sherlock e Data respondem com os números do painel; os outros anotam o pedido (ferramenta ainda não ligada);
    - a barra de menu do Mac leva para as outras telas do painel.
-   O Squad ocupa a janela inteira no Início; nas outras telas ele some e o painel volta como sempre.
-   Modo apresentação (#ap-<empresa>): só a empresa apresentada aparece; Esc volta para a página dela.
+   No Início o Squad é o painel principal do Real Forte Lab: fica no meio da tela, com a barra lateral do Lab ao lado
+   (empresas, RF Intelligence, Biblioteca, RF Sinais, Feedback, Ajustes), como era o painel de antes.
+   Modo apresentação (#ap-<empresa>): tela cheia, só a empresa apresentada aparece; Esc volta para a página dela.
    ===================================================================== */
 
 /* ---------- Base (usada também pela galáxia da Biblioteca e pelo PDF) ---------- */
@@ -55,23 +56,35 @@ function escolherEmpresaDoEscritorio(id) {
   UI.escritorioEmpresa = id;
   try { localStorage.setItem('rf-escritorio-empresa', id); } catch (x) { /* sem guardar: volta para a primeira no F5 */ }
 }
+// O Squad é montado uma vez só e mudado de lugar: entra no #squad-lugar que a tela Início (ou a apresentação) desenha
 function mostrarSquad(apId) {
   SQ.ap = apId || '';
+  const lugar = document.getElementById('squad-lugar'); if (!lugar) return;
   if (!SQ.host) {
     SQ.host = document.createElement('div'); SQ.host.id = 'squad-host'; SQ.host.setAttribute('aria-label', 'Realfort Squad');
     const sombra = SQ.host.attachShadow({ mode: 'open' });
     sombra.innerHTML = '<style>' + SQUAD_CSS + '</style>' + SQUAD_HTML;
-    document.body.appendChild(SQ.host);
+    lugar.appendChild(SQ.host);
     SQ.api = iniciarSquad(sombra, PONTE_SQUAD);
-  }
+  } else if (SQ.host.parentNode !== lugar) lugar.appendChild(SQ.host);
+  centralizarNoCelular(lugar);
   SQ.host.hidden = false;
   document.body.classList.add('squad-aberto'); document.body.classList.toggle('apresentando', !!SQ.ap);
   SQ.api.atualizar();
 }
+// celular: o card é mais largo que a tela (dá para arrastar); começa centralizado no Atlas
+function centralizarNoCelular(lugar) {
+  requestAnimationFrame(() => {
+    if (lugar.dataset.centrado === '1' || !lugar.isConnected || lugar.scrollWidth <= lugar.clientWidth + 4) return;
+    lugar.scrollLeft = (lugar.scrollWidth - lugar.clientWidth) / 2; lugar.dataset.centrado = '1';
+  });
+}
+window.addEventListener('resize', () => { const l = document.getElementById('squad-lugar'); if (l) { delete l.dataset.centrado; centralizarNoCelular(l); } });
 function esconderSquad() {
   document.body.classList.remove('squad-aberto', 'apresentando');
   if (!SQ.host || SQ.host.hidden) return;
   SQ.api.fecharTudo(); SQ.host.hidden = true; SQ.ap = '';
+  document.body.appendChild(SQ.host);   // fica guardado (escondido) até voltar ao Início
 }
 // gargalo resolvido: se o Squad estiver na tela, o time comemora
 function comemorarNoSquad() { if (SQ.api && SQ.host && !SQ.host.hidden) SQ.api.comemorar(); }

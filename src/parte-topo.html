@@ -760,13 +760,21 @@ ol.r-lista li::before{content:counter(passo);position:absolute;left:10px;top:8px
 @media (prefers-reduced-motion:reduce){.gr-trilho i{animation:none}}
 @media (max-width:560px){.gr-linha.cheia{grid-template-columns:1fr auto}.gr-linha.cheia .gr-rot{grid-column:1/-1}.gr-linha.cheia .gr-trilho{grid-column:1}}
 
-/* ===== Realfort Squad (Início): ocupa a janela inteira; nas outras telas some (ver src/parte-squad.js) =====
-   O visual do Squad mora numa sombra (shadow DOM) e vem de realfort-squad/: aqui só o lugar dele na página. */
-#squad-host{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#0d0b0a}
+/* ===== Realfort Squad (Início): o painel principal do Real Forte Lab, ao lado da barra lateral (ver src/parte-squad.js) =====
+   O visual do Squad mora numa sombra (shadow DOM) e vem de realfort-squad/: aqui só o lugar dele na página.
+   O card tem a proporção da foto (1586 x 957) e cabe na altura da janela; na apresentação ele ocupa a tela toda. */
+.squad-lugar{position:relative;width:min(100%,calc((100dvh - 64px) * 1586 / 957));aspect-ratio:1586/957;margin:0 auto;border-radius:18px;overflow:hidden;
+  background:#0d0b0a;box-shadow:0 18px 50px rgba(20,12,6,.22),0 0 0 1px rgba(0,0,0,.06)}
+.squad-lugar.tela-cheia{position:fixed;inset:0;z-index:40;width:auto;aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none}
+#squad-host{position:absolute;inset:0}
 #squad-host[hidden]{display:none}
-body.squad-aberto{overflow:hidden}
-body.squad-aberto .lado,body.squad-aberto .lado-fundo,body.squad-aberto .barra-movel,body.squad-aberto .cmd-botao,body.squad-aberto .cmd-barra{display:none!important}
-.squad-lugar{min-height:60vh}
+body.squad-aberto .cmd-botao,body.squad-aberto .cmd-barra{display:none!important}
+/* celular: inteiro ele ficaria minúsculo (a foto é larga). Fica num tamanho legível e você arrasta para o lado; abre centralizado no Atlas */
+@media (max-width:700px){
+  .squad-lugar:not(.tela-cheia){width:100%;aspect-ratio:auto;height:531px;border-radius:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+  .squad-lugar:not(.tela-cheia)::-webkit-scrollbar{display:none}
+  .squad-lugar:not(.tela-cheia) #squad-host{position:relative;inset:auto;width:880px;height:531px}
+}
 /* ===== Modo apresentação (o Squad mostrando só a empresa do cliente) ===== */
 body.apresentando{overflow:hidden}
 /* apresentação: nada do painel aparece (nem a lista de empresas da barra lateral), e a tela ocupa tudo */

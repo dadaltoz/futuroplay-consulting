@@ -3,7 +3,7 @@
 import base64, os
 def b64(f, mime): return "data:%s;base64,%s" % (mime, base64.b64encode(open(f, "rb").read()).decode())
 s = open("src/modelo.html", encoding="utf-8").read()
-s = s.replace("__CENA__", b64("assets/cena_sem_olhos.jpg", "image/jpeg")).replace("__LOGO__", b64("assets/logo_r.png", "image/png")).replace("__MENU__", b64("assets/menu.jpg", "image/jpeg"))
+s = s.replace("__CENA__", b64("assets/cena_fundo.jpg", "image/jpeg")).replace("__LOGO__", b64("assets/logo_r.png", "image/png")).replace("__MENU__", b64("assets/menu.jpg", "image/jpeg"))
 ids = ["atlas", "builder", "data", "pixel", "sherlock", "scout", "fix", "report"]
 av = {k: b64("assets/rostos/cab_%s.jpg" % k, "image/jpeg") for k in ids}
 s = s.replace("__AV_atlas__", av["atlas"]).replace("__AVATARES__", ", ".join('%s: "%s"' % (k, v) for k, v in av.items()))

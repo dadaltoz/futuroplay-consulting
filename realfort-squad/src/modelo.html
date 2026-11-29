@@ -8,7 +8,7 @@
 /* página sozinha (fora do painel da Real Forte): fundo escuro e o palco no meio */
 :root { color-scheme: dark; }
 html, body { height: 100%; margin: 0; background: #0d0b0a; overflow: hidden; }
-body { display: grid; place-items: center; }
+body { display: grid; place-items: center; container-type: size; }
 </style>
 <style id="squad-css">
 /* ============================================================
@@ -19,20 +19,23 @@ body { display: grid; place-items: center; }
       em cima da imagem usando as coordenadas em pixels da foto original (1586 x 992).
    A unidade --u vale "1 pixel da foto" no tamanho atual da tela, então tudo escala junto.
    ============================================================ */
-:host { color-scheme: dark; }   /* dentro do painel da Real Forte o Squad mora numa "sombra" (shadow DOM): o CSS de lá não vaza para cá */
+:host { color-scheme: dark; display: grid; place-items: center; width: 100%; height: 100%; container-type: size; }   /* dentro do painel da Real Forte o Squad mora numa "sombra" (shadow DOM): o CSS de lá não vaza para cá */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 button, input { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
 
-/* Palco: sempre na proporção da foto, o maior possível na janela */
+/* Palco: a foto SEM a faixa de cima (a barra de menu do Mac da imagem fica de fora: não é para parecer um MacBook).
+   Mostra a foto de y = 35 até 992 (1586 x 957), o maior possível dentro do lugar dele (a janela, ou o card do painel). */
 .palco {
-  position: relative; width: min(100vw, calc(100vh * 1586 / 992)); aspect-ratio: 1586 / 992;
+  position: relative; width: min(100cqw, calc(100cqh * 1586 / 957)); aspect-ratio: 1586 / 957;
   container-type: inline-size; overflow: hidden; border-radius: calc(100cqw / 1586 * 0);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased; color: #fff; text-align: left; line-height: normal;
 }
 .palco * { --u: calc(100cqw / 1586); }
 .palco { --u: calc(100cqw / 1586); }
+/* quadro = a foto inteira (1586 x 992) subida 35 px: tudo continua nas coordenadas da foto */
+.quadro { position: absolute; left: 0; top: calc(var(--u) * -35); width: 100%; height: calc(var(--u) * 992); }
 
 /* Mundo = cena + etiquetas presas aos robôs. Mexe de leve com o mouse (profundidade). */
 .mundo { position: absolute; inset: 0; transform: scale(1.025); transition: transform .9s cubic-bezier(.2,.8,.2,1); will-change: transform; }
@@ -77,22 +80,19 @@ button { background: none; border: 0; cursor: pointer; }
 }
 .abs { position: absolute; }
 
-/* ---------- barra de menu (relógio de verdade por cima da foto) ---------- */
-.barra-menu { left: 0; top: 0; width: 100%; height: calc(var(--u) * 35); display: block; pointer-events: none; }
-.relogio { left: calc(var(--u) * 1388); top: calc(var(--u) * 4); width: calc(var(--u) * 178); height: calc(var(--u) * 26);
-  display: flex; align-items: center; justify-content: flex-end; font-size: calc(var(--u) * 15.5); font-weight: 500; letter-spacing: .01em;
-  color: rgba(255,255,255,.95); text-shadow: 0 0 calc(var(--u)*2) rgba(0,0,0,.25); white-space: nowrap; gap: calc(var(--u) * 14); }
+
 
 /* ---------- topo: marca + cliente ---------- */
 .marca { left: calc(var(--u) * 28); top: calc(var(--u) * 58); width: calc(var(--u) * 478); height: calc(var(--u) * 58);
   border-radius: calc(var(--u) * 29); display: flex; align-items: center; padding: 0 calc(var(--u) * 8) 0 calc(var(--u) * 22); gap: calc(var(--u) * 12); }
 .marca img { width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: 50%; }
-.marca b { font-size: calc(var(--u) * 20); font-weight: 600; letter-spacing: -.01em; margin-right: auto; white-space: nowrap; }
+.marca b { font-size: calc(var(--u) * 20); font-weight: 600; letter-spacing: -.01em; margin-right: auto; white-space: nowrap; flex: none; }
 .cliente { height: calc(var(--u) * 46); width: calc(var(--u) * 234); border-radius: calc(var(--u) * 23); display: flex; align-items: center;
   justify-content: space-between; padding: 0 calc(var(--u) * 16) 0 calc(var(--u) * 19); font-size: calc(var(--u) * 17);
   background: rgba(255,255,255,.12); border: calc(var(--u) * 1) solid rgba(255,255,255,.18); transition: background .2s; }
 .cliente:hover { background: rgba(255,255,255,.2); }
-.cliente svg { width: calc(var(--u) * 18); transition: transform .25s; }
+.cliente span { min-width: 0; flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cliente svg { width: calc(var(--u) * 18); flex: none; margin-left: calc(var(--u) * 8); transition: transform .25s; }
 .cliente[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 /* ---------- Atlas (pílula central) ---------- */
@@ -239,6 +239,8 @@ button { background: none; border: 0; cursor: pointer; }
   border-radius: 50%; background: #fff; transition: transform .25s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
 .chave[aria-checked="true"] span { background: #34c759; }
 .chave[aria-checked="true"] span::after { transform: translateX(calc(var(--u) * 18)); }
+.chave.ajuda { border-top: calc(var(--u) * 1) solid rgba(255,255,255,.12); margin-top: calc(var(--u) * 4); padding-top: calc(var(--u) * 14); }
+.chave.ajuda svg { width: calc(var(--u) * 16); opacity: .6; }
 
 .paleta { left: 50%; top: calc(var(--u) * 190); width: calc(var(--u) * 560); margin-left: calc(var(--u) * -280); border-radius: calc(var(--u) * 24);
   padding: calc(var(--u) * 10); opacity: 0; transform: scale(.97); pointer-events: none; transition: opacity .2s, transform .25s; }
@@ -254,20 +256,7 @@ kbd { font-family: inherit; font-size: .8em; opacity: .7; border: 1px solid rgba
 .oculto { display: none !important; }
 
 /* ---------- ligado ao painel da Real Forte (só aparece com dados de verdade) ---------- */
-/* barra de menu do Mac: os nomes são da imagem; por cima, áreas clicáveis que abrem menus de verdade */
-.menubar { left: 0; top: 0; width: calc(var(--u) * 640); height: calc(var(--u) * 35); display: none; }
-.ligado .menubar { display: block; }
-.menubar button { position: absolute; top: calc(var(--u) * 5); height: calc(var(--u) * 25); border-radius: calc(var(--u) * 6); }
-.menubar button:hover, .menubar button[aria-expanded="true"] { background: rgba(255,255,255,.2); }
-.menu-mac { min-width: calc(var(--u) * 260); padding: calc(var(--u) * 5); border-radius: calc(var(--u) * 11); display: none; }
-.menu-mac.on { display: block; }
-.menu-mac button { display: flex; width: 100%; align-items: center; gap: calc(var(--u) * 12); height: calc(var(--u) * 28); padding: 0 calc(var(--u) * 10);
-  border-radius: calc(var(--u) * 6); font-size: calc(var(--u) * 14.5); text-align: left; white-space: nowrap; }
-.menu-mac button:hover:not(:disabled), .menu-mac button:focus-visible { background: #ff7a1a; outline: 0; }
-.menu-mac button:disabled { opacity: .35; cursor: default; }
-.menu-mac button kbd, .menu-mac button em { margin-left: auto; font-style: normal; opacity: .55; border: 0; font-size: calc(var(--u) * 13.5); }
-.menu-mac button em { opacity: 1; background: #ff7a1a; border-radius: 99px; padding: 0 calc(var(--u) * 7); font-size: calc(var(--u) * 12); font-weight: 600; }
-.menu-mac hr { border: 0; height: calc(var(--u) * 1); background: rgba(255,255,255,.14); margin: calc(var(--u) * 5) calc(var(--u) * 10); }
+
 /* setores de verdade: bolinha com a cor da saúde do setor */
 .lista button .ponto { width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: 50%; flex: none; margin-right: calc(var(--u) * 10); }
 .lista button .nome { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -289,7 +278,6 @@ kbd { font-family: inherit; font-size: .8em; opacity: .7; border: 1px solid rgba
 .guia dd { font-size: calc(var(--u) * 14); line-height: 1.4; opacity: .9; }
 /* modo apresentação (mostrando para o cliente): nenhuma outra empresa aparece */
 .apresentacao .cliente { pointer-events: none; } .apresentacao .cliente svg { display: none; }
-.apresentacao .menubar { display: none; }
 .sair-ap { left: calc(var(--u) * 28); top: calc(var(--u) * 900); height: calc(var(--u) * 46); padding: 0 calc(var(--u) * 18); border-radius: calc(var(--u) * 23);
   display: none; align-items: center; gap: calc(var(--u) * 10); font-size: calc(var(--u) * 15); }
 .apresentacao .sair-ap { display: flex; }
@@ -358,6 +346,7 @@ kbd { font-family: inherit; font-size: .8em; opacity: .7; border: 1px solid rgba
 <body>
 <!--PALCO-->
 <div class="palco" id="palco">
+<div class="quadro">
 
   <!-- MUNDO: cena 3D + etiquetas presas a cada mesa -->
   <div class="mundo" id="mundo">
@@ -395,9 +384,6 @@ kbd { font-family: inherit; font-size: .8em; opacity: .7; border: 1px solid rgba
   </div>
 
   <!-- HUD: fica parado enquanto o mundo se mexe -->
-  <!-- barra de menu do Mac: faixa fixa (não acompanha o movimento da cena) + relógio de verdade -->
-  <img class="abs barra-menu" src="__MENU__" alt="">
-  <div class="abs relogio" id="relogio" aria-live="off"></div>
 
   <div class="abs marca vidro">
     <img src="__LOGO__" alt="">
@@ -457,6 +443,7 @@ kbd { font-family: inherit; font-size: .8em; opacity: .7; border: 1px solid rgba
     <button class="chave" role="switch" aria-checked="true" id="chMov">Movimento da cena <span></span></button>
     <button class="chave" role="switch" aria-checked="true" id="chAnim">Animações <span></span></button>
     <button class="chave" role="switch" aria-checked="true" id="chBrilho">Brilho nas mesas <span></span></button>
+    <button class="chave ajuda" type="button" id="btAjuda">Como usar o Realfort Squad <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 5l5 5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <div class="abs paleta vidro-escuro" id="paleta">
     <input id="busca" placeholder="Buscar agente ou setor…" aria-label="Buscar agente ou setor">
@@ -467,10 +454,9 @@ kbd { font-family: inherit; font-size: .8em; opacity: .7; border: 1px solid rgba
     <button class="fechar" id="fechar" aria-label="Fechar"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
     <div id="conteudo"></div>
   </aside>
-  <!-- ligado ao painel da Real Forte: menus da barra do Mac e o botão de sair da apresentação -->
-  <nav class="abs menubar" id="menubar" aria-label="Menus"></nav>
-  <div class="abs menu-mac vidro-escuro" id="menuMac" role="menu"></div>
+  <!-- ligado ao painel da Real Forte: botão de sair da apresentação -->
   <button class="abs sair-ap vidro" id="sairAp" type="button">Sair da apresentação <kbd>Esc</kbd></button>
+</div>
 </div>
 <!--/PALCO-->
 
@@ -569,13 +555,12 @@ function fecharTudo() {
   $("#gaveta").classList.remove("on"); $("#veu").classList.remove("on"); $("#paleta").classList.remove("on");
   $("#menuCliente").classList.remove("on"); $("#painelAjustes").classList.remove("on"); $("#btCliente").setAttribute("aria-expanded", "false");
   if (estado.aberto) acender(estado.aberto, false); estado.aberto = null;
-  fecharMenuMac();
   var P = RAIZ.getElementById("player"); if (P) { P.classList.remove("on"); P.setAttribute("aria-hidden", "true"); } estado.player = null;
 }
 $("#veu").addEventListener("click", fecharTudo); $("#fechar").addEventListener("click", fecharTudo);
 document.addEventListener("keydown", function (e) {
   if (!visivel()) return;
-  if (e.key === "Escape") { var algoAberto = estado.aberto || estado.player || $("#gaveta.on, #paleta.on, #menuCliente.on, #painelAjustes.on, #menuMac.on");
+  if (e.key === "Escape") { var algoAberto = estado.aberto || estado.player || $("#gaveta.on, #paleta.on, #menuCliente.on, #painelAjustes.on");
     fecharTudo(); if (!algoAberto && PONTE && PONTE.apresentando()) PONTE.sairApresentacao(); }
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); abrirBusca(); }
 });
@@ -664,7 +649,7 @@ $("#menuCliente").addEventListener("click", function (e) {
 $("#btAjustes").addEventListener("click", function (e) {
   e.stopPropagation(); var p = $("#painelAjustes"), on = !p.classList.contains("on"); fecharTudo(); p.classList.toggle("on", on); if (on) $("#veu").classList.add("on");
 });
-RAIZ.querySelectorAll(".chave").forEach(function (c) {
+RAIZ.querySelectorAll(".chave[role=switch]").forEach(function (c) {
   c.addEventListener("click", function () {
     var on = c.getAttribute("aria-checked") !== "true"; c.setAttribute("aria-checked", String(on));
     if (c.id === "chAnim") $("#palco").classList.toggle("parado", !on);
@@ -848,17 +833,18 @@ var ROSTOS = {
   report:   { e: [762, 639, 13, 12], d: [796, 636, 13, 12], b: [778, 654, 10, 5], olhaPara: [[815, 695], [800, 715]] }
 };
 
-// O que cada um faz. digita: peças que "batem" no teclado. fones: [x, y, raio] da concha do fone.
+// O que cada um faz. digita: peças que "batem" no teclado. fones: [x, y, raio na horizontal, raio na vertical] do anel de luz
+// do fone (é oval porque o fone aparece de lado; medido na foto com zoom 4x).
 // musica: fração do tempo ouvindo música. bpm: andamento da música dele (cada um tem o seu).
 var ATIVIDADE = {
-  atlas:    { maos: ["atlas_mao_dir", "atlas_mao_esq"], fones: [[735, 356, 16], [879, 357, 16]], cor: "#ff8a2a", musica: .35, bpm: 96 },
+  atlas:    { maos: ["atlas_mao_dir", "atlas_mao_esq"], fones: [[735, 352, 9, 20], [876, 360, 10, 22]], cor: "#ff8a2a", musica: .35, bpm: 96 },
   builder:  { maos: ["builder_mao"], fones: [], cor: "", musica: 0, bpm: 0 },
-  data:     { maos: ["data_mao"], fones: [[1093, 246, 12]], cor: "#5aa8ff", musica: .35, bpm: 104 },
-  pixel:    { maos: [], caneta: "pixel_caneta", fones: [[262, 398, 15]], cor: "#d65cff", musica: .8, bpm: 92 },
+  data:     { maos: ["data_mao"], fones: [[1090, 247, 7, 13]], cor: "#5aa8ff", musica: .35, bpm: 104 },
+  pixel:    { maos: [], caneta: "pixel_caneta", fones: [[251, 390, 9, 16]], cor: "#d65cff", musica: .8, bpm: 92 },
   sherlock: { maos: ["sherlock_mao"], lupa: "sherlock_lupa", fones: [], cor: "", musica: 0, bpm: 0 },
-  scout:    { maos: ["scout_mao"], fones: [[290, 600, 11]], cor: "#cfcfcf", musica: .25, bpm: 88 },
-  fix:      { maos: [], chave: "fix_chave", fones: [[1342, 612, 13]], cor: "#c8ff3c", musica: .4, bpm: 110 },
-  report:   { maos: [], papel: "report_papel", fones: [[713, 652, 14]], cor: "#6fc3ff", musica: .3, bpm: 100 }
+  scout:    { maos: ["scout_mao"], fones: [[291, 602, 8, 11]], cor: "#cfcfcf", musica: .25, bpm: 88 },
+  fix:      { maos: [], chave: "fix_chave", fones: [[1342, 612, 12, 14]], cor: "#c8ff3c", musica: .4, bpm: 110 },
+  report:   { maos: [], papel: "report_papel", fones: [[717, 645, 9, 18]], cor: "#6fc3ff", musica: .3, bpm: 100 }
 };
 // PLAYLISTS — o que cada um ouve no fone. Título e artista reais; a capa é desenhada aqui (sem imagem de fora).
 // dur = duração em segundos · capa = [cor de cima, cor de baixo, forma: sol | ondas | grade | barras | anel | losango]
@@ -906,13 +892,13 @@ var SEM_MUSICA = {
   sherlock: "Sem música agora. Ele investiga em silêncio."
 };
 // Onde clicar para abrir a playlist de quem não tem fone de música: [x, y, raio] da orelha na foto
-var ORELHAS = { builder: [516, 247, 13], sherlock: [1352, 385, 13] };
+var ORELHAS = { builder: [516, 247, 10, 14], sherlock: [1352, 385, 10, 14] };
 
 // Telas onde a digitação aparece (linhas de texto acendendo). poli = cantos da tela na foto.
 var TELAS = {
-  builder: { poli: "624,260 681,258 678,313 632,307", cor: "rgba(170,225,255,.75)", x0: 632, x1: 674, y0: 266, y1: 304, passo: 5 },
+  builder: { poli: "627,256 680,259 678,315 642,312 639,283 629,282", cor: "rgba(170,225,255,.75)", x0: 642, x1: 674, y0: 266, y1: 304, passo: 5 },   // sem pegar a tampa do laptop na frente
   atlas:   { poli: "901,373 952,383 950,457 899,451", cor: "rgba(160,230,255,.6)", x0: 904, x1: 946, y0: 384, y1: 448, passo: 6 },
-  sherlock:{ poli: "1213,441 1283,443 1278,462 1206,459", cor: "rgba(255,236,190,.0)", x0: 0, x1: 0, y0: 0, y1: 0, passo: 0 } // só luz no teclado
+  sherlock:{ poli: "1215,446 1282,447 1280,461 1211,459", cor: "rgba(255,236,190,.0)", x0: 0, x1: 0, y0: 0, y1: 0, passo: 0 }   // só luz no teclado
 };
 
 var NS = "http://www.w3.org/2000/svg", VIVOS = $("#vivos");
@@ -922,7 +908,12 @@ var cCabecas = el("g", {}, VIVOS), cMaos = el("g", {}, VIVOS), cEfeitos = el("g"
 
 /* ---------- peças: cada uma vira <g> com a imagem recortada; o transform gira em volta do pivô ---------- */
 function peca(nome, pai) {
-  var P = PECAS[nome], g = el("g", {}, pai);
+  var P = PECAS[nome];
+  if (P.corte) {   // a parte da peça que passa deste retângulo fica escondida (atrás de outra coisa da foto)
+    var cp = el("clipPath", { id: "corte_" + nome }, $("#vivos defs")); el("rect", { x: P.corte[0], y: P.corte[1], width: P.corte[2] - P.corte[0], height: P.corte[3] - P.corte[1] }, cp);
+    pai = el("g", { "clip-path": "url(#corte_" + nome + ")" }, pai);
+  }
+  var g = el("g", {}, pai);
   el("image", { href: P.png, x: P.x, y: P.y, width: P.l, height: P.a }, g);
   return { g: g, P: P, rot: 0, dx: 0, dy: 0, esc: 1 };
 }
@@ -988,8 +979,8 @@ Object.keys(ROSTOS).forEach(function (id) {
   // anéis de LED dos fones (pulsam na música)
   r.aneis = (A.fones || []).map(function (f) {
     var g = el("g", { opacity: 0 }, cab.g);
-    el("circle", { cx: f[0], cy: f[1], r: f[2], fill: "none", stroke: A.cor, "stroke-width": 6, opacity: .25 }, g);
-    el("circle", { cx: f[0], cy: f[1], r: f[2], fill: "none", stroke: A.cor, "stroke-width": 2 }, g);
+    el("ellipse", { cx: f[0], cy: f[1], rx: f[2], ry: f[3], fill: "none", stroke: A.cor, "stroke-width": 5, opacity: .25 }, g);
+    el("ellipse", { cx: f[0], cy: f[1], rx: f[2], ry: f[3], fill: "none", stroke: A.cor, "stroke-width": 1.8 }, g);
     return g;
   });
   desenhar(id, "feliz");
@@ -1058,11 +1049,12 @@ var holo = [["624,360 690,355 690,450 628,455"], ["901,373 952,383 950,457 899,4
   return el("rect", { x: 600, y: 340, width: 380, height: 5, fill: "rgba(170,235,255,.55)", "class": "somaluz" }, g);
 });
 // Pixel: traços coloridos aparecendo no tablet
-var cpTab = el("clipPath", { id: "tablet" }, $("#vivos defs")); el("polygon", { points: "352,379 410,384 395,445 318,442" }, cpTab);
+// cantos da TELA do tablet (medidos com zoom 7x; o polígono antigo pegava a moldura, o braço dela e o papel)
+var cpTab = el("clipPath", { id: "tablet" }, $("#vivos defs")); el("polygon", { points: "356,384 401,391 386,430 346,430 343,408" }, cpTab);
 var gTab = el("g", { "clip-path": "url(#tablet)" }, cEfeitos), tracos = [], CORES_PIXEL = ["#ff6fae", "#4fd1ff", "#ffd23f", "#7cf29a", "#ffffff"];
 function novoTraco() {
-  var x = sorteia(328, 392), y = sorteia(392, 432), d = "M" + x.toFixed(1) + " " + y.toFixed(1);
-  for (var i = 0; i < 3; i++) d += " q" + sorteia(-12, 12).toFixed(1) + " " + sorteia(-10, 10).toFixed(1) + " " + sorteia(-14, 14).toFixed(1) + " " + sorteia(-8, 8).toFixed(1);
+  var x = sorteia(352, 390), y = sorteia(392, 424), d = "M" + x.toFixed(1) + " " + y.toFixed(1);   // começa dentro da tela
+  for (var i = 0; i < 3; i++) d += " q" + sorteia(-8, 8).toFixed(1) + " " + sorteia(-7, 7).toFixed(1) + " " + sorteia(-10, 10).toFixed(1) + " " + sorteia(-6, 6).toFixed(1);
   var p = el("path", { d: d, fill: "none", stroke: CORES_PIXEL[Math.floor(Math.random() * 5)], "stroke-width": sorteia(1.6, 3.2), "stroke-linecap": "round", opacity: .9 }, gTab);
   var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
   tracos.push({ p: p, L: L, ini: performance.now(), dur: sorteia(700, 1400) });
@@ -1082,7 +1074,7 @@ function soltarNota(r) {
   el("path", { d: NOTA, fill: "none", stroke: r.A.cor, "stroke-width": 1.3 }, g);
   el("ellipse", { cx: -1.6, cy: 0, rx: 2.2, ry: 1.6, fill: r.A.cor, transform: "rotate(-20 -1.6 0)" }, g);
   el("ellipse", { cx: 4.4, cy: -1.8, rx: 2.2, ry: 1.6, fill: r.A.cor, transform: "rotate(-20 4.4 -1.8)" }, g);
-  notas.push({ g: g, x: f[0], y: f[1] - f[2], ini: performance.now(), dur: sorteia(1600, 2400), lado: Math.random() < .5 ? -1 : 1, giro: sorteia(-15, 15) });
+  notas.push({ g: g, x: f[0], y: f[1] - f[3], ini: performance.now(), dur: sorteia(1600, 2400), lado: Math.random() < .5 ? -1 : 1, giro: sorteia(-15, 15) });
 }
 // zz do cochilo e "..." do pensando
 var balaoZ = {}, pontos = {};
@@ -1271,7 +1263,7 @@ function quadro(agora) {
     }
     if (X.chave) {    // Fix: aperta parafuso (catraca: vai devagar, volta rápido), 4 voltas e pausa
       var ciclo = (s + r.fase) % 4.2, giro = 0;
-      if (ciclo < 2.4 && !ouvindo && !dorme && mov) { var c = (ciclo % .6) / .6; giro = c < .75 ? -12 + 24 * (c / .75) : 12 - 24 * ((c - .75) / .25); }
+      if (ciclo < 2.4 && !ouvindo && !dorme && mov) { var c = (ciclo % .6) / .6; giro = c < .75 ? -8 + 16 * (c / .75) : 8 - 16 * ((c - .75) / .25); }
       X.chave.rot += (giro - X.chave.rot) * .35; posar(X.chave);
       var fa = ciclo > 2.4 && ciclo < 2.75 && mov && !ouvindo; attr(faiscas, "opacity", fa ? (1 - (ciclo - 2.4) / .35).toFixed(1) : "0");
     }
@@ -1450,6 +1442,7 @@ function ouvindoAgora(id) {
 var ARTIGO = { pixel: "da" };   // "No fone do Atlas", "No fone da Pixel"
 function abrirPlaylist(id, foneClicado) {
   var a = acha(id), r = robo[id], lista = PLAYLISTS[id], fone = foneClicado || ATIVIDADE[id].fones[0] || ORELHAS[id]; if (!a || !fone) return;
+  fone = [fone[0], fone[1], Math.max(fone[2], fone[3] || 0)];
   fecharTudo(); estado.player = id;
   var P = $("#player"), largura = 336, alto = lista ? 470 : 140;
   // abre do lado do fone que fica LONGE do rosto (o cartão nunca tapa quem você clicou); sem espaço, vai para o outro lado
@@ -1516,7 +1509,7 @@ Object.keys(robo).forEach(function (id) {
   lugares.forEach(function (f) {
     var b = document.createElement("button"); b.className = "fone"; b.type = "button"; b.dataset.fone = id;
     b.setAttribute("aria-label", "O que " + acha(id).nome + " está ouvindo");
-    var lado = f[2] * 2.6; b.style.cssText = "left:" + px(f[0] - lado / 2) + ";top:" + px(f[1] - lado / 2) + ";width:" + px(lado) + ";height:" + px(lado);
+    var lw = f[2] * 2.6, la = (f[3] || f[2]) * 2.2; b.style.cssText = "left:" + px(f[0] - lw / 2) + ";top:" + px(f[1] - la / 2) + ";width:" + px(lw) + ";height:" + px(la);
     b.addEventListener("click", function (e) { e.stopPropagation(); abrirPlaylist(id, f); });
     b.addEventListener("mouseenter", function () { robo[id].foneEmCima = true; });
     b.addEventListener("mouseleave", function () { robo[id].foneEmCima = false; });
@@ -1540,13 +1533,6 @@ $("#palco").addEventListener("pointerdown", function (e) {
   setTimeout(function () { expressao(a.id, "feliz"); }, 1500);
 });
 
-/* ---------- relógio da barra de menu ---------- */
-function pintarRelogio() {
-  var d = new Date(), dia = ["Dom.", "Seg.", "Ter.", "Qua.", "Qui.", "Sex.", "Sáb."][d.getDay()];
-  var mes = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."][d.getMonth()].replace(".", "");
-  $("#relogio").innerHTML = "<span>" + dia + " " + d.getDate() + " de " + mes + ".</span><span>" + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + "</span>";
-}
-pintarRelogio(); setInterval(pintarRelogio, 15000);
 
 /* ---------- profundidade: a cena acompanha o mouse de leve ---------- */
 var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1633,59 +1619,6 @@ function abrirPreviaRelatorio() {
   });
 }
 
-/* ---------- Barra de menu do Mac: menus de verdade (só ligado ao painel) ---------- */
-// x0, x1 = onde está o nome do menu na imagem da barra (medido em ferramentas: colunas claras da faixa)
-var MENUS_MAC = [
-  { nome: "Realfort Squad", x0: 72, x1: 200 }, { nome: "Arquivo", x0: 216, x1: 284 }, { nome: "Editar", x0: 300, x1: 355 },
-  { nome: "Visualizar", x0: 370, x1: 451 }, { nome: "Janela", x0: 466, x1: 525 }, { nome: "Ajuda", x0: 541, x1: 594 }
-];
-function itensDoMenu(nome) {
-  var c = PONTE.cliente(), s = setorEscolhido(), sem = !c;
-  if (nome === "Realfort Squad") return [["Sobre o Realfort Squad", "ajuda"], "-", ["Movimento e animações…", "ajustes"], ["Ajustes do painel…", "#ajustes"], "-", ["Cópia de segurança…", "backup"]];
-  if (nome === "Arquivo") return [["Nova empresa…", "novaEmpresa"], "-", ["Relatório do setor em PDF", "relSetor", "", !s], ["Relatório da empresa em PDF", "relEmpresa", "", sem]];
-  if (nome === "Editar") return [["Editar empresa…", "editarEmpresa", "", sem], ["Check-up da empresa", c ? "#ck-" + c.id : "", "", sem], ["Questionário", c ? "#q-" + c.id : "", "", sem]];
-  if (nome === "Visualizar") return [["Setores", "setores"], ["Time de IA", "time"], ["Buscar", "busca", "⌘K"], "-", ["Página da empresa", c ? "#e-" + c.id : "", "", sem], ["Apresentar para o cliente", c ? "#ap-" + c.id : "", "", sem]];
-  if (nome === "Janela") return PONTE.paginas().map(function (p) { return [p.nome, p.hash, "", false, p.selo]; });
-  return [["Como usar o Realfort Squad", "ajuda"]];
-}
-function montarMenubar() {
-  $("#menubar").innerHTML = MENUS_MAC.map(function (m, i) {
-    return '<button type="button" data-menu="' + i + '" aria-haspopup="true" aria-expanded="false" aria-label="Menu ' + esc(m.nome) + '" style="left:' + px(m.x0) + ';width:' + px(m.x1 - m.x0) + '"></button>'; }).join("");
-}
-var menuAberto = -1;
-function abrirMenuMac(i) {
-  var m = MENUS_MAC[i], caixa = $("#menuMac");
-  fecharTudo(); menuAberto = i;
-  caixa.innerHTML = itensDoMenu(m.nome).map(function (it) {
-    if (it === "-") return "<hr>";
-    return '<button type="button" role="menuitem" data-fazer="' + esc(it[1]) + '"' + (it[3] || !it[1] ? " disabled" : "") + '>' + esc(it[0]) +
-      (it[4] ? "<em>" + esc(it[4]) + "</em>" : it[2] ? "<kbd>" + esc(it[2]) + "</kbd>" : "") + "</button>"; }).join("");
-  caixa.style.left = px(m.x0); caixa.style.top = px(33); caixa.classList.add("on");
-  RAIZ.querySelectorAll("[data-menu]").forEach(function (b) { b.setAttribute("aria-expanded", String(+b.dataset.menu === i)); });
-  $("#veu").classList.add("on"); $("#veu").style.background = "transparent";
-}
-function fecharMenuMac() {
-  var caixa = $("#menuMac"); if (!caixa) return; caixa.classList.remove("on"); menuAberto = -1; $("#veu").style.background = "";
-  RAIZ.querySelectorAll("[data-menu]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
-}
-$("#menubar").addEventListener("click", function (e) { var b = e.target.closest("[data-menu]"); if (!b) return; e.stopPropagation();
-  if (menuAberto === +b.dataset.menu) fecharTudo(); else abrirMenuMac(+b.dataset.menu); });
-$("#menubar").addEventListener("mouseover", function (e) { var b = e.target.closest("[data-menu]"); if (b && menuAberto >= 0 && menuAberto !== +b.dataset.menu) abrirMenuMac(+b.dataset.menu); });   // como no Mac: com um menu aberto, passar o mouse troca
-$("#menuMac").addEventListener("click", function (e) {
-  var b = e.target.closest("[data-fazer]"); if (!b || b.disabled) return; var f = b.dataset.fazer, c = PONTE.cliente(), s = setorEscolhido();
-  fecharTudo();
-  if (f[0] === "#") PONTE.abrir(f);
-  else if (f === "ajuda") abrirAjuda();
-  else if (f === "ajustes") $("#btAjustes").click();
-  else if (f === "backup") PONTE.backup();
-  else if (f === "novaEmpresa") PONTE.novaEmpresa();
-  else if (f === "editarEmpresa") PONTE.editarEmpresa();
-  else if (f === "relSetor" && s) gerarRelatorio({ tipo: "setor", id: s.id, nome: s.nome });
-  else if (f === "relEmpresa" && c) gerarRelatorio({ tipo: "empresa", id: c.id, nome: c.nome });
-  else if (f === "setores") $("#btSetores").click();
-  else if (f === "time") $("#btTime").click();
-  else if (f === "busca") abrirBusca();
-});
 // Ajuda: o bloco fixo de seis linhas (regra do Lucas: a peça se explica sozinha)
 function abrirAjuda() {
   var linhas = [
@@ -1698,7 +1631,7 @@ function abrirAjuda() {
   ];
   abrirGaveta('<div class="cab"><img src="' + AVATAR.atlas + '" alt=""><div><h2>Realfort Squad</h2><p>Como usar</p></div></div><div class="bloco guia"><dl>' +
     linhas.map(function (l) { return "<dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd>"; }).join("") + "</dl></div>" +
-    '<div class="bloco"><h3>Atalhos</h3><ul><li>⌘K ou Ctrl+K: buscar agente, setor, empresa ou tela</li><li>Esc: fecha o que estiver aberto</li><li>Fone de um robô: a playlist dele</li></ul></div>');
+    '<div class="bloco"><h3>Atalhos</h3><ul><li>⌘K ou Ctrl+K: buscar agente, setor, empresa ou tela do painel</li><li>Esc: fecha o que estiver aberto</li><li>Fone de um robô: a playlist dele</li><li>Card do Report: o relatório em PDF</li></ul></div>');
 }
 $("#sairAp").addEventListener("click", function () { if (PONTE) PONTE.sairApresentacao(); });
 
@@ -1725,7 +1658,8 @@ function comemorarTodos() {
       setTimeout(function () { expressao(id, "feliz"); }, 1700); }, Math.hypot(r.cx - A.cx, r.cy - A.cy) * .35);
   });
 }
-if (PONTE) { montarMenubar(); atualizarDoPainel(); }
+if (PONTE) atualizarDoPainel();
+$("#btAjuda").addEventListener("click", function () { fecharTudo(); abrirAjuda(); });
 return { atualizar: atualizarDoPainel, abrirAgente: abrirAgente, comemorar: comemorarTodos, fecharTudo: fecharTudo,
   // peças de dentro, para as conferências (ferramentas/conferir*.py) e para olhar no console
   interno: { robo: robo, tela: tela, folha: folha, cafe: cafe, estado: estado, desenhar: desenhar, posar: posar, expressao: expressao, olharPara: olharPara,

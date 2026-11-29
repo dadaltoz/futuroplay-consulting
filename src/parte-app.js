@@ -340,12 +340,14 @@ function trocarDeTela(r, fazer) {
   const origem = UI.origemTransicao && performance.now() - UI.origemTransicao.t < 2500 ? UI.origemTransicao : null; UI.origemTransicao = null;
   const tipo = origem ? 'circulo' : familiaDaRota(antes) === familiaDaRota(r) ? 'aba' : 'pagina';
   const raiz = document.documentElement;
-  if (reduzido || r.v === 'apresentar' || antes.v === 'apresentar') { fazer(); return; }
+  // Início (o Squad) entra e sai sem a transição do navegador: a cena viva com vidro é pesada para fotografar e a troca travava
+  if (reduzido || r.v === 'apresentar' || antes.v === 'apresentar' || r.v === 'inicio' || antes.v === 'inicio') { fazer(); return; }
   if (!document.startViewTransition) { fazer(); const m = $('#principal .miolo'); if (m) { m.classList.add('entra-' + tipo); } return; }
   if (origem) { raiz.style.setProperty('--vt-x', origem.x + 'px'); raiz.style.setProperty('--vt-y', origem.y + 'px'); }
   raiz.classList.add('vt-' + tipo);
   try {
     const tr = document.startViewTransition(() => fazer());
+    tr.ready.catch(() => { /* transição cancelada pelo navegador: a tela nova aparece direto */ });
     tr.finished.finally(() => raiz.classList.remove('vt-aba', 'vt-pagina', 'vt-circulo'));
   } catch (x) { raiz.classList.remove('vt-' + tipo); fazer(); }
 }
@@ -358,8 +360,9 @@ function agendarRender() {
 // Enquanto você digita num campo da tela, ela não é redesenhada (para não perder o que está escrito).
 // Redesenha quando você sai do campo.
 function digitando() {
-  const a = document.activeElement;
-  return !!(a && $('#principal').contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName));
+  let a = document.activeElement;
+  if (a && a.shadowRoot && a.shadowRoot.activeElement) a = a.shadowRoot.activeElement;   // escrevendo no "Pergunte ao Atlas" (o Squad mora numa sombra)
+  return !!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && ($('#principal').contains(a) || (SQ.host && SQ.host.shadowRoot && SQ.host.shadowRoot.contains(a))));
 }
 document.addEventListener('focusout', () => { setTimeout(() => { if (UI.pendente && !digitando() && !UI.ocupado) agendarRender(); }, 0); });
 
@@ -394,7 +397,11 @@ function render(forcar) {
   else if (rota.v === 'feedback') html = telaFeedback();
   else if (rota.v === 'ajustes') html = telaAjustes();
   else html = telaInicio();
-  $('#principal').innerHTML = `<div class="miolo">${avisos()}${html}</div>`;
+  // No Início o Squad já está na tela: se nada mudou (mesmos avisos), não redesenha (senão a animação dele recomeçaria)
+  const conteudo = `<div class="miolo">${avisos()}${html}</div>`;
+  const comSquad = html.includes('id="squad-lugar"');
+  if (!(comSquad && UI.conteudoSquad === conteudo && document.getElementById('squad-lugar'))) $('#principal').innerHTML = conteudo;
+  UI.conteudoSquad = comSquad ? conteudo : '';
   document.querySelectorAll('#principal textarea[data-crescer]').forEach(crescer);
   // Início e apresentação: o Realfort Squad ocupa a janela (ver parte-squad.js); nas outras telas ele some
   if (document.getElementById('squad-lugar')) mostrarSquad(rota.v === 'apresentar' ? rota.id : ''); else esconderSquad();
@@ -695,7 +702,11 @@ function telaInicio() {
   const resolvidos = contagem(garg)['Resolvido'];   // gargalos resolvidos e oportunidades entregues
   const cab = `<header class="cab"><div><p class="olho">${esc(hoje.charAt(0).toUpperCase() + hoje.slice(1))}</p><h1>${saudacao()}${nome ? ', ' + esc(nome) : ''}</h1><p class="sub">${ativas.length ? `${plural(ativas.length, 'empresa', 'empresas')} em diagnóstico.` : 'Cadastre a primeira empresa para começar.'}</p></div>
     <div class="acoes so-editor"><button class="btn primario" data-acao="novaEmpresa">${icone('mais')}Nova empresa</button></div></header>`;
-  if (squadDisponivel()) return '<section id="squad-lugar" class="squad-lugar" aria-label="Realfort Squad"></section>';   // o Squad ocupa a janela (parte-squad.js)
+  // o painel principal é o Realfort Squad (parte-squad.js); embaixo dele, as empresas do Lab, como sempre foi
+  if (squadDisponivel()) return '<section id="squad-lugar" class="squad-lugar" aria-label="Realfort Squad"></section>' + (ativas.length
+    ? `<section class="bloco"><div class="bloco-cab"><h2>Empresas <span class="conta">${ativas.length}</span></h2></div>
+      <div class="grade-empresas">${ativas.map(cartaoEmpresa).join('')}<button class="nova-empresa so-editor" data-acao="novaEmpresa">${icone('mais')}Nova empresa</button></div></section>`
+    : `<div class="vazio"><h3>Seu painel começa com a primeira empresa</h3><p>Cadastre a empresa e os setores. Em cada setor você escreve o que viu, e a IA transforma em gargalos.</p><button class="btn primario so-editor" data-acao="novaEmpresa">${icone('mais')}Cadastrar empresa</button></div>`);
   if (!ativas.length) return cab + `<div class="vazio"><h3>Seu painel começa com a primeira empresa</h3><p>Cadastre a empresa e os setores. Em cada setor você escreve o que viu, e a IA transforma em gargalos.</p><button class="btn primario so-editor" data-acao="novaEmpresa">${icone('mais')}Cadastrar a primeira empresa</button></div>`;
   const hero = `<section class="hero">
     <div class="hero-num"><span class="rotulo">Horas devolvidas às equipes</span>
@@ -711,7 +722,7 @@ function telaApresentacao(id) {
   const e = empresaPorId(id);
   if (!e) return naoAchou('Empresa não encontrada', '#inicio', 'Início');
   if (!squadDisponivel()) return `<a class="voltar" href="#e-${esc(id)}">${icone('voltar')}${esc(e.nome)}</a><div class="aviso">${icone('alerta')}<div>O modo apresentação precisa de um navegador mais novo. Abra o painel no app Claude do computador.</div></div>`;
-  return `<section id="squad-lugar" class="squad-lugar" aria-label="Apresentação: ${esc(e.nome)}"></section>`;
+  return `<section id="squad-lugar" class="squad-lugar tela-cheia" aria-label="Apresentação: ${esc(e.nome)}"></section>`;
 }
 function cartaoEmpresa(e) {
   const garg = gargalosDa(e.id); const c = contagem(garg); const h = somaHoras(itensDa(e.id)); const ck = checkupDa(e.id);
