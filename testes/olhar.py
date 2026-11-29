@@ -55,7 +55,7 @@ falso = """
 
 erros = []
 with sync_playwright() as p:
-    nav = p.chromium.launch()
+    nav = p.chromium.launch(executable_path='/opt/pw-browsers/chromium' if pathlib.Path('/opt/pw-browsers/chromium').exists() else None)
     def nova(largura, altura, tema):
         ctx = nav.new_context(viewport={'width': largura, 'height': altura}, color_scheme=tema, device_scale_factor=1)
         ctx.add_init_script(falso)

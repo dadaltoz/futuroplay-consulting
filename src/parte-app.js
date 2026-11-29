@@ -378,7 +378,6 @@ function render(forcar) {
   const rota = rotaAtual();
   contextoDaRota(rota);
   document.body.classList.toggle('so-leitura', !S.podeEditar);
-  document.body.classList.toggle('apresentando', rota.v === 'apresentar' && S.carregado && campoDisponivel());
   renderLado(rota);
   if (!forcar && S.carregado && (UI.ocupado || digitando())) { UI.pendente = true; return; }
   UI.pendente = false;
@@ -397,11 +396,11 @@ function render(forcar) {
   else html = telaInicio();
   $('#principal').innerHTML = `<div class="miolo">${avisos()}${html}</div>`;
   document.querySelectorAll('#principal textarea[data-crescer]').forEach(crescer);
-  const lugarCampo = document.getElementById('campo-lugar');
-  if (lugarCampo) montarCampo(lugarCampo); else pararCampo();
+  // Início e apresentação: o Realfort Squad ocupa a janela (ver parte-squad.js); nas outras telas ele some
+  if (document.getElementById('squad-lugar')) mostrarSquad(rota.v === 'apresentar' ? rota.id : ''); else esconderSquad();
   const lugarGalaxia = document.getElementById('galaxia-lugar');
   if (lugarGalaxia) { const todos = itensBiblioteca(); montarGalaxia(lugarGalaxia, todos, listaDaBiblioteca(todos)); } else pararGalaxia();
-  if (CMD.botao) CMD.botao.hidden = rota.v === 'apresentar' || (rota.v === 'inicio' && !!document.getElementById('campo-lugar'));   // no Início com o escritório, a barra do Atlas substitui o botão de comando
+  if (CMD.botao) CMD.botao.hidden = rota.v === 'apresentar' || !!document.getElementById('squad-lugar');   // no Squad, o "Pergunte ao Atlas" substitui o botão de comando
   iniciarCanos();
   if (S.carregado && UI.animar) { UI.animar = false; animarNumeros(); }
   if (UI.festa) { const f = UI.festa; UI.festa = null; soltarFesta(f.id, f.texto); }
@@ -696,7 +695,7 @@ function telaInicio() {
   const resolvidos = contagem(garg)['Resolvido'];   // gargalos resolvidos e oportunidades entregues
   const cab = `<header class="cab"><div><p class="olho">${esc(hoje.charAt(0).toUpperCase() + hoje.slice(1))}</p><h1>${saudacao()}${nome ? ', ' + esc(nome) : ''}</h1><p class="sub">${ativas.length ? `${plural(ativas.length, 'empresa', 'empresas')} em diagnóstico.` : 'Cadastre a primeira empresa para começar.'}</p></div>
     <div class="acoes so-editor"><button class="btn primario" data-acao="novaEmpresa">${icone('mais')}Nova empresa</button></div></header>`;
-  if (campoDisponivel()) return telaCampo(ativas, hoje, nome, horas, resolvidos);
+  if (squadDisponivel()) return '<section id="squad-lugar" class="squad-lugar" aria-label="Realfort Squad"></section>';   // o Squad ocupa a janela (parte-squad.js)
   if (!ativas.length) return cab + `<div class="vazio"><h3>Seu painel começa com a primeira empresa</h3><p>Cadastre a empresa e os setores. Em cada setor você escreve o que viu, e a IA transforma em gargalos.</p><button class="btn primario so-editor" data-acao="novaEmpresa">${icone('mais')}Cadastrar a primeira empresa</button></div>`;
   const hero = `<section class="hero">
     <div class="hero-num"><span class="rotulo">Horas devolvidas às equipes</span>
@@ -707,24 +706,12 @@ function telaInicio() {
   return cab + hero + `<section class="bloco"><div class="bloco-cab"><h2>Empresas <span class="conta">${ativas.length}</span></h2></div>
     <div class="grade-empresas">${ativas.map(cartaoEmpresa).join('')}<button class="nova-empresa so-editor" data-acao="novaEmpresa">${icone('mais')}Nova empresa</button></div></section>`;
 }
-// Empresa que aparece no escritório: a escolhida no Início (guardada só neste navegador) ou a primeira
-function empresaDoEscritorio(ativas) {
-  let id = UI.escritorioEmpresa;
-  if (!id) { try { id = localStorage.getItem('rf-escritorio-empresa') || ''; } catch (x) { id = ''; } }
-  return ativas.find((e) => e.id === id) || ativas[0] || null;
-}
-// Início com o escritório 3D (Realfort Squad): o desenho entra no lugar marcado (ver montarCampo); aqui vai só o que fica por cima
-function telaCampo(ativas) {
-  // a interface de vidro (marca, Dynamic Island, botões, etiquetas e folhas) é montada pelo próprio hub (camadaHTML)
-  const e = empresaDoEscritorio(ativas);
-  return `<section class="campo3d escritorio" id="campo-lugar" data-empresa="${e ? esc(e.id) : ''}" aria-label="Realfort Squad: o hub dos agentes de IA"></section>`;
-}
-// Modo apresentação: o escritório em tela cheia, só com as salas desta empresa (nenhuma outra aparece). Esc volta.
+// Modo apresentação: o Realfort Squad em tela cheia, só com esta empresa (nenhuma outra aparece). Esc volta.
 function telaApresentacao(id) {
   const e = empresaPorId(id);
   if (!e) return naoAchou('Empresa não encontrada', '#inicio', 'Início');
-  if (!campoDisponivel()) return `<a class="voltar" href="#e-${esc(id)}">${icone('voltar')}${esc(e.nome)}</a><div class="aviso">${icone('alerta')}<div>O modo apresentação precisa de 3D, e este aparelho não tem. Abra o painel num computador.</div></div>`;
-  return `<section class="campo3d apresentando escritorio" id="campo-lugar" data-apresentar="${esc(id)}" aria-label="Apresentação do escritório de ${esc(e.nome)}"><div class="esc-ap"><div class="esc-ap-nome"><img class="esc-simbolo" src="${SIMBOLO_RF}" alt=""><div><small>Realfort Squad</small><b>${esc(e.nome)}</b></div></div><a class="btn" href="#e-${esc(id)}">Sair <kbd>Esc</kbd></a></div></section>`;
+  if (!squadDisponivel()) return `<a class="voltar" href="#e-${esc(id)}">${icone('voltar')}${esc(e.nome)}</a><div class="aviso">${icone('alerta')}<div>O modo apresentação precisa de um navegador mais novo. Abra o painel no app Claude do computador.</div></div>`;
+  return `<section id="squad-lugar" class="squad-lugar" aria-label="Apresentação: ${esc(e.nome)}"></section>`;
 }
 function cartaoEmpresa(e) {
   const garg = gargalosDa(e.id); const c = contagem(garg); const h = somaHoras(itensDa(e.id)); const ck = checkupDa(e.id);
@@ -740,7 +727,7 @@ function cabEmpresa(e, aba) {
   const ck = checkupDa(e.id);
   return `<a class="voltar" href="#inicio">${icone('voltar')}Início</a>
     <header class="cab"><div><p class="olho">Empresa${e.exemplo ? ' <span class="tag exemplo">Exemplo</span>' : ''}${e.arquivada === 'sim' ? ' <span class="tag">Arquivada</span>' : ''}</p><h1 class="${logoDe(e) ? 'com-logo' : ''}">${logoDe(e) ? `<img class="logo-empresa" src="${esc(logoDe(e))}" alt="">` : ''}${esc(e.nome)}</h1><p class="sub">${esc([e.segmento, e.cidade, e.contato].filter(Boolean).join(' · '))}</p></div>
-      <div class="acoes">${campoDisponivel() ? `<a class="btn acento" href="#ap-${esc(e.id)}" title="Tour em tela cheia para mostrar ao dono da empresa">${icone('slides')}Apresentar</a>` : ''}<button class="btn" data-acao="gerarPDF" data-id="${esc(e.id)}" id="botao-pdf" ${downloads ? '' : 'disabled'} title="${downloads ? 'Diagnóstico interno em PDF, para o sócio' : 'Funciona com o sistema aberto no Claude'}">${icone('pdf')}PDF do diagnóstico</button><button class="btn primario so-editor" data-acao="editarEmpresa" data-id="${esc(e.id)}">${icone('lapis')}Editar</button></div></header>
+      <div class="acoes">${squadDisponivel() ? `<a class="btn acento" href="#ap-${esc(e.id)}" title="Tour em tela cheia para mostrar ao dono da empresa">${icone('slides')}Apresentar</a>` : ''}<button class="btn" data-acao="gerarPDF" data-id="${esc(e.id)}" id="botao-pdf" ${downloads ? '' : 'disabled'} title="${downloads ? 'Diagnóstico interno em PDF, para o sócio' : 'Funciona com o sistema aberto no Claude'}">${icone('pdf')}PDF do diagnóstico</button><button class="btn primario so-editor" data-acao="editarEmpresa" data-id="${esc(e.id)}">${icone('lapis')}Editar</button></div></header>
     ${abas([['geral', 'Visão geral', `#e-${e.id}`], ['checkup', 'Check-up', `#ck-${e.id}`, ck.nota != null ? ck.nota : ''], ['questionario', 'Questionário', `#q-${e.id}`]], aba)}`;
 }
 function telaEmpresa(id) {
@@ -1328,7 +1315,7 @@ function interpretarComando(bruto) {
     return { fala: x ? `O ponto mais fraco de ${sAqui.nome} é: ${x.texto}. Resposta: ${x.r === 'nao' ? 'não' : 'em parte'}.` : `${sAqui.nome} não tem critério reprovado no diagnóstico.`, fazer: () => irPara('s-' + sAqui.id) };
   }
   if (/^(fechar|cancelar|nada|deixa pra la)$/.test(t)) return { fala: '', fazer: () => {} };
-  if (/recentr|visao geral|ver todas|todas as empresas|ver tudo/.test(t)) return { fala: 'Visão geral do escritório.', fazer: () => { irPara('inicio'); setTimeout(() => { if (typeof recentrarCampo === 'function' && CAMPO.iniciado) recentrarCampo(); }, 300); } };
+  if (/recentr|visao geral|ver todas|todas as empresas|ver tudo/.test(t)) return { fala: 'Voltando para o Início.', fazer: () => irPara('inicio') };
   if (/apresent/.test(t)) {
     if (!empresa) return { fala: 'Qual empresa você quer apresentar?', ficar: true, fazer: () => {} };
     return { fala: `Começando a apresentação da ${nomeCurto(empresa)}.`, fazer: () => irPara('ap-' + empresa.id) };
@@ -1360,7 +1347,7 @@ function interpretarComando(bruto) {
     return { fala: `Abrindo ${s.nome} da ${nomeCurto(emp)}.`, fazer: () => irPara(aba + s.id) };
   }
   if (e && !ehPergunta) {
-    if (/(mostr|onde|cade|escritorio|salas|ver a|ver o)/.test(t) && campoDisponivel()) return { fala: `Aqui estão as salas da ${nomeCurto(e)}.`, fazer: () => mostrarIlha(e.id) };
+    if (/(mostr|onde|cade|escritorio|salas|ver a|ver o)/.test(t) && squadDisponivel()) return { fala: `Abrindo o Squad com a ${nomeCurto(e)}.`, fazer: () => mostrarIlha(e.id) };
     return { fala: `Abrindo a ${nomeCurto(e)}.`, fazer: () => irPara('e-' + e.id) };
   }
   // Pergunta: vai para a RF Intelligence, já com a empresa e o setor do contexto, e a resposta vem falada
@@ -1372,18 +1359,12 @@ function interpretarComando(bruto) {
     setTimeout(() => perguntarIA(bruto), 120);
   } };
 }
-// No Início, o escritório passa a mostrar as salas desta empresa
+// No Início, o Squad passa a mostrar esta empresa
 function mostrarIlha(id) {
-  if (!campoDisponivel()) { irPara('e-' + id); return; }
+  if (!squadDisponivel()) { irPara('e-' + id); return; }
   escolherEmpresaDoEscritorio(id);
   if (rotaAtual().v !== 'inicio') location.hash = 'inicio'; else render(true);
 }
-function escolherEmpresaDoEscritorio(id) {
-  UI.escritorioEmpresa = id;
-  try { localStorage.setItem('rf-escritorio-empresa', id); } catch (x) { /* sem guardar: volta para a primeira no F5 */ }
-}
-// Troca a empresa do escritório pela lista do Início
-document.addEventListener('change', (ev) => { const s = ev.target.closest && ev.target.closest('[data-escolher-empresa]'); if (s) { escolherEmpresaDoEscritorio(s.value); render(true); } });
 // Fala curta do comando (não mexe no orbe da RF Intelligence)
 function dizer(texto) { if (texto) falarTexto(texto); }
 const CMD = { aberto: false, digitou: 0, vigia: null };
@@ -3640,8 +3621,7 @@ const ACOES = {
   fecharMenu: () => $('#app').classList.remove('menu-aberto'),
   verArquivadas: () => { UI.verArquivadas = !UI.verArquivadas; render(); },
   novaEmpresa: () => formEmpresa(null),
-  campoRecentrar: () => recentrarCampo(),
-  verAgente: (id) => { if (typeof abrirCartao === 'function' && CAMPO.iniciado) abrirCartao(id); },
+  verAgente: (id) => { irPara('inicio'); setTimeout(() => { if (SQ.api) SQ.api.abrirAgente(id); }, 200); },
   editarEmpresa: (id) => formEmpresa(empresaPorId(id)),
   apagarEmpresa: (id) => {
     const e = empresaPorId(id); if (!e) return;
@@ -3763,9 +3743,9 @@ const ACOES = {
   },
   etapa: async (id, botao) => {
     const nova = botao.dataset.situacao;
-    const resolveu = nova === 'Resolvido' && campoDisponivel();
+    const resolveu = nova === 'Resolvido';
     const moveu = await mudarSituacao(id, nova, { mensagem: resolveu ? `${nomeEtapa(gargaloPorId(id) || {}, nova)}! O time de IA vai comemorar no Início.` : `Etapa: ${nomeEtapa(gargaloPorId(id) || {}, nova)}.` });
-    if (moveu && resolveu) comemorarNoCampo(id);
+    if (moveu && resolveu) comemorarNoSquad();
     if (moveu) { render(true); if (nova === 'Resolvido') { const el = $('#h-antes'); if (el) el.focus(); } }
   },
   salvarHoras: async (id) => {
@@ -3776,7 +3756,7 @@ const ACOES = {
     if (a != null && d != null && d > a) { toast('O depois ficou maior que o antes. Confira os números.', 'erro'); return; }
     try {
       await salvarGargalo(g, { horasAntes: antes, horasDepois: depois }, a != null && d != null ? `Horas registradas: ${fmtHoras(a)} h → ${fmtHoras(d)} h por mês` : '');
-      if (a != null && d != null) { UI.festa = { id, texto: `+${fmtHoras(a - d)} h/mês devolvidas` }; if (situacaoDe(gargaloPorId(id) || g) === 'Resolvido' && campoDisponivel()) comemorarNoCampo(id, `+${fmtHoras(a - d)} h/mês devolvidas`); }
+      if (a != null && d != null) { UI.festa = { id, texto: `+${fmtHoras(a - d)} h/mês devolvidas` }; if (situacaoDe(gargaloPorId(id) || g) === 'Resolvido') comemorarNoSquad(); }
       render(true);
       toast(a != null && d != null ? `${fmtHoras(a - d)} h por mês devolvidas ao setor.` : 'Horas salvas.');
     } catch (x) { toast(x.message, 'erro'); }

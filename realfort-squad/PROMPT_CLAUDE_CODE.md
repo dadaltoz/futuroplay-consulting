@@ -391,6 +391,7 @@ Vale para os dois microfones: o da pílula do Atlas e o da barra "Pergunte ao At
 | 6. Scout | ✅ o globo gira de verdade (1 volta a cada 14 s): mapa desenrolado da foto × luz da foto (`globo.py`) |
 | 7. Voz | ✅ com ditado no navegador, a fala vai para "Pergunte ao Atlas" e é enviada ao soltar o microfone |
 | 8. Easter egg | ✅ 3 cliques rápidos no robô → olhos de coração por 1,5 s |
+| Ligado ao painel da Real Forte | ✅ O mesmo arquivo roda sozinho (página de exemplo) ou dentro do painel: `iniciarSquad(RAIZ, PONTE)`. Sem PONTE = dados da foto; com PONTE (`src/parte-squad.js` do painel) = empresa e setores de verdade, Report gera o PDF de verdade com prévia e Salvar…, Sherlock e Data respondem com o painel, menus da barra do Mac levam às telas, modo apresentação sem outra empresa. O painel pega daqui o CSS (`<style id="squad-css">`), o palco (`<!--PALCO-->`) e o código (`<script id="squad-js">`) |
 | Extra (pedido do Lucas) | ✅ **Playlist:** clicar no fone abre um mini player no jeito do Apple Music (capa, faixa, tempo real, voltar, tocar/pausar, avançar, "A seguir"). Pausar no player faz o robô parar de curtir; tocar faz ele curtir. Builder e Sherlock dizem que estão sem música. A gaveta do agente mostra "Ouvindo" com botão "Playlist" |
 
 ## 14. Como conferir se ficou igual (método)
@@ -457,6 +458,12 @@ O painel inteiro, exatamente como está. As imagens entram pelos marcadores `__C
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Realfort Squad</title>
 <style>
+/* página sozinha (fora do painel da Real Forte): fundo escuro e o palco no meio */
+:root { color-scheme: dark; }
+html, body { height: 100%; margin: 0; background: #0d0b0a; overflow: hidden; }
+body { display: grid; place-items: center; }
+</style>
+<style id="squad-css">
 /* ============================================================
    REALFORT SQUAD — painel
    Como esta página é montada:
@@ -465,14 +472,8 @@ O painel inteiro, exatamente como está. As imagens entram pelos marcadores `__C
       em cima da imagem usando as coordenadas em pixels da foto original (1586 x 992).
    A unidade --u vale "1 pixel da foto" no tamanho atual da tela, então tudo escala junto.
    ============================================================ */
-:root { color-scheme: dark; }
+:host { color-scheme: dark; }   /* dentro do painel da Real Forte o Squad mora numa "sombra" (shadow DOM): o CSS de lá não vaza para cá */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #0d0b0a; overflow: hidden; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased; color: #fff;
-  display: grid; place-items: center;
-}
 button, input { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
 
@@ -480,6 +481,8 @@ button { background: none; border: 0; cursor: pointer; }
 .palco {
   position: relative; width: min(100vw, calc(100vh * 1586 / 992)); aspect-ratio: 1586 / 992;
   container-type: inline-size; overflow: hidden; border-radius: calc(100cqw / 1586 * 0);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; color: #fff; text-align: left; line-height: normal;
 }
 .palco * { --u: calc(100cqw / 1586); }
 .palco { --u: calc(100cqw / 1586); }
@@ -703,6 +706,47 @@ kbd { font-family: inherit; font-size: .8em; opacity: .7; border: 1px solid rgba
 
 .oculto { display: none !important; }
 
+/* ---------- ligado ao painel da Real Forte (só aparece com dados de verdade) ---------- */
+/* barra de menu do Mac: os nomes são da imagem; por cima, áreas clicáveis que abrem menus de verdade */
+.menubar { left: 0; top: 0; width: calc(var(--u) * 640); height: calc(var(--u) * 35); display: none; }
+.ligado .menubar { display: block; }
+.menubar button { position: absolute; top: calc(var(--u) * 5); height: calc(var(--u) * 25); border-radius: calc(var(--u) * 6); }
+.menubar button:hover, .menubar button[aria-expanded="true"] { background: rgba(255,255,255,.2); }
+.menu-mac { min-width: calc(var(--u) * 260); padding: calc(var(--u) * 5); border-radius: calc(var(--u) * 11); display: none; }
+.menu-mac.on { display: block; }
+.menu-mac button { display: flex; width: 100%; align-items: center; gap: calc(var(--u) * 12); height: calc(var(--u) * 28); padding: 0 calc(var(--u) * 10);
+  border-radius: calc(var(--u) * 6); font-size: calc(var(--u) * 14.5); text-align: left; white-space: nowrap; }
+.menu-mac button:hover:not(:disabled), .menu-mac button:focus-visible { background: #ff7a1a; outline: 0; }
+.menu-mac button:disabled { opacity: .35; cursor: default; }
+.menu-mac button kbd, .menu-mac button em { margin-left: auto; font-style: normal; opacity: .55; border: 0; font-size: calc(var(--u) * 13.5); }
+.menu-mac button em { opacity: 1; background: #ff7a1a; border-radius: 99px; padding: 0 calc(var(--u) * 7); font-size: calc(var(--u) * 12); font-weight: 600; }
+.menu-mac hr { border: 0; height: calc(var(--u) * 1); background: rgba(255,255,255,.14); margin: calc(var(--u) * 5) calc(var(--u) * 10); }
+/* setores de verdade: bolinha com a cor da saúde do setor */
+.lista button .ponto { width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: 50%; flex: none; margin-right: calc(var(--u) * 10); }
+.lista button .nome { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lista button small { flex: none; white-space: nowrap; font-size: calc(var(--u) * 12.5); opacity: .6; margin: 0 calc(var(--u) * 10); }
+.lista hr { border: 0; height: calc(var(--u) * 1); background: rgba(255,255,255,.14); margin: calc(var(--u) * 4) calc(var(--u) * 12); }
+.acoes-gaveta { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 8); margin-top: calc(var(--u) * 12); }
+.acoes-gaveta button { height: calc(var(--u) * 40); padding: 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 20); background: rgba(255,255,255,.14);
+  font-size: calc(var(--u) * 14.5); font-weight: 600; transition: background .2s; }
+.acoes-gaveta button:hover { background: rgba(255,255,255,.22); }
+.acoes-gaveta .forte { background: #ff7a1a; } .acoes-gaveta .forte:hover { background: #ff8c38; }
+.status.espera i { background: #ffb04a; box-shadow: 0 0 calc(var(--u)*6) #ffb04a; }
+/* card do Report: parado (documento), gerando (barra que corre), pronto (check verde) */
+.report.quieto .giro { animation: none; }
+.barra span i.corre { width: 34% !important; animation: corre 1.15s cubic-bezier(.45,.05,.55,.95) infinite; }
+@keyframes corre { from { transform: translateX(-105%); } to { transform: translateX(300%); } }
+/* ajuda: o bloco fixo de seis linhas */
+.guia dl { display: grid; grid-template-columns: max-content 1fr; gap: calc(var(--u) * 8) calc(var(--u) * 14); }
+.guia dt { font-size: calc(var(--u) * 13); font-weight: 600; color: #ffb27a; }
+.guia dd { font-size: calc(var(--u) * 14); line-height: 1.4; opacity: .9; }
+/* modo apresentação (mostrando para o cliente): nenhuma outra empresa aparece */
+.apresentacao .cliente { pointer-events: none; } .apresentacao .cliente svg { display: none; }
+.apresentacao .menubar { display: none; }
+.sair-ap { left: calc(var(--u) * 28); top: calc(var(--u) * 900); height: calc(var(--u) * 46); padding: 0 calc(var(--u) * 18); border-radius: calc(var(--u) * 23);
+  display: none; align-items: center; gap: calc(var(--u) * 10); font-size: calc(var(--u) * 15); }
+.apresentacao .sair-ap { display: flex; }
+
 /* ---------- PLAYLIST: mini player no jeito do Apple Music (abre ao clicar no fone) ---------- */
 .fone { position: absolute; border-radius: 50%; cursor: pointer; background: transparent; }
 .fone:focus-visible { outline: calc(var(--u)*2) solid rgba(255,160,80,.9); outline-offset: calc(var(--u)*2); }
@@ -760,11 +804,12 @@ kbd { font-family: inherit; font-size: .8em; opacity: .7; border: 1px solid rgba
 .ouvindo-agora .txt { min-width: 0; flex: 1; } .ouvindo-agora b { display: block; font-size: calc(var(--u) * 15); }
 .ouvindo-agora span { display: block; font-size: calc(var(--u) * 13); opacity: .65; }
 .ouvindo-agora button { height: calc(var(--u) * 34); padding: 0 calc(var(--u) * 14); border-radius: calc(var(--u) * 17); background: rgba(255,255,255,.14); font-size: calc(var(--u) * 13.5); font-weight: 600; }
-body.parado * { animation: none !important; transition: none !important; }
+.palco.parado * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .mundo { transition: none; } .onda i, .giro, .brilho.on { animation: none !important; } }
 </style>
 </head>
 <body>
+<!--PALCO-->
 <div class="palco" id="palco">
 
   <!-- MUNDO: cena 3D + etiquetas presas a cada mesa -->
@@ -875,9 +920,22 @@ body.parado * { animation: none !important; transition: none !important; }
     <button class="fechar" id="fechar" aria-label="Fechar"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
     <div id="conteudo"></div>
   </aside>
+  <!-- ligado ao painel da Real Forte: menus da barra do Mac e o botão de sair da apresentação -->
+  <nav class="abs menubar" id="menubar" aria-label="Menus"></nav>
+  <div class="abs menu-mac vidro-escuro" id="menuMac" role="menu"></div>
+  <button class="abs sair-ap vidro" id="sairAp" type="button">Sair da apresentação <kbd>Esc</kbd></button>
 </div>
+<!--/PALCO-->
 
-<script>
+<script id="squad-js">
+/* ============================================================
+   iniciarSquad(RAIZ, PONTE) monta o painel inteiro.
+   RAIZ  = onde ele mora: o "document" (página sozinha) ou a sombra (shadow DOM) dentro do painel da Real Forte.
+   PONTE = null na página sozinha (dados de exemplo da foto). Dentro do painel, é o que liga o Squad aos dados
+           de verdade (empresas, setores, relatório em PDF, respostas do Sherlock e do Data). Ver src/parte-squad.js.
+   Devolve { atualizar, abrirAgente, comemorar, fecharTudo } para o painel chamar.
+   ============================================================ */
+function iniciarSquad(RAIZ, PONTE) {
 /* ============================================================
    DADOS DO TIME — aqui se muda nome, função e posição de cada agente.
    x, y, l, a = posição e tamanho da ETIQUETA em pixels da foto original.
@@ -889,11 +947,11 @@ var AGENTES = [
   { id: "builder", nome: "Builder", funcao: "Construção", x: 358, y: 168, l: 149, a: 50, cx: 560, cy: 270, r: 110, icone: "martelo",
     faz: "Monta ferramentas, planilhas automáticas e apps para os setores.", palavras: ["constru", "app", "ferramenta", "planilha", "automat", "sistema", "tela"] },
   { id: "data", nome: "Data", funcao: "Análise de dados", x: 1095, y: 166, l: 165, a: 50, cx: 1045, cy: 275, r: 110, icone: "grafico",
-    faz: "Lê as bases que os setores exportam e transforma em número, gráfico e indicador.", palavras: ["dado", "número", "numero", "gráfico", "grafico", "indicador", "venda", "base", "análise", "analise"] },
+    faz: "Lê as bases que os setores exportam e transforma em número, gráfico e indicador.", palavras: ["dado", "número", "numero", "gráfico", "grafico", "indicador", "venda", "base", "análise", "analise", "horas", "nota", "check-up", "checkup"] },
   { id: "pixel", nome: "Pixel", funcao: "Criação visual", x: 65, y: 334, l: 157, a: 50, cx: 300, cy: 395, r: 115, icone: "paleta",
     faz: "Cria artes, posts, apresentações e identidade visual.", palavras: ["arte", "design", "visual", "post", "logo", "imagem", "banner", "slide", "apresenta"] },
   { id: "sherlock", nome: "Sherlock", funcao: "Investigação", x: 1382, y: 315, l: 146, a: 50, cx: 1300, cy: 410, r: 120, icone: "lupa",
-    faz: "Descobre a causa de um problema: por que caiu, onde trava, quem está fora do padrão.", palavras: ["investig", "por que", "porque", "causa", "motivo", "descobr", "caiu", "problema"] },
+    faz: "Descobre a causa de um problema: por que caiu, onde trava, quem está fora do padrão.", palavras: ["investig", "por que", "porque", "causa", "motivo", "descobr", "caiu", "problema", "gargal", "trava"] },
   { id: "scout", nome: "Scout", funcao: "Pesquisa", x: 131, y: 567, l: 137, a: 50, cx: 330, cy: 625, r: 120, icone: "bussola",
     faz: "Pesquisa mercado, concorrentes, fornecedores e referências fora da empresa.", palavras: ["pesquis", "mercado", "concorr", "referência", "referencia", "procura", "busca"] },
   { id: "fix", nome: "Fix", funcao: "Execução", x: 1366, y: 567, l: 142, a: 50, cx: 1290, cy: 630, r: 120, icone: "chave",
@@ -914,12 +972,14 @@ var ICONES = {
 };
 
 /* ---------- utilitários ---------- */
-var $ = function (s) { return document.querySelector(s); };
+var $ = function (s) { return RAIZ.querySelector(s); };
+// o Squad está na tela? (dentro do painel ele some quando você vai para outra página)
+function visivel() { var p = $("#palco"); return !!(p && p.isConnected && p.getClientRects().length); }
 var U = 1;   // 1 pixel da foto = U pixels na tela (recalculado no redimensionar)
 function px(v) { return "calc(var(--u) * " + v + ")"; }
 function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 function acha(id) { return AGENTES.filter(function (a) { return a.id === id; })[0]; }
-var estado = { setor: "Marketing", fila: {}, aberto: null };   // tudo em memória: recarregou, zera
+var estado = { setor: "Marketing", setorId: "", fila: {}, resposta: {}, aberto: null };   // tudo em memória: recarregou, zera
 
 /* ---------- monta etiquetas, alvos e brilhos ---------- */
 AGENTES.forEach(function (a) {
@@ -948,10 +1008,12 @@ function acender(id, on) {
   var b = $("#br_" + id); if (b) b.classList.toggle("on", on && $("#chBrilho").getAttribute("aria-checked") === "true");
   var e = $("#et_" + id); if (e) e.classList.toggle("aceso", on);
 }
-document.addEventListener("mouseover", function (ev) { var el = ev.target.closest("[data-agente]"); if (el && !estado.aberto) acender(el.dataset.agente, true); });
-document.addEventListener("mouseout", function (ev) { var el = ev.target.closest("[data-agente]"); if (el && estado.aberto !== el.dataset.agente) acender(el.dataset.agente, false); });
-document.addEventListener("click", function (ev) {
-  var el = ev.target.closest("[data-agente]"); if (el) abrirAgente(el.dataset.agente);
+RAIZ.addEventListener("mouseover", function (ev) { var el = ev.target.closest("[data-agente]"); if (el && !estado.aberto) acender(el.dataset.agente, true); });
+RAIZ.addEventListener("mouseout", function (ev) { var el = ev.target.closest("[data-agente]"); if (el && estado.aberto !== el.dataset.agente) acender(el.dataset.agente, false); });
+RAIZ.addEventListener("click", function (ev) {
+  var el = ev.target.closest("[data-agente]"); if (!el) return;
+  if (el.id === "report" && PONTE && relatorio.estado === "pronto") { abrirPreviaRelatorio(); return; }   // relatório pronto: o card abre a prévia
+  abrirAgente(el.dataset.agente);
 });
 
 /* ---------- gaveta ---------- */
@@ -960,11 +1022,14 @@ function fecharTudo() {
   $("#gaveta").classList.remove("on"); $("#veu").classList.remove("on"); $("#paleta").classList.remove("on");
   $("#menuCliente").classList.remove("on"); $("#painelAjustes").classList.remove("on"); $("#btCliente").setAttribute("aria-expanded", "false");
   if (estado.aberto) acender(estado.aberto, false); estado.aberto = null;
-  var P = document.getElementById("player"); if (P) { P.classList.remove("on"); P.setAttribute("aria-hidden", "true"); } estado.player = null;
+  fecharMenuMac();
+  var P = RAIZ.getElementById("player"); if (P) { P.classList.remove("on"); P.setAttribute("aria-hidden", "true"); } estado.player = null;
 }
 $("#veu").addEventListener("click", fecharTudo); $("#fechar").addEventListener("click", fecharTudo);
 document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape") fecharTudo();
+  if (!visivel()) return;
+  if (e.key === "Escape") { var algoAberto = estado.aberto || estado.player || $("#gaveta.on, #paleta.on, #menuCliente.on, #painelAjustes.on, #menuMac.on");
+    fecharTudo(); if (!algoAberto && PONTE && PONTE.apresentando()) PONTE.sairApresentacao(); }
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); abrirBusca(); }
 });
 
@@ -972,31 +1037,58 @@ function abrirAgente(id) {
   var a = acha(id); if (!a) return;
   if (estado.aberto) acender(estado.aberto, false);
   estado.aberto = id; acender(id, true);
-  var fila = estado.fila[id] || [], ocupado = id === "report" ? !relatorio.pronto : fila.length > 0;
-  var agora = id === "report" ? (relatorio.pronto ? "Relatório pronto · " + esc(estado.setor) + " – Nov/26" : "Gerando relatório · " + esc(estado.setor) + " – Nov/26 · " + Math.round(relatorio.pct) + "%")
-            : fila.length ? esc(fila[0]) : "";
+  var fila = estado.fila[id] || [], ocupado, agora, rotulo, classe;
+  if (!PONTE) {   // página sozinha: os dados de exemplo da foto
+    ocupado = id === "report" ? !relatorio.pronto : fila.length > 0; rotulo = ocupado ? "Trabalhando" : "Disponível"; classe = ocupado ? " ocupado" : "";
+    agora = id === "report" ? (relatorio.pronto ? "Relatório pronto · " + esc(estado.setor) + " – " + mesAno() : "Gerando relatório · " + esc(estado.setor) + " – " + mesAno() + " · " + Math.round(relatorio.pct) + "%")
+          : fila.length ? esc(fila[0]) : "";
+  } else {        // ligado ao painel: só o que é verdade
+    var R = relatorio;
+    if (id === "report") {
+      rotulo = R.estado === "gerando" ? "Trabalhando" : R.estado === "pronto" ? "Esperando sua aprovação" : "Disponível";
+      classe = R.estado === "gerando" ? " ocupado" : R.estado === "pronto" ? " espera" : "";
+      agora = R.estado === "gerando" ? "Gerando o " + esc(R.titulo || "relatório") + "…" : R.estado === "pronto" ? esc(R.G.titulo) + " pronto. Toque no card para ver e salvar."
+            : R.estado === "salvo" ? esc(R.titulo || "Relatório") + " entregue para salvar." : "";
+    } else if (estado.resposta[id]) { rotulo = "Disponível"; classe = ""; agora = "Última resposta: " + esc(estado.resposta[id]); }
+    else if (fila.length) { rotulo = "Aguardando ferramenta"; classe = " espera"; agora = "Pedido anotado: “" + esc(fila[0]) + "”. A ferramenta dele ainda não está ligada no painel."; }
+    else { rotulo = "Disponível"; classe = ""; agora = ""; }
+  }
+  var gerar = "";
+  if (PONTE && id === "report") {   // os dois documentos que o Report entrega de verdade
+    var c = PONTE.cliente(), s = setorEscolhido();
+    gerar = '<div class="bloco"><h3>Gerar em PDF</h3>' + (c
+      ? '<div class="acoes-gaveta">' + (s ? '<button class="forte" data-gerar="setor">Relatório do setor ' + esc(s.nome) + '</button>' : '') + '<button data-gerar="empresa">Relatório da empresa</button></div>' +
+        '<p class="vazio" style="margin-top:calc(var(--u)*10)">Mostra a prévia antes. Só salva se você aprovar.' + (s ? ' Outro setor? Escolha em Setores.' : '') + '</p>'
+      : '<p class="vazio">Cadastre uma empresa primeiro.</p>') + '</div>';
+  }
   abrirGaveta(
     '<div class="cab"><img src="' + AVATAR[id] + '" alt=""><div><h2>' + esc(a.nome) + '</h2><p>' + esc(a.funcao) + '</p>' +
-      '<span class="status' + (ocupado ? " ocupado" : "") + '"><i></i>' + (ocupado ? "Trabalhando" : "Disponível") + '</span></div></div>' +
+      '<span class="status' + classe + '"><i></i>' + rotulo + '</span></div></div>' +
     '<div class="bloco"><h3>O que faz</h3><p>' + esc(a.faz) + '</p></div>' +
-    '<div class="bloco"><h3>Agora</h3>' + (agora ? "<p>" + agora + "</p>" : '<p class="vazio">Nada em andamento. Mande uma tarefa abaixo.</p>') + '</div>' +
+    '<div class="bloco"><h3>Agora</h3>' + (agora ? "<p>" + agora + "</p>" : '<p class="vazio">Nada em andamento. Mande uma tarefa abaixo.</p>') + '</div>' + gerar +
     '<div class="bloco"><h3>' + (PLAYLISTS[id] ? "Ouvindo" : "Música") + '</h3>' + (id === "atlas" || ATIVIDADE[id] ? ouvindoAgora(id) : "") + '</div>' +
     '<div class="bloco"><h3>Fila</h3>' + (fila.length > 1 ? "<ul>" + fila.slice(1).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : '<p class="vazio">Fila vazia.</p>') + '</div>' +
     '<form class="mandar" id="formMandar"><input id="tarefa" placeholder="Mandar tarefa para ' + esc(a.nome) + '…" aria-label="Tarefa"><button>Mandar</button></form>'
   );
   $("#formMandar").addEventListener("submit", function (e) {
     e.preventDefault(); var t = $("#tarefa").value.trim(); if (!t) return;
+    if (PONTE) { fecharTudo(); processarPedido(t, id); return; }   // ligado ao painel: o pedido segue o mesmo caminho do "Pergunte ao Atlas"
     (estado.fila[id] = estado.fila[id] || []).push(t); abrirAgente(id);
+  });
+  RAIZ.querySelectorAll("[data-gerar]").forEach(function (b) {
+    b.addEventListener("click", function () { var c = PONTE.cliente(), s = setorEscolhido(); fecharTudo();
+      gerarRelatorio(b.dataset.gerar === "setor" ? { tipo: "setor", id: s.id, nome: s.nome } : { tipo: "empresa", id: c.id, nome: c.nome }); });
   });
 }
 
 /* ---------- Setores, Time de IA, cliente, ajustes, busca ---------- */
 $("#btSetores").addEventListener("click", function () {
+  if (PONTE) { abrirSetoresDoPainel(); return; }
   abrirGaveta('<div class="cab"><div><h2>Setores</h2><p>' + esc($("#nomeCliente").textContent) + '</p></div></div><div class="bloco lista">' +
     SETORES.map(function (s) { return '<button data-setor="' + esc(s) + '" aria-pressed="' + (s === estado.setor) + '">' + esc(s) +
       ' <svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#ff9a3c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'; }).join("") + '</div>');
-  document.querySelectorAll("[data-setor]").forEach(function (b) {
-    b.addEventListener("click", function () { estado.setor = b.dataset.setor; $("#repT2").textContent = estado.setor + " – Nov/26"; $("#btSetores").click(); });
+  RAIZ.querySelectorAll("[data-setor]").forEach(function (b) {
+    b.addEventListener("click", function () { estado.setor = b.dataset.setor; $("#repT2").textContent = estado.setor + " – " + mesAno(); $("#btSetores").click(); });
   });
 });
 $("#btTime").addEventListener("click", function () {
@@ -1004,10 +1096,19 @@ $("#btTime").addEventListener("click", function () {
     AGENTES.map(function (a) { return '<button data-agente="' + a.id + '"><img src="' + AVATAR[a.id] + '" alt=""><span><b>' + esc(a.nome) + '</b><small>' + esc(a.funcao) + '</small></span></button>'; }).join("") + '</div>');
 });
 $("#btCliente").addEventListener("click", function (e) {
+  if (PONTE && PONTE.apresentando()) return;   // apresentando para o cliente: não abre a lista das outras empresas
+  if (PONTE) montarMenuCliente();
   e.stopPropagation(); var m = $("#menuCliente"), on = !m.classList.contains("on");
   fecharTudo(); m.classList.toggle("on", on); $("#btCliente").setAttribute("aria-expanded", String(on)); if (on) $("#veu").classList.add("on");
 });
 $("#menuCliente").addEventListener("click", function (e) {
+  if (PONTE) {
+    var c = e.target.closest("[data-cliente-id], [data-acao-squad], [data-abrir]"); if (!c) return; fecharTudo();
+    if (c.dataset.clienteId) PONTE.escolherCliente(c.dataset.clienteId);
+    else if (c.dataset.acaoSquad === "novaEmpresa") PONTE.novaEmpresa();
+    else if (c.dataset.abrir) PONTE.abrir(c.dataset.abrir);
+    return;
+  }
   var b = e.target.closest("[data-cliente]"); if (!b) return;
   if (b.dataset.cliente) $("#nomeCliente").textContent = b.dataset.cliente;
   else falar("atlas", "Para incluir um cliente novo, me diga o nome e os setores dele aqui embaixo.");
@@ -1016,10 +1117,10 @@ $("#menuCliente").addEventListener("click", function (e) {
 $("#btAjustes").addEventListener("click", function (e) {
   e.stopPropagation(); var p = $("#painelAjustes"), on = !p.classList.contains("on"); fecharTudo(); p.classList.toggle("on", on); if (on) $("#veu").classList.add("on");
 });
-document.querySelectorAll(".chave").forEach(function (c) {
+RAIZ.querySelectorAll(".chave").forEach(function (c) {
   c.addEventListener("click", function () {
     var on = c.getAttribute("aria-checked") !== "true"; c.setAttribute("aria-checked", String(on));
-    if (c.id === "chAnim") document.body.classList.toggle("parado", !on);
+    if (c.id === "chAnim") $("#palco").classList.toggle("parado", !on);
     if (c.id === "chMov" && !on) $("#mundo").style.transform = "scale(1.025)";
   });
 });
@@ -1030,7 +1131,7 @@ function listarBusca(q) {
   q = semAcento(q);
   var itens = AGENTES.filter(function (a) { return semAcento(a.nome + " " + a.funcao).indexOf(q) >= 0; }).map(function (a) {
     return '<button data-ir="a:' + a.id + '"><img src="' + AVATAR[a.id] + '" alt="">' + esc(a.nome) + '<small>' + esc(a.funcao) + '</small></button>'; })
-    .concat(SETORES.filter(function (s) { return semAcento(s).indexOf(q) >= 0; }).map(function (s) {
+    .concat(PONTE ? itensDoPainelNaBusca(q) : SETORES.filter(function (s) { return semAcento(s).indexOf(q) >= 0; }).map(function (s) {
     return '<button data-ir="s:' + esc(s) + '">' + esc(s) + '<small>Setor</small></button>'; }));
   $("#resBusca").innerHTML = itens.join("") || '<p class="vazio" style="padding:12px 14px">Nada encontrado.</p>';
 }
@@ -1039,7 +1140,11 @@ $("#busca").addEventListener("keydown", function (e) { if (e.key === "Enter") { 
 $("#resBusca").addEventListener("click", function (e) {
   var b = e.target.closest("[data-ir]"); if (!b) return; var v = b.dataset.ir;
   fecharTudo();
-  if (v[0] === "a") abrirAgente(v.slice(2)); else { estado.setor = v.slice(2); $("#repT2").textContent = estado.setor + " – Nov/26"; $("#btSetores").click(); }
+  if (v[0] === "a") abrirAgente(v.slice(2));
+  else if (PONTE && v[0] === "s") { escolherSetor(v.slice(2)); abrirSetoresDoPainel(); }
+  else if (PONTE && v[0] === "e") PONTE.escolherCliente(v.slice(2));
+  else if (PONTE && v[0] === "p") PONTE.abrir(v.slice(2));
+  else { estado.setor = v.slice(2); $("#repT2").textContent = estado.setor + " – " + mesAno(); $("#btSetores").click(); }
 });
 
 /* ---------- Atlas: recebe a pergunta e passa para o agente certo ---------- */
@@ -1065,6 +1170,7 @@ function quemFaz(texto) {
 $("#formPergunta").addEventListener("submit", function (e) {
   e.preventDefault(); var t = $("#pergunta").value.trim(); if (!t) return;
   $("#pergunta").value = "";
+  if (PONTE) { processarPedido(t); return; }   // ligado ao painel: trabalho de verdade (ver processarPedido)
   var a = quemFaz(t);
   AGENTES.forEach(function (x) { acender(x.id, false); });
   if (!a) { falar("atlas", "Entendi. Vou organizar isso e distribuir para o time. Se quiser direto com alguém, toque no agente."); acender("atlas", true); setTimeout(function () { acender("atlas", false); }, 3000); return; }
@@ -1074,6 +1180,41 @@ $("#formPergunta").addEventListener("submit", function (e) {
   falar("atlas", "Entendi. Passei para <b>" + esc(a.nome) + "</b> (" + esc(a.funcao.toLowerCase()) + "). Acompanhe na mesa dele.");
   acender(a.id, true); setTimeout(function () { if (estado.aberto !== a.id) acender(a.id, false); }, 4200);
 });
+/* Pedido de verdade (ligado ao painel). idForcado = pedido feito na gaveta de um agente.
+   Report: gera o PDF (setor ou empresa) e mostra a prévia. Sherlock e Data: respondem com os números do painel.
+   Os outros: o Atlas passa, e avisa que a ferramenta dele ainda não está ligada (o pedido fica anotado na fila). */
+function processarPedido(t, idForcado) {
+  var a = idForcado ? acha(idForcado) : quemFaz(t);
+  AGENTES.forEach(function (x) { acender(x.id, false); });
+  if (!a && PONTE.escolherAgente) {   // nenhuma palavra bateu: o Atlas pergunta à IA quem resolve
+    falar("atlas", "Deixa eu ver quem resolve isso…"); $("#atlas").classList.add("falando");
+    PONTE.escolherAgente(t, AGENTES.map(function (x) { return { id: x.id, nome: x.nome, faz: x.faz }; })).then(function (id) {
+      var b = id && acha(id); if (b && b.id !== "atlas") executarPedido(b, t); else naoSei();
+    }, naoSei);
+    return;
+  }
+  if (!a) { naoSei(); return; }
+  executarPedido(a, t);
+}
+function naoSei() { falar("atlas", "Não entendi para quem passar. Diga o nome do agente, por exemplo: “Report, relatório do setor”."); acender("atlas", true); setTimeout(function () { acender("atlas", false); }, 3000); }
+function executarPedido(a, t) {
+  if (a.id === "atlas") { falar("atlas", "Estou aqui. Diga o que precisa e eu passo para o agente certo."); return; }
+  atlasPassa(a.id); acender(a.id, true); setTimeout(function () { if (estado.aberto !== a.id) acender(a.id, false); }, 4200);
+  if (a.id === "report") {
+    var p = PONTE.qualRelatorio(t, estado.setorId);
+    if (p.duvida) { setTimeout(function () { falar("report", esc(p.duvida)); }, 600); return; }
+    falar("atlas", "Passei para <b>Report</b>: " + esc(p.tipo === "setor" ? "relatório do setor " + p.nome : "relatório da empresa " + p.nome) + ".");
+    setTimeout(function () { gerarRelatorio(p); }, 700); return;
+  }
+  var resposta = PONTE.responder(a.id, t);
+  if (resposta) {
+    estado.resposta[a.id] = resposta;
+    falar("atlas", "Passei para <b>" + esc(a.nome) + "</b>.");
+    setTimeout(function () { falar(a.id, esc(resposta)); }, 1500); return;
+  }
+  (estado.fila[a.id] = estado.fila[a.id] || []).push(t);
+  falar("atlas", "Passei para <b>" + esc(a.nome) + "</b> (" + esc(a.funcao.toLowerCase()) + "). A ferramenta dele ainda não está ligada no painel: o pedido ficou anotado na fila dele.");
+}
 // microfone: todos olham para você. Se o navegador tiver ditado (SpeechRecognition), o que você falar vai para a barra
 // "Pergunte ao Atlas" e é enviado quando você solta (clica de novo). Sem ditado: fica só o visual.
 var Ditado = window.SpeechRecognition || window.webkitSpeechRecognition, ditado = null;
@@ -1098,9 +1239,29 @@ function alternaOuvir() {
 }
 $("#micAtlas").addEventListener("click", alternaOuvir); $("#micPergunta").addEventListener("click", function () { $("#pergunta").focus(); alternaOuvir(); });
 
-/* ---------- Report: barra anda de verdade ---------- */
-var relatorio = { pct: 72, pronto: false };
+/* ---------- Report ----------
+   Página sozinha: o card da foto ("Gerando relatório… Marketing 72%") anda até 100% (exemplo).
+   Ligado ao painel: o card mostra o que é verdade. parado = pronto para gerar · gerando · pronto (toque para ver) · salvo · erro. */
+var relatorio = PONTE ? { estado: "parado" } : { pct: 72, pronto: false };
+var ICONE_DOC = '<path d="M7 2.8h6.6L18 7.2v12.6a1.4 1.4 0 01-1.4 1.4H7a1.4 1.4 0 01-1.4-1.4V4.2A1.4 1.4 0 017 2.8z" stroke="#fff" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M13.4 3v4.4H18M8.8 12.5h6.4M8.8 16h4.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/>';
+var ICONE_OK = '<circle cx="12" cy="12" r="10" fill="#34c759"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+var ICONE_GIRO = '<g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v4"/><path d="M19.07 4.93l-2.83 2.83" opacity=".9"/><path d="M22 12h-4" opacity=".8"/><path d="M19.07 19.07l-2.83-2.83" opacity=".65"/><path d="M12 22v-4" opacity=".5"/><path d="M4.93 19.07l2.83-2.83" opacity=".38"/><path d="M2 12h4" opacity=".28"/><path d="M4.93 4.93l2.83 2.83" opacity=".18"/></g>';
+var ICONE_ERRO = '<circle cx="12" cy="12" r="10" fill="#ff9f0a"/><path d="M12 7v6.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.4" fill="#fff"/>';
+function mesAno() { var d = new Date(); return ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"][d.getMonth()] + "/" + String(d.getFullYear()).slice(2); }
+function pintarRelatorioDoPainel() {
+  var R = relatorio, s = setorEscolhido(), c = PONTE.cliente(), barra = $("#repBarra");
+  var t1 = { parado: s ? "Relatório do setor" : "Relatório da empresa", gerando: "Gerando relatório...", pronto: "Relatório pronto", salvo: "Relatório entregue", erro: "Não deu para gerar" }[R.estado];
+  var nome = R.estado === "parado" ? (s ? s.nome : c ? c.nome : "Cadastre uma empresa") : R.nome;
+  $("#repT1").textContent = t1; $("#repT2").textContent = nome + " – " + mesAno();
+  $("#giro").innerHTML = { parado: ICONE_DOC, gerando: ICONE_GIRO, pronto: ICONE_OK, salvo: ICONE_OK, erro: ICONE_ERRO }[R.estado];
+  $("#report").classList.toggle("quieto", R.estado !== "gerando");
+  barra.classList.toggle("corre", R.estado === "gerando");
+  barra.style.width = R.estado === "pronto" || R.estado === "salvo" ? "100%" : "0%";
+  $("#repPct").textContent = { parado: "PDF", gerando: "", pronto: "Ver", salvo: "Salvo", erro: "" }[R.estado];
+  $("#report").setAttribute("aria-label", "Report: " + t1 + ", " + nome);
+}
 function pintarRelatorio() {
+  if (PONTE) { pintarRelatorioDoPainel(); return; }
   $("#repBarra").style.width = relatorio.pct + "%"; $("#repPct").textContent = Math.round(relatorio.pct) + "%";
   $("#report").classList.toggle("pronto", relatorio.pronto);
   $("#repT1").textContent = relatorio.pronto ? "Relatório pronto" : "Gerando relatório...";
@@ -1109,10 +1270,10 @@ function pintarRelatorio() {
     : '<g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v4"/><path d="M19.07 4.93l-2.83 2.83" opacity=".9"/><path d="M22 12h-4" opacity=".8"/><path d="M19.07 19.07l-2.83-2.83" opacity=".65"/><path d="M12 22v-4" opacity=".5"/><path d="M4.93 19.07l2.83-2.83" opacity=".38"/><path d="M2 12h4" opacity=".28"/><path d="M4.93 4.93l2.83 2.83" opacity=".18"/></g>';
 }
 function novoRelatorio() { relatorio.pct = 3; relatorio.pronto = false; pintarRelatorio(); }
-setInterval(function () {
+if (!PONTE) setInterval(function () {
   if (relatorio.pronto) return;
   relatorio.pct = Math.min(100, relatorio.pct + 0.9 + Math.random() * 1.4);
-  if (relatorio.pct >= 100) { relatorio.pronto = true; reportComemora(); falar("report", "Relatório de <b>" + esc(estado.setor) + " – Nov/26</b> pronto. Toque no card para abrir."); }
+  if (relatorio.pct >= 100) { relatorio.pronto = true; reportComemora(); falar("report", "Relatório de <b>" + esc(estado.setor) + " – " + mesAno() + "</b> pronto. Toque no card para abrir."); }
   pintarRelatorio();
 }, 700);
 pintarRelatorio();
@@ -1499,7 +1660,7 @@ var ptFoto = { x: -999, y: -999 };
 /* ---------- o laço ---------- */
 function curva(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
 function quadro(agora) {
-  if (document.hidden) { requestAnimationFrame(quadro); return; }
+  if (document.hidden || !visivel()) { requestAnimationFrame(quadro); return; }   // aba escondida ou Squad fora da tela: não desenha
   var mov = $("#chAnim").getAttribute("aria-checked") === "true" && !reduzir;
   var s = agora / 1000;
 
@@ -1687,7 +1848,7 @@ function todosOlham(on) {
       else { expressao(id, "feliz"); olharPara(id, null); r.presoAte = r.proxOlhar = performance.now() + 900; r.proxRajada = performance.now() + sorteia(900, 1600); }
     }, on ? atraso : atraso * .5);
   });
-  document.querySelectorAll(".brilho").forEach(function (b) { b.classList.toggle("fraco", on); });
+  RAIZ.querySelectorAll(".brilho").forEach(function (b) { b.classList.toggle("fraco", on); });
 }
 /* ---------- Atlas passa tarefa: olha para quem recebe, fio de luz, o outro comemora e digita forte ---------- */
 function atlasPassa(id) {
@@ -1816,7 +1977,7 @@ Object.keys(robo).forEach(function (id) {
   });
 });
 // botão "Playlist" na gaveta do agente
-document.addEventListener("click", function (e) { var b = e.target.closest("[data-playlist]"); if (b) { e.stopPropagation(); abrirPlaylist(b.dataset.playlist); } }, true);
+RAIZ.addEventListener("click", function (e) { var b = e.target.closest("[data-playlist]"); if (b) { e.stopPropagation(); abrirPlaylist(b.dataset.playlist); } }, true);
 
 /* ---------- easter egg: 3 cliques rápidos no mesmo robô = olhos de coração por 1,5 s ----------
    Conta no "pointerdown" do palco (o véu da gaveta não atrapalha), pela posição do clique na foto. */
@@ -1848,7 +2009,183 @@ $("#palco").addEventListener("mousemove", function (e) {
   $("#mundo").style.transform = "scale(1.025) translate(" + (-x * 1.1).toFixed(3) + "%," + (-y * 1.1).toFixed(3) + "%)";
 });
 $("#palco").addEventListener("mouseleave", function () { $("#mundo").style.transform = "scale(1.025)"; });
+/* ============================================================
+   LIGADO AO PAINEL DA REAL FORTE (só roda com PONTE)
+   A barra de menu do Mac vira menu de verdade (leva para as outras telas do painel), a empresa do topo é a
+   escolhida no painel, Setores mostra os setores dela (com a cor da saúde) e o Report gera o PDF de verdade.
+   ============================================================ */
+function setoresDoPainel() { return PONTE ? PONTE.setores() : []; }
+function setorEscolhido() { var ss = setoresDoPainel(); return ss.filter(function (s) { return s.id === estado.setorId; })[0] || null; }
+function escolherSetor(id) {
+  var s = setoresDoPainel().filter(function (x) { return x.id === id; })[0]; if (!s) return;
+  estado.setorId = s.id; estado.setor = s.nome; if (relatorio.estado === "parado") pintarRelatorio();
+}
+function abrirSetoresDoPainel() {
+  var c = PONTE.cliente(), ss = setoresDoPainel(), sel = setorEscolhido();
+  var CHECK = '<svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#ff9a3c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  abrirGaveta('<div class="cab"><div><h2>Setores</h2><p>' + (c ? esc(c.nome) + ' · ' + ss.length + (ss.length === 1 ? ' setor' : ' setores') : 'Nenhuma empresa') + '</p></div></div>' +
+    (!c ? '<div class="bloco"><p class="vazio">Cadastre a primeira empresa: os setores dela aparecem aqui.</p><div class="acoes-gaveta"><button class="forte" data-acao-squad="novaEmpresa">Nova empresa</button></div></div>'
+    : !ss.length ? '<div class="bloco"><p class="vazio">Esta empresa ainda não tem setores. Cadastre na página da empresa.</p><div class="acoes-gaveta"><button class="forte" data-abrir="#e-' + esc(c.id) + '">Abrir a empresa</button></div></div>'
+    : '<div class="bloco lista">' + ss.map(function (s) {
+        return '<button data-setor-id="' + esc(s.id) + '" aria-pressed="' + (sel && s.id === sel.id) + '"><span class="ponto" style="background:' + esc(s.cor) + '"></span><span class="nome">' + esc(s.nome) + '</span><small>' + esc(s.saude) + '</small>' + CHECK + '</button>'; }).join("") + '</div>' +
+      '<p class="vazio" style="margin-top:calc(var(--u)*10)">O setor marcado é o do relatório do Report.</p>' +
+      '<div class="acoes-gaveta">' + (sel ? '<button class="forte" data-abrir="#s-' + esc(sel.id) + '">Abrir ' + esc(sel.nome) + '</button>' : '') + '<button data-abrir="#e-' + esc(c.id) + '">Abrir a empresa</button></div>'));
+}
+// cliques dentro da gaveta que levam ao painel (setor, empresa, nova empresa)
+$("#gaveta").addEventListener("click", function (e) {
+  if (!PONTE) return;
+  var s = e.target.closest("[data-setor-id]"); if (s) { escolherSetor(s.dataset.setorId); abrirSetoresDoPainel(); return; }
+  var b = e.target.closest("[data-abrir], [data-acao-squad]"); if (!b) return;
+  fecharTudo(); if (b.dataset.abrir) PONTE.abrir(b.dataset.abrir); else if (b.dataset.acaoSquad === "novaEmpresa") PONTE.novaEmpresa();
+});
+function montarMenuCliente() {
+  var c = PONTE.cliente(), CHECK = '<svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#ff9a3c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $("#menuCliente .lista").innerHTML = PONTE.clientes().map(function (x) {
+    return '<button aria-pressed="' + (c && x.id === c.id) + '" data-cliente-id="' + esc(x.id) + '">' + esc(x.nome) + ' ' + CHECK + '</button>'; }).join("") +
+    (PONTE.clientes().length ? '<hr>' : '') + '<button class="novo" data-acao-squad="novaEmpresa">+ Nova empresa</button>' +
+    (c ? '<button class="novo" data-abrir="#e-' + esc(c.id) + '">Abrir a página da empresa</button>' : '');
+}
+function itensDoPainelNaBusca(q) {
+  var achou = function (txt) { return semAcento(txt).indexOf(q) >= 0; };
+  var setores = setoresDoPainel().filter(function (s) { return achou(s.nome); }).map(function (s) {
+    return '<button data-ir="s:' + esc(s.id) + '"><span class="ponto" style="width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:50%;background:' + esc(s.cor) + '"></span>' + esc(s.nome) + '<small>Setor · ' + esc(s.saude) + '</small></button>'; });
+  var empresas = PONTE.clientes().filter(function (e) { return achou(e.nome); }).map(function (e) {   // vazio no modo apresentação
+    return '<button data-ir="e:' + esc(e.id) + '">' + esc(e.nome) + '<small>Empresa</small></button>'; });
+  var paginas = PONTE.apresentando() ? [] : PONTE.paginas().filter(function (p) { return achou(p.nome); }).map(function (p) {
+    return '<button data-ir="p:' + esc(p.hash) + '">' + esc(p.nome) + '<small>Abrir no painel</small></button>'; });
+  return setores.concat(empresas, paginas);
+}
+
+/* ---------- Report de verdade: gera o PDF, comemora e espera você aprovar ---------- */
+function gerarRelatorio(p) {
+  if (relatorio.estado === "gerando") { falar("report", "Já estou gerando um relatório. Um de cada vez."); return; }
+  var titulo = p.tipo === "setor" ? "relatório do setor " + p.nome : "relatório da empresa " + p.nome, empresa = (PONTE.cliente() || {}).id;
+  relatorio = { estado: "gerando", nome: p.nome, titulo: titulo, empresa: empresa }; pintarRelatorio();
+  var r = robo.report, agora = performance.now();
+  r.presoAte = 0; r.forte = agora + 3000; r.rajadaAte = agora + 3000; r.proxOlhar = 0; expressao("report", "foco");
+  var inicio = performance.now();
+  Promise.resolve().then(function () { return PONTE.relatorio(p); }).catch(function (x) { return { erro: "Não deu para gerar o PDF agora (" + (x && x.message || x) + ")." }; })
+    .then(function (G) { return new Promise(function (ok) { setTimeout(function () { ok(G); }, Math.max(0, 1800 - (performance.now() - inicio))); }); })   // dá para ver o Report trabalhando
+    .then(function (G) {
+      if (relatorio.estado !== "gerando" || relatorio.empresa !== empresa) return;   // trocou de empresa no meio: descarta
+      if (!G || G.erro) { relatorio = { estado: "erro", nome: p.nome, titulo: titulo, empresa: empresa }; pintarRelatorio(); expressao("report", "pensando");
+        setTimeout(function () { expressao("report", "feliz"); }, 2200); falar("report", esc(G && G.erro || "Não deu para gerar o PDF agora.")); return; }
+      relatorio = { estado: "pronto", nome: p.nome, titulo: titulo, empresa: empresa, G: G }; pintarRelatorio(); reportComemora();
+      falar("report", "<b>" + esc(G.titulo) + "</b> pronto. Toque no card para ver como ficou e salvar." + (G.falta && G.falta.length ? " Tem campo em branco: aparece na prévia." : ""));
+    });
+}
+function abrirPreviaRelatorio() {
+  var R = relatorio; if (R.estado !== "pronto") return;
+  PONTE.previa(R.G, AVATAR.report, {
+    salvo: function () {
+      if (relatorio !== R) return;
+      relatorio = { estado: "salvo", nome: R.nome, titulo: R.G.titulo, empresa: R.empresa }; pintarRelatorio(); reportComemora();
+      falar("report", "Entregue. O arquivo fica na pasta que você escolheu no Mac.");
+      setTimeout(function () { if (relatorio.estado === "salvo") { relatorio = { estado: "parado" }; pintarRelatorio(); } }, 9000);
+    }
+  });
+}
+
+/* ---------- Barra de menu do Mac: menus de verdade (só ligado ao painel) ---------- */
+// x0, x1 = onde está o nome do menu na imagem da barra (medido em ferramentas: colunas claras da faixa)
+var MENUS_MAC = [
+  { nome: "Realfort Squad", x0: 72, x1: 200 }, { nome: "Arquivo", x0: 216, x1: 284 }, { nome: "Editar", x0: 300, x1: 355 },
+  { nome: "Visualizar", x0: 370, x1: 451 }, { nome: "Janela", x0: 466, x1: 525 }, { nome: "Ajuda", x0: 541, x1: 594 }
+];
+function itensDoMenu(nome) {
+  var c = PONTE.cliente(), s = setorEscolhido(), sem = !c;
+  if (nome === "Realfort Squad") return [["Sobre o Realfort Squad", "ajuda"], "-", ["Movimento e animações…", "ajustes"], ["Ajustes do painel…", "#ajustes"], "-", ["Cópia de segurança…", "backup"]];
+  if (nome === "Arquivo") return [["Nova empresa…", "novaEmpresa"], "-", ["Relatório do setor em PDF", "relSetor", "", !s], ["Relatório da empresa em PDF", "relEmpresa", "", sem]];
+  if (nome === "Editar") return [["Editar empresa…", "editarEmpresa", "", sem], ["Check-up da empresa", c ? "#ck-" + c.id : "", "", sem], ["Questionário", c ? "#q-" + c.id : "", "", sem]];
+  if (nome === "Visualizar") return [["Setores", "setores"], ["Time de IA", "time"], ["Buscar", "busca", "⌘K"], "-", ["Página da empresa", c ? "#e-" + c.id : "", "", sem], ["Apresentar para o cliente", c ? "#ap-" + c.id : "", "", sem]];
+  if (nome === "Janela") return PONTE.paginas().map(function (p) { return [p.nome, p.hash, "", false, p.selo]; });
+  return [["Como usar o Realfort Squad", "ajuda"]];
+}
+function montarMenubar() {
+  $("#menubar").innerHTML = MENUS_MAC.map(function (m, i) {
+    return '<button type="button" data-menu="' + i + '" aria-haspopup="true" aria-expanded="false" aria-label="Menu ' + esc(m.nome) + '" style="left:' + px(m.x0) + ';width:' + px(m.x1 - m.x0) + '"></button>'; }).join("");
+}
+var menuAberto = -1;
+function abrirMenuMac(i) {
+  var m = MENUS_MAC[i], caixa = $("#menuMac");
+  fecharTudo(); menuAberto = i;
+  caixa.innerHTML = itensDoMenu(m.nome).map(function (it) {
+    if (it === "-") return "<hr>";
+    return '<button type="button" role="menuitem" data-fazer="' + esc(it[1]) + '"' + (it[3] || !it[1] ? " disabled" : "") + '>' + esc(it[0]) +
+      (it[4] ? "<em>" + esc(it[4]) + "</em>" : it[2] ? "<kbd>" + esc(it[2]) + "</kbd>" : "") + "</button>"; }).join("");
+  caixa.style.left = px(m.x0); caixa.style.top = px(33); caixa.classList.add("on");
+  RAIZ.querySelectorAll("[data-menu]").forEach(function (b) { b.setAttribute("aria-expanded", String(+b.dataset.menu === i)); });
+  $("#veu").classList.add("on"); $("#veu").style.background = "transparent";
+}
+function fecharMenuMac() {
+  var caixa = $("#menuMac"); if (!caixa) return; caixa.classList.remove("on"); menuAberto = -1; $("#veu").style.background = "";
+  RAIZ.querySelectorAll("[data-menu]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+}
+$("#menubar").addEventListener("click", function (e) { var b = e.target.closest("[data-menu]"); if (!b) return; e.stopPropagation();
+  if (menuAberto === +b.dataset.menu) fecharTudo(); else abrirMenuMac(+b.dataset.menu); });
+$("#menubar").addEventListener("mouseover", function (e) { var b = e.target.closest("[data-menu]"); if (b && menuAberto >= 0 && menuAberto !== +b.dataset.menu) abrirMenuMac(+b.dataset.menu); });   // como no Mac: com um menu aberto, passar o mouse troca
+$("#menuMac").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-fazer]"); if (!b || b.disabled) return; var f = b.dataset.fazer, c = PONTE.cliente(), s = setorEscolhido();
+  fecharTudo();
+  if (f[0] === "#") PONTE.abrir(f);
+  else if (f === "ajuda") abrirAjuda();
+  else if (f === "ajustes") $("#btAjustes").click();
+  else if (f === "backup") PONTE.backup();
+  else if (f === "novaEmpresa") PONTE.novaEmpresa();
+  else if (f === "editarEmpresa") PONTE.editarEmpresa();
+  else if (f === "relSetor" && s) gerarRelatorio({ tipo: "setor", id: s.id, nome: s.nome });
+  else if (f === "relEmpresa" && c) gerarRelatorio({ tipo: "empresa", id: c.id, nome: c.nome });
+  else if (f === "setores") $("#btSetores").click();
+  else if (f === "time") $("#btTime").click();
+  else if (f === "busca") abrirBusca();
+});
+// Ajuda: o bloco fixo de seis linhas (regra do Lucas: a peça se explica sozinha)
+function abrirAjuda() {
+  var linhas = [
+    ["O que faz", "Mostra o time de IA da Real Forte trabalhando e recebe pedidos pelo “Pergunte ao Atlas” (escrevendo ou pelo microfone)."],
+    ["O que colar", "Nada. Escreva o pedido. Para o relatório do setor, marque o setor em Setores."],
+    ["De onde sai", "Dos dados do painel: a empresa escolhida no topo e os setores, gargalos e check-up dela."],
+    ["O que devolve", "Report: relatório do setor ou da empresa em PDF, com prévia antes de salvar. Sherlock e Data: respostas com os números do painel. Os outros anotam o pedido (ferramenta ainda não ligada)."],
+    ["Quem responde", "Lucas, que decide o que cada agente pode fazer."],
+    ["Se der erro", "Recarregue a página. Se continuar, mande um print para o Lucas."]
+  ];
+  abrirGaveta('<div class="cab"><img src="' + AVATAR.atlas + '" alt=""><div><h2>Realfort Squad</h2><p>Como usar</p></div></div><div class="bloco guia"><dl>' +
+    linhas.map(function (l) { return "<dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd>"; }).join("") + "</dl></div>" +
+    '<div class="bloco"><h3>Atalhos</h3><ul><li>⌘K ou Ctrl+K: buscar agente, setor, empresa ou tela</li><li>Esc: fecha o que estiver aberto</li><li>Fone de um robô: a playlist dele</li></ul></div>');
+}
+$("#sairAp").addEventListener("click", function () { if (PONTE) PONTE.sairApresentacao(); });
+
+/* ---------- o painel chama isto quando os dados mudam (outra empresa, setor novo, apresentação) ---------- */
+function atualizarDoPainel() {
+  if (!PONTE) return;
+  var c = PONTE.cliente(), ss = setoresDoPainel(), chave = (c ? c.id : "") + "|" + PONTE.apresentando();
+  // trocou de empresa ou entrou/saiu da apresentação: o balão e a fila antigos saem (podiam falar de outra empresa)
+  if (estado.chaveCliente !== undefined && estado.chaveCliente !== chave) { $("#resposta").classList.remove("on"); estado.fila = {}; estado.resposta = {}; fecharTudo(); }
+  estado.chaveCliente = chave;
+  $("#palco").classList.add("ligado"); $("#palco").classList.toggle("apresentacao", PONTE.apresentando());
+  $("#nomeCliente").textContent = c ? c.nome : "Nenhuma empresa";
+  if (!ss.some(function (s) { return s.id === estado.setorId; })) { estado.setorId = ss[0] ? ss[0].id : ""; estado.setor = ss[0] ? ss[0].nome : ""; }
+  if (relatorio.estado !== "parado" && relatorio.estado !== "gerando" && relatorio.empresa !== (c && c.id)) relatorio = { estado: "parado" };   // nunca mostra o relatório de outra empresa
+  if (relatorio.estado === "gerando" && relatorio.empresa !== (c && c.id)) relatorio = { estado: "parado" };
+  pintarRelatorio();
+  if (PONTE.apresentando()) { $("#menuCliente").classList.remove("on"); $("#menuCliente .lista").innerHTML = ""; $("#resBusca").innerHTML = ""; $("#conteudo").innerHTML = ""; }   // nem escondido sobra nome de outra empresa
+}
+// gargalo resolvido no painel: o time comemora (em onda, a partir do Atlas)
+function comemorarTodos() {
+  var A = robo.atlas;
+  Object.keys(robo).forEach(function (id) {
+    var r = robo[id]; setTimeout(function () { var agora = performance.now(); r.presoAte = agora + 1800; r.pulinhoAte = agora + 500; olharPara(id, null); expressao(id, "comemorando");
+      setTimeout(function () { expressao(id, "feliz"); }, 1700); }, Math.hypot(r.cx - A.cx, r.cy - A.cy) * .35);
+  });
+}
+if (PONTE) { montarMenubar(); atualizarDoPainel(); }
+return { atualizar: atualizarDoPainel, abrirAgente: abrirAgente, comemorar: comemorarTodos, fecharTudo: fecharTudo,
+  // peças de dentro, para as conferências (ferramentas/conferir*.py) e para olhar no console
+  interno: { robo: robo, tela: tela, folha: folha, cafe: cafe, estado: estado, desenhar: desenhar, posar: posar, expressao: expressao, olharPara: olharPara,
+             relatorio: function () { return relatorio; } } };
+}
 </script>
+<script>var squad = iniciarSquad(document, null);   // página sozinha: sem PONTE, com os dados de exemplo da foto</script>
 </body>
 </html>
 ```

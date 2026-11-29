@@ -23,7 +23,7 @@ def confere(c, t):
     print(('ok   ' if c else 'FALHA ') + t)
     if not c: falhas.append(t)
 with sync_playwright() as p:
-    nav = p.chromium.launch(); erros = []
+    nav = p.chromium.launch(executable_path='/opt/pw-browsers/chromium' if pathlib.Path('/opt/pw-browsers/chromium').exists() else None); erros = []
     for tema, w, h in [('light', 1440, 920), ('dark', 390, 844)]:
         ctx = nav.new_context(viewport={'width': w, 'height': h}, color_scheme=tema); ctx.add_init_script(falso)
         ctx.route('https://fonts.googleapis.com/**', lambda r: r.abort()); ctx.route('https://cdn.jsdelivr.net/**', lambda r: r.abort())

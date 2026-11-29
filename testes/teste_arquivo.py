@@ -15,7 +15,7 @@ falso = falso.replace("} : [];\n  dados['config/geral']", "} : [])(p)); };\n  da
 falso = falso.replace("const mapa = { db, downloads, sample,", "let n = 0; const assets = { upload: async (blob, o) => { n++; window.__uploads = (window.__uploads || []).concat((o && o.type) || blob.type); return { id: ('a' + n).padEnd(32, '0'), url: URL.createObjectURL(blob), sizeBytes: blob.size, contentType: (o && o.type) || blob.type }; }, delete: async () => ({ deleted: true }) };\n  const mapa = { db, downloads, sample, assets,")
 erros = []
 with sync_playwright() as p:
-    nav = p.chromium.launch()
+    nav = p.chromium.launch(executable_path='/opt/pw-browsers/chromium' if pathlib.Path('/opt/pw-browsers/chromium').exists() else None)
     def nova(w, h, tema):
         ctx = nav.new_context(viewport={'width': w, 'height': h}, color_scheme=tema)
         ctx.add_init_script(falso)

@@ -1,5 +1,5 @@
 """Teste: cano do setor, aviso de comemoração para o escritório e RF Intelligence por voz.
-(O escritório 3D e o modo apresentação são testados em teste_escritorio.py.)"""
+(O Realfort Squad do Início e o modo apresentação são testados em teste_squad.py.)"""
 import base64, json, pathlib, sys, glob
 from playwright.sync_api import sync_playwright
 BASE = pathlib.Path(__file__).parent; HTML = pathlib.Path(sys.argv[1])
@@ -37,10 +37,9 @@ with sync_playwright() as p:
     # 1) Cano do setor
     pg.goto(U + '#sg-ex-logistica'); pg.wait_for_timeout(2500); pg.screenshot(timeout=120000, path=str(OUT / '01-cano.png'), clip={'x': 268, 'y': 0, 'width': 1172, 'height': 760})
     print('cano:', pg.evaluate("document.querySelector('.cano') && document.querySelector('.cano').dataset.gargalos"), '| bolinhas:', pg.evaluate("[...CANO.estado.values()][0].bolinhas.length"))
-    # Resolve um gargalo: o cano desentope e o escritório fica avisado da comemoração
+    # Resolve um gargalo: o cano desentope
     pg.evaluate("ACOES.etapa('gmvtw8vbjp1nr', { dataset: { situacao: 'Resolvido' } })"); pg.wait_for_timeout(700)
     pg.screenshot(timeout=120000, path=str(OUT / '02-cano-desentope.png'), clip={'x': 268, 'y': 0, 'width': 1172, 'height': 760})
-    print('festa pendente:', pg.evaluate('CAMPO.festa'))
     # 4) RF Intelligence por voz
     pg.evaluate("location.hash = 'ia-s-ex-logistica'"); pg.wait_for_timeout(800)
     pg.click('[data-acao="iaVoz"]'); pg.wait_for_timeout(700); pg.screenshot(timeout=120000, path=str(OUT / '20-voz-ouvindo.png'), clip={'x': 268, 'y': 300, 'width': 1172, 'height': 600})

@@ -37,7 +37,7 @@ def confere(cond, texto):
     if not cond: falhas.append(texto)
 
 with sync_playwright() as p:
-    nav = p.chromium.launch()
+    nav = p.chromium.launch(executable_path='/opt/pw-browsers/chromium' if pathlib.Path('/opt/pw-browsers/chromium').exists() else None)
     erros = []
     def nova(w=390, h=844):
         pg = nav.new_page(viewport={'width': w, 'height': h})

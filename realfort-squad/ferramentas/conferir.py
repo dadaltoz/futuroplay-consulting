@@ -3,6 +3,8 @@
 # Uso: python3 ferramentas/conferir.py   → imprime o resultado e salva ../realfort-squad-conferencia/sobreposto_50.png
 import cv2, numpy as np, pathlib, io
 from playwright.sync_api import sync_playwright
+# as peças de dentro do painel (robo, tela, ...) ficam em squad.interno: aqui viram globais para os testes
+ABRIR = "Object.assign(window, squad.interno)"
 RAIZ = pathlib.Path(__file__).resolve().parent.parent; SAIDA = RAIZ / 'conferencia'; SAIDA.mkdir(exist_ok=True)
 falhas = []
 def confere(ok, texto): print(('ok    ' if ok else 'FALHA ') + texto); (None if ok else falhas.append(texto))
@@ -10,7 +12,7 @@ with sync_playwright() as p:
     nav = p.chromium.launch(executable_path='/opt/pw-browsers/chromium')
     pg = nav.new_page(viewport={'width': 1586, 'height': 992}); erros = []
     pg.on('pageerror', lambda e: erros.append(str(e))); pg.on('console', lambda m: erros.append(m.text) if m.type == 'error' else None)
-    pg.goto((RAIZ / 'dist/index.html').as_uri()); pg.wait_for_timeout(2000)
+    pg.goto((RAIZ / 'dist/index.html').as_uri()); pg.wait_for_timeout(2000); pg.evaluate(ABRIR)
     # (1) parado: sem paralaxe, rostos "feliz" olhando reto, cabeças neutras, sem efeitos -> sobrepõe com a foto
     pg.evaluate("""() => { const m = document.querySelector('#mundo'); m.style.transition = 'none'; m.style.transform = 'none';   /* sem o zoom de 2,5% da paralaxe: assim a cena fica no lugar exato da foto */
       Object.keys(robo).forEach(id => { const r = robo[id]; r.presoAte = 1e15; r.rajadaAte = 0; r.proxRajada = 1e15; r.musicaAte = 0; r.semMusicaAte = 1e15; desenhar(id, 'feliz'); r.olhar.style.transition = 'none'; r.olhar.style.transform = 'none'; }); }""")
@@ -23,7 +25,7 @@ with sync_playwright() as p:
     dif = np.abs(a - b).mean(axis=2)[40:]
     confere(dif.mean() < 8, f'parado parece a foto (diferença média {dif.mean():.1f} de 255)')
     # (2) vivo: 3 s, conta robôs com mão/tela/caneta/chave/lupa/papel mexendo
-    pg.reload(); pg.wait_for_timeout(2500)
+    pg.reload(); pg.wait_for_timeout(2500); pg.evaluate(ABRIR)
     pg.evaluate("""() => { window.__mexeu = {}; const ant = {}; window.__t = setInterval(() => { Object.keys(robo).forEach(id => { const r = robo[id];
       const pecas = r.maos.concat(Object.values(r.extra)); const v = pecas.map(p => p.ultimo || '').join('|') + (tela[id] ? tela[id].atual + ':' + (tela[id].linhas[tela[id].atual] || {getAttribute: () => ''}).getAttribute('width') : '');
       if (ant[id] !== undefined && ant[id] !== v) window.__mexeu[id] = true; ant[id] = v; }); }, 100); }""")

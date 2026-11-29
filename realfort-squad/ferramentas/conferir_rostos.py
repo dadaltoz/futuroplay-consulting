@@ -3,12 +3,14 @@
 # Uso: python3 ferramentas/conferir_rostos.py
 import cv2, numpy as np, pathlib
 from playwright.sync_api import sync_playwright
+# as peças de dentro do painel (robo, tela, ...) ficam em squad.interno: aqui viram globais para os testes
+ABRIR = "Object.assign(window, squad.interno)"
 RAIZ = pathlib.Path(__file__).resolve().parent.parent; SAIDA = RAIZ / 'conferencia'; SAIDA.mkdir(exist_ok=True)
 exec(open(RAIZ / 'ferramentas/rostos_dados.py').read())
 with sync_playwright() as p:
     nav = p.chromium.launch(executable_path='/opt/pw-browsers/chromium')
     pg = nav.new_page(viewport={'width': 1586, 'height': 992})
-    pg.goto((RAIZ / 'dist/index.html').as_uri()); pg.wait_for_timeout(1500)
+    pg.goto((RAIZ / 'dist/index.html').as_uri()); pg.wait_for_timeout(1500); pg.evaluate(ABRIR)
     # para tudo: sem paralaxe, sem animação, todos "feliz" olhando para a frente, cabeça neutra
     pg.evaluate("""() => { document.querySelector('#chAnim').click(); document.querySelector('#mundo').style.transform = 'none';
       document.querySelector('#mundo').style.transition = 'none'; document.querySelectorAll('#etiquetas,#report,#brilhos').forEach(e => e.style.visibility = 'hidden');

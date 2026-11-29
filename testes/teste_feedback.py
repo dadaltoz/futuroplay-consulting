@@ -17,7 +17,7 @@ def confere(c, t):
     if not c: falhas.append(t)
 
 with sync_playwright() as p:
-    nav = p.chromium.launch(); erros = []
+    nav = p.chromium.launch(executable_path='/opt/pw-browsers/chromium' if pathlib.Path('/opt/pw-browsers/chromium').exists() else None); erros = []
     # Monta a página como o Google faria: roda o doGet com os pedaços do link
     def pagina(params, nome):
         pg = nav.new_page(); pg.goto((OUT / 'servidor.html').as_uri())
