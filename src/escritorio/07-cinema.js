@@ -128,7 +128,7 @@ function iniciarEscritorio() {
   cena.background = new T.Color(0x18181c); cena.fog = new T.Fog(0x18181c, 34, 70);
   cena.environment = ambienteDeReflexo(R);
   CAMPO.camera = new T.PerspectiveCamera(30, 1.6, 0.5, 300);
-  CAM.alvo = new T.Vector3(); Object.assign(CAM, visaoGeral());
+  CAM.alvo = new T.Vector3();
   montarLuzes(cena);
   const base = new T.Group(); base.name = 'base'; cena.add(base);
   montarHub(base); montarAtlas(base); montarEstacoes(base); montarCanto(base);
@@ -184,6 +184,7 @@ function ajustarTamanho() {
   if (CAMPO.w === w && CAMPO.h === h) return; CAMPO.w = w; CAMPO.h = h;
   CAMPO.renderer.setSize(w, h, false); CAMPO.el.style.width = '100%'; CAMPO.el.style.height = '100%';
   CAMPO.camera.aspect = w / h; CAMPO.camera.updateProjectionMatrix(); tamanhoPos(w, h);
+  enquadrarHub();   /* câmera fixa: refaz o enquadramento para o tamanho novo */
 }
 function quadroDoEscritorio(agora) {
   if (!CAMPO.rodando) return;
@@ -211,9 +212,7 @@ function montarCampo(lugar) {
     atualizarSalas(ap || lugar.dataset.empresa || '');
     if (!CAMPO.rodando) {
       CAMPO.rodando = true; CAMPO.ultimo = 0; CAMPO.raf = requestAnimationFrame(quadroDoEscritorio);
-      const geral = visaoGeral();
-      if (!CAMPO.jaAbriu && !movimentoReduzido()) { CAM.alvo.copy(geral.alvo); CAM.raio = geral.raio * 1.45; CAM.theta = -0.7; CAM.phi = 0.62; animarCamera(geral, 2400); }
-      else if (!CAM.mexeu || ap) animarCamera(geral, 0);
+      enquadrarHub();
       CAMPO.jaAbriu = true;
     }
     if (CAMPO.festa) executarFesta();

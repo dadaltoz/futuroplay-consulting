@@ -950,6 +950,9 @@ ol.r-lista li::before{content:counter(passo);position:absolute;left:10px;top:8px
 .sq-dica span{color:rgba(245,245,247,.7)}
 @keyframes sqSurge{from{opacity:0;transform:scale(.6)}}
 .sq-etiqueta{transform-origin:50% 100%}
+.sq-etiqueta.destaque{box-shadow:0 0 0 2px #ff7a1a,0 0 22px rgba(255,122,26,.55);animation:sqDestaque 1.1s ease-in-out 3}
+@keyframes sqDestaque{50%{box-shadow:0 0 0 5px rgba(255,122,26,.35),0 0 28px rgba(255,122,26,.7)}}
+@media (prefers-reduced-motion:reduce){.sq-etiqueta.destaque{animation:none}}
 @keyframes sqAparece{from{opacity:0;transform:translateY(4px)}}
 @keyframes sqPisca{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.15)}}
 @keyframes sqOlhar{50%{transform:translateX(3px)}}
@@ -973,6 +976,7 @@ ol.r-lista li::before{content:counter(passo);position:absolute;left:10px;top:8px
 .esc-ap a{pointer-events:auto;background:rgba(22,19,34,.72);border-color:rgba(255,190,140,.28);color:#fff}
 .esc-ap kbd{margin-left:6px;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.12);font:600 11px var(--f-mono,monospace)}
 .esc-ap-nome{display:flex;align-items:center;gap:12px;color:#fff}
+.esc-ap .esc-simbolo{width:44px;height:44px;object-fit:contain;flex:none}
 .esc-ap-nome div{display:flex;flex-direction:column}
 .esc-ap-nome small{color:#ffb27a;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .esc-ap-nome b{font:700 24px var(--f-titulo,inherit)}
@@ -3584,98 +3588,74 @@ function animarRobo(r, t, dt, ouvindo, festa) {
 
 /* =====================================================================
    CÂMERA, CLIQUES E A INTERFACE DE VIDRO (Dynamic Island, etiquetas, painéis e folhas)
-   Mouse: arrastar gira, botão direito (ou Shift) arrasta, rolar aproxima.
-   Toque: um dedo gira, dois dedos aproximam e arrastam.
-   A câmera fica no alto, quase parada: dá para girar um pouco e aproximar.
+   A câmera é FIXA: um ângulo só, de cima, enquadrado para caber o hub inteiro (enquadrarHub).
+   Mouse e toque só apontam e clicam.
    Clique num robô: a etiqueta dele vira um painel (e volta para a etiqueta ao fechar).
    Clique num módulo do holograma: abre a folha de Setores naquele setor.
    A interface aparece só quando precisa: sem pedido, a tela fica limpa.
    ===================================================================== */
 
-const CAM = { alvo: null, raio: 34, theta: 0, phi: 1.0, anim: null, auto: false };
-const LIMITE = { theta: 0.38, phiMin: 0.45, phiMax: 1.0, raioMin: 8, raioMax: 62 };
-function visaoGeral() {
-  const asp = CAMPO.el ? Math.max(0.3, CAMPO.el.clientWidth / Math.max(1, CAMPO.el.clientHeight)) : 1.6;
-  const raio = Math.min(LIMITE.raioMax, 35 * Math.max(1, 1.6 / asp));
-  return { alvo: new THREE.Vector3(0, 0, 0.9), raio, theta: 0, phi: asp < 1 ? 0.62 : 0.74 };
+const CAM = { alvo: null, raio: 34, theta: 0, phi: 0.78 };
+/* Câmera FIXA (pedido do Lucas): um ângulo só, de cima, que mostra o hub inteiro.
+   Não gira, não aproxima, não arrasta. O enquadramento é calculado: mede onde as bordas do hub caem
+   na tela e afasta ou aproxima até caber tudo no espaço livre (abaixo da barra de cima).
+   Refaz sozinho quando a janela muda de tamanho. */
+function pontosDoHub() {
+  const P = [], V = (x, y, z) => new THREE.Vector3(x, y, z);
+  for (let k = 0; k < 64; k++) { const a = k / 64 * Math.PI * 2; P.push(V(Math.sin(a) * (HUB.raio + 0.5), 0, Math.cos(a) * (HUB.raio + 0.5))); }
+  // alto das estações (placa com o nome) e do Atlas: não podem ficar cortados em cima
+  Object.values(HUB.estacoes).forEach(([x, z]) => { P.push(V(x - 1.9, 2.1, z - 1.2), V(x + 1.9, 2.1, z - 1.2)); });
+  P.push(V(HUB.atlas.x, 3.2, HUB.atlas.z - 1));
+  return P;
 }
+function enquadrarHub() {
+  const c = CAMPO.camera; if (!c || !CAMPO.el || !CAM.alvo) return;
+  const W = CAMPO.el.clientWidth || 800, H = CAMPO.el.clientHeight || 500;
+  CAM.theta = 0; CAM.phi = W / H < 0.9 ? 0.62 : 0.78;   /* celular em pé: um pouco mais de cima, para caber */
+  // espaço livre na tela (em pixels): em cima fica a barra com a marca, a ilha e os botões
+  const topo = telaPequena() ? 66 : 80, lado = 12, baixo = 12;
+  const L = { x0: -1 + 2 * lado / W, x1: 1 - 2 * lado / W, y0: -1 + 2 * baixo / H, y1: 1 - 2 * topo / H };
+  const pontos = CAM.pontos || (CAM.pontos = pontosDoHub()), v = new THREE.Vector3();
+  const medir = () => { posicionarCamera(); c.updateMatrixWorld(); const m = { x0: 9, x1: -9, y0: 9, y1: -9 };
+    pontos.forEach((p) => { v.copy(p).project(c); m.x0 = Math.min(m.x0, v.x); m.x1 = Math.max(m.x1, v.x); m.y0 = Math.min(m.y0, v.y); m.y1 = Math.max(m.y1, v.y); }); return m; };
+  CAM.alvo.set(0, 0, 0);
+  for (let volta = 0; volta < 3; volta++) {
+    // 1) a menor distância em que tudo cabe (busca pela metade)
+    let perto = 6, longe = 260;
+    for (let i = 0; i < 30; i++) { CAM.raio = (perto + longe) / 2; const m = medir(); if (m.x1 - m.x0 <= L.x1 - L.x0 && m.y1 - m.y0 <= L.y1 - L.y0) longe = CAM.raio; else perto = CAM.raio; }
+    CAM.raio = longe;
+    // 2) centraliza no espaço livre: anda o alvo no chão até o meio do hub cair no meio do espaço
+    const m = medir(), z0 = CAM.alvo.z; CAM.alvo.z = z0 + 1; const m2 = medir(); CAM.alvo.z = z0;
+    const porMetro = (m2.y0 + m2.y1) / 2 - (m.y0 + m.y1) / 2;
+    if (Math.abs(porMetro) > 1e-6) CAM.alvo.z = z0 + ((L.y0 + L.y1) / 2 - (m.y0 + m.y1) / 2) / porMetro;
+  }
+  posicionarCamera();
+}
+function visaoGeral() { return { alvo: CAM.alvo ? CAM.alvo.clone() : new THREE.Vector3(), raio: CAM.raio, theta: CAM.theta, phi: CAM.phi }; }
 function posicionarCamera() {
   const c = CAMPO.camera, s = Math.sin(CAM.phi);
   c.position.set(CAM.alvo.x + s * Math.sin(CAM.theta) * CAM.raio, CAM.alvo.y + Math.cos(CAM.phi) * CAM.raio, CAM.alvo.z + s * Math.cos(CAM.theta) * CAM.raio);
   c.lookAt(CAM.alvo);
 }
-function animarCamera(destino, ms) {
-  if (movimentoReduzido() || !ms) { CAM.alvo.copy(destino.alvo); CAM.raio = destino.raio; CAM.theta = destino.theta; CAM.phi = destino.phi; CAM.anim = null; return; }
-  CAM.anim = { de: { alvo: CAM.alvo.clone(), raio: CAM.raio, theta: CAM.theta, phi: CAM.phi }, para: destino, t0: performance.now(), ms };
-}
-function passoCamera() {
-  const A = CAM.anim;
-  if (A) {
-    const k = Math.min(1, (performance.now() - A.t0) / A.ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-    CAM.alvo.lerpVectors(A.de.alvo, A.para.alvo, e); CAM.raio = misturar(A.de.raio, A.para.raio, e); CAM.theta = misturar(A.de.theta, A.para.theta, e); CAM.phi = misturar(A.de.phi, A.para.phi, e);
-    if (k >= 1) CAM.anim = null;
-  } else if (CAMPO.ap && !CAM.mexeu) {   // apresentação: a câmera passeia devagar sozinha
-    CAM.theta = Math.sin(CAMPO.t * 0.05) * 0.3; CAM.phi = 0.72 + Math.sin(CAMPO.t * 0.07) * 0.05;
-  }
-  posicionarCamera();
-}
-function recentrarCampo() { CAM.mexeu = false; animarCamera(visaoGeral(), 900); }
-// Olhar de perto a cápsula de um agente (ou a Central, para o Atlas)
-function verCapsula(id) {
-  CAM.mexeu = true;
-  if (id === 'atlas') { animarCamera({ alvo: new THREE.Vector3(HUB.atlas.x, 1.1, HUB.atlas.z), raio: 10, theta: 0, phi: 0.95 }, 1100); return; }
-  const c = CAMPO.capsulas.get(id); if (!c) return;
-  const [x, z] = c.centro; animarCamera({ alvo: new THREE.Vector3(x, 0.9, z + 0.3), raio: 11, theta: 0, phi: 0.85 }, 1100);
-}
-function verSala(id) {
-  const s = CAMPO.salas && CAMPO.salas.get(id); if (!s) return;
-  CAM.mexeu = true; const [x, z] = s.centro;
-  animarCamera({ alvo: new THREE.Vector3(x, s.y, z), raio: 9, theta: 0, phi: 0.8 }, 1100);
-}
+function passoCamera() { /* câmera parada: nada se mexe sozinho */ }
+function recentrarCampo() { enquadrarHub(); }   // nome antigo (o comando de voz "visão geral" ainda chama)
+// "Mostrar no hub": a câmera não anda; a etiqueta do agente pisca por alguns segundos
+function destacarAgente(id) { CAMPO.destaque = { id, ate: CAMPO.t + 3.5 }; }
+const verCapsula = destacarAgente;   // nomes antigos
+function verSala(id) { marcarSala(id); }
 
-/* ---------- Mouse e toque ---------- */
+/* ---------- Mouse e toque: só apontar e clicar (a câmera é fixa) ---------- */
 function ligarControles(el) {
-  const ponteiros = new Map(); let arraste = null, pinca = null;
-  const limitar = () => {
-    CAM.theta = Math.max(-LIMITE.theta, Math.min(LIMITE.theta, CAM.theta)); CAM.phi = Math.max(LIMITE.phiMin, Math.min(LIMITE.phiMax, CAM.phi));
-    CAM.raio = Math.max(LIMITE.raioMin, Math.min(LIMITE.raioMax, CAM.raio));
-    CAM.alvo.x = Math.max(-12, Math.min(12, CAM.alvo.x)); CAM.alvo.z = Math.max(-10, Math.min(10, CAM.alvo.z)); CAM.alvo.y = Math.max(0, Math.min(3, CAM.alvo.y));
-  };
-  const arrastarCena = (dx, dy) => {
-    const k = CAM.raio * 0.0016, c = Math.cos(CAM.theta), s = Math.sin(CAM.theta);
-    CAM.alvo.x -= (dx * c - dy * s * 1.4) * k; CAM.alvo.z -= (-dx * s - dy * c * 1.4) * k;
-  };
+  let toque = null;
   el.addEventListener('contextmenu', (e) => e.preventDefault());
-  el.addEventListener('pointerdown', (e) => {
-    el.setPointerCapture(e.pointerId); ponteiros.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    CAM.anim = null; arraste = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, mover: e.button === 2 || e.shiftKey, t: performance.now() };
-    if (ponteiros.size === 2) { const [a, b] = [...ponteiros.values()]; pinca = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; }
+  el.addEventListener('pointerdown', (e) => { toque = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  el.addEventListener('pointermove', (e) => { if (!toque) passarPorCima(e); });
+  el.addEventListener('pointerup', (e) => {
+    if (toque && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) < 8 && performance.now() - toque.t < 700) clicar(e);
+    toque = null;
   });
-  el.addEventListener('pointermove', (e) => {
-    const p = ponteiros.get(e.pointerId);
-    if (!p) { passarPorCima(e); return; }
-    p.x = e.clientX; p.y = e.clientY;
-    if (ponteiros.size === 2 && pinca) {
-      const [a, b] = [...ponteiros.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-      CAM.raio *= pinca.d / Math.max(1, d); arrastarCena(mx - pinca.mx, my - pinca.my); pinca = { d, mx, my }; CAM.mexeu = true; limitar(); return;
-    }
-    if (!arraste) return;
-    const dx = e.clientX - arraste.x, dy = e.clientY - arraste.y; arraste.x = e.clientX; arraste.y = e.clientY;
-    if (Math.hypot(e.clientX - arraste.x0, e.clientY - arraste.y0) > 4) { CAM.mexeu = true; esconderDica(); }
-    if (arraste.mover) arrastarCena(dx, dy); else { CAM.theta -= dx * 0.0042; CAM.phi -= dy * 0.0034; }
-    limitar();
-  });
-  const soltar = (e) => {
-    const p = ponteiros.get(e.pointerId); ponteiros.delete(e.pointerId); if (ponteiros.size < 2) pinca = null;
-    if (arraste && p && ponteiros.size === 0) {
-      const curto = Math.hypot(e.clientX - arraste.x0, e.clientY - arraste.y0) < 6 && performance.now() - arraste.t < 600;
-      if (curto && e.type === 'pointerup') clicar(e);
-      arraste = null;
-    }
-  };
-  el.addEventListener('pointerup', soltar); el.addEventListener('pointercancel', soltar);
-  el.addEventListener('pointerleave', () => { if (!ponteiros.size) { marcarSala(null); esconderDica(); } });
-  el.addEventListener('wheel', (e) => { e.preventDefault(); CAM.anim = null; CAM.mexeu = true; CAM.raio *= Math.exp(e.deltaY * 0.0011); limitar(); }, { passive: false });
+  el.addEventListener('pointercancel', () => { toque = null; });
+  el.addEventListener('pointerleave', () => { toque = null; marcarSala(null); esconderDica(); });
 }
 // O que está debaixo do ponteiro (robô primeiro, depois sala)
 function apontado(e) {
@@ -3687,7 +3667,7 @@ function apontado(e) {
 }
 function passarPorCima(e) {
   const u = apontado(e);
-  CAMPO.el.style.cursor = u ? 'pointer' : 'grab';
+  CAMPO.el.style.cursor = u ? 'pointer' : 'default';
   CAMPO.roboApontado = u && u.tipo === 'robo' ? u.id : '';
   if (u && u.tipo === 'sala') { marcarSala(u.id); mostrarDica(e, u.nome, `${u.D.nomeSaude} · ${plural(u.D.abertos, 'gargalo aberto', 'gargalos abertos')}`); }
   else { marcarSala(UI_SQ.setorAberto || null); esconderDica(); }
@@ -3708,7 +3688,7 @@ function clicar(e) {
    - Pílula da marca (esquerda): troca de empresa, nova empresa, apresentar.
    - Dynamic Island (meio, no alto): repouso → aberta (escrever) / ouvindo → entendendo → delegado →
      trabalhando → concluído. Ela muda de tamanho conforme o estado (CSS faz a mola).
-   - Botões (direita): Setores, Time de IA, recentrar, efeitos leves.
+   - Botões (direita): Setores, Time de IA, efeitos leves.
    - Etiquetas perto dos robôs: só aparecem com pedido de verdade (cor do agente) ou quando o mouse passa
      (cinza = rotina livre). Clicar abre o painel do agente, que nasce da etiqueta e volta para ela.
    - Folhas (direita): Setores (os módulos do holograma em cartões) e Time de IA.
@@ -3757,7 +3737,6 @@ function camadaHTML(lugar) {
     <div class="sq-acoes">
       <button type="button" class="sq-bt vidro" data-sq="setores" title="Setores">${ICONES_SQ.setores}<span>Setores</span></button>
       <button type="button" class="sq-bt vidro" data-sq="time" title="Time de IA">${ICONES_SQ.time}<span>Time de IA</span></button>
-      <button type="button" class="sq-bt vidro so-icone" data-sq="recentrar" title="Recentrar a câmera" aria-label="Recentrar">${ICONES_SQ.recentrar}</button>
       <button type="button" class="sq-bt vidro so-icone ${CAMPO.leve ? 'ligado' : ''}" data-sq="leve" title="Efeitos leves: menos brilho e transparência (bom para bateria)" aria-label="Efeitos leves">${ICONES_SQ.leve}</button>
     </div>
     <div class="sq-etiquetas"></div>
@@ -3795,7 +3774,7 @@ function cliqueNaCamada(ev) {
   if (o === 'sugestao') { UI_SQ.ilhaAberta = false; pedirAoAtlas(b.dataset.texto); renderIlha(true); return; }
   if (o === 'fecharResultado') { if (CAMPO.resultado) CAMPO.resultado.visto = true; renderIlha(true); return; }
   if (o === 'conversar') { abrirIlha(agentePorId(b.dataset.id).nome + ', '); return; }
-  if (o === 'verEstacao') { verCapsula(b.dataset.id); return; }
+  if (o === 'verEstacao') { fecharFolha(); destacarAgente(b.dataset.id); return; }
   if (o === 'liberar') { dispensarAgente(CAMPO.robos.get(b.dataset.id)); renderPainel(true); return; }
   if (o === 'fecharPainel') { fecharPainel(); return; }
   if (o === 'verPrevia') { abrirPrevia(); return; }
@@ -3877,8 +3856,9 @@ function atualizarEtiquetas() {
   const ret = CAMPO.el.getBoundingClientRect(), v = CAMPO._v || (CAMPO._v = new THREE.Vector3());
   sq.querySelectorAll('.sq-etiqueta').forEach((el) => {
     const r = CAMPO.robos.get(el.dataset.agente); if (!r) return;
-    const comPedido = !!r.tarefa, apontado = CAMPO.roboApontado === r.id;
-    const mostrar = (comPedido || apontado) && UI_SQ.painel !== r.id && !CAMPO.ap;
+    const comPedido = !!r.tarefa, apontado = CAMPO.roboApontado === r.id, destaque = !!(CAMPO.destaque && CAMPO.destaque.id === r.id && CAMPO.t < CAMPO.destaque.ate);
+    if (el.classList.contains('destaque') !== destaque) el.classList.toggle('destaque', destaque);
+    const mostrar = (comPedido || apontado || destaque) && UI_SQ.painel !== r.id && !CAMPO.ap;
     if (!mostrar) { if (!el.hidden) el.hidden = true; return; }
     v.set(r.g.position.x, r.g.position.y + (r.alturaCabeca + r.corpo.position.y) * ESCALA_ROBO + 0.55, r.g.position.z).project(CAMPO.camera);
     const x = (v.x + 1) / 2 * ret.width, y = (1 - v.y) / 2 * ret.height;
@@ -3924,7 +3904,7 @@ function renderPainel(forcar) {
     ${T ? `<section><h4>Pedido</h4><p class="sq-p-pedido">“${esc(T.texto)}”</p><ol class="sq-etapas">${etapas}</ol></section>` : `<section><h4>Agora</h4><p data-rotina>${esc(textoDoEstado(r))}</p><p class="sq-nota">Rotina livre: é só o robô circulando, não é trabalho.</p></section>`}
     ${r.ultimo ? `<section><h4>Resultado</h4><p>${esc(r.ultimo.resultado)}</p>${r.ultimo.link ? `<a class="sq-link" href="${esc(r.ultimo.link)}">Ver no painel</a>` : ''}</section>` : ''}
     <section><h4>Ferramentas</h4><ul class="sq-ferr">${ferramentasDe(id).map(([n, ok]) => `<li class="${ok ? 'ok' : ''}">${esc(n)}<small>${ok ? 'ligada' : 'ainda não ligada'}</small></li>`).join('')}</ul></section>
-    <footer class="sq-p-bts">${id !== 'atlas' ? `<button type="button" data-sq="conversar" data-id="${id}">Pedir ao ${esc(a.nome)}</button>` : `<button type="button" data-sq="abrirIlha">Falar com o Atlas</button>`}<button type="button" data-sq="verEstacao" data-id="${id}">${id === 'atlas' ? 'Ver o Atlas' : 'Ver a estação'}</button>${T && T.etapa === 'aprovacao' && ENTREGA.atual && !ENTREGA.el ? `<button type="button" data-sq="verPrevia">Ver o PDF</button>` : ''}${T && T.etapa !== 'aprovacao' ? `<button type="button" data-sq="liberar" data-id="${id}">Liberar</button>` : ''}</footer>`;
+    <footer class="sq-p-bts">${id !== 'atlas' ? `<button type="button" data-sq="conversar" data-id="${id}">Pedir ao ${esc(a.nome)}</button>` : `<button type="button" data-sq="abrirIlha">Falar com o Atlas</button>`}${T && T.etapa === 'aprovacao' && ENTREGA.atual && !ENTREGA.el ? `<button type="button" data-sq="verPrevia">Ver o PDF</button>` : ''}${T && T.etapa !== 'aprovacao' ? `<button type="button" data-sq="liberar" data-id="${id}">Liberar</button>` : ''}</footer>`;
 }
 
 /* ---------- Folhas: Setores e Time de IA ---------- */
@@ -3963,7 +3943,7 @@ function htmlFolhaTime() {
     <section><h4>Ferramentas</h4><ul class="sq-ferr">${ferramentasDe(id).map(([n, ok]) => `<li class="${ok ? 'ok' : ''}">${esc(n)}<small>${ok ? 'ligada' : 'ainda não ligada'}</small></li>`).join('')}</ul></section>
     <section><h4>Permissões</h4><p>Lê os dados do painel desta empresa. Não grava nada, não acessa o Mac e não manda mensagem.</p></section>
     <section><h4>Pedidos nesta sessão</h4>${hist.length ? `<ul class="sq-hist">${hist.map((h) => `<li><b>“${esc(h.texto)}”</b><span>${esc(h.resultado || 'Em andamento')}</span></li>`).join('')}</ul>` : '<p class="sq-nota">Nenhum pedido ainda. O histórico some ao recarregar a página.</p>'}</section>
-    <footer class="sq-p-bts">${id !== 'atlas' ? `<button type="button" data-sq="conversar" data-id="${id}">Pedir ao ${esc(a.nome)}</button>` : `<button type="button" data-sq="abrirIlha">Falar com o Atlas</button>`}<button type="button" data-sq="verEstacao" data-id="${id}">Ver no hub</button></footer></div>`;
+    <footer class="sq-p-bts">${id !== 'atlas' ? `<button type="button" data-sq="conversar" data-id="${id}">Pedir ao ${esc(a.nome)}</button>` : `<button type="button" data-sq="abrirIlha">Falar com o Atlas</button>`}<button type="button" data-sq="verEstacao" data-id="${id}">Mostrar no hub</button></footer></div>`;
 }
 // Efeitos leves: sem brilho e sem desfoque (guardado só neste navegador)
 function aplicarLeve(on) {
@@ -4123,7 +4103,7 @@ function iniciarEscritorio() {
   cena.background = new T.Color(0x18181c); cena.fog = new T.Fog(0x18181c, 34, 70);
   cena.environment = ambienteDeReflexo(R);
   CAMPO.camera = new T.PerspectiveCamera(30, 1.6, 0.5, 300);
-  CAM.alvo = new T.Vector3(); Object.assign(CAM, visaoGeral());
+  CAM.alvo = new T.Vector3();
   montarLuzes(cena);
   const base = new T.Group(); base.name = 'base'; cena.add(base);
   montarHub(base); montarAtlas(base); montarEstacoes(base); montarCanto(base);
@@ -4179,6 +4159,7 @@ function ajustarTamanho() {
   if (CAMPO.w === w && CAMPO.h === h) return; CAMPO.w = w; CAMPO.h = h;
   CAMPO.renderer.setSize(w, h, false); CAMPO.el.style.width = '100%'; CAMPO.el.style.height = '100%';
   CAMPO.camera.aspect = w / h; CAMPO.camera.updateProjectionMatrix(); tamanhoPos(w, h);
+  enquadrarHub();   /* câmera fixa: refaz o enquadramento para o tamanho novo */
 }
 function quadroDoEscritorio(agora) {
   if (!CAMPO.rodando) return;
@@ -4206,9 +4187,7 @@ function montarCampo(lugar) {
     atualizarSalas(ap || lugar.dataset.empresa || '');
     if (!CAMPO.rodando) {
       CAMPO.rodando = true; CAMPO.ultimo = 0; CAMPO.raf = requestAnimationFrame(quadroDoEscritorio);
-      const geral = visaoGeral();
-      if (!CAMPO.jaAbriu && !movimentoReduzido()) { CAM.alvo.copy(geral.alvo); CAM.raio = geral.raio * 1.45; CAM.theta = -0.7; CAM.phi = 0.62; animarCamera(geral, 2400); }
-      else if (!CAM.mexeu || ap) animarCamera(geral, 0);
+      enquadrarHub();
       CAMPO.jaAbriu = true;
     }
     if (CAMPO.festa) executarFesta();

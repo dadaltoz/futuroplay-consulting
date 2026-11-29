@@ -18,12 +18,12 @@ with sync_playwright() as p:
     pg.wait_for_timeout(800)
     for arg in sys.argv[1:]:
         nome, v = arg.split(':', 1)
-        if v.startswith('capsula='): pg.evaluate(f"verCapsula('{v[8:]}'); CAM.anim && (CAM.anim.ms = 1)")
-        elif v.startswith('sala='): pg.evaluate(f"verSala('{v[5:]}'); CAM.anim && (CAM.anim.ms = 1)")
+        if v.startswith('capsula='): pg.evaluate(f"verCapsula('{v[8:]}'); 0")
+        elif v.startswith('sala='): pg.evaluate(f"verSala('{v[5:]}'); 0")
         elif v.startswith('js='): pg.evaluate(v[3:])
         else:
             x, y, z, r, th, ph = map(float, v.split(','))
-            pg.evaluate(f"CAM.anim = null; CAM.mexeu = true; CAM.alvo.set({x},{y},{z}); CAM.raio = {r}; CAM.theta = {th}; CAM.phi = {ph};")
+            pg.evaluate(f"CAM.alvo.set({x},{y},{z}); CAM.raio = {r}; CAM.theta = {th}; CAM.phi = {ph}; posicionarCamera();")
         pg.wait_for_timeout(1200)
         pg.screenshot(path=str(g['OUT'] / f'r-{nome}.png'), timeout=120000)
     nav.close()

@@ -28,13 +28,11 @@ def rotas(ctx):
     ctx.route('https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js', lambda r: r.fulfill(path=str(BASE / 'node_modules/three/build/three.min.js'), content_type='application/javascript'))
     ctx.route('https://cdn.jsdelivr.net/npm/jspdf**', lambda r: r.abort()); ctx.route('https://cdn.jsdelivr.net/npm/pptx**', lambda r: r.abort()); ctx.route('https://fonts.googleapis.com/**', lambda r: r.abort())
 def camera(pg, alvo, raio, theta, phi, espera=900):
-    pg.evaluate(f"(() => {{ CAM.anim = null; CAM.mexeu = true; CAM.alvo.set({alvo[0]}, {alvo[1]}, {alvo[2]}); CAM.raio = {raio}; CAM.theta = {theta}; CAM.phi = {phi}; }})()")
+    pg.evaluate(f"(() => {{ CAM.alvo.set({alvo[0]}, {alvo[1]}, {alvo[2]}); CAM.raio = {raio}; CAM.theta = {theta}; CAM.phi = {phi}; posicionarCamera(); }})()")
     pg.wait_for_timeout(espera)
 FOTOS = [
-    ('01-geral', (0, 0, 0.9), 35, 0, 0.74),
-    ('02-lado', (0, 0, 0.9), 35, -0.35, 0.7),
-    ('04-builder', None, 0, 0, 0),
-    ('05-atlas', (0, 1.1, 0.2), 9, 0, 0.85),
+    ('01-geral', None, 0, 0, 0),              # a câmera fixa do hub (a única que o Lucas vê)
+    ('05-atlas', (0, 1.1, 0.2), 9, 0, 0.85),  # de perto, só para conferir o acabamento (o app não deixa aproximar)
 ]
 with sync_playwright() as p:
     exe = '/opt/pw-browsers/chromium' if pathlib.Path('/opt/pw-browsers/chromium').exists() else None   # navegador já instalado na máquina, se houver
@@ -48,9 +46,11 @@ with sync_playwright() as p:
     print('3D:', pg.evaluate('campoDisponivel()'), '| iniciado:', pg.evaluate('CAMPO.iniciado'), '| pós:', pg.evaluate('POS.ativo'), '| salas:', pg.evaluate('CAMPO.salas && [...CAMPO.salas.keys()]'))
     print('desenhos por quadro:', pg.evaluate('CAMPO.renderer.info.render.calls'), '| triângulos:', pg.evaluate('CAMPO.renderer.info.render.triangles'))
     for nome, alvo, raio, th, ph in FOTOS:
-        if nome == '04-builder': pg.evaluate("verCapsula('builder'); CAM.anim && (CAM.anim.ms = 1)"); pg.wait_for_timeout(900)
+        if alvo is None: pg.evaluate("enquadrarHub()"); pg.wait_for_timeout(900)
         else: camera(pg, alvo, raio, th, ph)
         pg.screenshot(path=str(OUT / f'{nome}.png'), timeout=120000)
+    pg.evaluate("enquadrarHub()")
+    print('câmera fixa: arrastar e rolar não mexem:', pg.evaluate("(() => { const a = CAMPO.camera.position.clone(); const el = CAMPO.el, r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; el.dispatchEvent(new WheelEvent('wheel', { deltaY: 400, clientX: x, clientY: y, bubbles: true })); ['pointerdown', 'pointermove', 'pointerup'].forEach((tp, i) => el.dispatchEvent(new PointerEvent(tp, { clientX: x + i * 120, clientY: y + i * 60, bubbles: true, pointerId: 1 }))); return CAMPO.camera.position.distanceTo(a) < 1e-6; })()"))
     if MODO == 'tudo':
         # o relógio do 3D anda devagar sem placa de vídeo: aqui ele é acelerado (só no teste)
         pg.evaluate("window.__acelera = setInterval(() => { CAMPO.t += 0.05; passoDosRobos(CAMPO.t, 0.05); }, 25)")
@@ -100,7 +100,7 @@ with sync_playwright() as p:
     # celular
     pm = nav.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True); pm.add_init_script(falso); rotas(pm)
     qm = pm.new_page(); qm.on('pageerror', lambda e: erros.append(f'pageerror cel: {e}'))
-    qm.goto(U + '#inicio'); qm.wait_for_timeout(9000); qm.evaluate("CAM.anim = null; Object.assign(CAM, visaoGeral())"); qm.wait_for_timeout(800)
+    qm.goto(U + '#inicio'); qm.wait_for_timeout(9000); qm.evaluate("enquadrarHub()"); qm.wait_for_timeout(800)
     qm.screenshot(path=str(OUT / '20-celular.png'), timeout=120000)
     print('celular largura:', qm.evaluate('document.documentElement.scrollWidth'))
     nav.close()
