@@ -1,0 +1,442 @@
+{
+ "_leia": "Tudo em pixels da foto original (1586 x 992). x,y = canto superior esquerdo; l,a = largura e altura. cx,cy,r = centro e raio. 'aprox' = medido a olho, conferir com zoom.",
+ "palco": {
+  "largura": 1586,
+  "altura": 992,
+  "unidade_css": "--u = 100cqw / 1586"
+ },
+ "hud": {
+  "barra_menu": {
+   "x": 0,
+   "y": 0,
+   "l": 1586,
+   "a": 35,
+   "obs": "faixa fixa (assets/menu.jpg), não acompanha o movimento da cena"
+  },
+  "relogio": {
+   "x": 1388,
+   "y": 4,
+   "l": 178,
+   "a": 26,
+   "formato": "Dom. 29 de nov.  00:27"
+  },
+  "marca_cliente": {
+   "x": 28,
+   "y": 58,
+   "l": 478,
+   "a": 58,
+   "raio": 29,
+   "seletor": {
+    "x": 262,
+    "y": 64,
+    "l": 234,
+    "a": 46
+   }
+  },
+  "pilula_atlas": {
+   "x": 623,
+   "y": 50,
+   "l": 355,
+   "a": 76,
+   "raio": 38,
+   "avatar": 58,
+   "microfone": 54
+  },
+  "botao_setores": {
+   "x": 1126,
+   "y": 58,
+   "l": 137,
+   "a": 56
+  },
+  "botao_time_ia": {
+   "x": 1271,
+   "y": 58,
+   "l": 154,
+   "a": 56
+  },
+  "botao_busca": {
+   "x": 1434,
+   "y": 58,
+   "l": 56,
+   "a": 56
+  },
+  "botao_ajustes": {
+   "x": 1500,
+   "y": 58,
+   "l": 56,
+   "a": 56
+  },
+  "barra_pergunte": {
+   "x": 483,
+   "y": 890,
+   "l": 619,
+   "a": 64,
+   "raio": 32
+  },
+  "balao_resposta": {
+   "x": 523,
+   "y": 790,
+   "l": 540
+  }
+ },
+ "agentes": {
+  "atlas": {
+   "funcao": "Coordenação",
+   "mesa": {
+    "cx": 805,
+    "cy": 380,
+    "r": 150
+   },
+   "etiqueta": "pintada na mesa (785, 525) — não é botão",
+   "pescoco_aprox": [
+    805,
+    398
+   ],
+   "direcao_cabeca": "de frente"
+  },
+  "builder": {
+   "funcao": "Construção",
+   "etiqueta": {
+    "x": 358,
+    "y": 168,
+    "l": 149,
+    "a": 50
+   },
+   "mesa": {
+    "cx": 560,
+    "cy": 270,
+    "r": 110
+   },
+   "pescoco_aprox": [
+    565,
+    284
+   ],
+   "direcao_cabeca": "de frente, leve para a direita da tela"
+  },
+  "data": {
+   "funcao": "Análise de dados",
+   "etiqueta": {
+    "x": 1095,
+    "y": 166,
+    "l": 165,
+    "a": 50
+   },
+   "mesa": {
+    "cx": 1045,
+    "cy": 275,
+    "r": 110
+   },
+   "pescoco_aprox": [
+    1045,
+    286
+   ],
+   "direcao_cabeca": "de frente"
+  },
+  "pixel": {
+   "funcao": "Criação visual",
+   "etiqueta": {
+    "x": 65,
+    "y": 334,
+    "l": 157,
+    "a": 50
+   },
+   "mesa": {
+    "cx": 300,
+    "cy": 395,
+    "r": 115
+   },
+   "pescoco_aprox": [
+    300,
+    412
+   ],
+   "direcao_cabeca": "3/4 virado para a direita (tablet)"
+  },
+  "sherlock": {
+   "funcao": "Investigação",
+   "etiqueta": {
+    "x": 1382,
+    "y": 315,
+    "l": 146,
+    "a": 50
+   },
+   "mesa": {
+    "cx": 1300,
+    "cy": 410,
+    "r": 120
+   },
+   "pescoco_aprox": [
+    1295,
+    414
+   ],
+   "direcao_cabeca": "3/4 virado para a esquerda (lupa), cabeça inclinada"
+  },
+  "scout": {
+   "funcao": "Pesquisa",
+   "etiqueta": {
+    "x": 131,
+    "y": 567,
+    "l": 137,
+    "a": 50
+   },
+   "mesa": {
+    "cx": 330,
+    "cy": 625,
+    "r": 120
+   },
+   "pescoco_aprox": [
+    340,
+    618
+   ],
+   "direcao_cabeca": "3/4 para a direita (globo)"
+  },
+  "fix": {
+   "funcao": "Execução",
+   "etiqueta": {
+    "x": 1366,
+    "y": 567,
+    "l": 142,
+    "a": 50
+   },
+   "mesa": {
+    "cx": 1290,
+    "cy": 630,
+    "r": 120
+   },
+   "pescoco_aprox": [
+    1290,
+    630
+   ],
+   "direcao_cabeca": "de frente, leve para a esquerda"
+  },
+  "report": {
+   "funcao": "Relatórios",
+   "card": {
+    "x": 893,
+    "y": 610,
+    "l": 225,
+    "a": 136,
+    "raio": 20
+   },
+   "mesa": {
+    "cx": 765,
+    "cy": 670,
+    "r": 120
+   },
+   "pescoco_aprox": [
+    765,
+    680
+   ],
+   "direcao_cabeca": "de frente, olhando o papel"
+  }
+ },
+ "objetos_aprox": {
+  "atlas": {
+   "laptop_tela": [
+    690,
+    425,
+    780,
+    480
+   ],
+   "holograma_esq": [
+    620,
+    355,
+    692,
+    455
+   ],
+   "holograma_dir": [
+    893,
+    368,
+    958,
+    462
+   ],
+   "fone_esq": [
+    740,
+    352
+   ],
+   "fone_dir": [
+    878,
+    352
+   ],
+   "cor_fone": "#ff8a2a"
+  },
+  "builder": {
+   "laptop": [
+    560,
+    280,
+    640,
+    322
+   ],
+   "monitor_tela": [
+    618,
+    245,
+    685,
+    305
+   ],
+   "guindaste": [
+    430,
+    238,
+    512,
+    332
+   ],
+   "capacete": [
+    505,
+    180,
+    610,
+    232
+   ],
+   "fone_esq": [
+    523,
+    246
+   ],
+   "cor_fone": "#e9d7b8"
+  },
+  "data": {
+   "monitor_esq_tela": [
+    925,
+    222,
+    1000,
+    282
+   ],
+   "monitor_dir_tela": [
+    1092,
+    228,
+    1170,
+    292
+   ],
+   "laptop": [
+    975,
+    280,
+    1045,
+    325
+   ],
+   "fone_esq": [
+    1000,
+    240
+   ],
+   "fone_dir": [
+    1090,
+    242
+   ],
+   "cor_fone": "#5aa8ff"
+  },
+  "pixel": {
+   "tablet_tela": [
+    300,
+    372,
+    410,
+    462
+   ],
+   "mao_caneta": [
+    330,
+    440
+   ],
+   "fone_esq": [
+    252,
+    392
+   ],
+   "cor_fone": "#d65cff",
+   "estante_bonecos": [
+    105,
+    395,
+    230,
+    520
+   ]
+  },
+  "sherlock": {
+   "lupa_lente": [
+    1220,
+    372,
+    22
+   ],
+   "mural": [
+    1385,
+    368,
+    1478,
+    488
+   ],
+   "teclado": [
+    1205,
+    440,
+    1295,
+    462
+   ],
+   "fone_dir": [
+    1352,
+    395
+   ],
+   "cor_fone": "#d9c3a0"
+  },
+  "scout": {
+   "globo": [
+    415,
+    610,
+    32
+   ],
+   "binoculo": [
+    330,
+    650,
+    400,
+    692
+   ],
+   "mochila": [
+    250,
+    625,
+    320,
+    700
+   ],
+   "fone_esq": [
+    290,
+    592
+   ],
+   "cor_fone": "#c9c9c9"
+  },
+  "fix": {
+   "chave_inglesa": [
+    1232,
+    608,
+    1262,
+    655
+   ],
+   "oculos_protecao": [
+    1250,
+    528,
+    1352,
+    562
+   ],
+   "ferramentas": [
+    1128,
+    600,
+    1220,
+    665
+   ],
+   "fone_dir": [
+    1345,
+    603
+   ],
+   "cor_fone": "#c8ff3c"
+  },
+  "report": {
+   "papel": [
+    780,
+    650,
+    862,
+    728
+   ],
+   "caneca": [
+    636,
+    712,
+    692,
+    762
+   ],
+   "vapor_origem": [
+    662,
+    712
+   ],
+   "fone_esq": [
+    718,
+    646
+   ],
+   "cor_fone": "#6fc3ff"
+  }
+ }
+}
