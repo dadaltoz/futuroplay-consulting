@@ -38,9 +38,25 @@ Precisa de `python3` e `node`. Imprime `build ok` quando está tudo certo. O arq
 | `06-camera.js` | câmera (`CAM`, `visaoGeral`, `verCapsula`, `verSala`), mouse/toque, cliques; **interface de vidro** `camadaHTML` (`.sq`): pílula da empresa (`montarPopEmpresas`), **ilha do Atlas** (`estadoDaIlha`: repouso, aberta, ouvindo, pensando, delegado, executando, concluido, fala; `renderIlha`), microfone (`alternarMicrofone`), etiquetas por quadro (`atualizarEtiquetas`), painel do agente (`abrirPainel`/`renderPainel`, etapas reais), folhas Setores/Time (`abrirFolha`), efeitos leves (`aplicarLeve`). Textos que mudam sozinhos (estado dos robôs) são trocados no lugar, sem recriar botões (senão o clique se perde) |
 | `07-cinema.js` | renderizador, reflexo (`ambienteDeReflexo`), luzes, pós-processamento (brilho, ACES, saturação, contraste, vinheta), `assar` (junta o que não se mexe), `atualizarSalas` (remonta as salas quando os setores mudam), laço `quadroDoEscritorio`, `montarCampo` / `pararCampo`, `comemorarNoCampo`, `retratoDo` (foto do robô para o cartão) |
 | `09-entrega.js` | **Report entrega PDF** (pedido do Lucas): `documentoPedido` (setor pelo nome, empresa toda, ou pergunta de volta), `entregarDocumento` (gera com `pdfDoSetor` / `pdfDaEmpresa` do app), prévia jeito Quick Look `abrirPrevia` (pdf.js desenha cada página), `salvarPrevia` (`downloads.save` → aviso do Claude → janela do Mac para escolher a pasta), `terminarEntrega` (salvo / cancelado). Só dois documentos: relatório do setor e relatório da empresa. Nada é salvo sem o Lucas aprovar; F5 descarta |
-| `08-acabamento.js` | **Padrão novo (Portão 2 do Prompt Mestre Apple)**: materiais `ACAB` (casco com verniz, grafite, laranja, LED), `placaChanfrada`, `contornoRedondo`, `haste`, `sombraDeContato`, `cadeiraGiratoria`, `monitorFino`, `vasoComPlanta`, `montarBuilderNovo` (robô novo), `montarEstacaoBuilder` (estação aberta, robô de frente para a câmera) e `provaDoBuilder` (estúdio isolado: câmera ortográfica 45°, `ColorManagement.legacyMode=false`, reflexo de sala escura). Cores do hub em `TEMA_HUB` (grafite escuro, escolha do Lucas). Chão escuro tem que ser fosco (aspereza ~0,8): brilhante, ele reflete a luz de trás e vira véu claro. Ainda NÃO está ligado no hub: espera o Lucas aprovar a prova |
 
 Regras do escritório: os robôs **não inventam trabalho**. Rotina livre é só animação ("Disponível"). Pedido sem ferramenta ligada termina em "Aguardando ferramenta" com aviso do Atlas. A Sala de reunião só é usada quando houver colaboração de verdade. No modo apresentação só aparecem as salas da empresa apresentada (o escritório sempre mostra uma empresa por vez).
+
+## Realfort Squad NOVO (pasta `realfort-squad/`) — o caminho aprovado pelo Lucas
+
+**Leia `realfort-squad/PROMPT_CLAUDE_CODE.md` inteiro antes de mexer.** É outro método: a cena é a FOTO
+(`referencia/foto_original.png`, 1586×992); a interface de vidro é código por cima, nas coordenadas da foto
+(`--u = 100cqw / 1586`); a vida são pedaços da própria foto mexendo poucos pixels + rostos de LED em SVG.
+Nunca redesenhar robô, mesa ou escritório em código (CSS, Canvas, Three.js): foi o que deu errado no hub 3D
+(o 3D e o protótipo em pixel art foram apagados a pedido do Lucas; estão no histórico do git).
+
+- Fonte: `realfort-squad/src/modelo.html` (dados no topo: `AGENTES`, `ROSTOS`, `ATIVIDADE`, `PLAYLISTS`, `TELAS`, `REFLEXOS`, `FOLHA`).
+- Montar: `cd realfort-squad && python3 ferramentas/montar.py` → `dist/index.html` (arquivo único, sem internet).
+  Se mexer nas imagens: `limpar.py` → `apagar_rostos.py` → `pecas.py` → `globo.py` → `montar.py` (precisa de `opencv-python-headless`).
+- Conferir: `python3 ferramentas/conferir.py` (seção 14: parado × foto, ≥5 robôs em 3 s, microfone em 0,7 s, largura, console),
+  `python3 ferramentas/conferir_rostos.py` (rostos lado a lado com a foto) e `node ferramentas/prints.js`.
+- `referencia/painel_atual.html` = a última versão montada. O Anexo C do PROMPT tem que ser igual a `src/modelo.html`.
+- O que já foi feito da seção 13: tabela 13.1 do PROMPT.
+- Ainda NÃO está ligado ao painel publicado (o Início do painel ainda é o hub 3D da v99).
 
 ## Páginas do Google (fora do painel, coladas no script.google.com pelo Lucas)
 
@@ -90,7 +106,6 @@ Uma vez: `cd testes && npm install && pip install playwright` (se a versão do P
 ```
 python3 teste_escritorio.py ../dist/real-forte-sistema.html tudo   # escritório: fotos, robôs sem atravessar parede, cartão, pedido ao Atlas, privacidade na apresentação
 python3 teste_report.py                                             # Report: setor e empresa, prévia (uma imagem por página), Salvar, Cancelar, aviso recusado, pedido sem setor
-python3 prova_builder.py 45 -10 1 45 -10 2.2                        # Portão 2: foto da estação do Builder no padrão novo (saida_escritorio/prova-*.png)
 python3 foto_rapida.py geral:0,1.6,1.8,63,0,1.1 pixel:capsula=pixel # fotos rápidas sem o HUD (nome:x,y,z,raio,theta,phi | nome:capsula=<id> | nome:sala=<id>)
 python3 teste_novos.py ../dist/real-forte-sistema.html             # cano do setor e RF Intelligence por voz
 python3 teste_saude.py / teste_arquivo.py / teste_link.py      # telas do app (anotações, arquivos, biblioteca)

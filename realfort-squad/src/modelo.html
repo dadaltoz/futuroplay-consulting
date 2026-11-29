@@ -36,11 +36,14 @@ button { background: none; border: 0; cursor: pointer; }
 .mundo { position: absolute; inset: 0; transform: scale(1.025); transition: transform .9s cubic-bezier(.2,.8,.2,1); will-change: transform; }
 .rostos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .rostos .olhar { transition: transform .45s cubic-bezier(.3,.7,.2,1); }
-.rostos .olho { fill: none; stroke: #7fd3ff; stroke-linecap: round; }
-.rostos .olho.cheio { fill: #8fdcff; }
-.rostos .halo { opacity: .28; stroke: #49b8ff; }
-.rostos .boca.halo { opacity: .2; stroke: #ff9a50; }
-.rostos .boca { fill: none; stroke: #e98a4a; stroke-linecap: round; opacity: .75; }
+/* LED do olho como na foto: miolo quase branco + brilho azul em duas camadas (sem filtro: leve) */
+.rostos .olho { fill: none; stroke: #d2f3ff; stroke-linecap: round; }
+.rostos .olho.cheio { fill: #c4eeff; }
+.rostos .halo { opacity: .42; stroke: #3aa4ff; }
+.rostos .halo2 { opacity: .15; stroke: #1f7cff; }
+.rostos .olho.halo.cheio, .rostos .olho.halo2.cheio { fill: none; }
+.rostos .boca.halo { opacity: .12; stroke: #ff9a50; }
+.rostos .boca { fill: none; stroke: #d98a55; stroke-linecap: round; opacity: .62; }
 .rostos .boca.cheio { fill: #e98a4a; }
 .rostos .pisca { transform-box: fill-box; transform-origin: center; }
 .rostos .pisca.on { animation: pisca .16s ease-in-out; }
@@ -49,6 +52,12 @@ button { background: none; border: 0; cursor: pointer; }
 .rostos .somaluz { mix-blend-mode: screen; }
 .rostos .zz { fill: #d7efff; font-weight: 700; font-family: -apple-system, "SF Pro Display", system-ui, sans-serif; }
 .rostos .tela { mix-blend-mode: screen; }
+/* olhos de coração (3 cliques rápidos no mesmo robô) */
+.rostos .olho.coracao { stroke: #ffd3e6; fill: #ff8cc2; }
+.rostos .olho.halo.coracao { stroke: #ff4f9a; fill: none; }
+.rostos .olho.halo2.coracao { stroke: #ff2f86; fill: none; }
+/* globo do Scout: desenhado num canvas por cima da foto, no lugar exato da esfera */
+.globo { position: absolute; pointer-events: none; }
 .cena { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
 
 /* ---------- vidro (o "material" da Apple) ---------- */
@@ -241,6 +250,64 @@ button { background: none; border: 0; cursor: pointer; }
 kbd { font-family: inherit; font-size: .8em; opacity: .7; border: 1px solid rgba(255,255,255,.3); border-radius: 5px; padding: 0 .35em; }
 
 .oculto { display: none !important; }
+
+/* ---------- PLAYLIST: mini player no jeito do Apple Music (abre ao clicar no fone) ---------- */
+.fone { position: absolute; border-radius: 50%; cursor: pointer; background: transparent; }
+.fone:focus-visible { outline: calc(var(--u)*2) solid rgba(255,160,80,.9); outline-offset: calc(var(--u)*2); }
+.player { width: calc(var(--u) * 336); border-radius: calc(var(--u) * 26); padding: calc(var(--u) * 18); opacity: 0; pointer-events: none;
+  transform: scale(.94); transform-origin: var(--origem, left top); transition: opacity .22s, transform .38s cubic-bezier(.2,.9,.25,1.15); }
+.player.on { opacity: 1; transform: none; pointer-events: auto; }
+.player .seta { position: absolute; width: calc(var(--u) * 16); height: calc(var(--u) * 16); background: #1b1715; transform: rotate(45deg);
+  border: calc(var(--u) * 1.2) solid rgba(255,255,255,.12); }
+.player .seta.esq { left: calc(var(--u) * -8.5); border-top: 0; border-right: 0; }
+.player .seta.dir { right: calc(var(--u) * -8.5); border-bottom: 0; border-left: 0; }
+.player .fechar { position: absolute; right: calc(var(--u) * 14); top: calc(var(--u) * 14); width: calc(var(--u) * 28); height: calc(var(--u) * 28);
+  border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; }
+.player .fechar svg { width: calc(var(--u) * 11); }
+.player .rotulo { display: flex; align-items: center; gap: calc(var(--u) * 8); font-size: calc(var(--u) * 11.5); font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: calc(var(--u) * 12); }
+.player .rotulo img { width: calc(var(--u) * 20); height: calc(var(--u) * 20); border-radius: 50%; object-fit: cover; }
+.player .topo { display: flex; gap: calc(var(--u) * 14); align-items: center; }
+.capa { flex: none; position: relative; overflow: hidden; border-radius: calc(var(--u) * 12); box-shadow: 0 calc(var(--u)*8) calc(var(--u)*22) rgba(0,0,0,.45); }
+.capa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.player .topo .capa { width: calc(var(--u) * 76); height: calc(var(--u) * 76); }
+.player .faixa { min-width: 0; }
+.player .faixa b { display: block; font-size: calc(var(--u) * 17); font-weight: 650; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player .faixa span { display: block; font-size: calc(var(--u) * 14); color: rgba(255,255,255,.62); margin-top: calc(var(--u) * 2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eq { display: inline-flex; align-items: flex-end; gap: calc(var(--u) * 2); height: calc(var(--u) * 11); }
+.eq i { width: calc(var(--u) * 2.4); height: 30%; border-radius: 2px; background: var(--cor, #ff7a1a); }
+.tocando .eq i { animation: eq .9s ease-in-out infinite; } .tocando .eq i:nth-child(2) { animation-delay: -.3s; } .tocando .eq i:nth-child(3) { animation-delay: -.6s; } .tocando .eq i:nth-child(4) { animation-delay: -.15s; }
+@keyframes eq { 0%,100% { height: 25%; } 50% { height: 100%; } }
+.player .tempo { margin-top: calc(var(--u) * 16); }
+.player .trilho { height: calc(var(--u) * 5); border-radius: 9px; background: rgba(255,255,255,.16); overflow: hidden; }
+.player .trilho i { display: block; height: 100%; width: 0; border-radius: 9px; background: rgba(255,255,255,.88); }
+.player .horas { display: flex; justify-content: space-between; margin-top: calc(var(--u) * 6); font-size: calc(var(--u) * 11.5);
+  color: rgba(255,255,255,.5); font-variant-numeric: tabular-nums; }
+.player .controles { display: flex; justify-content: center; align-items: center; gap: calc(var(--u) * 30); margin: calc(var(--u) * 8) 0 calc(var(--u) * 4); }
+.player .controles button { display: grid; place-items: center; border-radius: 50%; transition: transform .15s, background .2s; }
+.player .controles button:hover { background: rgba(255,255,255,.08); }
+.player .controles button:active { transform: scale(.9); }
+.player .controles .pq { width: calc(var(--u) * 40); height: calc(var(--u) * 40); } .player .controles .pq svg { width: calc(var(--u) * 24); }
+.player .controles .gd { width: calc(var(--u) * 52); height: calc(var(--u) * 52); } .player .controles .gd svg { width: calc(var(--u) * 30); }
+.player h4 { font-size: calc(var(--u) * 12); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.5);
+  margin: calc(var(--u) * 14) 0 calc(var(--u) * 6); }
+.player .lista-faixas { display: grid; gap: calc(var(--u) * 2); }
+.player .lista-faixas button { display: flex; align-items: center; gap: calc(var(--u) * 11); width: 100%; padding: calc(var(--u) * 6); border-radius: calc(var(--u) * 12);
+  text-align: left; transition: background .2s; }
+.player .lista-faixas button:hover { background: rgba(255,255,255,.08); }
+.player .lista-faixas .capa { width: calc(var(--u) * 38); height: calc(var(--u) * 38); border-radius: calc(var(--u) * 7); box-shadow: none; }
+.player .lista-faixas .txt { min-width: 0; flex: 1; }
+.player .lista-faixas b { display: block; font-size: calc(var(--u) * 14); font-weight: 560; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player .lista-faixas span { display: block; font-size: calc(var(--u) * 12.5); color: rgba(255,255,255,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player .lista-faixas small { font-size: calc(var(--u) * 12); color: rgba(255,255,255,.45); font-variant-numeric: tabular-nums; }
+.player .sem { display: flex; gap: calc(var(--u) * 14); align-items: center; padding: calc(var(--u) * 6) 0 calc(var(--u) * 2); }
+.player .sem svg { width: calc(var(--u) * 40); flex: none; opacity: .8; }
+.player .sem p { font-size: calc(var(--u) * 15); line-height: 1.4; color: rgba(255,255,255,.8); }
+.ouvindo-agora { display: flex; align-items: center; gap: calc(var(--u) * 12); }
+.ouvindo-agora .capa { width: calc(var(--u) * 44); height: calc(var(--u) * 44); border-radius: calc(var(--u) * 8); box-shadow: none; }
+.ouvindo-agora .txt { min-width: 0; flex: 1; } .ouvindo-agora b { display: block; font-size: calc(var(--u) * 15); }
+.ouvindo-agora span { display: block; font-size: calc(var(--u) * 13); opacity: .65; }
+.ouvindo-agora button { height: calc(var(--u) * 34); padding: 0 calc(var(--u) * 14); border-radius: calc(var(--u) * 17); background: rgba(255,255,255,.14); font-size: calc(var(--u) * 13.5); font-weight: 600; }
 body.parado * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .mundo { transition: none; } .onda i, .giro, .brilho.on { animation: none !important; } }
 </style>
@@ -268,6 +335,7 @@ body.parado * { animation: none !important; transition: none !important; }
     </svg>
     <div id="brilhos"></div>
     <div id="alvos"></div>
+    <div id="fones"></div>
     <div id="etiquetas"></div>
 
     <button class="abs report vidro" id="report" data-agente="report" aria-label="Report, relatórios">
@@ -350,6 +418,7 @@ body.parado * { animation: none !important; transition: none !important; }
     <input id="busca" placeholder="Buscar agente ou setor…" aria-label="Buscar agente ou setor">
     <div class="lista" id="resBusca"></div>
   </div>
+  <section class="abs player vidro-escuro" id="player" aria-label="O que o agente está ouvindo" aria-hidden="true"></section>
   <aside class="abs gaveta vidro-escuro" id="gaveta" aria-live="polite">
     <button class="fechar" id="fechar" aria-label="Fechar"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
     <div id="conteudo"></div>
@@ -439,6 +508,7 @@ function fecharTudo() {
   $("#gaveta").classList.remove("on"); $("#veu").classList.remove("on"); $("#paleta").classList.remove("on");
   $("#menuCliente").classList.remove("on"); $("#painelAjustes").classList.remove("on"); $("#btCliente").setAttribute("aria-expanded", "false");
   if (estado.aberto) acender(estado.aberto, false); estado.aberto = null;
+  var P = document.getElementById("player"); if (P) { P.classList.remove("on"); P.setAttribute("aria-hidden", "true"); } estado.player = null;
 }
 $("#veu").addEventListener("click", fecharTudo); $("#fechar").addEventListener("click", fecharTudo);
 document.addEventListener("keydown", function (e) {
@@ -458,6 +528,7 @@ function abrirAgente(id) {
       '<span class="status' + (ocupado ? " ocupado" : "") + '"><i></i>' + (ocupado ? "Trabalhando" : "Disponível") + '</span></div></div>' +
     '<div class="bloco"><h3>O que faz</h3><p>' + esc(a.faz) + '</p></div>' +
     '<div class="bloco"><h3>Agora</h3>' + (agora ? "<p>" + agora + "</p>" : '<p class="vazio">Nada em andamento. Mande uma tarefa abaixo.</p>') + '</div>' +
+    '<div class="bloco"><h3>' + (PLAYLISTS[id] ? "Ouvindo" : "Música") + '</h3>' + (id === "atlas" || ATIVIDADE[id] ? ouvindoAgora(id) : "") + '</div>' +
     '<div class="bloco"><h3>Fila</h3>' + (fila.length > 1 ? "<ul>" + fila.slice(1).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : '<p class="vazio">Fila vazia.</p>') + '</div>' +
     '<form class="mandar" id="formMandar"><input id="tarefa" placeholder="Mandar tarefa para ' + esc(a.nome) + '…" aria-label="Tarefa"><button>Mandar</button></form>'
   );
@@ -551,10 +622,27 @@ $("#formPergunta").addEventListener("submit", function (e) {
   falar("atlas", "Entendi. Passei para <b>" + esc(a.nome) + "</b> (" + esc(a.funcao.toLowerCase()) + "). Acompanhe na mesa dele.");
   acender(a.id, true); setTimeout(function () { if (estado.aberto !== a.id) acender(a.id, false); }, 4200);
 });
-// microfone: só o visual de "ouvindo" (o navegador pede permissão se um dia ligarmos a voz de verdade)
+// microfone: todos olham para você. Se o navegador tiver ditado (SpeechRecognition), o que você falar vai para a barra
+// "Pergunte ao Atlas" e é enviado quando você solta (clica de novo). Sem ditado: fica só o visual.
+var Ditado = window.SpeechRecognition || window.webkitSpeechRecognition, ditado = null;
+function enviarSeTiverTexto() {
+  if (!$("#pergunta").value.trim()) return;
+  var f = $("#formPergunta"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true }));
+}
+function comecarDitado() {
+  if (!Ditado) return;
+  try {
+    ditado = new Ditado(); ditado.lang = "pt-BR"; ditado.continuous = true; ditado.interimResults = true;
+    ditado.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; $("#pergunta").value = t.trim(); };
+    ditado.onerror = function () { /* sem permissão ou sem som: fica só o visual */ };
+    ditado.onend = function () { ditado = null; if (!$("#atlas").classList.contains("ouvindo")) enviarSeTiverTexto(); };
+    $("#pergunta").value = ""; ditado.start();
+  } catch (x) { ditado = null; }
+}
 function alternaOuvir() {
   var on = !$("#atlas").classList.contains("ouvindo"); $("#atlas").classList.toggle("ouvindo", on); todosOlham(on);
-  if (on) falar("atlas", "Pode falar. Estou ouvindo…"); else $("#resposta").classList.remove("on");
+  if (on) { falar("atlas", "Pode falar. Estou ouvindo…"); comecarDitado(); }
+  else { $("#resposta").classList.remove("on"); if (ditado) { try { ditado.stop(); } catch (x) { ditado = null; enviarSeTiverTexto(); } } else enviarSeTiverTexto(); }
 }
 $("#micAtlas").addEventListener("click", alternaOuvir); $("#micPergunta").addEventListener("click", function () { $("#pergunta").focus(); alternaOuvir(); });
 
@@ -586,17 +674,18 @@ pintarRelatorio();
    ============================================================ */
 var PECAS = __PECAS__;   // { nome: { x, y, l, a, pivo:[x,y], png } } — gerado por ferramentas/pecas.py
 
-// Rosto de cada robô: centro, largura e altura do olho esquerdo (e), direito (d) e da boca (b), medidos com zoom.
+// Rosto de cada robô: centro e caixa EXTERNA (largura, altura) do traço do olho esquerdo (e), direito (d) e da boca (b),
+// medidos na foto com os olhos originais (ferramentas/rostos_dados.py; conferir com ferramentas/conferir_rostos.py).
 // olhaPara = pontos da mesa para onde ele olha enquanto trabalha.
 var ROSTOS = {
-  atlas:    { e: [784, 346, 24, 14], d: [828, 346, 24, 14], b: [804, 364, 18, 7], olhaPara: [[805, 455], [690, 410], [925, 415]] },
-  builder:  { e: [560, 240, 13, 10], d: [586, 238, 13, 10], b: [573, 252, 10, 5], olhaPara: [[600, 300], [650, 280]] },
-  data:     { e: [1024, 245, 14, 13], d: [1052, 246, 14, 13], b: [1037, 259, 10, 5], olhaPara: [[960, 255], [1135, 260], [1020, 300]] },
-  pixel:    { e: [295, 376, 13, 10], d: [322, 371, 13, 10], b: [309, 385, 10, 5], olhaPara: [[365, 415], [350, 430]] },
-  sherlock: { e: [1277, 369, 13, 11], d: [1304, 378, 13, 11], b: [1286, 386, 11, 5], olhaPara: [[1222, 372], [1250, 450], [1430, 420]] },
-  scout:    { e: [334, 585, 14, 11], d: [360, 579, 13, 11], b: [348, 594, 10, 5], olhaPara: [[424, 622], [370, 665]] },
-  fix:      { e: [1261, 586, 12, 11], d: [1289, 593, 13, 11], b: [1275, 602, 11, 5], olhaPara: [[1236, 625], [1200, 680]] },
-  report:   { e: [761, 638, 12, 12], d: [796, 635, 12, 12], b: [778, 654, 10, 5], olhaPara: [[815, 695], [800, 715]] }
+  atlas:    { e: [784, 345, 21, 13], d: [828, 348, 21, 15], b: [804, 364, 18, 7], olhaPara: [[805, 455], [690, 410], [925, 415]] },
+  builder:  { e: [560, 240, 13, 10], d: [586, 237, 11, 9], b: [573, 252, 10, 5], olhaPara: [[600, 300], [650, 280]] },
+  data:     { e: [1024, 243, 12, 12], d: [1052, 246, 13, 11], b: [1037, 259, 10, 5], olhaPara: [[960, 255], [1135, 260], [1020, 300]] },
+  pixel:    { e: [295, 377, 14, 11], d: [322, 370, 12, 10], b: [309, 385, 10, 5], olhaPara: [[365, 415], [350, 430]] },
+  sherlock: { e: [1277, 369, 12, 11], d: [1304, 378, 14, 12], b: [1286, 386, 11, 5], olhaPara: [[1222, 372], [1250, 450], [1430, 420]] },
+  scout:    { e: [334, 586, 14, 12], d: [360, 578, 11, 11], b: [348, 594, 10, 5], olhaPara: [[424, 622], [370, 665]] },
+  fix:      { e: [1261, 587, 12, 12], d: [1289, 594, 14, 12], b: [1275, 602, 11, 5], olhaPara: [[1236, 625], [1200, 680]] },
+  report:   { e: [762, 639, 13, 12], d: [796, 636, 13, 12], b: [778, 654, 10, 5], olhaPara: [[815, 695], [800, 715]] }
 };
 
 // O que cada um faz. digita: peças que "batem" no teclado. fones: [x, y, raio] da concha do fone.
@@ -611,6 +700,54 @@ var ATIVIDADE = {
   fix:      { maos: [], chave: "fix_chave", fones: [[1342, 612, 13]], cor: "#c8ff3c", musica: .4, bpm: 110 },
   report:   { maos: [], papel: "report_papel", fones: [[713, 652, 14]], cor: "#6fc3ff", musica: .3, bpm: 100 }
 };
+// PLAYLISTS — o que cada um ouve no fone. Título e artista reais; a capa é desenhada aqui (sem imagem de fora).
+// dur = duração em segundos · capa = [cor de cima, cor de baixo, forma: sol | ondas | grade | barras | anel | losango]
+var PLAYLISTS = {
+  atlas: [
+    { titulo: "Instant Crush", artista: "Daft Punk", dur: 337, capa: ["#ff9a3c", "#2a1306", "sol"] },
+    { titulo: "Clocks", artista: "Coldplay", dur: 307, capa: ["#c7402b", "#1a0b08", "anel"] },
+    { titulo: "Blinding Lights", artista: "The Weeknd", dur: 200, capa: ["#ff3b5c", "#160a1e", "barras"] },
+    { titulo: "Midnight City", artista: "M83", dur: 244, capa: ["#6a5cff", "#0d0a24", "ondas"] }
+  ],
+  data: [
+    { titulo: "Harder, Better, Faster, Stronger", artista: "Daft Punk", dur: 224, capa: ["#4aa3ff", "#071628", "grade"] },
+    { titulo: "Computer Love", artista: "Kraftwerk", dur: 435, capa: ["#36d1c4", "#06201e", "barras"] },
+    { titulo: "Awake", artista: "Tycho", dur: 283, capa: ["#ffb35c", "#1d2440", "sol"] },
+    { titulo: "Strobe", artista: "deadmau5", dur: 637, capa: ["#9b7bff", "#120c2a", "losango"] }
+  ],
+  pixel: [
+    { titulo: "Birds of a Feather", artista: "Billie Eilish", dur: 210, capa: ["#d65cff", "#1b0b2a", "ondas"] },
+    { titulo: "Levitating", artista: "Dua Lipa", dur: 203, capa: ["#ff6fae", "#2a0c22", "sol"] },
+    { titulo: "The Less I Know the Better", artista: "Tame Impala", dur: 216, capa: ["#ffd23f", "#3a1240", "anel"] },
+    { titulo: "Do I Wanna Know?", artista: "Arctic Monkeys", dur: 272, capa: ["#4fd1ff", "#0b0f1e", "ondas"] }
+  ],
+  scout: [
+    { titulo: "Adventure of a Lifetime", artista: "Coldplay", dur: 263, capa: ["#7cf29a", "#0b2418", "losango"] },
+    { titulo: "Mountain Sound", artista: "Of Monsters and Men", dur: 210, capa: ["#cfcfcf", "#22303a", "sol"] },
+    { titulo: "Holocene", artista: "Bon Iver", dur: 337, capa: ["#9ab3c8", "#141c24", "ondas"] },
+    { titulo: "Wake Me Up", artista: "Avicii", dur: 247, capa: ["#ffb34d", "#2a1a08", "anel"] }
+  ],
+  fix: [
+    { titulo: "Back in Black", artista: "AC/DC", dur: 255, capa: ["#c8ff3c", "#0e1206", "barras"] },
+    { titulo: "Another One Bites the Dust", artista: "Queen", dur: 215, capa: ["#ff5a3c", "#1a0806", "grade"] },
+    { titulo: "Technologic", artista: "Daft Punk", dur: 284, capa: ["#3cffc8", "#061a14", "losango"] },
+    { titulo: "Seven Nation Army", artista: "The White Stripes", dur: 232, capa: ["#ff3b3b", "#140404", "anel"] }
+  ],
+  report: [
+    { titulo: "Garota de Ipanema", artista: "Tom Jobim", dur: 324, capa: ["#6fc3ff", "#0a1a2a", "ondas"] },
+    { titulo: "Don't Know Why", artista: "Norah Jones", dur: 186, capa: ["#e9c79a", "#2a1c10", "sol"] },
+    { titulo: "Ainda Bem", artista: "Marisa Monte", dur: 218, capa: ["#ff9ac2", "#2a0e1c", "anel"] },
+    { titulo: "So What", artista: "Miles Davis", dur: 562, capa: ["#3d8bff", "#060c1a", "grade"] }
+  ]
+};
+// Quem não ouve música no fone (o pacote: Builder usa abafador; Sherlock trabalha sem fone)
+var SEM_MUSICA = {
+  builder: "Abafador de ruído ligado. Ele não ouve música enquanto constrói.",
+  sherlock: "Sem música agora. Ele investiga em silêncio."
+};
+// Onde clicar para abrir a playlist de quem não tem fone de música: [x, y, raio] da orelha na foto
+var ORELHAS = { builder: [516, 247, 13], sherlock: [1352, 385, 13] };
+
 // Telas onde a digitação aparece (linhas de texto acendendo). poli = cantos da tela na foto.
 var TELAS = {
   builder: { poli: "624,260 681,258 678,313 632,307", cor: "rgba(170,225,255,.75)", x0: 632, x1: 674, y0: 266, y1: 304, passo: 5 },
@@ -646,6 +783,8 @@ function formaOlho(expr, l, a, lado) {
   if (expr === "curtindo" || expr === "cansado") return { d: "M" + (-w) + " " + (-h * .2) + "Q0 " + (h * 1.1) + " " + w + " " + (-h * .2), cheio: false };   // olhos fechados "∪"
   if (expr === "dormindo") return { d: "M" + (-w) + " " + (h * .5) + "L" + w + " " + (h * .5), cheio: false };
   if (expr === "pensando") return { d: "M0 " + (-h * 1.4) + "a" + w * .45 + " " + h * .8 + " 0 1 0 .01 0z", cheio: true };
+  if (expr === "coracao") return { d: "M0 " + (h * .95) + "C" + (-w * 1.15) + " " + (h * .05) + " " + (-w * .95) + " " + (-h * 1.2) + " 0 " + (-h * .4) +
+                                   "C" + (w * .95) + " " + (-h * 1.2) + " " + (w * 1.15) + " " + (h * .05) + " 0 " + (h * .95) + "z", cheio: true };   // easter egg
   var k = expr === "comemorando" ? 1.25 : 1;                       // feliz = o arco "∩" da foto
   return { d: "M" + (-w * k) + " " + (h * .75 * k) + "C" + (-w * k) + " " + (-h * 1.55 * k) + " " + (w * k) + " " + (-h * 1.55 * k) + " " + (w * k) + " " + (h * .75 * k), cheio: false };
 }
@@ -654,8 +793,8 @@ function formaBoca(expr, l, a) {
   if (expr === "surpreso") return { d: "M0 " + (-a * .5) + "a" + w * .35 + " " + a * .55 + " 0 1 0 .01 0z", cheio: true };
   if (expr === "foco" || expr === "cansado" || expr === "pensando") return { d: "M" + (-w * .6) + " 0L" + (w * .6) + " 0", cheio: false };
   if (expr === "dormindo") return { d: "M" + (-w * .3) + " 0a" + w * .3 + " " + a * .3 + " 0 1 0 .01 0z", cheio: false };
-  var k = expr === "comemorando" || expr === "atento" || expr === "curtindo" ? 1.3 : 1;
-  return { d: "M" + (-w * k) + " " + (-a * .2) + "Q0 " + (a * .9 * k) + " " + (w * k) + " " + (-a * .2), cheio: false };
+  var k = expr === "comemorando" || expr === "atento" || expr === "curtindo" || expr === "coracao" ? 1.3 : 1;   // sorriso raso, como na foto
+  return { d: "M" + (-w * k) + " " + (-a * .25) + "Q0 " + (a * .6 * k) + " " + (w * k) + " " + (-a * .25), cheio: false };
 }
 
 /* ---------- monta cada robô ---------- */
@@ -667,10 +806,12 @@ Object.keys(ROSTOS).forEach(function (id) {
   function parte(m, cls) {
     var pos = el("g", { transform: "translate(" + m[0] + " " + m[1] + ")" }, olhar);
     var pis = el("g", { "class": "pisca" }, pos);
-    var larg = cls === "olho" ? Math.max(1.7, m[3] * .26) : Math.max(1.2, m[3] * .3);
-    var halo = el("path", { "class": cls + " halo", "stroke-width": larg * 3.2 }, pis);      // brilho do LED (barato: sem filtro)
+    // espessura do traço igual à da foto (olho: ~22% do lado menor; boca: fina)
+    var larg = cls === "olho" ? Math.min(3, Math.max(1.8, Math.min(m[2], m[3]) * .22)) : Math.max(1.1, m[3] * .24);
+    var halo2 = cls === "olho" ? el("path", { "class": cls + " halo2", "stroke-width": larg * 4.2 }, pis) : null;   // brilho largo e fraco
+    var halo = el("path", { "class": cls + " halo", "stroke-width": larg * (cls === "olho" ? 2.2 : 2.2) }, pis);    // brilho perto do traço
     var p = el("path", { "class": cls, "stroke-width": larg }, pis);
-    return { p: p, halo: halo, pis: pis };
+    return { p: p, halo: halo, halo2: halo2, pis: pis, larg: larg };
   }
   var r = robo[id] = {
     id: id, R: R, A: A, cab: cab, olhar: olhar, e: parte(R.e, "olho"), d: parte(R.d, "olho"), b: parte(R.b, "boca"),
@@ -679,6 +820,7 @@ Object.keys(ROSTOS).forEach(function (id) {
     // relógios da rotina (timestamps em ms)
     proxOlhar: 0, proxPiscar: 0, proxRajada: 0, rajadaAte: 0, proxTecla: 0, maoDaVez: 0,
     musicaAte: 0, semMusicaAte: performance.now() + sorteia(2000, 9000), proxNota: 0, presoAte: 0, alvo: null,
+    faixa: Math.floor(Math.random() * 4), tocando: false, inicio: 0, pos: Math.random() * 60000, pausadoPorVoce: false,   // playlist
     maos: (A.maos || []).map(function (n) { var m = peca(n, cMaos); m.batida = -1e9; return m; }),
     extra: {}
   };
@@ -694,9 +836,11 @@ Object.keys(ROSTOS).forEach(function (id) {
 });
 function desenhar(id, expr) {
   var r = robo[id]; if (r.expr === expr) return; r.expr = expr;
-  function aplica(parte, f) { [parte.p, parte.halo].forEach(function (x) { x.setAttribute("d", f.d); x.classList.toggle("cheio", f.cheio); }); }
-  ["e", "d"].forEach(function (k) { var m = r.R[k]; aplica(r[k], formaOlho(expr, m[2], m[3], k)); });
-  aplica(r.b, formaBoca(expr, r.R.b[2], r.R.b[3]));
+  function aplica(parte, f) { [parte.p, parte.halo, parte.halo2].forEach(function (x) { if (!x) return; x.setAttribute("d", f.d); x.classList.toggle("cheio", f.cheio); }); }
+  // a caixa medida é a EXTERNA do traço: o caminho passa pelo meio do traço (desconta meia espessura de cada lado)
+  ["e", "d"].forEach(function (k) { var m = r.R[k], s = r[k].larg; aplica(r[k], formaOlho(expr, m[2] - s, m[3] - s, k));
+    [r[k].p, r[k].halo, r[k].halo2].forEach(function (x) { if (x) x.classList.toggle("coracao", expr === "coracao"); }); });
+  aplica(r.b, formaBoca(expr, r.R.b[2] - r.b.larg, r.R.b[3]));
 }
 function piscar(id, depois) {
   var r = robo[id];
@@ -764,9 +908,6 @@ function novoTraco() {
   tracos.push({ p: p, L: L, ini: performance.now(), dur: sorteia(700, 1400) });
   if (tracos.length > 9) { var v = tracos.shift(); v.p.remove(); }
 }
-// Scout: brilho passando no globo (sensação de giro)
-var cpGlobo = el("clipPath", { id: "globo" }, $("#vivos defs")); el("circle", { cx: 424, cy: 622, r: 33 }, cpGlobo);
-var faixaGlobo = el("rect", { x: 380, y: 585, width: 14, height: 80, fill: "rgba(255,235,200,.2)", "class": "somaluz", "clip-path": "url(#globo)" }, cEfeitos);
 // Sherlock: reflexo na lente da lupa (anda junto com a lupa)
 var reflexoLupa = el("ellipse", { cx: 1216, cy: 365, rx: 6, ry: 3.5, fill: "rgba(255,255,255,.45)", "class": "somaluz" }, robo.sherlock.extra.lupa.g);
 // Report: vapor do café
@@ -794,6 +935,110 @@ Object.keys(robo).forEach(function (id) {
 // fio de luz do Atlas até quem recebeu tarefa
 var fio = el("path", { d: "", fill: "none", stroke: "#ffb067", "stroke-width": 2.2, "stroke-linecap": "round", opacity: 0, filter: "url(#luz)", "class": "fio" }, cEfeitos);
 
+/* ---------- laptops de costas (Atlas, Builder, Data): a tela não aparece; a luz dela pisca no ritmo das teclas ---------- */
+// [cx, cy, rx, ry] em pixels da foto: o peito (logo acima da tampa) e a mão de quem digita, que ficam de frente para a tela.
+// É um tom azulado por cima (luz de tela em robô branco fica azulada; "somar luz" não aparece em superfície clara).
+var REFLEXOS = {
+  atlas:   [[732, 418, 40, 12]],
+  builder: [[604, 272, 22, 9], [566, 309, 10, 8]],
+  data:    [[1012, 270, 26, 10], [1052, 310, 11, 9]]
+};
+(function () {
+  var gr = el("radialGradient", { id: "luzTela" }, $("#vivos defs"));
+  el("stop", { offset: "0", "stop-color": "#8fd0ff", "stop-opacity": ".7" }, gr); el("stop", { offset: ".55", "stop-color": "#8fd0ff", "stop-opacity": ".38" }, gr);
+  el("stop", { offset: "1", "stop-color": "#8fd0ff", "stop-opacity": "0" }, gr);
+  Object.keys(REFLEXOS).forEach(function (id) {
+    robo[id].reflexos = REFLEXOS[id].map(function (e) { return el("ellipse", { cx: e[0], cy: e[1], rx: e[2], ry: e[3], fill: "url(#luzTela)", opacity: 0 }, cEfeitos); });
+    robo[id].luzTela = 0;
+  });
+})();
+
+/* ---------- Report: vira a página a cada 12–20 s (a folha de cima gira na borda DIREITA e some) ----------
+   Girando na borda esquerda (como diz a seção 13) a folha passa por cima do rosto dele: na foto fica uma placa branca
+   tapando o robô. Na borda direita ela vira para fora, por cima da estante, e o rosto continua à mostra. */
+// cantos da folha de cima, em pixels da foto (medidos com zoom 6x): cima-esq, cima-dir, baixo-dir, baixo-esq
+var FOLHA = [[812, 660], [862, 664], [842, 704], [778, 722]];
+var folha = (function () {
+  var P = PECAS.report_papel, pai = robo.report.extra.papel.g, pts = FOLHA.map(function (p) { return p.join(","); }).join(" ");
+  var cp = el("clipPath", { id: "folhaCima" }, $("#vivos defs")); el("polygon", { points: pts }, cp);
+  var gv = el("linearGradient", { id: "versoFolha", x1: "0", y1: "0", x2: "1", y2: "1" }, $("#vivos defs"));
+  el("stop", { offset: "0", "stop-color": "#f4f1f6" }, gv); el("stop", { offset: "1", "stop-color": "#d6d0dc" }, gv);
+  var sombra = el("polygon", { points: pts, fill: "#2a2030", opacity: 0 }, pai);           // a página de baixo escurece um tico
+  var g = el("g", { opacity: 0 }, pai);
+  var frente = el("image", { href: P.png, x: P.x, y: P.y, width: P.l, height: P.a, "clip-path": "url(#folhaCima)" }, g);
+  // verso = a própria folha espelhada (a matriz já espelha) e clareada: a impressão aparece fraquinha, como papel contra a luz
+  var verso = el("polygon", { points: pts, fill: "url(#versoFolha)", opacity: 0 }, g);
+  // eixo = borda direita da folha (de cima-dir até baixo-dir); a folha "achata" na direção perpendicular a ele
+  var A = FOLHA[1], D = FOLHA[2], ux = D[0] - A[0], uy = D[1] - A[1], n = Math.hypot(ux, uy); ux /= n; uy /= n;
+  var nx = -uy, ny = ux; if ((FOLHA[0][0] - A[0]) * nx + (FOLHA[0][1] - A[1]) * ny < 0) { nx = -nx; ny = -ny; }
+  return { g: g, frente: frente, verso: verso, sombra: sombra, A: A, nx: nx, ny: ny, ini: -1e9, prox: performance.now() + sorteia(8000, 14000) };
+})();
+function passoFolha(agora, mov, ouvindo) {
+  var F = folha;
+  if (mov && !ouvindo && agora > F.prox && F.ini < agora - 1200) { F.ini = agora; F.prox = agora + sorteia(12000, 20000); robo.report.presoAte = agora + 1200; olharPara("report", 830, 690); }
+  var f = (agora - F.ini) / 600;
+  if (f < 0 || f > 1.4 || !mov) { attr(F.g, "opacity", "0"); attr(F.sombra, "opacity", "0"); return; }
+  var e = f < 1 ? (1 - Math.cos(Math.PI * f)) / 2 : 1, s = Math.cos(Math.PI * e);            // 1 → -1 (vira)
+  // matriz: estica/achata (fator s) na direção n, em volta da borda esquerda
+  var a = 1 + (s - 1) * F.nx * F.nx, b = (s - 1) * F.nx * F.ny, d = 1 + (s - 1) * F.ny * F.ny;
+  var tx = F.A[0] - (a * F.A[0] + b * F.A[1]), ty = F.A[1] - (b * F.A[0] + d * F.A[1]);
+  F.g.setAttribute("transform", "matrix(" + [a, b, b, d, tx, ty].map(function (v) { return v.toFixed(4); }).join(" ") + ")");
+  attr(F.frente, "opacity", "1"); attr(F.verso, "opacity", s > 0 ? "0" : ".78");   // de costas: a frente espelhada por baixo do branco
+  attr(F.g, "opacity", f < 1 ? "1" : (1 - (f - 1) / .4).toFixed(2));                            // depois de virar, some
+  attr(F.sombra, "opacity", f < 1 ? (.18 * Math.sin(Math.PI * e)).toFixed(2) : "0");
+}
+
+/* ---------- Report: hora do café (olha para a caneca e o vapor sobe mais forte) ----------
+   Levar a caneca até o rosto faria um objeto "voar" ~90 px (seção 12 proíbe: rasga a foto). Fica o olhar e o vapor. */
+var cafe = { ate: 0, prox: performance.now() + sorteia(18000, 30000) };
+function passoCafe(agora, mov, ouvindo) {
+  if (mov && !ouvindo && agora > cafe.prox && robo.report.presoAte < agora) {
+    cafe.ate = agora + 2600; cafe.prox = agora + sorteia(25000, 40000);
+    robo.report.presoAte = agora + 2600; robo.report.rajadaAte = 0; robo.report.proxRajada = agora + 2600;
+    olharPara("report", 662, 728); expressao("report", "curtindo");
+    setTimeout(function () { expressao("report", "feliz"); }, 2400);
+  }
+}
+
+/* ---------- Scout: o globo gira de verdade (1 volta a cada 14 s) ----------
+   O mapa (continentes) e a luz da foto vêm de ferramentas/globo.py: pixel = mapa(longitude + giro) x luz.
+   Parado (giro 0), fica igual à foto. */
+var GLOBO = __GLOBO__;
+var globo = { pronto: false };
+(function () {
+  var G = GLOBO, cv = document.createElement("canvas"); cv.width = cv.height = G.n; cv.className = "globo";
+  cv.style.cssText = "left:" + px(G.x0) + ";top:" + px(G.y0) + ";width:" + px(G.n) + ";height:" + px(G.n);
+  $("#vivos").after(cv);
+  function pixels(src, pronto) {
+    var im = new Image(); im.onload = function () { var c = document.createElement("canvas"); c.width = im.width; c.height = im.height;
+      var x = c.getContext("2d"); x.drawImage(im, 0, 0); pronto(x.getImageData(0, 0, im.width, im.height)); }; im.src = src;
+  }
+  pixels(G.mapa, function (mapa) { pixels(G.luz, function (luz) {
+    var LW = mapa.width, LH = mapa.height, pontos = [];
+    for (var j = 0; j < G.n; j++) for (var i = 0; i < G.n; i++) {
+      var x = G.x0 + i + .5 - G.cx, y = G.y0 + j + .5 - G.cy, dist = Math.hypot(x, y); if (dist > G.rv) continue;
+      var lat = Math.asin(Math.max(-1, Math.min(1, -y / G.r))), cl = Math.cos(lat) || 1;
+      var lon = Math.asin(Math.max(-1, Math.min(1, x / (G.r * cl)))) * (Math.PI / 2) / G.abre;      // longitude no mapa
+      var linha = Math.min(LH - 1, Math.max(0, Math.floor((.5 - lat / (Math.PI * .98)) * LH)));
+      pontos.push({ k: (j * G.n + i) * 4, linha: linha * LW, col: (lon + Math.PI) / (2 * Math.PI) * LW,
+                    luz: luz.data[(j * G.n + i) * 4] / G.ganho, alfa: Math.min(1, (G.rv - dist) / 2.5) * 255 });
+    }
+    globo = { pronto: true, q: cv.getContext("2d"), saida: cv.getContext("2d").createImageData(G.n, G.n), mapa: mapa.data, LW: LW, pontos: pontos, ultimo: -1 };
+    girarGlobo(0);
+  }); });
+})();
+function girarGlobo(s) {
+  if (!globo.pronto) return;
+  var giro = Math.floor(((s / 14) % 1) * globo.LW * 4) / 4;                          // 1 volta a cada 14 s
+  if (giro === globo.ultimo) return; globo.ultimo = giro;
+  var M = globo.mapa, O = globo.saida.data, LW = globo.LW;
+  for (var i = 0; i < globo.pontos.length; i++) {
+    var p = globo.pontos[i], c = Math.floor(p.col + giro) % LW, m = (p.linha + c) * 4;
+    O[p.k] = M[m] * p.luz; O[p.k + 1] = M[m + 1] * p.luz; O[p.k + 2] = M[m + 2] * p.luz; O[p.k + 3] = p.alfa;
+  }
+  globo.q.putImageData(globo.saida, 0, 0);
+}
+
 /* ---------- estado geral ---------- */
 var modo = "trabalho";            // "trabalho" | "ouvindo" (microfone apertado)
 var ultimoMexer = performance.now(), cochilando = {};
@@ -810,13 +1055,20 @@ function quadro(agora) {
     var r = robo[id], A = r.A, cab = r.cab, ouvindo = modo === "ouvindo", dorme = cochilando[id];
 
     // MÚSICA: liga e desliga sozinha (quem tem fone)
-    if (A.musica && !ouvindo) {
+    if (A.musica && !ouvindo && !r.pausadoPorVoce) {
       if (r.musicaAte < agora && r.semMusicaAte < agora) {
         if (Math.random() < A.musica) r.musicaAte = agora + sorteia(15000, 40000); else r.semMusicaAte = agora + sorteia(8000, 25000);
         if (r.musicaAte > agora) r.semMusicaAte = r.musicaAte + sorteia(6000, 20000);
       }
     }
     var musica = A.musica && r.musicaAte > agora && !ouvindo && !dorme && mov;
+    // relógio da faixa que está tocando (pausa guarda onde parou; ao acabar, passa para a próxima)
+    var lista = PLAYLISTS[id];
+    if (lista) {
+      if (musica && !r.tocando) { r.tocando = true; r.inicio = agora - (r.pos || 0); }
+      if (!musica && r.tocando) { r.tocando = false; r.pos = agora - r.inicio; }
+      if (r.tocando && agora - r.inicio > lista[r.faixa].dur * 1000) { r.faixa = (r.faixa + 1) % lista.length; r.inicio = agora; r.pos = 0; }
+    }
     var batida = musica ? (s * A.bpm / 60 + r.fase) : 0, pulso = musica ? Math.pow(Math.abs(Math.sin(batida * Math.PI)), 3) : 0;
 
     // DIGITAÇÃO: rajadas de 1,5–6 s, pausas de 0,6–3 s, 7–11 teclas por segundo
@@ -829,7 +1081,7 @@ function quadro(agora) {
     if (digitando && mov && agora > r.proxTecla) {
       r.proxTecla = agora + sorteia(90, 145) / (r.forte > agora ? 1.3 : 1);
       if (r.maos.length) { r.maoDaVez = Math.random() < .75 ? (r.maoDaVez + 1) % r.maos.length : r.maoDaVez; r.maos[r.maoDaVez].batida = agora; }
-      teclou(id);
+      teclou(id); r.luzTela = 1;
     }
 
     // CABEÇA: respiração + balanço da música + atenção (microfone)
@@ -842,7 +1094,7 @@ function quadro(agora) {
     var k = ouvindo ? .16 : .12;                                              // suavização (passa um pouco do ponto)
     cab.rot += (alvoRot - cab.rot) * k; cab.dy += (alvoDy - cab.dy) * k; cab.esc += (alvoEsc - cab.esc) * k;
     posar(cab);
-    r.aneis.forEach(function (a) { attr(a, "opacity", ouvindo ? ".25" : musica ? (.3 + pulso * .6).toFixed(1) : "0"); });
+    r.aneis.forEach(function (a) { attr(a, "opacity", ouvindo ? ".25" : musica ? (.3 + pulso * .6).toFixed(1) : r.foneEmCima ? ".45" : "0"); });
 
     // MÃOS: cada tecla desce 1,6 px em 45 ms e volta em 70 ms
     r.maos.forEach(function (m) {
@@ -866,6 +1118,9 @@ function quadro(agora) {
     if (X.papel) {    // Report: segura e ajeita o papel
       X.papel.rot = mov ? Math.sin(s * .7 + 1) * .9 : 0; X.papel.dy = mov ? Math.sin(s * 1.4) * .6 : 0; posar(X.papel);
     }
+
+    // luz da tela dos laptops de costas
+    if (r.reflexos) { r.luzTela *= .92; r.reflexos.forEach(function (e, i) { attr(e, "opacity", (r.luzTela * (i ? .8 : .95)).toFixed(2)); }); }
 
     // NOTAS da música
     if (musica && agora > r.proxNota && r.A.fones.length) { soltarNota(r); r.proxNota = agora + sorteia(800, 1600); }
@@ -891,6 +1146,7 @@ function quadro(agora) {
     attr(pontos[id], "opacity", r.pensandoAte > agora ? (.4 + .5 * Math.abs(Math.sin(s * 4))).toFixed(1) : "0");
   });
 
+  if (estado.player && agora - (estado.playerPintado || 0) > 250) { estado.playerPintado = agora; pintarPlayer(); }
   // telas: brilho que segue a digitação
   Object.keys(tela).forEach(function (id) {
     var t = tela[id]; t.brilho *= .9;
@@ -905,16 +1161,19 @@ function quadro(agora) {
   });
   if (mov) {
     holo.forEach(function (h, i) { attr(h, "y", (340 + ((s * 26 + i * 40) % 130)).toFixed(0)); });
-    attr(faixaGlobo, "x", (378 + ((s * 9) % 60)).toFixed(0));
+    girarGlobo(s);
   }
   // Pixel: um traço novo a cada ~0,9 s enquanto desenha
   if (mov && robo.pixel.rajadaAte > agora && modo !== "ouvindo" && Math.random() < .03) novoTraco();
   tracos.forEach(function (t) { var f = curva((agora - t.ini) / t.dur); t.p.style.strokeDashoffset = (t.L * (1 - f)).toFixed(1); t.p.setAttribute("opacity", (.9 - .07 * (tracos.length - tracos.indexOf(t))).toFixed(2)); });
-  // vapor
+  // vapor (na hora do café sobe mais forte e mais alto)
+  passoFolha(agora, mov, modo === "ouvindo"); passoCafe(agora, mov, modo === "ouvindo");
+  var forte = cafe.ate > agora ? 1.8 : 1;
   vapor.forEach(function (v, i) {
-    var f = ((s / 3) + i / 3) % 1, x = 662 + (i - 1) * 6, y = 710 - f * 30, o = Math.sin(f * Math.PI) * (mov ? 1 : 0);
-    v.setAttribute("d", "M" + x + " " + (y + 10) + " q" + (4 * Math.sin(s * 2 + i)).toFixed(1) + " -5 0 -10");
-    v.setAttribute("opacity", (o * .9).toFixed(2));
+    var f = ((s / 3) + i / 3) % 1, x = 662 + (i - 1) * 6, y = 710 - f * 30 * forte, o = Math.sin(f * Math.PI) * (mov ? 1 : 0);
+    v.setAttribute("d", "M" + x + " " + (y + 10) + " q" + (4 * forte * Math.sin(s * 2 + i)).toFixed(1) + " " + (-5 * forte).toFixed(1) + " 0 " + (-10 * forte).toFixed(1));
+    v.setAttribute("stroke-width", (2.6 * (forte > 1 ? 1.4 : 1)).toFixed(1));
+    v.setAttribute("opacity", (o * (forte > 1 ? 1 : .9)).toFixed(2)); v.setAttribute("stroke", forte > 1 ? "rgba(255,255,255,.42)" : "rgba(255,255,255,.22)");
   });
   // notas voando
   notas = notas.filter(function (n) {
@@ -999,6 +1258,127 @@ function reportComemora() {
   r.presoAte = agora + 3000; r.pulinhoAte = agora + 500; olharPara("report", null); expressao("report", "comemorando");
   ["atlas", "fix"].forEach(function (i) { robo[i].presoAte = agora + 1200; olharPara(i, r.cx, r.cy); });
 }
+
+/* ---------- PLAYLIST: clicar no fone mostra o que ele está ouvindo (e o player manda na cena) ---------- */
+function mmss(seg) { seg = Math.max(0, Math.floor(seg)); return Math.floor(seg / 60) + ":" + String(seg % 60).padStart(2, "0"); }
+// capa desenhada: degradê + uma forma simples (cada faixa tem a sua)
+function capaHTML(c) {
+  var f = { sol: '<circle cx="50" cy="56" r="22" fill="#fff" opacity=".85"/><rect x="0" y="70" width="100" height="30" fill="#000" opacity=".25"/>',
+    ondas: '<path d="M0 60q12-10 25 0t25 0 25 0 25 0M0 72q12-10 25 0t25 0 25 0 25 0M0 84q12-10 25 0t25 0 25 0 25 0" stroke="#fff" stroke-width="3" fill="none" opacity=".75"/>',
+    grade: '<path d="M0 25h100M0 50h100M0 75h100M25 0v100M50 0v100M75 0v100" stroke="#fff" stroke-width="1.5" opacity=".35"/><rect x="50" y="25" width="25" height="25" fill="#fff" opacity=".8"/>',
+    barras: '<g fill="#fff" opacity=".85"><rect x="16" y="52" width="10" height="34" rx="2"/><rect x="34" y="34" width="10" height="52" rx="2"/><rect x="52" y="44" width="10" height="42" rx="2"/><rect x="70" y="24" width="10" height="62" rx="2"/></g>',
+    anel: '<circle cx="50" cy="50" r="26" stroke="#fff" stroke-width="7" fill="none" opacity=".8"/><circle cx="50" cy="50" r="6" fill="#fff" opacity=".8"/>',
+    losango: '<path d="M50 18l30 32-30 32-30-32z" fill="#fff" opacity=".78"/>' }[c[2]] || "";
+  return '<div class="capa" style="background:linear-gradient(160deg,' + c[0] + ',' + c[1] + ')"><svg viewBox="0 0 100 100" aria-hidden="true">' + f + '</svg></div>';
+}
+var ICO = {
+  tocar: '<svg viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z" fill="#fff"/></svg>',
+  pausar: '<svg viewBox="0 0 24 24"><rect x="6.5" y="4.5" width="4" height="15" rx="1.3" fill="#fff"/><rect x="13.5" y="4.5" width="4" height="15" rx="1.3" fill="#fff"/></svg>',
+  voltar: '<svg viewBox="0 0 24 24"><path d="M11.5 6.6v10.8c0 .7-.8 1.1-1.4.7L3 12.7c-.5-.3-.5-1.1 0-1.4l7.1-5.4c.6-.4 1.4 0 1.4.7zM21 6.6v10.8c0 .7-.8 1.1-1.4.7l-7.1-5.4c-.5-.3-.5-1.1 0-1.4l7.1-5.4c.6-.4 1.4 0 1.4.7z" fill="#fff"/></svg>',
+  avancar: '<svg viewBox="0 0 24 24"><path d="M12.5 6.6v10.8c0 .7.8 1.1 1.4.7l7.1-5.4c.5-.3.5-1.1 0-1.4l-7.1-5.4c-.6-.4-1.4 0-1.4.7zM3 6.6v10.8c0 .7.8 1.1 1.4.7l7.1-5.4c.5-.3.5-1.1 0-1.4L4.4 5.9C3.8 5.5 3 5.9 3 6.6z" fill="#fff"/></svg>',
+  silencio: '<svg viewBox="0 0 40 40" fill="none"><path d="M8 16h6l8-7v22l-8-7H8z" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M28 15l8 10M36 15l-8 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'
+};
+function posicaoFaixa(r) { return (r.tocando ? performance.now() - r.inicio : (r.pos || 0)) / 1000; }
+// "agora tocando" em uma linha (usado na gaveta do agente)
+function ouvindoAgora(id) {
+  var r = robo[id], lista = PLAYLISTS[id];
+  if (!lista) return '<p>' + esc(SEM_MUSICA[id] || "Sem música.") + '</p>';
+  var f = lista[r.faixa];
+  return '<div class="ouvindo-agora' + (r.tocando ? " tocando" : "") + '">' + capaHTML(f.capa) + '<div class="txt"><b>' + esc(f.titulo) + '</b><span>' + esc(f.artista) + ' · ' +
+    (r.tocando ? "tocando agora" : "pausado") + '</span></div><button type="button" data-playlist="' + id + '">Playlist</button></div>';
+}
+var ARTIGO = { pixel: "da" };   // "No fone do Atlas", "No fone da Pixel"
+function abrirPlaylist(id, foneClicado) {
+  var a = acha(id), r = robo[id], lista = PLAYLISTS[id], fone = foneClicado || ATIVIDADE[id].fones[0] || ORELHAS[id]; if (!a || !fone) return;
+  fecharTudo(); estado.player = id;
+  var P = $("#player"), largura = 336, alto = lista ? 470 : 140;
+  // abre do lado do fone que fica LONGE do rosto (o cartão nunca tapa quem você clicou); sem espaço, vai para o outro lado
+  var ladoEsq = fone[0] < r.cx, esquerda;
+  if (ladoEsq && fone[0] - 30 - largura < 16) ladoEsq = false;
+  if (!ladoEsq && Math.max(fone[0] + 30, r.cx + 62) + largura > 1570) ladoEsq = true;
+  esquerda = ladoEsq ? Math.min(fone[0], r.cx - 62) - 30 - largura : Math.max(fone[0] + 30, r.cx + 62);
+  var topo = Math.max(132, Math.min(992 - alto - 20, fone[1] - 110));
+  P.style.left = px(esquerda); P.style.top = px(topo);
+  P.style.setProperty("--origem", (ladoEsq ? "right " : "left ") + Math.round((fone[1] - topo) * $("#palco").clientWidth / 1586) + "px");   /* em px de tela */
+  P.innerHTML = '<i class="seta ' + (ladoEsq ? "dir" : "esq") + '" style="top:' + px(fone[1] - topo - 8) + '"></i>' +
+    '<button class="fechar" data-player="fechar" aria-label="Fechar"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+    '<div class="rotulo"><img src="' + AVATAR[id] + '" alt="">' + (lista ? "No fone " + (ARTIGO[id] || "do") + " " + esc(a.nome) : esc(a.nome) + " · sem música") + '</div>' +
+    (lista ? '<div class="topo"><span id="plCapa"></span><div class="faixa"><b id="plTitulo"></b><span id="plArtista"></span></div></div>' +
+      '<div class="tempo"><div class="trilho"><i id="plTrilho"></i></div><div class="horas"><span id="plFoi"></span><span id="plFalta"></span></div></div>' +
+      '<div class="controles"><button class="pq" data-player="voltar" aria-label="Voltar">' + ICO.voltar + '</button><button class="gd" data-player="tocar" id="plTocar" aria-label="Tocar ou pausar"></button>' +
+      '<button class="pq" data-player="avancar" aria-label="Próxima">' + ICO.avancar + '</button></div>' +
+      '<h4>A seguir</h4><div class="lista-faixas" id="plFila"></div>'
+     : '<div class="sem">' + ICO.silencio + '<p>' + esc(SEM_MUSICA[id]) + '</p></div>');
+  P.style.height = "auto"; P.setAttribute("aria-hidden", "false"); P.classList.add("on"); $("#veu").classList.add("on");
+  estado.playerChave = ""; pintarPlayer();
+}
+function pintarPlayer() {
+  var id = estado.player, r = robo[id], lista = PLAYLISTS[id]; if (!id || !lista) return;
+  var f = lista[r.faixa], pos = Math.min(f.dur, posicaoFaixa(r)), chave = r.faixa + "|" + r.tocando;
+  $("#plTrilho").style.width = (pos / f.dur * 100).toFixed(2) + "%";
+  $("#plFoi").textContent = mmss(pos); $("#plFalta").textContent = "-" + mmss(f.dur - pos);
+  if (chave === estado.playerChave) return; estado.playerChave = chave;     // o resto só muda quando troca a faixa ou o play
+  $("#plCapa").innerHTML = capaHTML(f.capa); $("#plTitulo").textContent = f.titulo; $("#plArtista").textContent = f.artista;
+  $("#plTocar").innerHTML = r.tocando ? ICO.pausar : ICO.tocar; $("#plTocar").setAttribute("aria-label", r.tocando ? "Pausar" : "Tocar");
+  $("#player").classList.toggle("tocando", r.tocando);
+  $("#plFila").innerHTML = [1, 2, 3].map(function (k) { var i = (r.faixa + k) % lista.length, g = lista[i];
+    return '<button data-player="faixa" data-i="' + i + '">' + capaHTML(g.capa) + '<div class="txt"><b>' + esc(g.titulo) + '</b><span>' + esc(g.artista) + '</span></div><small>' + mmss(g.dur) + '</small></button>'; }).join("");
+}
+// tocar/pausar/trocar no player muda o robô na cena: pausado ele para de balançar; tocando ele curte
+function tocarFaixa(id, tocar) {
+  var r = robo[id], agora = performance.now(), f = PLAYLISTS[id][r.faixa];
+  if (tocar) {
+    if (modo === "ouvindo") return;                                         // com o microfone ligado, ninguém ouve música
+    r.pausadoPorVoce = false; delete cochilando[id];
+    r.musicaAte = agora + Math.max(4000, f.dur * 1000 - (r.pos || 0)); r.semMusicaAte = r.musicaAte + sorteia(6000, 20000);
+    r.presoAte = agora + 1400; expressao(id, "curtindo"); r.proxNota = agora + 300;
+  } else {
+    r.pausadoPorVoce = true; r.musicaAte = 0; r.presoAte = agora + 1200; olharPara(id, null); expressao(id, "feliz");
+  }
+  estado.playerChave = "";
+}
+$("#player").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-player]"); if (!b) return; e.stopPropagation();
+  var id = estado.player, r = robo[id], lista = PLAYLISTS[id], o = b.dataset.player, agora = performance.now();
+  if (o === "fechar") { fecharTudo(); return; }
+  if (!lista) return;
+  var estavaTocando = r.tocando;
+  function irPara(i) { r.faixa = (i + lista.length) % lista.length; r.pos = 0; r.inicio = agora; if (estavaTocando) { r.tocando = false; tocarFaixa(id, true); } estado.playerChave = ""; }
+  if (o === "tocar") tocarFaixa(id, !r.tocando);
+  if (o === "avancar") irPara(r.faixa + 1);
+  if (o === "voltar") { if (posicaoFaixa(r) > 3) { r.pos = 0; r.inicio = agora; } else irPara(r.faixa - 1); }
+  if (o === "faixa") { estavaTocando = true; irPara(+b.dataset.i); }
+  pintarPlayer();
+});
+// áreas de clique nos fones (e na orelha de quem não usa fone de música)
+Object.keys(robo).forEach(function (id) {
+  var lugares = ATIVIDADE[id].fones.length ? ATIVIDADE[id].fones : ORELHAS[id] ? [ORELHAS[id]] : [];
+  lugares.forEach(function (f) {
+    var b = document.createElement("button"); b.className = "fone"; b.type = "button"; b.dataset.fone = id;
+    b.setAttribute("aria-label", "O que " + acha(id).nome + " está ouvindo");
+    var lado = f[2] * 2.6; b.style.cssText = "left:" + px(f[0] - lado / 2) + ";top:" + px(f[1] - lado / 2) + ";width:" + px(lado) + ";height:" + px(lado);
+    b.addEventListener("click", function (e) { e.stopPropagation(); abrirPlaylist(id, f); });
+    b.addEventListener("mouseenter", function () { robo[id].foneEmCima = true; });
+    b.addEventListener("mouseleave", function () { robo[id].foneEmCima = false; });
+    $("#fones").appendChild(b);
+  });
+});
+// botão "Playlist" na gaveta do agente
+document.addEventListener("click", function (e) { var b = e.target.closest("[data-playlist]"); if (b) { e.stopPropagation(); abrirPlaylist(b.dataset.playlist); } }, true);
+
+/* ---------- easter egg: 3 cliques rápidos no mesmo robô = olhos de coração por 1,5 s ----------
+   Conta no "pointerdown" do palco (o véu da gaveta não atrapalha), pela posição do clique na foto. */
+var cliques = { id: "", n: 0, t: 0 };
+$("#palco").addEventListener("pointerdown", function (e) {
+  var m = $("#mundo").getBoundingClientRect(), x = (e.clientX - m.left) / m.width * 1586, y = (e.clientY - m.top) / m.height * 992;
+  var a = AGENTES.filter(function (g) { return Math.abs(x - g.cx) < g.r * .62 && y > g.cy - g.r * .62 && y < g.cy + g.r * .48; })[0];
+  if (!a) { cliques.n = 0; return; }
+  var agora = performance.now();
+  cliques.n = cliques.id === a.id && agora - cliques.t < 650 ? cliques.n + 1 : 1; cliques.id = a.id; cliques.t = agora;
+  if (cliques.n < 3) return;
+  cliques.n = 0; var r = robo[a.id]; r.presoAte = agora + 1500; r.pulinhoAte = agora + 500; olharPara(a.id, null); expressao(a.id, "coracao");
+  setTimeout(function () { expressao(a.id, "feliz"); }, 1500);
+});
 
 /* ---------- relógio da barra de menu ---------- */
 function pintarRelogio() {

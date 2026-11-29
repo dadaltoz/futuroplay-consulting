@@ -9,5 +9,6 @@ av = {k: b64("assets/rostos/cab_%s.jpg" % k, "image/jpeg") for k in ids}
 s = s.replace("__AV_atlas__", av["atlas"]).replace("__AVATARES__", ", ".join('%s: "%s"' % (k, v) for k, v in av.items()))
 import json
 s = s.replace("__PECAS__", json.dumps(json.load(open("dados/pecas.json")), separators=(",", ":")))
+s = s.replace("__GLOBO__", json.dumps(json.load(open("dados/globo.json")), separators=(",", ":")))   # globo do Scout (ferramentas/globo.py)
 os.makedirs("dist", exist_ok=True); open("dist/index.html", "w", encoding="utf-8").write(s)
 print("dist/index.html", len(s) // 1024, "KB")
