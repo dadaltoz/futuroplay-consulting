@@ -2408,16 +2408,21 @@ function passagemDe(s) {
 }
 function rascunhoPassagem(s) { UI.passagem = UI.passagem || {}; if (!UI.passagem[s.id]) UI.passagem[s.id] = passagemDe(s); return UI.passagem[s.id]; }
 
-function abaRelatorio(s) {
-  const P = passagemDe(s), e = empresaPorId(s.empresaId), D = dadosPassagem(s, P);
-  const editando = !!(UI.passagem && UI.passagem[s.id]);
-  const trava = S.podeEditar ? '' : 'readonly';
-  // O que ainda falta (não impede de gerar, só avisa)
+// O que ainda está em branco no relatório do setor (só o Lucas preenche). Usado na aba e na prévia do Report
+function faltaNaPassagem(P) {
   const falta = [];
   if (!P.inicio || !P.fim) falta.push('o período da passagem (início e fim)');
   if (!P.pessoas.some((p) => temTexto(p.nome))) falta.push('a equipe do setor');
   if (!temTexto(P.papeis)) falta.push('a análise dos papéis');
   if (!P.leitura) falta.push('os textos do relatório (introdução, leitura e conclusão)');
+  return falta;
+}
+function abaRelatorio(s) {
+  const P = passagemDe(s), e = empresaPorId(s.empresaId), D = dadosPassagem(s, P);
+  const editando = !!(UI.passagem && UI.passagem[s.id]);
+  const trava = S.podeEditar ? '' : 'readonly';
+  // O que ainda falta (não impede de gerar, só avisa)
+  const falta = faltaNaPassagem(P);
   const resumo = `<div class="indicadores rel-ind">${[[D.kpi.identificados, 'gargalos identificados'], [D.kpi.resolvidos, 'resolvidos', 's-resolvido'], [D.kpi.andamento, 'em andamento'], [D.kpi.oportunidades, 'oportunidades'], [D.kpi.horas ? fmtHoras(D.kpi.horas) : '–', 'h/mês devolvidas', D.kpi.horas ? 's-resolvido' : '']].map(([n, t, c]) => `<div class="ind ${c || ''}"><b>${n}</b><span>${t}</span></div>`).join('')}</div>`;
   const periodo = `<section class="painel"><div class="painel-corpo"><h2>Período da passagem</h2><p class="meta">Quem declara: você. Sai na capa do relatório.</p>
     <div class="rel-periodo"><div class="campo"><label for="rel-inicio">Início</label><input type="date" id="rel-inicio" data-pass="inicio" data-id="${esc(s.id)}" value="${esc(P.inicio)}" ${trava}></div>
@@ -2843,20 +2848,37 @@ function montarPDFPassagem(JsPDF, D, logos) {
   }
   return doc;
 }
+/* Gera os dois PDFs que o Report entrega, SEM salvar: devolve { blob, nome, titulo, falta } ou { erro }.
+   O botão da aba Relatório, o botão "PDF do diagnóstico" e o Report do Realfort Squad usam estas mesmas funções. */
+function geradorDePDF() {
+  const Construtor = window.jspdf && window.jspdf.jsPDF;
+  return Construtor && Construtor.API && typeof Construtor.API.autoTable === 'function' ? Construtor : null;
+}
+async function pdfDoSetor(id) {
+  const s = setorPorId(id); if (!s) return { erro: 'Esse setor não está no painel.' };
+  const Construtor = geradorDePDF(); if (!Construtor) return { erro: 'O gerador de PDF não carregou. Confira a internet e recarregue a página.' };
+  const P = passagemDe(s);
+  if (P.inicio && P.fim && P.fim < P.inicio) return { erro: 'O fim do período está antes do início. Confira as datas na aba Relatório do setor.' };
+  const D = dadosPassagem(s, P);
+  const [empresa, claro, escuro] = await Promise.all([imagemParaPDF(D.logo), imagemParaPDF(LOGO.claro), imagemParaPDF(LOGO.escuro)]);
+  const blob = montarPDFPassagem(Construtor, D, { empresa, rf: { claro, escuro } }).output('blob');
+  return { blob, nome: `Relatorio de passagem - ${nomeArquivo(D.setor)} - ${nomeArquivo(D.empresa)} - ${hojeISO()}.pdf`, titulo: `Relatório do setor ${D.setor}`, falta: faltaNaPassagem(P), link: '#sr-' + s.id };
+}
+async function pdfDaEmpresa(empresaId) {
+  const e = empresaPorId(empresaId); if (!e) return { erro: 'Essa empresa não está no painel.' };
+  const Construtor = geradorDePDF(); if (!Construtor) return { erro: 'O gerador de PDF não carregou. Confira a internet e recarregue a página.' };
+  const blob = montarPDF(Construtor, dadosRelatorio(e)).output('blob');
+  return { blob, nome: `Diagnostico Operacional - ${nomeArquivo(e.nome)} - ${hojeISO()}.pdf`, titulo: `Relatório da empresa ${e.nome}`, falta: [], link: '#e-' + e.id };
+}
 async function gerarPDFPassagem(id) {
   const s = setorPorId(id); if (!s) return;
   if (!downloads) { toast('Baixar o PDF funciona com o painel aberto no Claude.', 'erro'); return; }
-  const Construtor = window.jspdf && window.jspdf.jsPDF;
-  if (!Construtor || !Construtor.API || typeof Construtor.API.autoTable !== 'function') { toast('O gerador de PDF não carregou. Confira a internet e recarregue a página.', 'erro'); return; }
-  const P = passagemDe(s);
-  if (P.inicio && P.fim && P.fim < P.inicio) { toast('O fim do período está antes do início. Confira as datas.', 'erro'); return; }
+  if (!geradorDePDF()) { toast('O gerador de PDF não carregou. Confira a internet e recarregue a página.', 'erro'); return; }
   const botao = $('#botao-rel-pdf'); if (botao) { botao.disabled = true; botao.innerHTML = '<span class="girando"></span>Gerando…'; }
   try {
-    const D = dadosPassagem(s, P);
-    const [empresa, claro, escuro] = await Promise.all([imagemParaPDF(D.logo), imagemParaPDF(LOGO.claro), imagemParaPDF(LOGO.escuro)]);
-    const arquivo = montarPDFPassagem(Construtor, D, { empresa, rf: { claro, escuro } }).output('blob');
+    const G = await pdfDoSetor(id); if (G.erro) { toast(G.erro, 'erro'); return; }
     if (UI.passagem && UI.passagem[id]) await guardarPassagem(id, true);   // o que estava na tela fica guardado
-    const r = await downloads.save({ filename: `Relatorio de passagem - ${nomeArquivo(D.setor)} - ${nomeArquivo(D.empresa)} - ${hojeISO()}.pdf`, data: arquivo });
+    const r = await downloads.save({ filename: G.nome, data: G.blob });
     if (r && r.status === 'saved') toast('Relatório salvo. É só mandar.');
   } catch (x) {
     const k = x && x.code;
@@ -2891,8 +2913,8 @@ async function gerarPDF(empresaId) {
   const botao = $('#botao-pdf');
   if (botao) { botao.disabled = true; botao.innerHTML = icone('pdf') + 'Gerando…'; }
   try {
-    const arquivo = montarPDF(Construtor, dadosRelatorio(e)).output('blob');
-    const r = await downloads.save({ filename: `Diagnostico Operacional - ${nomeArquivo(e.nome)} - ${hojeISO()}.pdf`, data: arquivo });
+    const G = await pdfDaEmpresa(empresaId); if (G.erro) { toast(G.erro, 'erro'); return; }
+    const r = await downloads.save({ filename: G.nome, data: G.blob });
     if (r && r.status === 'saved') toast('PDF salvo. É só mandar para o sócio.');
   } catch (x) {
     const c = x && x.code;

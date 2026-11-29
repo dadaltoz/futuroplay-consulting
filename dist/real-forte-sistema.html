@@ -805,13 +805,13 @@ ol.r-lista li::before{content:counter(passo);position:absolute;left:10px;top:8px
 .sq-leve .vidro{background:rgba(38,38,44,.96);-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (prefers-reduced-transparency:reduce){.sq .vidro{background:rgba(38,38,44,.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* pílula da marca */
-.sq-marca{position:absolute;left:18px;top:16px;pointer-events:auto;display:flex;align-items:center;gap:9px;height:44px;padding:0 6px 0 8px;border-radius:999px}
+.sq-marca{z-index:2;position:absolute;left:18px;top:16px;pointer-events:auto;display:flex;align-items:center;gap:9px;height:44px;padding:0 6px 0 8px;border-radius:999px}
 .sq-simbolo{width:30px;height:30px;padding:5px;border-radius:50%;background:#12324a;box-shadow:0 0 0 1.5px rgba(255,138,42,.8)}
 .sq-marca b{font-weight:600;font-size:14px;letter-spacing:-.01em}
 .sq-empresa{display:flex;align-items:center;gap:4px;max-width:240px;height:32px;padding:0 10px 0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#f5f5f7;font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s}
 .sq-empresa:hover{background:rgba(255,255,255,.18)}
 .sq-empresa svg,.sq-bt svg,.sq-x svg,.sq-ilha svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.sq-pop{position:absolute;left:18px;top:68px;pointer-events:auto;min-width:260px;padding:6px;border-radius:18px;display:flex;flex-direction:column;animation:sqSurge .32s cubic-bezier(.2,1.3,.3,1)}
+.sq-pop{z-index:5;position:absolute;left:18px;top:68px;pointer-events:auto;min-width:260px;padding:6px;border-radius:18px;display:flex;flex-direction:column;animation:sqSurge .32s cubic-bezier(.2,1.3,.3,1)}
 .sq-pop-tit{padding:8px 12px 6px;font-size:11px;font-weight:600;letter-spacing:.04em;color:rgba(245,245,247,.55);text-transform:uppercase}
 .sq-pop-it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border:0;border-radius:11px;background:none;color:#f5f5f7;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
 .sq-pop-it:hover{background:rgba(255,255,255,.1)}
@@ -819,14 +819,14 @@ ol.r-lista li::before{content:counter(passo);position:absolute;left:10px;top:8px
 .sq-pop-sep{height:1px;margin:4px 8px;background:rgba(255,255,255,.12)}
 .sq-pop-vazio{margin:6px 12px;font-size:13px;color:rgba(245,245,247,.6)}
 /* botões da direita */
-.sq-acoes{position:absolute;right:18px;top:16px;display:flex;gap:8px;pointer-events:auto}
+.sq-acoes{z-index:2;position:absolute;right:18px;top:16px;display:flex;gap:8px;pointer-events:auto}
 .sq-bt{display:flex;align-items:center;gap:7px;height:44px;padding:0 15px;border-radius:999px;color:#f5f5f7;font-size:13px;font-weight:500;cursor:pointer;transition:transform .25s cubic-bezier(.2,1.4,.3,1),background .2s}
 .sq-bt.so-icone{width:44px;padding:0;justify-content:center}
 .sq-bt:hover{transform:translateY(-1px) scale(1.03)}
 .sq-bt:active{transform:scale(.96)}
 .sq-bt.ligado{background:rgba(255,255,255,.88);color:#1d1d1f}
 /* Dynamic Island: a cápsula preta muda de tamanho conforme o estado (a transição dá a mola) */
-.sq-ilha{position:absolute;left:50%;top:14px;transform:translateX(-50%);pointer-events:auto;display:flex;align-items:center;gap:10px;width:168px;min-height:46px;padding:7px 7px 7px 8px;border-radius:26px;background:#0b0b0d;color:#f5f5f7;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.07);cursor:pointer;overflow:hidden;transition:width .55s cubic-bezier(.2,1.25,.3,1),min-height .55s cubic-bezier(.2,1.25,.3,1),border-radius .45s,padding .45s}
+.sq-ilha{z-index:4;position:absolute;left:50%;top:14px;transform:translateX(-50%);pointer-events:auto;display:flex;align-items:center;gap:10px;width:168px;min-height:46px;padding:7px 7px 7px 8px;border-radius:26px;background:#0b0b0d;color:#f5f5f7;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.07);cursor:pointer;overflow:hidden;transition:width .55s cubic-bezier(.2,1.25,.3,1),min-height .55s cubic-bezier(.2,1.25,.3,1),border-radius .45s,padding .45s}
 .sq-ilha[data-estado="aberta"]{width:min(580px,calc(100% - 24px));flex-direction:column;align-items:stretch;border-radius:28px;cursor:default;padding:8px}
 .sq-ilha[data-estado="ouvindo"]{width:min(470px,calc(100% - 24px))}
 .sq-ilha[data-estado="pensando"]{width:260px}
@@ -871,7 +871,7 @@ ol.r-lista li::before{content:counter(passo);position:absolute;left:10px;top:8px
 .sq .sq-b2{background:rgba(255,255,255,.12);color:#f5f5f7}
 /* etiquetas perto dos robôs */
 .sq-etiquetas{position:absolute;inset:0;pointer-events:none}
-.sq-etiqueta{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:7px;padding:6px 12px 6px 9px;border-radius:999px;color:#f5f5f7;font-size:12px;white-space:nowrap;cursor:pointer;will-change:transform;animation:sqSurge .35s cubic-bezier(.2,1.4,.3,1)}
+.sq-etiqueta{z-index:1;position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:7px;padding:6px 12px 6px 9px;border-radius:999px;color:#f5f5f7;font-size:12px;white-space:nowrap;cursor:pointer;will-change:transform;animation:sqSurge .35s cubic-bezier(.2,1.4,.3,1)}
 .sq-etiqueta i{width:8px;height:8px;border-radius:50%;background:var(--cor);box-shadow:0 0 8px var(--cor)}
 .sq-etiqueta b{font-weight:600}
 .sq-etiqueta span{color:rgba(245,245,247,.72)}
@@ -880,7 +880,7 @@ ol.r-lista li::before{content:counter(passo);position:absolute;left:10px;top:8px
 .sq-etiqueta[data-etapa="concluido"] i{background:#34c759;box-shadow:0 0 8px #34c759}
 .sq-etiqueta[data-etapa="aguardando"] i{background:#ffcc00;box-shadow:0 0 8px #ffcc00}
 /* painel do agente (nasce da etiqueta) */
-.sq-painel{position:absolute;pointer-events:auto;max-height:calc(100% - 100px);overflow:auto;padding:16px;border-radius:24px;opacity:0;transform:scale(.3);transition:transform .45s cubic-bezier(.2,1.2,.3,1),opacity .25s}
+.sq-painel{z-index:3;position:absolute;pointer-events:auto;max-height:calc(100% - 100px);overflow:auto;padding:16px;border-radius:24px;opacity:0;transform:scale(.3);transition:transform .45s cubic-bezier(.2,1.2,.3,1),opacity .25s}
 .sq-painel.aberto{opacity:1;transform:scale(1)}
 .sq-painel.sem-anim{transition:none}
 .sq-x{position:absolute;right:10px;top:10px;width:30px;height:30px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#f5f5f7;cursor:pointer}
@@ -911,7 +911,7 @@ ol.r-lista li::before{content:counter(passo);position:absolute;left:10px;top:8px
 .sq-p-bts button{height:32px;padding:0 13px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#f5f5f7;font-size:12.5px;font-weight:500;cursor:pointer}
 .sq-p-bts button:first-child{background:#f5f5f7;color:#1d1d1f;font-weight:600}
 /* folhas da direita (Setores, Time de IA) */
-.sq-folha{position:absolute;right:18px;top:74px;bottom:18px;width:min(360px,calc(100% - 36px));pointer-events:auto;overflow:auto;padding:18px;border-radius:26px;opacity:0;transform:translateX(30px) scale(.97);transition:transform .45s cubic-bezier(.2,1.15,.3,1),opacity .25s}
+.sq-folha{z-index:3;position:absolute;right:18px;top:74px;bottom:18px;width:min(360px,calc(100% - 36px));pointer-events:auto;overflow:auto;padding:18px;border-radius:26px;opacity:0;transform:translateX(30px) scale(.97);transition:transform .45s cubic-bezier(.2,1.15,.3,1),opacity .25s}
 .sq-folha.aberta{opacity:1;transform:none}
 .sq-f-cab{display:flex;align-items:flex-start;gap:8px;margin-bottom:12px}
 .sq-f-cab > div{flex:1}
@@ -1015,6 +1015,28 @@ body.apresentando{overflow:hidden}
 /* apresentação: nada do painel aparece (nem a lista de empresas da barra lateral), e a tela ocupa tudo */
 body.apresentando .lado,body.apresentando .lado-fundo,body.apresentando .barra-movel{display:none!important}
 body.apresentando .miolo{transform:none!important;animation:none!important}
+/* Prévia do Report (jeito Quick Look): janela escura sobre o hub, páginas de verdade do PDF, Salvar… e Cancelar */
+.ql{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ql-fundo{position:absolute;inset:0;background:rgba(10,10,12,.55);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);opacity:0;transition:opacity .22s ease}
+.ql-janela{position:relative;width:min(900px,100%);height:min(100%,980px);display:flex;flex-direction:column;background:rgba(32,32,37,.92);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border:1px solid rgba(255,255,255,.1);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 .5px rgba(0,0,0,.6);overflow:hidden;color:#f5f5f7;opacity:0;transform:scale(.94) translateY(10px);transition:transform .42s cubic-bezier(.2,1.25,.35,1),opacity .2s ease}
+.ql.aberto .ql-fundo{opacity:1}.ql.aberto .ql-janela{opacity:1;transform:none}
+.ql.saindo .ql-janela{opacity:0;transform:scale(.97);transition-duration:.18s}.ql.saindo .ql-fundo{opacity:0}
+.ql-cab{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.ql-cab .sq-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--cor);color:#fff;flex:none}
+.ql-tit{display:grid;min-width:0;flex:1 1 220px}.ql-tit b{font-size:14px;font-weight:600}.ql-tit span{font-size:12px;color:rgba(245,245,247,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ql-bts{display:flex;gap:8px;margin-left:auto}
+.ql-b1,.ql-b2{height:32px;padding:0 16px;border-radius:999px;border:0;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ql-b1{background:#ff7a1a;color:#1a0d03}.ql-b1:disabled{opacity:.45;cursor:default}
+.ql-b2{background:rgba(255,255,255,.1);color:#f5f5f7}.ql-b2:hover{background:rgba(255,255,255,.16)}
+.ql-b1:focus-visible,.ql-b2:focus-visible,.ql-paginas:focus-visible{outline:2px solid #ff7a1a;outline-offset:2px}
+.ql-aviso,.ql-msg{margin:0;padding:9px 16px;font-size:12.5px;background:rgba(255,122,26,.12);color:#ffcfa8;border-bottom:1px solid rgba(255,255,255,.06)}
+.ql-aviso a{color:#ffb27a}.ql-msg[data-tipo="erro"]{background:rgba(255,95,87,.14);color:#ffc2bd}
+.ql-paginas{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 16px 28px;background:#2a2a2f}
+.ql-pagina{display:block;max-width:100%;height:auto;background:#fff;border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ql-vazio{color:rgba(245,245,247,.7);font-size:13px;max-width:46ch;text-align:center;margin:auto}
+@media (prefers-reduced-motion:reduce){.ql-janela,.ql-fundo{transition:none}.ql-janela{transform:none}}
+@media (prefers-reduced-transparency:reduce){.ql-janela{background:#202025;-webkit-backdrop-filter:none;backdrop-filter:none}.ql-fundo{background:rgba(10,10,12,.8);-webkit-backdrop-filter:none;backdrop-filter:none}}
+body.apresentando .ql{display:none!important}
 body.apresentando .sq{display:none!important}
 .campo3d.apresentando{position:fixed;inset:0;z-index:5000;height:100dvh;border-radius:0;border:0;box-shadow:none}
 .ap-camada{position:absolute;inset:0;z-index:2100;pointer-events:none;display:none}
@@ -1370,6 +1392,7 @@ h1.com-logo{display:flex;align-items:center;gap:14px}
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 
 <script>
@@ -3301,6 +3324,7 @@ function quemChamar(texto) {
 }
 // O que o painel já sabe responder de verdade (sem ferramenta nova): gargalos e números da empresa do escritório
 function respostaDoPainel(id, texto) {
+  if (id === 'report') return { documento: documentoPedido(texto) };   /* o Report gera o PDF de verdade (09-entrega) */
   const e = empresaPorId(CAMPO.empresaId); if (!e) return null;
   const t = normal(texto);
   if (id === 'sherlock' && /gargal|problema|trava|pior|maior|causa/.test(t)) {
@@ -3365,6 +3389,7 @@ function chamarAgente(r, texto) {
 function comecarTrabalho(r) {
   if (!r.tarefa) return;
   r.tarefa.etapa = 'trabalhando'; r.tarefa.comecou = CAMPO.t; r.gesto = 'trabalho'; r.gestoT = 0; mostrarBalao(r, 'fone', 1.6);
+  if (r.tarefa.resposta && r.tarefa.resposta.documento) { entregarDocumento(r); return; }   /* trabalho de verdade: gera o PDF */
   setTimeout(() => {
     if (!r.tarefa || r.tarefa.etapa !== 'trabalhando') return;
     const R = r.tarefa.resposta;
@@ -3386,7 +3411,7 @@ function atualizarTelao() { if (CAMPO.telao) CAMPO.telao.desenhar(); }
 // Texto do que o robô está fazendo (cartão e tela do time)
 function textoDoEstado(r) {
   if (campoOuvindo()) return 'Prestando atenção em você';
-  if (r.tarefa) return { chamado: 'Recebeu um pedido', indo: 'Indo para a estação', trabalhando: 'Trabalhando no pedido', concluido: 'Pedido concluído', aguardando: 'Aguardando ferramenta' }[r.tarefa.etapa];
+  if (r.tarefa) return { chamado: 'Recebeu um pedido', indo: 'Indo para a estação', trabalhando: 'Trabalhando no pedido', concluido: 'Pedido concluído', aguardando: 'Aguardando ferramenta', aprovacao: 'Esperando você aprovar o PDF', informacao: 'Esperando você dizer qual relatório', cancelado: 'Pedido cancelado', falha: 'Não conseguiu terminar' }[r.tarefa.etapa];
   const at = r.atividade || {}; const indo = r.caminho && !at.chegou;
   if (CAMPO.festaAte && CAMPO.t < CAMPO.festaAte) return 'Comemorando com o time';
   if (r.dormindo) return 'Cochilando no pufe';
@@ -3397,7 +3422,7 @@ function textoDoEstado(r) {
 // Estado no vocabulário do projeto (Disponível, Ouvindo, Caminhando, Trabalhando, Concluído, Aguardando…)
 function estadoDoRobo(r) {
   if (campoOuvindo()) return 'Ouvindo';
-  if (r.tarefa) return { chamado: 'Ouvindo', indo: 'Caminhando', trabalhando: 'Trabalhando', concluido: 'Concluído', aguardando: 'Aguardando ferramenta' }[r.tarefa.etapa];
+  if (r.tarefa) return { chamado: 'Ouvindo', indo: 'Caminhando', trabalhando: 'Trabalhando', concluido: 'Concluído', aguardando: 'Aguardando ferramenta', aprovacao: 'Aguardando aprovação', informacao: 'Aguardando informação', cancelado: 'Cancelado', falha: 'Falha' }[r.tarefa.etapa];
   if (r.caminho && r.atividade && !r.atividade.chegou) return 'Caminhando';
   return 'Disponível';
 }
@@ -3414,7 +3439,7 @@ function passoDosRobos(t, dt) {
     const at = r.atividade;
     if (r.id === 'atlas') rotinaDoAtlas(r, t);
     else if (at && !at.chegou && r.caminho && at.desde != null && t - at.desde > 45) { r.caminho = null; soltarLugar(r); at.chegou = true; at.ate = t; }
-    if (r.tarefa && r.tarefa.etapa === 'concluido' && t - r.tarefa.desde > 40) dispensarAgente(r);
+    if (r.tarefa && ['concluido', 'cancelado', 'falha', 'informacao'].includes(r.tarefa.etapa) && t - r.tarefa.desde > 40) dispensarAgente(r);
     if (r.id !== 'atlas' && !r.tarefa && !ouvindo && !festa && (!at || (at.chegou && t > at.ate))) { if (!r.pausaAte) { encerrarAtividade(r); r.pausaAte = t + 0.4 + Math.random() * 1.4; } else if (t > r.pausaAte) { r.pausaAte = 0; proximaAtividade(r, t); } }
     // balões das rotinas
     if (at && at.chegou && !r.balao && !r.tarefa) {
@@ -3772,6 +3797,7 @@ function cliqueNaCamada(ev) {
   if (o === 'verEstacao') { verCapsula(b.dataset.id); return; }
   if (o === 'liberar') { dispensarAgente(CAMPO.robos.get(b.dataset.id)); renderPainel(true); return; }
   if (o === 'fecharPainel') { fecharPainel(); return; }
+  if (o === 'verPrevia') { abrirPrevia(); return; }
   if (o === 'etiqueta') { abrirPainel(b.dataset.id); }
 }
 // Etiquetas: o clique vem do botão (que não tem data-sq, para não repetir)
@@ -3824,7 +3850,7 @@ function renderIlha(forcar) {
   else if (est === 'concluido') {
     const ok = R.tipo === 'ok';
     h = `<div class="sq-ilha-res">${avatarSQ(R.id)}<div><b>${esc(agentePorId(R.id).nome)} ${ok ? 'concluiu' : 'recebeu o pedido'}</b><p>${esc(R.texto)}</p>
-      <div class="sq-ilha-bts">${R.link ? `<a class="sq-b1" href="${esc(R.link)}">Ver no painel</a>` : ''}<button type="button" class="sq-b2" data-sq="fecharResultado">${ok ? 'Fechar' : 'Entendi'}</button></div></div></div>`;
+      <div class="sq-ilha-bts">${R.previa && ENTREGA.atual && !ENTREGA.el ? '<button type="button" class="sq-b1" data-sq="verPrevia">Ver o PDF</button>' : ''}${R.link ? `<a class="sq-b1" href="${esc(R.link)}">Ver no painel</a>` : ''}<button type="button" class="sq-b2" data-sq="fecharResultado">${ok ? 'Fechar' : 'Entendi'}</button></div></div></div>`;
   }
   else if (est === 'fala') h = `${rostoSQ()}<span class="sq-ilha-txt"><span>${esc(CAMPO.falaAtlas.texto)}</span></span>`;
   I.innerHTML = h;
@@ -3887,8 +3913,9 @@ function renderPainel(forcar) {
   const sq = CAMPO.sq, id = UI_SQ.painel; if (!sq || !id) return; const r = CAMPO.robos.get(id), a = r.a, T = r.tarefa;
   const chave = [estadoDoRobo(r), T && T.etapa, r.ultimo && r.ultimo.resultado].join('|');   /* o texto da rotina livre muda sozinho, sem recriar os botões */
   if (!forcar && chave === UI_SQ.chavePainel) return; UI_SQ.chavePainel = chave;
-  const ordem = ['chamado', 'indo', 'trabalhando', 'fim'], atual = T ? (['concluido', 'aguardando'].includes(T.etapa) ? 3 : ordem.indexOf(T.etapa)) : -1;
-  const etapas = T ? [['Pedido recebido'], ['Na estação'], [VERBO[id]], [T.etapa === 'aguardando' ? 'Aguardando ferramenta' : 'Resultado']].map(([nome], i) => `<li class="${i < atual || (i === 3 && T.etapa === 'concluido') ? 'feito' : i === atual ? 'agora' : ''}">${nome}</li>`).join('') : '';
+  const ordem = ['chamado', 'indo', 'trabalhando', 'fim'], atual = T ? (['concluido', 'aguardando', 'aprovacao', 'informacao', 'cancelado', 'falha'].includes(T.etapa) ? 3 : ordem.indexOf(T.etapa)) : -1;
+  const ultimaEtapa = { aguardando: 'Aguardando ferramenta', aprovacao: 'Esperando sua aprovação', informacao: 'Esperando sua resposta', cancelado: 'Cancelado', falha: 'Não conseguiu' }[T && T.etapa] || 'Resultado';
+  const etapas = T ? [['Pedido recebido'], ['Na estação'], [VERBO[id]], [ultimaEtapa]].map(([nome], i) => `<li class="${i < atual || (i === 3 && T.etapa === 'concluido') ? 'feito' : i === atual ? 'agora' : ''}">${nome}</li>`).join('') : '';
   const foto = retratoDo(id);
   sq.querySelector('.sq-painel').innerHTML = `
     <button type="button" class="sq-x" data-sq="fecharPainel" aria-label="Fechar">${ICONES_SQ.fechar}</button>
@@ -3896,7 +3923,7 @@ function renderPainel(forcar) {
     ${T ? `<section><h4>Pedido</h4><p class="sq-p-pedido">“${esc(T.texto)}”</p><ol class="sq-etapas">${etapas}</ol></section>` : `<section><h4>Agora</h4><p data-rotina>${esc(textoDoEstado(r))}</p><p class="sq-nota">Rotina livre: é só o robô circulando, não é trabalho.</p></section>`}
     ${r.ultimo ? `<section><h4>Resultado</h4><p>${esc(r.ultimo.resultado)}</p>${r.ultimo.link ? `<a class="sq-link" href="${esc(r.ultimo.link)}">Ver no painel</a>` : ''}</section>` : ''}
     <section><h4>Ferramentas</h4><ul class="sq-ferr">${ferramentasDe(id).map(([n, ok]) => `<li class="${ok ? 'ok' : ''}">${esc(n)}<small>${ok ? 'ligada' : 'ainda não ligada'}</small></li>`).join('')}</ul></section>
-    <footer class="sq-p-bts">${id !== 'atlas' ? `<button type="button" data-sq="conversar" data-id="${id}">Pedir ao ${esc(a.nome)}</button>` : `<button type="button" data-sq="abrirIlha">Falar com o Atlas</button>`}<button type="button" data-sq="verEstacao" data-id="${id}">${id === 'atlas' ? 'Ver o Atlas' : 'Ver a estação'}</button>${T ? `<button type="button" data-sq="liberar" data-id="${id}">Liberar</button>` : ''}</footer>`;
+    <footer class="sq-p-bts">${id !== 'atlas' ? `<button type="button" data-sq="conversar" data-id="${id}">Pedir ao ${esc(a.nome)}</button>` : `<button type="button" data-sq="abrirIlha">Falar com o Atlas</button>`}<button type="button" data-sq="verEstacao" data-id="${id}">${id === 'atlas' ? 'Ver o Atlas' : 'Ver a estação'}</button>${T && T.etapa === 'aprovacao' && ENTREGA.atual && !ENTREGA.el ? `<button type="button" data-sq="verPrevia">Ver o PDF</button>` : ''}${T && T.etapa !== 'aprovacao' ? `<button type="button" data-sq="liberar" data-id="${id}">Liberar</button>` : ''}</footer>`;
 }
 
 /* ---------- Folhas: Setores e Time de IA ---------- */
@@ -4127,6 +4154,8 @@ function atualizarSalas(empresaId) {
   // setor novo da mesma empresa: o módulo nasce com uma animação rápida de montagem
   if (antes && mesmaEmpresa) CAMPO.salas.forEach((s, id) => { if (!antes.has(id)) { s.nascendo = CAMPO.t; s.g.scale.set(1, 0.02, 1); } });
   if (typeof atualizarPainelSetores === 'function') atualizarPainelSetores();
+  // a pílula do topo mostra SEMPRE a empresa que está no hub (privacidade: nunca o nome de outra)
+  const pilula = CAMPO.sq && CAMPO.sq.querySelector('.sq-empresa'); if (pilula) pilula.innerHTML = esc(e ? e.nome : 'Nenhuma empresa') + ICONES_SQ.seta;
   if (CAMPO.robos) CAMPO.robos.forEach((r) => {
     if (r.lugar && r.lugar.camada === 'salas') { r.lugar = null; }
     if (r.atividade && r.atividade.tipo === 'visitar') { r.caminho = null; r.atividade.chegou = true; r.atividade.ate = 0; }
@@ -4658,6 +4687,157 @@ function provaDoBuilder(el, opcoes) {
   };
   renderer.render(cena, cam); requestAnimationFrame(quadro);
   return { renderer, cena, cam, est, parar: () => { parar = true; } };
+}
+
+/* =====================================================================
+   ENTREGA DE DOCUMENTOS DO REPORT (pedido do Lucas)
+
+   O que faz: você pede ao Atlas um relatório ("Report, relatório do setor Comercial" ou
+   "Report, relatório da empresa"). O Report vai até a estação, gera o PDF de verdade (os mesmos
+   geradores dos botões do painel), mostra a prévia fiel (pdf.js) e só salva se você aprovar.
+   Salvar… abre o aviso do Claude e depois a janela do Mac para escolher a pasta (Mesa ou outra).
+
+   Só dois documentos: relatório do SETOR (relatório de passagem) e relatório da EMPRESA
+   (diagnóstico operacional). Nada mais.
+   Sem dado: se o pedido não diz qual setor, o Report pergunta. O que estiver em branco no
+   relatório do setor aparece como aviso na prévia (quem preenche é o Lucas, na aba Relatório).
+   F5: a prévia some e nada fica salvo. O arquivo só existe se você clicou em Salvar.
+   ===================================================================== */
+
+const ENTREGA = { atual: null, el: null };   // o documento esperando sua aprovação e a janela da prévia
+const PDFJS_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+// Qual documento o pedido quer: setor (pelo nome), empresa toda, ou pergunta de volta
+function documentoPedido(texto) {
+  const e = typeof empresaPorId === 'function' && empresaPorId(CAMPO.empresaId);
+  if (!e) return { duvida: 'Escolha uma empresa no hub antes de pedir o relatório.' };
+  const t = normal(texto), setores = setoresDa(e.id);
+  const escapar = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // primeiro o nome inteiro do setor; depois uma palavra forte do nome (4 letras ou mais)
+  const achado = setores.find((s) => t.includes(normal(s.nome)))
+    || setores.find((s) => normal(s.nome).split(/\s+/).filter((w) => w.length >= 4).some((w) => new RegExp('\\b' + escapar(w)).test(t)));
+  if (achado) return { tipo: 'setor', id: achado.id, nome: achado.nome };
+  if (/empresa|diagnost|geral|complet|todos os setores|inteir/.test(t)) return { tipo: 'empresa', id: e.id, nome: e.nome };
+  return { duvida: `De qual setor? Ou é o relatório da empresa toda? Setores da ${nomeCurto(e)}: ${setores.map((s) => s.nome).join(', ') || 'nenhum cadastrado ainda'}.` };
+}
+
+// Registra como o pedido terminou (ilha, painel do agente, histórico)
+function fecharPedido(r, etapa, texto, tipo, extra) {
+  const T = r.tarefa; if (!T) return;
+  T.etapa = etapa; T.desde = CAMPO.t;
+  r.ultimo = { texto: T.texto, resultado: texto, link: (extra && extra.link) || '' };
+  CAMPO.resultado = Object.assign({ id: r.id, texto, link: '', tipo, quando: CAMPO.t }, extra || {});
+  const h = (CAMPO.historico || []).filter((x) => x.id === r.id && !x.resultado).pop(); if (h) h.resultado = texto;
+  renderIlha(true); if (CAMPO.cartaoDe === r.id) renderPainel(true);
+}
+
+// O trabalho de verdade do Report na estação: gera o PDF e abre a prévia
+async function entregarDocumento(r) {
+  const T = r.tarefa, D = T.resposta.documento;
+  if (D.duvida) {
+    await esperar(1200); if (r.tarefa !== T) return;
+    mostrarBalao(r, 'duvida', 3);
+    falarAtlas(`Report: ${D.duvida}`, 10);
+    fecharPedido(r, 'informacao', D.duvida, 'aviso');
+    return;
+  }
+  const inicio = performance.now(); let G;
+  try { G = D.tipo === 'setor' ? await pdfDoSetor(D.id) : await pdfDaEmpresa(D.id); }
+  catch (x) { G = { erro: 'Não deu para gerar o PDF agora (' + String((x && x.message) || x) + ').' }; }
+  // tempo mínimo na estação, só para dar para ver o Report trabalhando (o PDF já está pronto)
+  await esperar(Math.max(0, 2600 - (performance.now() - inicio)));
+  if (r.tarefa !== T) return;   // foi liberado no meio
+  if (G.erro) { mostrarBalao(r, 'atencao', 3); falarAtlas(`Report: ${G.erro}`, 8); fecharPedido(r, 'falha', G.erro, 'aviso'); return; }
+  T.etapa = 'aprovacao'; T.desde = CAMPO.t;
+  ENTREGA.atual = Object.assign({ r, T }, G);
+  mostrarBalao(r, 'estrela', 3); pular(r, 0.2);
+  falarAtlas(`Report: ${G.titulo} pronto. Veja como ficou e aprove para salvar.`, 6);
+  CAMPO.resultado = { id: r.id, texto: `${G.titulo} pronto. Esperando você aprovar.`, tipo: 'ok', previa: true, quando: CAMPO.t };
+  renderIlha(true); if (CAMPO.cartaoDe === r.id) renderPainel(true);
+  abrirPrevia();
+}
+
+/* ---------- Prévia (jeito Quick Look): páginas de verdade do PDF, Salvar… e Cancelar ---------- */
+function abrirPrevia() {
+  const E = ENTREGA.atual; if (!E) return;
+  if (ENTREGA.el) ENTREGA.el.remove();
+  const el = document.createElement('div'); el.className = 'ql';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Prévia: ' + E.titulo);
+  const podeSalvar = typeof downloads !== 'undefined' && !!downloads;
+  el.innerHTML = `<div class="ql-fundo"></div>
+    <div class="ql-janela">
+      <header class="ql-cab">${avatarSQ('report')}<div class="ql-tit"><b>${esc(E.titulo)}</b><span>${esc(E.nome)} · <span class="ql-pags">abrindo as páginas…</span></span></div>
+        <div class="ql-bts"><button type="button" class="ql-b2" data-ql="cancelar">Cancelar</button><button type="button" class="ql-b1" data-ql="salvar" ${podeSalvar ? '' : 'disabled'}>Salvar…</button></div></header>
+      ${E.falta && E.falta.length ? `<p class="ql-aviso">Em branco neste relatório: ${esc(E.falta.join(', '))}. Sai como “não preenchido”. Quem preenche é você, na <a href="${esc(E.link)}" data-ql="cancelar">aba Relatório do setor</a>.</p>` : ''}
+      ${podeSalvar ? '' : '<p class="ql-aviso">Salvar funciona com o painel aberto no app Claude.</p>'}
+      <p class="ql-msg" aria-live="polite" hidden></p>
+      <div class="ql-paginas" tabindex="0" aria-label="Páginas do PDF"></div>
+    </div>`;
+  document.body.appendChild(el); ENTREGA.el = el;
+  void el.offsetWidth; el.classList.add('aberto');
+  el.addEventListener('click', cliqueNaPrevia);
+  document.addEventListener('keydown', teclaNaPrevia);
+  const b = el.querySelector('[data-ql="salvar"]'); if (!b.disabled) b.focus();
+  desenharPaginas(E, el);
+}
+async function desenharPaginas(E, el) {
+  const caixa = el.querySelector('.ql-paginas'), contador = el.querySelector('.ql-pags'), lib = window.pdfjsLib;
+  const semPrevia = (motivo) => { caixa.innerHTML = `<p class="ql-vazio">${esc(motivo)} O PDF está pronto: você ainda pode salvar.</p>`; contador.textContent = 'sem prévia'; };
+  if (!lib) { semPrevia('A prévia não carregou (a biblioteca de PDF não abriu; confira a internet).'); return; }
+  try {
+    if (!lib.GlobalWorkerOptions.workerSrc) lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+    const pdf = await lib.getDocument({ data: new Uint8Array(await E.blob.arrayBuffer()) }).promise;
+    E.paginas = pdf.numPages; contador.textContent = plural(pdf.numPages, 'página', 'páginas');
+    const largura = Math.max(240, Math.min(caixa.clientWidth - 32, 820)), dpr = Math.min(2, window.devicePixelRatio || 1);
+    for (let i = 1; i <= pdf.numPages; i++) {
+      if (ENTREGA.el !== el) return;   // a prévia foi fechada no meio
+      const pagina = await pdf.getPage(i), base = pagina.getViewport({ scale: 1 }), vista = pagina.getViewport({ scale: (largura / base.width) * dpr });
+      const c = document.createElement('canvas'); c.width = Math.round(vista.width); c.height = Math.round(vista.height);
+      c.style.width = largura + 'px'; c.className = 'ql-pagina'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `Página ${i} de ${pdf.numPages}`);
+      caixa.appendChild(c);
+      await pagina.render({ canvasContext: c.getContext('2d'), viewport: vista }).promise;
+    }
+    E.desenhadas = pdf.numPages;
+  } catch (x) { semPrevia(`Não deu para mostrar a prévia (${String((x && x.message) || x)}).`); }
+}
+function mensagemNaPrevia(texto, tipo) { const m = ENTREGA.el && ENTREGA.el.querySelector('.ql-msg'); if (!m) return; m.textContent = texto; m.dataset.tipo = tipo || ''; m.hidden = !texto; }
+function cliqueNaPrevia(ev) {
+  const b = ev.target.closest('[data-ql]'); if (!b) return;
+  if (b.dataset.ql === 'salvar') salvarPrevia();
+  else if (b.dataset.ql === 'cancelar') terminarEntrega('cancelado');
+}
+function teclaNaPrevia(ev) { if (ev.key === 'Escape' && ENTREGA.el) { ev.stopPropagation(); ev.preventDefault(); terminarEntrega('cancelado'); } }
+// Salvar…: aviso do Claude e depois a janela do Mac (Mesa ou outra pasta)
+async function salvarPrevia() {
+  const E = ENTREGA.atual; if (!E || typeof downloads === 'undefined' || !downloads) return;
+  const b = ENTREGA.el.querySelector('[data-ql="salvar"]'); b.disabled = true; b.textContent = 'Salvando…'; mensagemNaPrevia('');
+  try {
+    await downloads.save({ filename: E.nome, data: E.blob });
+    terminarEntrega('salvo');
+  } catch (x) {
+    const k = x && x.code;
+    mensagemNaPrevia(k === 'declined' ? 'Você cancelou no aviso do Claude. O PDF continua aqui: dá para salvar de novo.'
+      : k === 'rate_limited' ? 'Já tem um aviso de salvar aberto. Responda ele primeiro.'
+      : 'Não deu para salvar agora. Tente de novo.', 'erro');
+    b.disabled = false; b.textContent = 'Salvar…';
+  }
+}
+// Fecha a prévia e conta para o hub como terminou (salvo ou cancelado)
+function terminarEntrega(como) {
+  const E = ENTREGA.atual, el = ENTREGA.el;
+  document.removeEventListener('keydown', teclaNaPrevia);
+  if (el) { el.classList.remove('aberto'); el.classList.add('saindo'); setTimeout(() => el.remove(), movimentoReduzido() ? 0 : 220); }
+  ENTREGA.el = null; ENTREGA.atual = null;
+  if (!E || E.r.tarefa !== E.T) return;
+  if (como === 'salvo') {
+    mostrarBalao(E.r, 'coracao', 3); pular(E.r, 0.25);
+    const texto = `${E.titulo} entregue. Fica na pasta que você escolher na janela do Mac.`;
+    falarAtlas('Report: entregue. Escolha a pasta na janela do Mac.', 6);
+    fecharPedido(E.r, 'concluido', texto, 'ok', { link: E.link });
+  } else {
+    falarAtlas('Report: cancelado. Nada foi salvo.', 5);
+    fecharPedido(E.r, 'cancelado', `${E.titulo}: cancelado. Nada foi salvo.`, 'aviso');
+  }
 }
 </script>
 
@@ -7271,16 +7451,21 @@ function passagemDe(s) {
 }
 function rascunhoPassagem(s) { UI.passagem = UI.passagem || {}; if (!UI.passagem[s.id]) UI.passagem[s.id] = passagemDe(s); return UI.passagem[s.id]; }
 
-function abaRelatorio(s) {
-  const P = passagemDe(s), e = empresaPorId(s.empresaId), D = dadosPassagem(s, P);
-  const editando = !!(UI.passagem && UI.passagem[s.id]);
-  const trava = S.podeEditar ? '' : 'readonly';
-  // O que ainda falta (não impede de gerar, só avisa)
+// O que ainda está em branco no relatório do setor (só o Lucas preenche). Usado na aba e na prévia do Report
+function faltaNaPassagem(P) {
   const falta = [];
   if (!P.inicio || !P.fim) falta.push('o período da passagem (início e fim)');
   if (!P.pessoas.some((p) => temTexto(p.nome))) falta.push('a equipe do setor');
   if (!temTexto(P.papeis)) falta.push('a análise dos papéis');
   if (!P.leitura) falta.push('os textos do relatório (introdução, leitura e conclusão)');
+  return falta;
+}
+function abaRelatorio(s) {
+  const P = passagemDe(s), e = empresaPorId(s.empresaId), D = dadosPassagem(s, P);
+  const editando = !!(UI.passagem && UI.passagem[s.id]);
+  const trava = S.podeEditar ? '' : 'readonly';
+  // O que ainda falta (não impede de gerar, só avisa)
+  const falta = faltaNaPassagem(P);
   const resumo = `<div class="indicadores rel-ind">${[[D.kpi.identificados, 'gargalos identificados'], [D.kpi.resolvidos, 'resolvidos', 's-resolvido'], [D.kpi.andamento, 'em andamento'], [D.kpi.oportunidades, 'oportunidades'], [D.kpi.horas ? fmtHoras(D.kpi.horas) : '–', 'h/mês devolvidas', D.kpi.horas ? 's-resolvido' : '']].map(([n, t, c]) => `<div class="ind ${c || ''}"><b>${n}</b><span>${t}</span></div>`).join('')}</div>`;
   const periodo = `<section class="painel"><div class="painel-corpo"><h2>Período da passagem</h2><p class="meta">Quem declara: você. Sai na capa do relatório.</p>
     <div class="rel-periodo"><div class="campo"><label for="rel-inicio">Início</label><input type="date" id="rel-inicio" data-pass="inicio" data-id="${esc(s.id)}" value="${esc(P.inicio)}" ${trava}></div>
@@ -7706,20 +7891,37 @@ function montarPDFPassagem(JsPDF, D, logos) {
   }
   return doc;
 }
+/* Gera os dois PDFs que o Report entrega, SEM salvar: devolve { blob, nome, titulo, falta } ou { erro }.
+   O botão da aba Relatório, o botão "PDF do diagnóstico" e o Report do Realfort Squad usam estas mesmas funções. */
+function geradorDePDF() {
+  const Construtor = window.jspdf && window.jspdf.jsPDF;
+  return Construtor && Construtor.API && typeof Construtor.API.autoTable === 'function' ? Construtor : null;
+}
+async function pdfDoSetor(id) {
+  const s = setorPorId(id); if (!s) return { erro: 'Esse setor não está no painel.' };
+  const Construtor = geradorDePDF(); if (!Construtor) return { erro: 'O gerador de PDF não carregou. Confira a internet e recarregue a página.' };
+  const P = passagemDe(s);
+  if (P.inicio && P.fim && P.fim < P.inicio) return { erro: 'O fim do período está antes do início. Confira as datas na aba Relatório do setor.' };
+  const D = dadosPassagem(s, P);
+  const [empresa, claro, escuro] = await Promise.all([imagemParaPDF(D.logo), imagemParaPDF(LOGO.claro), imagemParaPDF(LOGO.escuro)]);
+  const blob = montarPDFPassagem(Construtor, D, { empresa, rf: { claro, escuro } }).output('blob');
+  return { blob, nome: `Relatorio de passagem - ${nomeArquivo(D.setor)} - ${nomeArquivo(D.empresa)} - ${hojeISO()}.pdf`, titulo: `Relatório do setor ${D.setor}`, falta: faltaNaPassagem(P), link: '#sr-' + s.id };
+}
+async function pdfDaEmpresa(empresaId) {
+  const e = empresaPorId(empresaId); if (!e) return { erro: 'Essa empresa não está no painel.' };
+  const Construtor = geradorDePDF(); if (!Construtor) return { erro: 'O gerador de PDF não carregou. Confira a internet e recarregue a página.' };
+  const blob = montarPDF(Construtor, dadosRelatorio(e)).output('blob');
+  return { blob, nome: `Diagnostico Operacional - ${nomeArquivo(e.nome)} - ${hojeISO()}.pdf`, titulo: `Relatório da empresa ${e.nome}`, falta: [], link: '#e-' + e.id };
+}
 async function gerarPDFPassagem(id) {
   const s = setorPorId(id); if (!s) return;
   if (!downloads) { toast('Baixar o PDF funciona com o painel aberto no Claude.', 'erro'); return; }
-  const Construtor = window.jspdf && window.jspdf.jsPDF;
-  if (!Construtor || !Construtor.API || typeof Construtor.API.autoTable !== 'function') { toast('O gerador de PDF não carregou. Confira a internet e recarregue a página.', 'erro'); return; }
-  const P = passagemDe(s);
-  if (P.inicio && P.fim && P.fim < P.inicio) { toast('O fim do período está antes do início. Confira as datas.', 'erro'); return; }
+  if (!geradorDePDF()) { toast('O gerador de PDF não carregou. Confira a internet e recarregue a página.', 'erro'); return; }
   const botao = $('#botao-rel-pdf'); if (botao) { botao.disabled = true; botao.innerHTML = '<span class="girando"></span>Gerando…'; }
   try {
-    const D = dadosPassagem(s, P);
-    const [empresa, claro, escuro] = await Promise.all([imagemParaPDF(D.logo), imagemParaPDF(LOGO.claro), imagemParaPDF(LOGO.escuro)]);
-    const arquivo = montarPDFPassagem(Construtor, D, { empresa, rf: { claro, escuro } }).output('blob');
+    const G = await pdfDoSetor(id); if (G.erro) { toast(G.erro, 'erro'); return; }
     if (UI.passagem && UI.passagem[id]) await guardarPassagem(id, true);   // o que estava na tela fica guardado
-    const r = await downloads.save({ filename: `Relatorio de passagem - ${nomeArquivo(D.setor)} - ${nomeArquivo(D.empresa)} - ${hojeISO()}.pdf`, data: arquivo });
+    const r = await downloads.save({ filename: G.nome, data: G.blob });
     if (r && r.status === 'saved') toast('Relatório salvo. É só mandar.');
   } catch (x) {
     const k = x && x.code;
@@ -7754,8 +7956,8 @@ async function gerarPDF(empresaId) {
   const botao = $('#botao-pdf');
   if (botao) { botao.disabled = true; botao.innerHTML = icone('pdf') + 'Gerando…'; }
   try {
-    const arquivo = montarPDF(Construtor, dadosRelatorio(e)).output('blob');
-    const r = await downloads.save({ filename: `Diagnostico Operacional - ${nomeArquivo(e.nome)} - ${hojeISO()}.pdf`, data: arquivo });
+    const G = await pdfDaEmpresa(empresaId); if (G.erro) { toast(G.erro, 'erro'); return; }
+    const r = await downloads.save({ filename: G.nome, data: G.blob });
     if (r && r.status === 'saved') toast('PDF salvo. É só mandar para o sócio.');
   } catch (x) {
     const c = x && x.code;

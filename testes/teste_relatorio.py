@@ -22,7 +22,7 @@ def confere(c, t):
     print(('ok   ' if c else 'FALHA ') + t)
     if not c: falhas.append(t)
 with sync_playwright() as p:
-    nav = p.chromium.launch(); erros = []
+    nav = p.chromium.launch(executable_path='/opt/pw-browsers/chromium' if pathlib.Path('/opt/pw-browsers/chromium').exists() else None); erros = []
     ctx = nav.new_context(viewport={'width': 1440, 'height': 920}); ctx.add_init_script(falso)
     for url, arq in [('jspdf@2.5.1/dist/jspdf.umd.min.js', 'jspdf/dist/jspdf.umd.min.js'), ('jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js', 'jspdf-autotable/dist/jspdf.plugin.autotable.min.js')]:
         ctx.route('https://cdn.jsdelivr.net/npm/' + url, (lambda a: (lambda r: r.fulfill(path=str(BASE / 'node_modules' / a), content_type='application/javascript')))(arq))

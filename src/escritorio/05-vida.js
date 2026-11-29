@@ -207,6 +207,7 @@ function quemChamar(texto) {
 }
 // O que o painel já sabe responder de verdade (sem ferramenta nova): gargalos e números da empresa do escritório
 function respostaDoPainel(id, texto) {
+  if (id === 'report') return { documento: documentoPedido(texto) };   /* o Report gera o PDF de verdade (09-entrega) */
   const e = empresaPorId(CAMPO.empresaId); if (!e) return null;
   const t = normal(texto);
   if (id === 'sherlock' && /gargal|problema|trava|pior|maior|causa/.test(t)) {
@@ -271,6 +272,7 @@ function chamarAgente(r, texto) {
 function comecarTrabalho(r) {
   if (!r.tarefa) return;
   r.tarefa.etapa = 'trabalhando'; r.tarefa.comecou = CAMPO.t; r.gesto = 'trabalho'; r.gestoT = 0; mostrarBalao(r, 'fone', 1.6);
+  if (r.tarefa.resposta && r.tarefa.resposta.documento) { entregarDocumento(r); return; }   /* trabalho de verdade: gera o PDF */
   setTimeout(() => {
     if (!r.tarefa || r.tarefa.etapa !== 'trabalhando') return;
     const R = r.tarefa.resposta;
@@ -292,7 +294,7 @@ function atualizarTelao() { if (CAMPO.telao) CAMPO.telao.desenhar(); }
 // Texto do que o robô está fazendo (cartão e tela do time)
 function textoDoEstado(r) {
   if (campoOuvindo()) return 'Prestando atenção em você';
-  if (r.tarefa) return { chamado: 'Recebeu um pedido', indo: 'Indo para a estação', trabalhando: 'Trabalhando no pedido', concluido: 'Pedido concluído', aguardando: 'Aguardando ferramenta' }[r.tarefa.etapa];
+  if (r.tarefa) return { chamado: 'Recebeu um pedido', indo: 'Indo para a estação', trabalhando: 'Trabalhando no pedido', concluido: 'Pedido concluído', aguardando: 'Aguardando ferramenta', aprovacao: 'Esperando você aprovar o PDF', informacao: 'Esperando você dizer qual relatório', cancelado: 'Pedido cancelado', falha: 'Não conseguiu terminar' }[r.tarefa.etapa];
   const at = r.atividade || {}; const indo = r.caminho && !at.chegou;
   if (CAMPO.festaAte && CAMPO.t < CAMPO.festaAte) return 'Comemorando com o time';
   if (r.dormindo) return 'Cochilando no pufe';
@@ -303,7 +305,7 @@ function textoDoEstado(r) {
 // Estado no vocabulário do projeto (Disponível, Ouvindo, Caminhando, Trabalhando, Concluído, Aguardando…)
 function estadoDoRobo(r) {
   if (campoOuvindo()) return 'Ouvindo';
-  if (r.tarefa) return { chamado: 'Ouvindo', indo: 'Caminhando', trabalhando: 'Trabalhando', concluido: 'Concluído', aguardando: 'Aguardando ferramenta' }[r.tarefa.etapa];
+  if (r.tarefa) return { chamado: 'Ouvindo', indo: 'Caminhando', trabalhando: 'Trabalhando', concluido: 'Concluído', aguardando: 'Aguardando ferramenta', aprovacao: 'Aguardando aprovação', informacao: 'Aguardando informação', cancelado: 'Cancelado', falha: 'Falha' }[r.tarefa.etapa];
   if (r.caminho && r.atividade && !r.atividade.chegou) return 'Caminhando';
   return 'Disponível';
 }
@@ -320,7 +322,7 @@ function passoDosRobos(t, dt) {
     const at = r.atividade;
     if (r.id === 'atlas') rotinaDoAtlas(r, t);
     else if (at && !at.chegou && r.caminho && at.desde != null && t - at.desde > 45) { r.caminho = null; soltarLugar(r); at.chegou = true; at.ate = t; }
-    if (r.tarefa && r.tarefa.etapa === 'concluido' && t - r.tarefa.desde > 40) dispensarAgente(r);
+    if (r.tarefa && ['concluido', 'cancelado', 'falha', 'informacao'].includes(r.tarefa.etapa) && t - r.tarefa.desde > 40) dispensarAgente(r);
     if (r.id !== 'atlas' && !r.tarefa && !ouvindo && !festa && (!at || (at.chegou && t > at.ate))) { if (!r.pausaAte) { encerrarAtividade(r); r.pausaAte = t + 0.4 + Math.random() * 1.4; } else if (t > r.pausaAte) { r.pausaAte = 0; proximaAtividade(r, t); } }
     // balões das rotinas
     if (at && at.chegou && !r.balao && !r.tarefa) {

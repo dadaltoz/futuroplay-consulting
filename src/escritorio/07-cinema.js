@@ -160,6 +160,8 @@ function atualizarSalas(empresaId) {
   // setor novo da mesma empresa: o módulo nasce com uma animação rápida de montagem
   if (antes && mesmaEmpresa) CAMPO.salas.forEach((s, id) => { if (!antes.has(id)) { s.nascendo = CAMPO.t; s.g.scale.set(1, 0.02, 1); } });
   if (typeof atualizarPainelSetores === 'function') atualizarPainelSetores();
+  // a pílula do topo mostra SEMPRE a empresa que está no hub (privacidade: nunca o nome de outra)
+  const pilula = CAMPO.sq && CAMPO.sq.querySelector('.sq-empresa'); if (pilula) pilula.innerHTML = esc(e ? e.nome : 'Nenhuma empresa') + ICONES_SQ.seta;
   if (CAMPO.robos) CAMPO.robos.forEach((r) => {
     if (r.lugar && r.lugar.camada === 'salas') { r.lugar = null; }
     if (r.atividade && r.atividade.tipo === 'visitar') { r.caminho = null; r.atividade.chegou = true; r.atividade.ate = 0; }

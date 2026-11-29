@@ -213,6 +213,7 @@ function cliqueNaCamada(ev) {
   if (o === 'verEstacao') { verCapsula(b.dataset.id); return; }
   if (o === 'liberar') { dispensarAgente(CAMPO.robos.get(b.dataset.id)); renderPainel(true); return; }
   if (o === 'fecharPainel') { fecharPainel(); return; }
+  if (o === 'verPrevia') { abrirPrevia(); return; }
   if (o === 'etiqueta') { abrirPainel(b.dataset.id); }
 }
 // Etiquetas: o clique vem do botão (que não tem data-sq, para não repetir)
@@ -265,7 +266,7 @@ function renderIlha(forcar) {
   else if (est === 'concluido') {
     const ok = R.tipo === 'ok';
     h = `<div class="sq-ilha-res">${avatarSQ(R.id)}<div><b>${esc(agentePorId(R.id).nome)} ${ok ? 'concluiu' : 'recebeu o pedido'}</b><p>${esc(R.texto)}</p>
-      <div class="sq-ilha-bts">${R.link ? `<a class="sq-b1" href="${esc(R.link)}">Ver no painel</a>` : ''}<button type="button" class="sq-b2" data-sq="fecharResultado">${ok ? 'Fechar' : 'Entendi'}</button></div></div></div>`;
+      <div class="sq-ilha-bts">${R.previa && ENTREGA.atual && !ENTREGA.el ? '<button type="button" class="sq-b1" data-sq="verPrevia">Ver o PDF</button>' : ''}${R.link ? `<a class="sq-b1" href="${esc(R.link)}">Ver no painel</a>` : ''}<button type="button" class="sq-b2" data-sq="fecharResultado">${ok ? 'Fechar' : 'Entendi'}</button></div></div></div>`;
   }
   else if (est === 'fala') h = `${rostoSQ()}<span class="sq-ilha-txt"><span>${esc(CAMPO.falaAtlas.texto)}</span></span>`;
   I.innerHTML = h;
@@ -328,8 +329,9 @@ function renderPainel(forcar) {
   const sq = CAMPO.sq, id = UI_SQ.painel; if (!sq || !id) return; const r = CAMPO.robos.get(id), a = r.a, T = r.tarefa;
   const chave = [estadoDoRobo(r), T && T.etapa, r.ultimo && r.ultimo.resultado].join('|');   /* o texto da rotina livre muda sozinho, sem recriar os botões */
   if (!forcar && chave === UI_SQ.chavePainel) return; UI_SQ.chavePainel = chave;
-  const ordem = ['chamado', 'indo', 'trabalhando', 'fim'], atual = T ? (['concluido', 'aguardando'].includes(T.etapa) ? 3 : ordem.indexOf(T.etapa)) : -1;
-  const etapas = T ? [['Pedido recebido'], ['Na estação'], [VERBO[id]], [T.etapa === 'aguardando' ? 'Aguardando ferramenta' : 'Resultado']].map(([nome], i) => `<li class="${i < atual || (i === 3 && T.etapa === 'concluido') ? 'feito' : i === atual ? 'agora' : ''}">${nome}</li>`).join('') : '';
+  const ordem = ['chamado', 'indo', 'trabalhando', 'fim'], atual = T ? (['concluido', 'aguardando', 'aprovacao', 'informacao', 'cancelado', 'falha'].includes(T.etapa) ? 3 : ordem.indexOf(T.etapa)) : -1;
+  const ultimaEtapa = { aguardando: 'Aguardando ferramenta', aprovacao: 'Esperando sua aprovação', informacao: 'Esperando sua resposta', cancelado: 'Cancelado', falha: 'Não conseguiu' }[T && T.etapa] || 'Resultado';
+  const etapas = T ? [['Pedido recebido'], ['Na estação'], [VERBO[id]], [ultimaEtapa]].map(([nome], i) => `<li class="${i < atual || (i === 3 && T.etapa === 'concluido') ? 'feito' : i === atual ? 'agora' : ''}">${nome}</li>`).join('') : '';
   const foto = retratoDo(id);
   sq.querySelector('.sq-painel').innerHTML = `
     <button type="button" class="sq-x" data-sq="fecharPainel" aria-label="Fechar">${ICONES_SQ.fechar}</button>
@@ -337,7 +339,7 @@ function renderPainel(forcar) {
     ${T ? `<section><h4>Pedido</h4><p class="sq-p-pedido">“${esc(T.texto)}”</p><ol class="sq-etapas">${etapas}</ol></section>` : `<section><h4>Agora</h4><p data-rotina>${esc(textoDoEstado(r))}</p><p class="sq-nota">Rotina livre: é só o robô circulando, não é trabalho.</p></section>`}
     ${r.ultimo ? `<section><h4>Resultado</h4><p>${esc(r.ultimo.resultado)}</p>${r.ultimo.link ? `<a class="sq-link" href="${esc(r.ultimo.link)}">Ver no painel</a>` : ''}</section>` : ''}
     <section><h4>Ferramentas</h4><ul class="sq-ferr">${ferramentasDe(id).map(([n, ok]) => `<li class="${ok ? 'ok' : ''}">${esc(n)}<small>${ok ? 'ligada' : 'ainda não ligada'}</small></li>`).join('')}</ul></section>
-    <footer class="sq-p-bts">${id !== 'atlas' ? `<button type="button" data-sq="conversar" data-id="${id}">Pedir ao ${esc(a.nome)}</button>` : `<button type="button" data-sq="abrirIlha">Falar com o Atlas</button>`}<button type="button" data-sq="verEstacao" data-id="${id}">${id === 'atlas' ? 'Ver o Atlas' : 'Ver a estação'}</button>${T ? `<button type="button" data-sq="liberar" data-id="${id}">Liberar</button>` : ''}</footer>`;
+    <footer class="sq-p-bts">${id !== 'atlas' ? `<button type="button" data-sq="conversar" data-id="${id}">Pedir ao ${esc(a.nome)}</button>` : `<button type="button" data-sq="abrirIlha">Falar com o Atlas</button>`}<button type="button" data-sq="verEstacao" data-id="${id}">${id === 'atlas' ? 'Ver o Atlas' : 'Ver a estação'}</button>${T && T.etapa === 'aprovacao' && ENTREGA.atual && !ENTREGA.el ? `<button type="button" data-sq="verPrevia">Ver o PDF</button>` : ''}${T && T.etapa !== 'aprovacao' ? `<button type="button" data-sq="liberar" data-id="${id}">Liberar</button>` : ''}</footer>`;
 }
 
 /* ---------- Folhas: Setores e Time de IA ---------- */
