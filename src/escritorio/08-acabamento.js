@@ -252,15 +252,22 @@ function rostoDoBuilder(R, expr) { const c = R.texRosto[expr] || R.texRosto.norm
    Em coordenadas locais: largura no x (3,6 m), fundo no z (2,8 m), o +z olha para a câmera.
    Parede baixa em U atrás (vai baixando para a frente), plataforma com LED laranja na borda,
    mesa no meio com o robô atrás dela, estante e plantas enroladas à esquerda, maquete à direita. */
+/* Cores do hub (o Lucas escolheu grafite escuro). Para voltar ao claro, é só trocar estes valores. */
+const TEMA_HUB = {
+  fundo: 0x141417,                 // o que fica além do piso
+  piso: '#26262b', pisoVeio: '#2e2e34', pisoJunta: 'rgba(0,0,0,.45)',   // porcelanato grafite
+  plataforma: 0x2f2f35,            // piso de cada estação
+  parede: 0x3a3a41, forro: 0x2c2c32, tapete: 0x222227,
+};
 function montarEstacaoBuilder(pai) {
   const T = THREE, g = new T.Group(); pai.add(g);
   const W = 3.6, D = 2.55, PISO = 0.1;
   // plataforma: placa branca, faixa grafite recuada e o LED laranja no vão
   malha(placaChanfrada(W - 0.08, D - 0.08, 0.035, 0.36, 0.008), ACAB.grafite(), 0, 0, 0, g);
   const ledBase = new T.Mesh(placaChanfrada(W + 0.012, D + 0.012, 0.014, 0.41, 0.004), ACAB.led(1)); ledBase.position.y = 0.03; g.add(ledBase);   /* fita de LED aparecendo em volta, debaixo do piso */
-  malha(placaChanfrada(W - 0.03, D - 0.03, PISO - 0.044, 0.39, 0.02), ACAB.tampo(), 0, 0.044, 0, g);
+  malha(placaChanfrada(W - 0.03, D - 0.03, PISO - 0.044, 0.39, 0.02), guardado('ac:plataforma', () => new T.MeshPhysicalMaterial({ color: TEMA_HUB.plataforma, roughness: 0.7, clearcoat: 0.15, clearcoatRoughness: 0.45, envMapIntensity: 0.3 })), 0, 0.044, 0, g);
   // tapete interno (grafite suave)
-  const tapete = malha(placaChanfrada(2.3, 1.5, 0.008, 0.2, 0.003), guardado('ac:tapete', () => new T.MeshStandardMaterial({ color: 0xd9d4cc, roughness: 0.95 })), 0.1, PISO, 0.15, g); tapete.castShadow = false;
+  const tapete = malha(placaChanfrada(2.3, 1.5, 0.008, 0.2, 0.003), guardado('ac:tapete', () => new T.MeshStandardMaterial({ color: TEMA_HUB.tapete, roughness: 0.95 })), 0.1, PISO, 0.15, g); tapete.castShadow = false;
 
   // parede em U: contorno 2D extrudado para cima; a altura cai para a frente (lados mais baixos)
   const espessura = 0.1, rx = W / 2 - 0.12, zFundo = -D / 2 + 0.12, zFrente = 0.25, raio = 0.7;
@@ -277,10 +284,10 @@ function montarEstacaoBuilder(pai) {
   // altura: 1,45 m no fundo, cai até 0,7 m na ponta da frente
   const P = parGeo.attributes.position; for (let i = 0; i < P.count; i++) { const z = P.getZ(i), y = P.getY(i); const t = Math.max(0, Math.min(1, (z - (zFundo + raio)) / (zFrente - (zFundo + raio)))); const h = 1.45 - suave(0, 1, t) * 0.75; P.setY(i, y > 0.5 ? h : 0); }
   parGeo.computeVertexNormals();
-  const parede = malha(parGeo, ACAB.casco(), 0, PISO, 0, g);
+  const parede = malha(parGeo, guardado('ac:parede', () => new T.MeshPhysicalMaterial({ color: TEMA_HUB.parede, roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.25, envMapIntensity: 0.9 })), 0, PISO, 0, g);
   // forro grafite do lado de dentro (um pouco mais baixo, deixa ver a borda branca em cima)
   const fGeo = (() => { const f2 = contorno(espessura), f3 = contorno(espessura + 0.025); const s = new T.Shape(); f2.forEach(([x, z], i) => (i ? s.lineTo(x, -z) : s.moveTo(x, -z))); [...f3].reverse().forEach(([x, z]) => s.lineTo(x, -z)); s.closePath(); const geo = new T.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false, curveSegments: 1 }); geo.rotateX(-Math.PI / 2); const Q = geo.attributes.position; for (let i = 0; i < Q.count; i++) { const z = Q.getZ(i), y = Q.getY(i); const t = Math.max(0, Math.min(1, (z - (zFundo + raio)) / (zFrente - (zFundo + raio)))); const h = 1.45 - suave(0, 1, t) * 0.75 - 0.08; Q.setY(i, y > 0.5 ? h : 0.02); } geo.computeVertexNormals(); return geo; })();
-  malha(fGeo, ACAB.grafiteClaro(), 0, PISO, 0, g);
+  malha(fGeo, guardado('ac:forro', () => new T.MeshStandardMaterial({ color: TEMA_HUB.forro, roughness: 0.7, envMapIntensity: 0.6 })), 0, PISO, 0, g);
   // tampa arredondada em cima da parede (tira a cara de chapa cortada)
   const topo = []; fora.forEach(([x, z], i) => { const [xi, zi] = dentro[i]; const mx = (x + xi) / 2, mz = (z + zi) / 2; const t = Math.max(0, Math.min(1, (mz - (zFundo + raio)) / (zFrente - (zFundo + raio)))); topo.push([mx, PISO + 1.45 - suave(0, 1, t) * 0.75, mz]); });
   tuboPorPontos(topo, espessura / 2 + 0.004, ACAB.casco(), g);
@@ -373,14 +380,14 @@ function tuboPorPontos(pontos, raio, mat, pai) {
 /* ---------- Estúdio da prova visual (Portão 2) ----------
    Abre só o Builder e a estação, com a câmera de cima (ortográfica, ~50° de altura) e a iluminação nova.
    Uso (pelo teste de fotos): provaDoBuilder(elemento) */
-function salaDeReflexoClara(renderer) {
+function salaDeReflexo(renderer) {
   const T = THREE, cena = new T.Scene();
-  const sala = new T.Mesh(new T.BoxGeometry(24, 10, 24), new T.MeshBasicMaterial({ color: 0x8a8580, side: T.BackSide })); sala.position.y = 4; cena.add(sala);
+  const sala = new T.Mesh(new T.BoxGeometry(24, 10, 24), new T.MeshBasicMaterial({ color: 0x2a2a30, side: T.BackSide })); sala.position.y = 4; cena.add(sala);
   const acesa = (cor, k) => { const m = new T.MeshBasicMaterial({ color: cor }); m.color.multiplyScalar(k); return m; };
   [[-5, 8.8, -3], [5, 8.8, -3], [0, 8.8, 4], [-5, 8.8, 5], [5, 8.8, 5]].forEach(([x, y, z]) => { const p = new T.Mesh(new T.BoxGeometry(3.5, 0.2, 1.6), acesa(0xfff3e4, 2.2)); p.position.set(x, y, z); cena.add(p); });
   const jan = new T.Mesh(new T.PlaneGeometry(20, 5), acesa(0xfff0e0, 1.4)); jan.position.set(0, 3.5, -11.9); cena.add(jan);
   const lado = new T.Mesh(new T.PlaneGeometry(20, 4), acesa(0xdfe8ff, 0.9)); lado.position.set(-11.9, 3.5, 0); lado.rotation.y = Math.PI / 2; cena.add(lado);
-  const chao = new T.Mesh(new T.PlaneGeometry(24, 24).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xbdb7ae })); chao.position.y = -0.9; cena.add(chao);
+  const chao = new T.Mesh(new T.PlaneGeometry(24, 24).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0x3a3a40 })); chao.position.y = -0.9; cena.add(chao);
   const pm = new T.PMREMGenerator(renderer); const env = pm.fromScene(cena, 0.03).texture; pm.dispose(); return env;
 }
 function provaDoBuilder(el, opcoes) {
@@ -393,22 +400,23 @@ function provaDoBuilder(el, opcoes) {
   renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.physicallyCorrectLights = false;
   el.appendChild(renderer.domElement);
-  const cena = new T.Scene(); cena.background = new T.Color(0xece9e4); cena.environment = salaDeReflexoClara(renderer);
+  const cena = new T.Scene(); cena.background = new T.Color(TEMA_HUB.fundo); cena.environment = salaDeReflexo(renderer);
   // chão do hub: porcelanato claro em placas grandes, com leve reflexo
-  const [c, q] = novoCanvas(1024, 1024); q.fillStyle = '#e4e1dc'; q.fillRect(0, 0, 1024, 1024); const rnd = sorteio(3);
-  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { q.fillStyle = `rgba(${200 + rnd() * 20},${196 + rnd() * 20},${190 + rnd() * 20},0.35)`; q.fillRect(x * 256 + 2, y * 256 + 2, 252, 252); }
-  q.strokeStyle = 'rgba(150,145,138,.3)'; q.lineWidth = 2; for (let k = 0; k <= 4; k++) { q.beginPath(); q.moveTo(k * 256, 0); q.lineTo(k * 256, 1024); q.stroke(); q.beginPath(); q.moveTo(0, k * 256); q.lineTo(1024, k * 256); q.stroke(); }
+  const [c, q] = novoCanvas(1024, 1024); q.fillStyle = TEMA_HUB.piso; q.fillRect(0, 0, 1024, 1024); const rnd = sorteio(3);
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { { const v = 40 + rnd() * 6; q.fillStyle = `rgba(${v},${v},${v + 5},0.6)`; }   /* placas quase iguais (variar demais deixa o chão manchado) */ q.fillRect(x * 256 + 2, y * 256 + 2, 252, 252); }
+  q.strokeStyle = TEMA_HUB.pisoJunta; q.lineWidth = 3; for (let k = 0; k <= 4; k++) { q.beginPath(); q.moveTo(k * 256, 0); q.lineTo(k * 256, 1024); q.stroke(); q.beginPath(); q.moveTo(0, k * 256); q.lineTo(1024, k * 256); q.stroke(); }
   const txChao = new T.CanvasTexture(c); txChao.wrapS = txChao.wrapT = T.RepeatWrapping; txChao.repeat.set(4, 4); txChao.encoding = T.sRGBEncoding; txChao.anisotropy = 8;
-  const chao = new T.Mesh(new T.PlaneGeometry(16, 16).rotateX(-Math.PI / 2), new T.MeshPhysicalMaterial({ map: txChao, roughness: 0.38, clearcoat: 0.35, clearcoatRoughness: 0.25, envMapIntensity: 0.6 })); chao.receiveShadow = true; cena.add(chao);
+  const chao = new T.Mesh(new T.PlaneGeometry(16, 16).rotateX(-Math.PI / 2), new T.MeshPhysicalMaterial({ map: txChao, roughness: 0.78, clearcoat: 0.12, clearcoatRoughness: 0.5, envMapIntensity: 0.25 })   /* chão escuro brilhante reflete a luz de trás e vira um véu claro */); chao.receiveShadow = true; cena.add(chao);
   // trilha de LED no chão indo para o centro do hub (como as rotas entre estações)
   const trilha = new T.Mesh(new T.PlaneGeometry(0.05, 3).rotateX(-Math.PI / 2), ACAB.led(1.3)); trilha.position.set(0.05, 0.004, 3.1); cena.add(trilha);
   // luzes: céu claro, principal quente com sombra macia, preenchimento frio, contorno de trás
-  cena.add(new T.HemisphereLight(0xfffaf2, 0x9a8f84, 0.55));
-  const sol = new T.DirectionalLight(0xfff1e2, 1.55); sol.position.set(-4, 9, 6); sol.castShadow = true;
+  cena.add(new T.HemisphereLight(0xf2eee8, 0x2a2630, 0.35));
+  const sol = new T.DirectionalLight(0xfff1e2, 1.7); sol.position.set(-4, 9, 6); sol.castShadow = true;
   Object.assign(sol.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 30 }); sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.02; sol.shadow.radius = 3; cena.add(sol);
   const prench = new T.DirectionalLight(0xdde6ff, 0.35); prench.position.set(6, 5, 4); cena.add(prench);
-  const contra = new T.DirectionalLight(0xffe2c4, 0.5); contra.position.set(2, 6, -8); cena.add(contra);
+  const contra = new T.DirectionalLight(0xcdd8ff, 0.55); contra.position.set(2, 6, -8); cena.add(contra);
   const est = montarEstacaoBuilder(cena);
+  [[-1.75, 0.9], [1.75, 0.9], [0, 1.4]].forEach(([x, z]) => { const l = new T.PointLight(0xff7a1a, 0.35, 2.2, 2); l.position.set(x, 0.25, z); cena.add(l); });   /* o LED tinge o chão em volta */
   // câmera ortográfica de cima (elevação e giro em graus), enquadrando a estação inteira
   const asp = W / H, alt = 2.6 / o.zoom, cam = new T.OrthographicCamera(-alt * asp, alt * asp, alt, -alt, 0.1, 100);
   const el_ = o.elevacao * GRAU, gi = o.giro * GRAU, dist = 30, alvo = new T.Vector3(0, 0.55, -0.1);
