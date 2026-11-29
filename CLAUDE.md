@@ -37,6 +37,7 @@ Precisa de `python3` e `node`. Imprime `build ok` quando está tudo certo. O arq
 | `05-vida.js` | mapa de pisar (grade 20 cm + A*, `foraDoMapa`, `alturaDoChao`), lugares (`novoLugar`), rotinas livres (`proximaAtividade`: mini sala, sofá, café, visitar sala, conversar, passear, globo, acenar), **pedido ao Atlas** (`pedirAoAtlas` → `quemChamar` → `chamarAgente` → `comecarTrabalho`; respostas de verdade do painel em `respostaDoPainel`: Sherlock = maior gargalo aberto, Data = horas, nota e contagem; o resto fica "Aguardando ferramenta"), animação procedural (`animarRobo`: flutuar, esticar e encolher, pulinho, tchau) |
 | `06-camera.js` | câmera (`CAM`, `visaoGeral`, `verCapsula`, `verSala`), mouse/toque, cliques (sala abre o setor, robô abre o cartão), barra **Fale com o Atlas** com microfone (`alternarMicrofone`, ditado do navegador), balão da fala do Atlas, cartão do robô |
 | `07-cinema.js` | renderizador, reflexo (`ambienteDeReflexo`), luzes, pós-processamento (brilho, ACES, saturação, contraste, vinheta), `assar` (junta o que não se mexe), `atualizarSalas` (remonta as salas quando os setores mudam), laço `quadroDoEscritorio`, `montarCampo` / `pararCampo`, `comemorarNoCampo`, `retratoDo` (foto do robô para o cartão) |
+| `08-acabamento.js` | **Padrão novo (Portão 2 do Prompt Mestre Apple)**: materiais `ACAB` (casco com verniz, grafite, laranja, LED), `placaChanfrada`, `contornoRedondo`, `haste`, `sombraDeContato`, `cadeiraGiratoria`, `monitorFino`, `vasoComPlanta`, `montarBuilderNovo` (robô novo), `montarEstacaoBuilder` (estação aberta, robô de frente para a câmera) e `provaDoBuilder` (estúdio isolado: câmera ortográfica 45°, `ColorManagement.legacyMode=false`, reflexo de sala clara). Ainda NÃO está ligado no hub: espera o Lucas aprovar a prova |
 
 Regras do escritório: os robôs **não inventam trabalho**. Rotina livre é só animação ("Disponível"). Pedido sem ferramenta ligada termina em "Aguardando ferramenta" com aviso do Atlas. A Sala de reunião só é usada quando houver colaboração de verdade. No modo apresentação só aparecem as salas da empresa apresentada (o escritório sempre mostra uma empresa por vez).
 
@@ -87,6 +88,7 @@ Uma vez: `cd testes && npm install && pip install playwright` (se a versão do P
 
 ```
 python3 teste_escritorio.py ../dist/real-forte-sistema.html tudo   # escritório: fotos, robôs sem atravessar parede, cartão, pedido ao Atlas, privacidade na apresentação
+python3 prova_builder.py 45 -10 1 45 -10 2.2                        # Portão 2: foto da estação do Builder no padrão novo (saida_escritorio/prova-*.png)
 python3 foto_rapida.py geral:0,1.6,1.8,63,0,1.1 pixel:capsula=pixel # fotos rápidas sem o HUD (nome:x,y,z,raio,theta,phi | nome:capsula=<id> | nome:sala=<id>)
 python3 teste_novos.py ../dist/real-forte-sistema.html             # cano do setor e RF Intelligence por voz
 python3 teste_saude.py / teste_arquivo.py / teste_link.py      # telas do app (anotações, arquivos, biblioteca)
