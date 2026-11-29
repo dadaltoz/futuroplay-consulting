@@ -154,8 +154,9 @@ function rotuloDoPedido(r) {
 function ferramentasDe(id) {
   if (id === 'sherlock') return [['Leitura dos gargalos do painel', true], ['Investigação com IA e evidências', false]];
   if (id === 'data') return [['Leitura dos números do painel', true], ['Planilhas e projeções', false]];
+  if (id === 'report') return [['Relatório do setor em PDF', true], ['Relatório da empresa em PDF', true], ['Prévia e Salvar… (janela do Mac)', true]];
   if (id === 'atlas') return [['Entender o pedido e chamar o agente', true], ['Ações no Mac (Dynamic Island)', false]];
-  return [[{ builder: 'Criar setores e empresas', report: 'Gerar documentos com prévia', fix: 'Ações no Mac', scout: 'Pesquisa na internet', pixel: 'Gerar imagens' }[id], false]];
+  return [[{ builder: 'Criar setores e empresas', fix: 'Ações no Mac', scout: 'Pesquisa na internet', pixel: 'Gerar imagens' }[id], false]];
 }
 
 function camadaHTML(lugar) {

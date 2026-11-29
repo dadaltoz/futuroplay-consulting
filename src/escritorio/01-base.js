@@ -81,7 +81,7 @@ const AGENTES = [
     faz: ['Criar empresas e setores no painel', 'Montar e reorganizar as salas', 'Configurar agentes novos'] },
   { id: 'report', nome: 'Report', papel: 'Especialista em documentos', cor: 0x3d8bff, css: '#3d8bff',
     jeito: 'Elegante e organizado. Não entrega nada fora do lugar.',
-    faz: ['Relatórios e resumos executivos', 'PDF, Word, apresentações e planilhas', 'Prévia do arquivo antes de salvar'] },
+    faz: ['Relatório do setor em PDF', 'Relatório da empresa em PDF', 'Mostra a prévia e só salva com a sua aprovação'] },
   { id: 'sherlock', nome: 'Sherlock', papel: 'Investigador de gargalos', cor: 0x8e5bd6, css: '#8e5bd6',
     jeito: 'Curioso e desconfiado. Só conclui com evidência.',
     faz: ['Achar gargalos e desperdícios', 'Levantar causas prováveis', 'Organizar as evidências de cada conclusão'] },

@@ -1831,7 +1831,7 @@ const AGENTES = [
     faz: ['Criar empresas e setores no painel', 'Montar e reorganizar as salas', 'Configurar agentes novos'] },
   { id: 'report', nome: 'Report', papel: 'Especialista em documentos', cor: 0x3d8bff, css: '#3d8bff',
     jeito: 'Elegante e organizado. Não entrega nada fora do lugar.',
-    faz: ['Relatórios e resumos executivos', 'PDF, Word, apresentações e planilhas', 'Prévia do arquivo antes de salvar'] },
+    faz: ['Relatório do setor em PDF', 'Relatório da empresa em PDF', 'Mostra a prévia e só salva com a sua aprovação'] },
   { id: 'sherlock', nome: 'Sherlock', papel: 'Investigador de gargalos', cor: 0x8e5bd6, css: '#8e5bd6',
     jeito: 'Curioso e desconfiado. Só conclui com evidência.',
     faz: ['Achar gargalos e desperdícios', 'Levantar causas prováveis', 'Organizar as evidências de cada conclusão'] },
@@ -3349,7 +3349,7 @@ async function pedirAoAtlas(textoBruto) {
     CAMPO.pensando = true; renderIlha(true);
     try {
       const r = await ia.json(`Você é o Atlas, coordenador de um time de agentes. Escolha quem atende o pedido abaixo.
-Agentes: builder (cria empresas, setores, salas e agentes), report (relatórios, PDF, apresentações, planilhas), sherlock (gargalos, causas, desperdícios), fix (abre apps e sites, organiza arquivos, automações), scout (pesquisa na internet, fornecedores, preços), data (cálculos, indicadores, horas, projeções), pixel (design, imagens, campanhas, visual).
+Agentes: builder (cria empresas, setores, salas e agentes), report (relatório do setor ou da empresa em PDF), sherlock (gargalos, causas, desperdícios), fix (abre apps e sites, organiza arquivos, automações), scout (pesquisa na internet, fornecedores, preços), data (cálculos, indicadores, horas, projeções), pixel (design, imagens, campanhas, visual).
 Pedido: "${texto.replace(/"/g, "'")}"
 Responda só JSON: {"agentes": ["id"], "motivo": "uma frase curta"}. Use de 1 a 3 agentes. Se nenhum servir, devolva lista vazia.`);
       ids = (r && Array.isArray(r.agentes) ? r.agentes : []).map((x) => String(x).toLowerCase()).filter((x) => CHAMADO[x]).slice(0, 3);
@@ -3738,8 +3738,9 @@ function rotuloDoPedido(r) {
 function ferramentasDe(id) {
   if (id === 'sherlock') return [['Leitura dos gargalos do painel', true], ['Investigação com IA e evidências', false]];
   if (id === 'data') return [['Leitura dos números do painel', true], ['Planilhas e projeções', false]];
+  if (id === 'report') return [['Relatório do setor em PDF', true], ['Relatório da empresa em PDF', true], ['Prévia e Salvar… (janela do Mac)', true]];
   if (id === 'atlas') return [['Entender o pedido e chamar o agente', true], ['Ações no Mac (Dynamic Island)', false]];
-  return [[{ builder: 'Criar setores e empresas', report: 'Gerar documentos com prévia', fix: 'Ações no Mac', scout: 'Pesquisa na internet', pixel: 'Gerar imagens' }[id], false]];
+  return [[{ builder: 'Criar setores e empresas', fix: 'Ações no Mac', scout: 'Pesquisa na internet', pixel: 'Gerar imagens' }[id], false]];
 }
 
 function camadaHTML(lugar) {

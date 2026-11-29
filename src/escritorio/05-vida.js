@@ -232,7 +232,7 @@ async function pedirAoAtlas(textoBruto) {
     CAMPO.pensando = true; renderIlha(true);
     try {
       const r = await ia.json(`Você é o Atlas, coordenador de um time de agentes. Escolha quem atende o pedido abaixo.
-Agentes: builder (cria empresas, setores, salas e agentes), report (relatórios, PDF, apresentações, planilhas), sherlock (gargalos, causas, desperdícios), fix (abre apps e sites, organiza arquivos, automações), scout (pesquisa na internet, fornecedores, preços), data (cálculos, indicadores, horas, projeções), pixel (design, imagens, campanhas, visual).
+Agentes: builder (cria empresas, setores, salas e agentes), report (relatório do setor ou da empresa em PDF), sherlock (gargalos, causas, desperdícios), fix (abre apps e sites, organiza arquivos, automações), scout (pesquisa na internet, fornecedores, preços), data (cálculos, indicadores, horas, projeções), pixel (design, imagens, campanhas, visual).
 Pedido: "${texto.replace(/"/g, "'")}"
 Responda só JSON: {"agentes": ["id"], "motivo": "uma frase curta"}. Use de 1 a 3 agentes. Se nenhum servir, devolva lista vazia.`);
       ids = (r && Array.isArray(r.agentes) ? r.agentes : []).map((x) => String(x).toLowerCase()).filter((x) => CHAMADO[x]).slice(0, 3);
