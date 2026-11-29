@@ -2,20 +2,20 @@
    VIDA — mapa de pisar, caminhos, rotinas livres, pedidos ao Atlas e a animação (jeito de desenho).
 
    Mapa de pisar: grade de 20 cm sobre a praça. Cabanas, casinhas, palco e móveis marcam as casas
-   onde não se passa. Para entrar numa mini sala ou sala, o robô vai até a porta (fora), passa pelo vão
+   onde não se passa. Para entrar numa estação ou sala, o robô vai até a porta (fora), passa pelo vão
    (via) e segue reto até o lugar. Caminho na praça: A* na grade, depois esticado.
 
-   Rotinas livres (só animação de quem está DISPONÍVEL; nenhuma tarefa inventada): mini sala, sofá,
+   Rotinas livres (só animação de quem está DISPONÍVEL; nenhuma tarefa inventada): estação, sofá,
    café, visitar uma sala da empresa, conversar, passear, olhar o globo, acenar para você.
    A Sala de reunião fica para quando houver colaboração de verdade (ninguém entra lá à toa).
 
    Pedido ao Atlas: você escreve (ou fala). Todos param e olham para você. O Atlas escolhe quem
    resolve (pelo nome ou pelas palavras do pedido; se não bater, pergunta à IA). O escolhido dá um
-   pulinho, vai para a mini sala, senta e põe o fone. Quando o painel já tem a resposta (gargalos,
+   pulinho, vai para a estação, senta e põe o fone. Quando o painel já tem a resposta (gargalos,
    números), ela aparece de verdade; quando falta a ferramenta, o robô avisa e o pedido fica anotado.
    ===================================================================== */
 
-const NAV = { passo: 0.2, meio: 44, n: 0, base: null, salas: null, grade: null, folga: 0.3, cx: 0, cz: -10 };
+const NAV = { passo: 0.2, meio: 16, n: 0, base: null, salas: null, grade: null, folga: 0.28, cx: 0, cz: 0 };
 const LUGARES = new Map();
 function navIniciar() {
   NAV.n = Math.round(2 * NAV.meio / NAV.passo);
@@ -40,7 +40,7 @@ function navCombinar() { for (let k = 0; k < NAV.grade.length; k++) NAV.grade[k]
 function navLimparSalas() { NAV.salas.fill(0); [...LUGARES.values()].filter((l) => l.camada === 'salas').forEach((l) => LUGARES.delete(l.id)); }
 const livre = (i, j) => i >= 0 && j >= 0 && i < NAV.n && j < NAV.n && !NAV.grade[j * NAV.n + i];
 const livreEm = (x, z) => { const [i, j] = casaDe(x, z); return livre(i, j); };
-// Lugar onde um robô pode parar. pose: sentar, olhar, cafe, praca. porta/via: entrada de mini sala ou sala
+// Lugar onde um robô pode parar. pose: sentar, olhar, cafe, praca. porta/via: entrada de estação ou sala
 function novoLugar(camada, id, x, z, ang, pose, extra) {
   const l = Object.assign({ id, camada, x, z, ang, pose, ocupado: '' }, extra || {}); LUGARES.set(id, l); return l;
 }
@@ -81,32 +81,10 @@ function acharCaminho(ax, az, bx, bz) {
   while (a < casas.length - 1) { let b = casas.length - 1; while (b > a + 1 && !retoLivre(casas[a][0], casas[a][1], casas[b][0], casas[b][1])) b--; reto.push(casas[b]); a = b; }
   return reto;
 }
-// Onde não se anda: fora do salão, beiradas entre os andares (menos rampas e escadas), pontas dos andares
-function foraDoMapa(x, z) {
-  const r = raioDe(x, z), a = Math.abs(anguloDe(x, z)), N = MUNDO.nicho, Me = MUNDO.meio, Al = MUNDO.alto, R = MUNDO.rampa, E = MUNDO.escada;
-  if (r > Al.salaR1 + 0.6 || z > 18.5 || a > 64 * GRAU) return true;
-  const naRampa = a > R.a0 && a < R.a1 && r > R.r0 - 0.2 && r < Me.r0 + 0.4;
-  if (naRampa) return a < R.a0 + 0.012 || a > R.a1 - 0.012;
-  if (r > R.r0 && r < Me.r0 + 0.3 && a > N.passo * 3.5 && a < R.a0 + 0.02) return true;      // entre a fileira das mini salas e a rampa
-  if (r > R.r0 && r < Me.r0 && a > R.a1) return true;                                           // depois da rampa
-  if (r >= Me.r0 - 0.3 && a > Me.meia) return true;                                             // ponta do andar do meio
-  if (r >= N.r1 - 0.05 && r < Me.r0 + 0.25 && !naRampa) return true;                            // beirada térreo / andar do meio
-  const naEscada = Math.abs(a - E.a) < (E.largura / 2) / Al.r0 && r > E.r0 - 0.3 && r < Al.r0 + 0.4;
-  if (naEscada) return Math.abs(a - E.a) > (E.largura / 2 - 0.25) / Al.r0;
-  if (r > Al.r0 - 0.35 && r < Al.r0 + 0.3) return true;                                         // beirada andar do meio / de cima
-  if (r >= Al.r0 && a > Al.meia - 0.01) return true;                                            // ponta do andar de cima
-  return false;
-}
-// Altura do chão: térreo, rampas, andar do meio (com o palco do Atlas), escadas e andar de cima
-function alturaDoChao(x, z) {
-  const r = raioDe(x, z), a = Math.abs(anguloDe(x, z)), Me = MUNDO.meio, Al = MUNDO.alto, R = MUNDO.rampa, E = MUNDO.escada;
-  const degrau = (k, n) => Math.min(1, Math.ceil(Math.max(0, k) * n) / n);
-  if (r >= Al.r0 && a <= Al.meia + 0.02) return Al.y;
-  if (Math.abs(a - E.a) < (E.largura / 2 + 0.2) / Al.r0 && r > E.r0 && r < Al.r0) return Me.y + (Al.y - Me.y) * degrau((r - E.r0) / (Al.r0 - E.r0), 8);
-  if (r >= Me.r0 && a <= Me.meia + 0.02) { const [ax, az] = polar(MUNDO.atlas.r, 0); return Me.y + (Math.hypot(x - ax, z - az) < 3.2 ? MUNDO.atlas.palco : 0); }
-  if (a > R.a0 && a < R.a1 && r > R.r0 && r < Me.r0) return Me.y * degrau((r - R.r0) / (Me.r0 - R.r0), 9);
-  return 0;
-}
+// Onde não se anda: fora do piso do hub
+function foraDoMapa(x, z) { return Math.hypot(x, z) > HUB.raio - 0.5; }
+// Altura do chão: tudo no nível zero, menos o palco do Atlas
+function alturaDoChao(x, z) { return Math.hypot(x - HUB.atlas.x, z - HUB.atlas.z) < 2.65 ? HUB.atlas.palco : 0; }
 
 /* ---------- Robôs ---------- */
 const VELOCIDADE = { atlas: 1.1, builder: 1.15, report: 1.25, sherlock: 1.1, fix: 1.4, scout: 1.6, data: 1.25, pixel: 1.35 };
@@ -116,7 +94,7 @@ function colocarRobos(cena) {
     const r = montarRobo(a); r.g.scale.setScalar(ESCALA_ROBO); cena.add(r.g); CAMPO.robos.set(a.id, r);
     Object.assign(r, { vel: 0, velMax: VELOCIDADE[a.id] || 1.2, fase: Math.random() * 6, caminho: null, i: 0, atividade: null, lugar: null, saida: null,
       sentar: 0, gesto: null, gestoT: 0, olhar: null, piscaEm: 1 + Math.random() * 3, olharEm: 0, olharAleatorio: null, proxima: 3 + k * 1.6 + Math.random() * 4, balao: null, pulo: null, inclina: 0 });
-    // começo do dia: cada um sentado no seu lugar (o Atlas na Central, os outros nas mini salas)
+    // começo do dia: cada um sentado no seu lugar (o Atlas na Central, os outros nas estações)
     const l = a.id === 'atlas' ? CAMPO.lugarAtlas : CAMPO.capsulas.get(a.id).lugar;
     sentarNoLugar(r, l, true); r.sentarAlvo = 1; r.giroAlvo = l.ang;
     r.atividade = { tipo: a.id === 'atlas' ? 'central' : 'capsula', ate: a.id === 'atlas' ? Infinity : r.proxima, chegou: true, desde: 0 };
@@ -145,8 +123,7 @@ const sorteia = (lista) => lista[Math.floor(Math.random() * lista.length)];
 const livresDo = (pref) => [...LUGARES.values()].filter((l) => l.id.startsWith(pref) && !l.ocupado);
 // Escolhe a próxima atividade livre (pesos)
 function proximaAtividade(r, t) {
-  const salas = CAMPO.salas ? [...CAMPO.salas.values()].filter((s) => !s.info.reuniao) : [];
-  const opcoes = [['capsula', 22], ['sofa', 13], ['cafe', 11], ['visitar', salas.length ? 15 : 0], ['conversar', 16], ['passear', 12], ['globo', 6], ['acenar', 5]];
+  const opcoes = [['capsula', 24], ['sofa', 12], ['cafe', 10], ['visitar', 14], ['conversar', 16], ['passear', 12], ['globo', 8], ['acenar', 4]];
   const total = opcoes.reduce((s, o) => s + o[1], 0); let x = Math.random() * total, tipo = 'passear';
   for (const [k, p] of opcoes) { x -= p; if (x <= 0) { tipo = k; break; } }
   if (r.atividade && r.atividade.tipo === tipo && tipo !== 'capsula') tipo = 'passear';
@@ -161,8 +138,8 @@ function proximaAtividade(r, t) {
   if (tipo === 'capsula') ok = ir(CAMPO.capsulas.get(r.id).lugar, 'capsula', 14 + Math.random() * 14);
   else if (tipo === 'sofa') ok = ir(sorteia(livresDo('sofa-')), 'sofa', 10 + Math.random() * 10);
   else if (tipo === 'cafe') ok = ir(sorteia(livresDo('cafe-')), 'cafe', 7 + Math.random() * 4);
-  else if (tipo === 'globo') ok = ir(sorteia(livresDo('globo-').concat(livresDo('time-'))), 'globo', 5 + Math.random() * 4);
-  else if (tipo === 'visitar') { const s = sorteia(salas); ok = s && ir(sorteia(livresDo('sala:' + s.info.id + ':')), 'visitar', 6 + Math.random() * 4, { sala: s.info.nome }); }
+  else if (tipo === 'globo') ok = ir(sorteia(livresDo('holo-')), 'globo', 5 + Math.random() * 4);
+  else if (tipo === 'visitar') { const l = sorteia(livresDo('visita-').filter((x) => x.id !== 'visita-' + r.id)); ok = ir(l, 'visitar', 6 + Math.random() * 4, { sala: l ? l.estacao : '' }); }
   else if (tipo === 'acenar') { r.atividade = { tipo: 'acenar', ate: t + 2.8, chegou: true }; r.gesto = 'acenar'; r.gestoT = 0; mostrarBalao(r, 'coracao', 2.4); ok = true; }
   else if (tipo === 'conversar') ok = comecarConversa(r, t);
   if (!ok) ok = ir(sorteia(livresDo('praca-')), 'passear', 3 + Math.random() * 4);
@@ -208,7 +185,7 @@ function rotinaDoAtlas(r, t) {
   if (t < (r.trocaEm || 0)) return;
   const x = Math.random();
   if (x < 0.55) { r.gesto = 'digitar'; r.olhar = null; r.trocaEm = t + 7 + Math.random() * 6; }
-  else if (x < 0.85) { const [ax, az] = polar(MUNDO.atlas.r, 0); r.gesto = 'olharTela'; r.olhar = new THREE.Vector3(ax, MUNDO.meio.y + 2.9, az - 2.4); r.trocaEm = t + 4 + Math.random() * 3; }
+  else if (x < 0.85) { r.gesto = 'olharTela'; r.olhar = new THREE.Vector3(HUB.atlas.x, 0.95, HUB.atlas.z + 0.55); r.trocaEm = t + 4 + Math.random() * 3;  }
   else { r.gesto = 'acenar'; r.olhar = null; r.trocaEm = t + 2.6; mostrarBalao(r, 'coracao', 2.2); }
   r.gestoT = 0;
 }
@@ -249,8 +226,9 @@ async function pedirAoAtlas(textoBruto) {
   const texto = String(textoBruto || '').trim(); if (!texto) return;
   CAMPO.ouvindo = false;
   let ids = quemChamar(texto);
+  CAMPO.pensandoAte = CAMPO.t + 0.9; if (CAMPO.resultado) CAMPO.resultado.visto = true; renderIlha(true);
   if (!ids.length && typeof ia !== 'undefined' && ia && ia.json) {
-    falarAtlas('Deixa eu ver quem do time resolve isso…', 2.5, true);
+    CAMPO.pensando = true; renderIlha(true);
     try {
       const r = await ia.json(`Você é o Atlas, coordenador de um time de agentes. Escolha quem atende o pedido abaixo.
 Agentes: builder (cria empresas, setores, salas e agentes), report (relatórios, PDF, apresentações, planilhas), sherlock (gargalos, causas, desperdícios), fix (abre apps e sites, organiza arquivos, automações), scout (pesquisa na internet, fornecedores, preços), data (cálculos, indicadores, horas, projeções), pixel (design, imagens, campanhas, visual).
@@ -258,22 +236,24 @@ Pedido: "${texto.replace(/"/g, "'")}"
 Responda só JSON: {"agentes": ["id"], "motivo": "uma frase curta"}. Use de 1 a 3 agentes. Se nenhum servir, devolva lista vazia.`);
       ids = (r && Array.isArray(r.agentes) ? r.agentes : []).map((x) => String(x).toLowerCase()).filter((x) => CHAMADO[x]).slice(0, 3);
     } catch (x) { ids = []; }
+    CAMPO.pensando = false;
   }
-  if (!ids.length) { CAMPO.pedido = { texto, agentes: [] }; falarAtlas('Não consegui saber quem chamar. Tente com o nome do agente, por exemplo: “Sherlock, qual o maior gargalo?”', 6); atualizarTelao(); return; }
-  CAMPO.pedido = { texto, agentes: ids, quando: CAMPO.t };
+  if (!ids.length) { CAMPO.pedido = { texto, agentes: [], quando: CAMPO.t }; falarAtlas('Não entendi quem chamar. Diga o nome do agente, por exemplo: “Sherlock, qual o maior gargalo?”', 6, false, true); return; }
+  CAMPO.pedido = { texto, agentes: ids, quando: CAMPO.t + 0.9 };
+  CAMPO.historico = CAMPO.historico || []; ids.forEach((id) => CAMPO.historico.push({ id, texto, quando: CAMPO.t, resultado: '' }));
   const nomes = ids.map((id) => agentePorId(id).nome);
   const lista = nomes.length > 1 ? nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1] : nomes[0];
-  falarAtlas(`Chamei ${lista}. ${ids.length > 1 ? 'Eles já estão indo' : 'Já está indo'} para a mini sala.`, 4.5);
-  ids.forEach((id, k) => setTimeout(() => chamarAgente(CAMPO.robos.get(id), texto), 250 + k * 350));
+  falarAtlas(`Chamei ${lista}. ${ids.length > 1 ? 'Eles já estão indo' : 'Já está indo'} para a estação.`, 4.5);
+  ids.forEach((id, k) => setTimeout(() => chamarAgente(CAMPO.robos.get(id), texto), 900 + k * 350));
   atualizarTelao();
 }
-function falarAtlas(texto, dur, pensando) {
-  CAMPO.falaAtlas = { texto, ate: CAMPO.t + (dur || 4), pensando: !!pensando }; CAMPO.atlasFala = CAMPO.t + Math.min(3, dur || 3);
+function falarAtlas(texto, dur, pensando, semAgente) {
+  CAMPO.falaAtlas = { texto, ate: CAMPO.t + (dur || 4), pensando: !!pensando, semAgente: !!semAgente }; CAMPO.atlasFala = CAMPO.t + Math.min(3, dur || 3);
   const r = CAMPO.robos && CAMPO.robos.get('atlas'); if (r) mostrarBalao(r, pensando ? 'conversa' : 'ideia', 2.2);
   if (!pensando && typeof dizer === 'function') try { dizer(texto); } catch (x) { /* sem voz */ }
-  atualizarFalaAtlas();
+  renderIlha(true);
 }
-// O agente chamado: susto feliz, pulinho, olha para você e vai para a mini sala
+// O agente chamado: susto feliz, pulinho, olha para você e vai para a estação
 function chamarAgente(r, texto) {
   if (!r) return;
   encerrarAtividade(r); soltarLugar(r); r.caminho = null;
@@ -294,9 +274,14 @@ function comecarTrabalho(r) {
   setTimeout(() => {
     if (!r.tarefa || r.tarefa.etapa !== 'trabalhando') return;
     const R = r.tarefa.resposta;
-    if (R) { r.tarefa.etapa = 'concluido'; mostrarBalao(r, 'estrela', 3); pular(r, 0.2); falarAtlas(`${r.a.nome}: ${R.texto}`, 10); r.ultimo = { texto: r.tarefa.texto, resultado: R.texto, link: R.link }; }
-    else { r.tarefa.etapa = 'aguardando'; mostrarBalao(r, 'duvida', 3); falarAtlas(`${r.a.nome} recebeu o pedido, mas a ferramenta para fazer isso de verdade ainda não está ligada. O pedido fica anotado na mini sala dele.`, 7); }
-    if (CAMPO.cartaoDe === r.id) abrirCartao(r.id);
+    const texto = R ? R.texto.charAt(0).toUpperCase() + R.texto.slice(1) : 'A ferramenta para fazer isso de verdade ainda não está ligada. O pedido ficou anotado na estação dele.';
+    if (R) { r.tarefa.etapa = 'concluido'; mostrarBalao(r, 'estrela', 3); pular(r, 0.2); r.ultimo = { texto: r.tarefa.texto, resultado: texto, link: R.link }; }
+    else { r.tarefa.etapa = 'aguardando'; mostrarBalao(r, 'duvida', 3); }
+    falarAtlas(`${r.a.nome}: ${texto}`, 10);
+    CAMPO.resultado = { id: r.id, texto, link: R ? R.link : '', tipo: R ? 'ok' : 'aviso', quando: CAMPO.t };
+    const h = (CAMPO.historico || []).filter((x) => x.id === r.id && !x.resultado).pop(); if (h) h.resultado = R ? texto : 'Aguardando ferramenta';
+    renderIlha(true);
+    if (CAMPO.cartaoDe === r.id) renderPainel(true);
   }, 6500);
 }
 // Libera o agente (botão do cartão, ou sozinho um tempo depois de concluir)
@@ -307,12 +292,12 @@ function atualizarTelao() { if (CAMPO.telao) CAMPO.telao.desenhar(); }
 // Texto do que o robô está fazendo (cartão e tela do time)
 function textoDoEstado(r) {
   if (campoOuvindo()) return 'Prestando atenção em você';
-  if (r.tarefa) return { chamado: 'Recebeu um pedido', indo: 'Indo para a mini sala', trabalhando: 'Trabalhando no pedido', concluido: 'Pedido concluído', aguardando: 'Aguardando ferramenta' }[r.tarefa.etapa];
+  if (r.tarefa) return { chamado: 'Recebeu um pedido', indo: 'Indo para a estação', trabalhando: 'Trabalhando no pedido', concluido: 'Pedido concluído', aguardando: 'Aguardando ferramenta' }[r.tarefa.etapa];
   const at = r.atividade || {}; const indo = r.caminho && !at.chegou;
   if (CAMPO.festaAte && CAMPO.t < CAMPO.festaAte) return 'Comemorando com o time';
-  if (r.dormindo) return 'Cochilando no lounge';
-  const t = { central: 'Na Central, acompanhando o time', capsula: 'Na mini sala, de olho no computador', sofa: 'Descansando no lounge', cafe: 'Tomando um café', globo: 'Olhando o globo da Central', passear: 'Dando uma volta', acenar: 'Acenando para você', parado: 'Disponível', conversar: 'Conversando com ' + (at.com || 'um colega'), visitar: 'Visitando a sala ' + (at.sala || '') }[at.tipo] || 'Disponível';
-  if (indo) return { capsula: 'Voltando para a mini sala', sofa: 'Indo para o lounge', cafe: 'Indo tomar um café', globo: 'Indo até a Central', passear: 'Dando uma volta', conversar: 'Indo conversar com ' + (at.com || 'um colega'), visitar: 'Indo até a sala ' + (at.sala || '') }[at.tipo] || t;
+  if (r.dormindo) return 'Cochilando no pufe';
+  const t = { central: 'Coordenando o time', capsula: 'Na estação, de olho no computador', sofa: 'Descansando no cantinho', cafe: 'Tomando um café', globo: 'Olhando os setores no holograma', passear: 'Dando uma volta', acenar: 'Acenando para você', parado: 'Disponível', conversar: 'Conversando com ' + (at.com || 'um colega'), visitar: 'Visitando a estação do ' + (at.sala || 'colega') }[at.tipo] || 'Disponível';
+  if (indo) return { capsula: 'Voltando para a estação', sofa: 'Indo descansar', cafe: 'Indo tomar um café', globo: 'Indo até o Atlas', passear: 'Dando uma volta', conversar: 'Indo conversar com ' + (at.com || 'um colega'), visitar: 'Indo até a estação do ' + (at.sala || 'colega') }[at.tipo] || t;
   return t;
 }
 // Estado no vocabulário do projeto (Disponível, Ouvindo, Caminhando, Trabalhando, Concluído, Aguardando…)
@@ -365,7 +350,7 @@ function passoDosRobos(t, dt) {
     r.inclina = misturar(r.inclina, angDif(giroAntes, r.g.rotation.y) / Math.max(dt, 1e-3) * 0.12, Math.min(1, dt * 6));
     const pertoDoLugar = r.lugar && Math.hypot(r.g.position.x - r.lugar.x, r.g.position.z - r.lugar.z) < 0.6;
     let y0 = r.lugar && r.lugar.y != null && (!r.caminho || r.sentar > 0.5) && pertoDoLugar ? r.lugar.y : alturaDoChao(r.g.position.x, r.g.position.z);
-    // sobrevoo: entrando ou saindo da mini sala, o robô sobe e passa por cima da mesa (desenho animado pode)
+    // sobrevoo: entrando ou saindo da estação, o robô sobe e passa por cima da mesa (desenho animado pode)
     if (r.caminho && r.voos && r.voos.has(r.i)) { const a0 = r.caminho[r.i - 1], a1 = r.caminho[r.i], tot = Math.hypot(a1[0] - a0[0], a1[1] - a0[1]) || 1, falta = Math.hypot(a1[0] - r.g.position.x, a1[1] - r.g.position.z), q = Math.max(0, Math.min(1, 1 - falta / tot)); y0 += Math.sin(q * Math.PI) * 1.25; }
     r.g.position.y = misturar(r.g.position.y, y0, Math.min(1, dt * 8));
     r.sentar = misturar(r.sentar, r.sentarAlvo != null ? r.sentarAlvo : r.sentar, Math.min(1, dt * 5));

@@ -714,25 +714,10 @@ function empresaDoEscritorio(ativas) {
   return ativas.find((e) => e.id === id) || ativas[0] || null;
 }
 // Início com o escritório 3D (Realfort Squad): o desenho entra no lugar marcado (ver montarCampo); aqui vai só o que fica por cima
-function telaCampo(ativas, hoje, nome, horas, resolvidos) {
+function telaCampo(ativas) {
+  // a interface de vidro (marca, Dynamic Island, botões, etiquetas e folhas) é montada pelo próprio hub (camadaHTML)
   const e = empresaDoEscritorio(ativas);
-  const escolha = ativas.length > 1 ? `<label class="esc-empresa"><span>Empresa no escritório</span><select data-escolher-empresa aria-label="Empresa no escritório">${ativas.map((x) => `<option value="${esc(x.id)}" ${e && x.id === e.id ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select></label>` : '';
-  const time = AGENTES.map((a) => `<button type="button" class="esc-ag" data-acao="verAgente" data-id="${a.id}" data-agente="${a.id}" style="--cor:${a.css}" title="${esc(a.nome + ' · ' + a.papel)}"><i></i><b>${esc(a.nome)}</b><span class="est">Disponível</span></button>`).join('');
-  return `<section class="campo3d escritorio" id="campo-lugar" data-empresa="${e ? esc(e.id) : ''}" aria-label="Realfort Squad: o escritório dos agentes de IA">
-    <div class="campo-hud">
-      <div class="ch-topo">
-        <div class="ch-titulo esc-marca"><img class="esc-simbolo" src="${SIMBOLO_RF}" alt="">
-          <div><p class="olho">${esc(hoje.charAt(0).toUpperCase() + hoje.slice(1))} · ${saudacao()}${nome ? ', ' + esc(nome) : ''}</p><h1>Realfort Squad</h1>
-          <p class="sub">${e ? `Escritório da ${esc(e.nome)}: uma sala por setor` : 'Cadastre a primeira empresa para montar as salas dela'}</p></div></div>
-        <div class="ch-acoes">${horas ? `<span class="ch-chip" title="${esc(`${fmtHoras(horas * 12)} horas por ano, em ${plural(resolvidos, 'melhoria entregue', 'melhorias entregues')}`)}"><b data-contar="${horas}">${fmtHoras(horas)}</b> h/mês devolvidas</span>` : ''}${escolha}${e ? `<a class="btn esc-btn" href="#ap-${esc(e.id)}" title="Escritório em tela cheia, só com esta empresa">${icone('slides')}Apresentar</a>` : ''}<button class="btn primario so-editor" data-acao="novaEmpresa">${icone('mais')}Nova empresa</button></div>
-      </div>
-      ${ativas.length ? '' : `<div class="ch-vazio"><h3>As salas nascem com a primeira empresa</h3><p>Cada setor cadastrado vira uma sala no mezanino, com os números de verdade do setor na tela do fundo.</p><button class="btn primario so-editor" data-acao="novaEmpresa">${icone('mais')}Cadastrar a primeira empresa</button></div>`}
-      <div class="ch-rodape">
-        <div class="esc-time" aria-label="Time de IA: o que cada um está fazendo agora">${time}</div>
-        <div class="ch-dica" title="Arraste para girar · botão direito move · role para aproximar · clique numa sala ou num robô"><span class="so-mouse">Arraste para girar · role para aproximar</span><span class="so-toque">Um dedo gira · dois dedos aproximam</span><button class="btn peq" data-acao="campoRecentrar">${icone('grade')}Recentrar</button></div>
-      </div>
-    </div>
-  </section>`;
+  return `<section class="campo3d escritorio" id="campo-lugar" data-empresa="${e ? esc(e.id) : ''}" aria-label="Realfort Squad: o hub dos agentes de IA"></section>`;
 }
 // Modo apresentação: o escritório em tela cheia, só com as salas desta empresa (nenhuma outra aparece). Esc volta.
 function telaApresentacao(id) {

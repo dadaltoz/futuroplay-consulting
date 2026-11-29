@@ -1,37 +1,24 @@
 /* =====================================================================
-   CENÁRIO — o anfiteatro do Realfort Squad (do jeito da foto de referência), em clima de desenho animado:
-   - TÉRREO, na frente: as sete mini salas de coworking dos agentes, abertas, em arco. Cada uma com a
-     cor e os objetos da função (obra do Builder, documentos do Report, quadro de pistas do Sherlock,
-     ferramentas do Fix, mapas do Scout, gráficos do Data, ateliê do Pixel). Placa com o nome embaixo.
-   - Mais na frente ainda: o lounge com sofás laranja, onde o time descansa, e o quiosque de café.
-   - ANDAR DO MEIO: a Central Atlas (palco redondo, mesa, globo e telão), com escadas curvas dos lados.
-     Nas pontas do andar do meio, salas da empresa.
-   - ANDAR DE CIMA: as salas da empresa, com a Sala de reunião no meio.
-   - Ao fundo, janelões com a cidade no fim de tarde.
-   Tudo é desenhado em arco em volta de um ponto na frente (do lado da câmera): é isso que dá a cara
-   de anfiteatro. polar(r, a) dá o ponto no raio r e no ângulo a (0 = bem no meio, positivo = direita).
+   CENÁRIO — o hub do Realfort Squad: um centro de operações aberto e compacto.
+   - No meio, o Atlas numa mesa redonda. Em cima dela, um holograma com os setores da empresa
+     escolhida (um módulo por setor: a cor é a saúde, a altura é a nota do check-up).
+   - Em volta, as sete estações de coworking dos agentes: abertas, com uma mureta baixa curva
+     atrás, mesa, cadeira e os objetos da função de cada um.
+   - Em cima, no meio do anel, um cantinho para descansar (pufes e café).
+   Nada de prédio, parede alta ou neon demais: o cenário serve aos robôs.
+   A câmera fica no alto, com leve inclinação; todas as estações ficam de frente para ela.
    ===================================================================== */
 
 const MESA_H = 0.62, ASSENTO_H = 0.4;
-const MUNDO = {
-  arco: { x: 0, z: 26 },
-  nicho: { r0: 21.2, r1: 24.7, w: 4.15, passo: 11.6 * GRAU, h: 2.75 },
-  meio: { y: 2.4, r0: 25.0, r1: 33.6, meia: 53 * GRAU },
-  alto: { y: 4.8, r0: 33.6, salaR0: 34.9, salaR1: 40.4, meia: 44 * GRAU, h: 2.9 },
-  atlas: { r: 29.0, palco: 0.3 },
-  rampa: { a0: 44.5 * GRAU, a1: 52.5 * GRAU, r0: 18.4 },
-  escada: { a: 11.5 * GRAU, largura: 2.6, r0: 31.3 },
-  lounge: { x: 0, z: 12.4 },
-  cafe: { x: -12.8, z: 10.6 }
+const HUB = {
+  raio: 14.6,                                 // borda do piso
+  atlas: { x: 0, z: 0.2, palco: 0.22 },
+  // onde fica cada estação (x, z); todas olham para a câmera (+z)
+  estacoes: { builder: [-6.0, -6.4], report: [6.0, -6.4], pixel: [-10.6, -0.2], sherlock: [10.6, -0.2], scout: [-6.6, 6.2], fix: [6.6, 6.2], data: [0, 7.6] },
+  canto: { x: 0, z: -9.4 }                    // pufes e café
 };
-const polar = (r, a) => [MUNDO.arco.x + r * Math.sin(a), MUNDO.arco.z - r * Math.cos(a)];
-const anguloDe = (x, z) => Math.atan2(x - MUNDO.arco.x, MUNDO.arco.z - z);
-const raioDe = (x, z) => Math.hypot(x - MUNDO.arco.x, MUNDO.arco.z - z);
-// Grupo girado em volta do centro do arco. frente = true: o +z local aponta para a câmera (as mini salas, z local = -raio);
-// frente = false: o +z local aponta para o fundo (salas da empresa, z local = +raio)
-function grupoPolar(pai, ang, y, frente) {
-  const g = new THREE.Group(); g.position.set(MUNDO.arco.x, y, MUNDO.arco.z); g.rotation.y = frente ? -ang : Math.PI - ang; pai.add(g); return g;
-}
+const POSTO = { w: 3.7, d: 2.9, piso: 0.1, mureta: 1.05 };
+
 // Um grupo posicionado: converte o que é local para o mundo; "padraoLugar" vai junto em cada lugar criado
 function contexto(g, phi, ox, oz, padraoLugar) {
   const mundo = (x, z) => [ox + x * Math.cos(phi) + z * Math.sin(phi), oz - x * Math.sin(phi) + z * Math.cos(phi)];
@@ -42,8 +29,7 @@ function contexto(g, phi, ox, oz, padraoLugar) {
     lugar(id, x, z, rot, pose, extra) { const [wx, wz] = mundo(x, z); return novoLugar(base.camada || 'base', id, wx, wz, (rot || 0) + phi, pose, Object.assign({}, base, extra || {})); }
   };
 }
-const contextoPolar = (g, padrao) => contexto(g, g.rotation.y, MUNDO.arco.x, MUNDO.arco.z, padrao);
-// anelSetor e arcoDeitado medem o ângulo a partir do +z; no anfiteatro o ângulo é a partir do -z
+
 const aArco = (a) => Math.PI - a;
 
 const pelePlastica = () => casco(ESC.branco, 0.34);
@@ -221,103 +207,6 @@ function materialDeParede(tipo) {
 }
 
 /* ---------- O salão: chão, andares em degrau, rampas, escadas, janelões e o céu ---------- */
-function montarSalao(cena) {
-  const T = THREE, g = new T.Group(); cena.add(g); const A = MUNDO.arco, Me = MUNDO.meio, Al = MUNDO.alto, s = sorteio(3);
-  // o chão vai até os janelões; lá fora é o céu com a cidade (senão o chão continuaria e taparia a vista)
-  const chao = new T.Mesh(new T.CircleGeometry(Al.salaR1 + 3.2, 160).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: 0xa8825e, roughness: 0.22, envMapIntensity: 0.9 })); chao.position.set(A.x, 0, A.z); chao.receiveShadow = true; g.add(chao);
-  const noArco = (geo, mat, y) => { const m = peca(geo, mat, A.x, y || 0, A.z, 1, 1, 1, g); return m; };
-  const creme = casco(0xe6cfae, 0.45), branco = casco(0xf7efe4, 0.35), laranja = luz(ESC.laranja, 2.8);
-  // andar do meio e andar de cima (setores de anel; a frente de cada um tem o filete laranja)
-  noArco(anelSetor(Me.r0, Me.r1 + 0.2, aArco(Me.meia), aArco(-Me.meia), Me.y, 120), creme);
-  noArco(anelSetor(Al.r0, Al.salaR1 + 1.0, aArco(Al.meia), aArco(-Al.meia), Al.y, 120), creme);
-  noArco(arcoDeitado(Me.r0 - 0.01, 0.035, aArco(Me.meia), aArco(-Me.meia), 160), laranja, Me.y - 0.12);
-  noArco(arcoDeitado(Al.r0 - 0.01, 0.035, aArco(Al.meia), aArco(-Al.meia), 160), laranja, Al.y - 0.12);
-  noArco(arcoDeitado(Al.r0 - 0.01, 0.05, aArco(Al.meia), aArco(-Al.meia), 160), casco(0xff9a4a, 0.5), Al.y * 0.5);
-  // guarda-corpo de vidro na beira do andar de cima (com o vão das duas escadas)
-  const E = MUNDO.escada, meiaE = (E.largura / 2 + 0.25) / Al.r0;
-  [[-Al.meia, -E.a - meiaE], [-E.a + meiaE, E.a - meiaE], [E.a + meiaE, Al.meia]].forEach(([a0, a1]) => {
-    const v = new T.Mesh(new T.CylinderGeometry(Al.r0 + 0.12, Al.r0 + 0.12, 0.85, 64, 1, true, aArco(a1), a1 - a0), vidro(0xe8f2ff)); v.position.set(A.x, Al.y + 0.43, A.z); g.add(v);
-    noArco(arcoDeitado(Al.r0 + 0.12, 0.045, aArco(a1), aArco(a0), 80), casco(0xffffff, 0.3), Al.y + 0.86);
-  });
-  // rampas com degraus dos lados (térreo → andar do meio)
-  const R = MUNDO.rampa, nd = 9;
-  [-1, 1].forEach((k) => {
-    for (let i = 0; i < nd; i++) { const r = R.r0 + (Me.r0 - R.r0) * i / nd; const a0 = k > 0 ? R.a0 : -R.a1, a1 = k > 0 ? R.a1 : -R.a0; noArco(anelSetor(r, Me.r0 + 0.1, aArco(a1), aArco(a0), Me.y * (i + 1) / nd, 24), i % 2 ? creme : branco); }
-    const ab = k > 0 ? R.a1 : -R.a1; const [x0, z0] = polar(R.r0, ab), [x1, z1] = polar(Me.r0, ab);
-    const lado = peca(GEO.caixa, casco(0xffffff, 0.3), (x0 + x1) / 2, 0, (z0 + z1) / 2, 0.25, 1, Math.hypot(x1 - x0, z1 - z0), g); lado.rotation.y = Math.atan2(x1 - x0, z1 - z0); lado.scale.y = Me.y + 0.9;
-  });
-  // escadas curvas dos dois lados do Atlas (andar do meio → andar de cima)
-  [-1, 1].forEach((k) => {
-    const ac = k * E.a, ma = (E.largura / 2) / ((E.r0 + Al.r0) / 2), nE = 8;
-    for (let i = 0; i < nE; i++) { const r = E.r0 + (Al.r0 - E.r0) * i / nE; noArco(anelSetor(r, Al.r0 + 0.05, aArco(ac + ma), aArco(ac - ma), (Al.y - Me.y) * (i + 1) / nE, 16), i % 2 ? creme : branco, Me.y); }
-    [-1, 1].forEach((j) => { const ab = ac + j * (ma + 0.004); const [x0, z0] = polar(E.r0, ab), [x1, z1] = polar(Al.r0, ab); const c = peca(GEO.caixa, casco(0xffffff, 0.3), (x0 + x1) / 2, Me.y, (z0 + z1) / 2, 0.18, Al.y - Me.y + 0.9, Math.hypot(x1 - x0, z1 - z0), g); c.rotation.y = Math.atan2(x1 - x0, z1 - z0); peca(GEO.caixa, luz(ESC.laranja, 2.6), (x0 + x1) / 2, Me.y + (Al.y - Me.y) / 2 + 0.5, (z0 + z1) / 2, 0.19, 0.04, Math.hypot(x1 - x0, z1 - z0), g).rotation.y = c.rotation.y; });
-  });
-  // janelões do fundo com a cidade no fim de tarde
-  const RJ = Al.salaR1 + 3.0, aj = 70 * GRAU;
-  for (let a = -aj; a <= aj + 1e-6; a += aj / 14) { const [x, z] = polar(RJ, a); const m = peca(GEO.caixa, padrao(0x3d3550, 0.5, 0.3), x, 0, z, 0.22, 22, 0.3, g); m.rotation.y = -a; }
-  [Al.y + 0.0, 9.0, 14.5, 20].forEach((y) => noArco(arcoDeitado(RJ, 0.1, aArco(aj), aArco(-aj), 120), padrao(0x3d3550, 0.5, 0.3), y));
-  const ceu = new T.Mesh(new T.CylinderGeometry(120, 120, 150, 72, 1, true, aArco(85 * GRAU), 170 * GRAU), new T.MeshBasicMaterial({ map: texCeu(), side: T.BackSide, fog: false, depthWrite: false }));
-  ceu.position.set(A.x, -4, A.z); ceu.userData.vivo = true; cena.add(ceu);
-  // plantas grandes e árvores redondas (o verde que quebra o branco)
-  [[-Me.meia + 0.02, Me.r1 - 1.0, Me.y, 1.6], [Me.meia - 0.02, Me.r1 - 1.0, Me.y, 1.6], [-Al.meia + 0.03, Al.salaR1 + 0.5, Al.y, 1.7], [Al.meia - 0.03, Al.salaR1 + 0.5, Al.y, 1.7], [-Al.meia + 0.05, Al.r0 + 0.5, Al.y, 1.2], [Al.meia - 0.05, Al.r0 + 0.5, Al.y, 1.2]].forEach(([a, r, y, k]) => { const [x, z] = polar(r, a); const p = planta(k, s, 'escuro'); p.position.set(x, y, z); g.add(p); });
-  [[-0.95, 17.5], [0.95, 17.5], [-0.82, 13.5], [0.82, 13.5]].forEach(([a, r]) => { const [x, z] = polar(r, a); const p = planta(2.2, s, 'escuro'); p.position.set(x, 0, z); g.add(p); navCirculo('base', x, z, 0.7); });
-  [[-1.05, 21.0], [1.05, 21.0]].forEach(([a, r]) => { const [x, z] = polar(r, a); const ar = arvoreRedonda(s); ar.position.set(x, 0, z); g.add(ar); navCirculo('base', x, z, 0.8); });
-  return g;
-}
-
-/* ---------- Central Atlas (andar do meio): palco, mesa curva, telão, globo e o anel no alto ---------- */
-function montarCentral(cena) {
-  const T = THREE, [cx, cz] = polar(MUNDO.atlas.r, 0), y0 = MUNDO.meio.y, hp = MUNDO.atlas.palco, s = sorteio(41);
-  const g = new T.Group(); g.position.set(cx, y0, cz); cena.add(g);
-  peca(GEO.cil, casco(0xfffaf3, 0.3), 0, 0, 0, 3.1, hp, 3.1, g);
-  peca(GEO.cil, casco(0xff9a4a, 0.45), 0, 0, 0, 3.25, hp * 0.45, 3.25, g);
-  peca(new T.TorusGeometry(3.12, 0.045, 8, 140).rotateX(Math.PI / 2), luz(ESC.laranja, 3), 0, hp - 0.02, 0, 1, 1, 1, g);
-  peca(new T.RingGeometry(2.4, 2.47, 120).rotateX(-Math.PI / 2), luz(ESC.laranja, 2.2), 0, hp + 0.004, 0, 1, 1, 1, g);
-  // mesa curva na frente do Atlas (ele senta virado para você)
-  const mesa = new T.Group(); mesa.position.set(0, hp, -0.4); g.add(mesa);
-  peca(anelSetor(0.95, 1.45, -1.3, 1.3, MESA_H - 0.05), casco(0xfffaf3, 0.3), 0, 0, 0, 1, 1, 1, mesa);
-  peca(anelSetor(0.9, 1.55, -1.34, 1.34, 0.08, 64), casco(0xff8a2a, 0.4), 0, MESA_H - 0.07, 0, 1, 1, 1, mesa);
-  peca(arcoDeitado(1.47, 0.02, -1.28, 1.28, 96), luz(ESC.laranja, 3.4), 0, 0.06, 0, 1, 1, 1, mesa);
-  const selo = new T.Mesh(GEO.plano, guardado('seloRF', () => { const m = new T.MeshBasicMaterial({ map: texSelo('rf'), transparent: true }); m.color.multiplyScalar(1.25); return m; }));
-  selo.scale.set(0.6, 0.6, 1); selo.position.set(0, 0.3, 1.47); mesa.add(selo);
-  const lap = laptop(texTela('rede', '#58c8ff', 2)); lap.position.set(0, MESA_H, 1.05); mesa.add(lap);
-  [-1, 1].forEach((k) => { const mo = monitor(0.42, 0.26, texTela(k < 0 ? 'barras' : 'mapa', '#58c8ff', 4 + k)); mo.position.set(k * 0.72, MESA_H, 0.85); mo.rotation.y = -k * 0.8; mesa.add(mo); });
-  peca(torneado([[0, 0], [0.045, 0], [0.05, 0.1], [0, 0.1]], 18), casco(0xff7a1a), 0.42, MESA_H, 1.2, 1, 1, 1, mesa);
-  mesa.add(cadeira(ESC.couro));
-  navCirculo('base', cx, cz - 0.2, 1.7);
-  CAMPO.lugarAtlas = novoLugar('base', 'atlas', cx, cz - 0.4, 0, 'sentar', { dono: 'atlas', y: y0 + hp });
-  // telão do Atlas atrás dele (o pedido da vez e quem foi chamado)
-  const tel = criarTelaoDoAtlas();
-  const moldura = new T.Group(); moldura.position.set(0, hp, -2.4); g.add(moldura);
-  [-1, 1].forEach((k) => bloco(0.18, 3.7, 0.18, 0.07, casco(0xffffff, 0.35), k * 2.15, 0, 0, moldura));
-  bloco(4.5, 0.2, 0.22, 0.09, casco(0xff8a2a, 0.4), 0, 3.7, 0, moldura);
-  const telao = placaHolo(4.0, 2.25, tel.tex, 0xd9f2ff, 0.97); telao.position.set(0, 2.5, 0.02); moldura.add(telao);
-  CAMPO.animados.push((t) => { telao.material.opacity = 0.93 + Math.sin(t * 6) * 0.03; });
-  // globo holográfico à esquerda e a tela do time à direita
-  const ped = new T.Group(); ped.position.set(-2.3, hp, 0.6); g.add(ped);
-  peca(torneado([[0, 0], [0.26, 0], [0.26, 0.05], [0.14, 0.12], [0.1, 0.7], [0.18, 0.76], [0, 0.76]], 36), casco(0xfffaf3, 0.35), 0, 0, 0, 1, 1, 1, ped);
-  peca(new T.TorusGeometry(0.16, 0.012, 6, 48).rotateX(Math.PI / 2), luz(ESC.holo, 3), 0, 0.77, 0, 1, 1, 1, ped);
-  const globo = new T.Group(); globo.position.set(0, 1.3, 0); ped.add(globo); globo.userData.vivo = true;
-  const linhas = [];
-  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI; for (let k = 0; k < 48; k++) { const b0 = k / 48 * Math.PI * 2, b1 = (k + 1) / 48 * Math.PI * 2; linhas.push(Math.cos(b0) * Math.cos(a) * 0.46, Math.sin(b0) * 0.46, Math.cos(b0) * Math.sin(a) * 0.46, Math.cos(b1) * Math.cos(a) * 0.46, Math.sin(b1) * 0.46, Math.cos(b1) * Math.sin(a) * 0.46); } }
-  for (let j = 1; j < 7; j++) { const yy = Math.cos(j / 7 * Math.PI) * 0.46, r = Math.sin(j / 7 * Math.PI) * 0.46; for (let k = 0; k < 48; k++) { const b0 = k / 48 * Math.PI * 2, b1 = (k + 1) / 48 * Math.PI * 2; linhas.push(Math.cos(b0) * r, yy, Math.sin(b0) * r, Math.cos(b1) * r, yy, Math.sin(b1) * r); } }
-  const geoL = new T.BufferGeometry(); geoL.setAttribute('position', new T.Float32BufferAttribute(linhas, 3));
-  globo.add(new T.LineSegments(geoL, new T.LineBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: 0.7, blending: T.AdditiveBlending, depthWrite: false })));
-  globo.add(new T.Mesh(new T.SphereGeometry(0.44, 32, 20), holo(0x2a7fd0, 0.18)));
-  const anelG = new T.Mesh(new T.TorusGeometry(0.62, 0.008, 6, 96).rotateX(1.3), holo(ESC.laranja, 0.95)); globo.add(anelG);
-  CAMPO.animados.push((t) => { globo.rotation.y = t * 0.3; anelG.rotation.z = t * 0.5; });
-  navCirculo('base', cx - 2.3, cz + 0.6, 0.3);
-  const telaTime = criarTelaDoTime();
-  const pd = placaHolo(1.35, 0.84, telaTime.tex, 0xbfe8ff, 0.95); pd.position.set(2.35, hp + 1.5, 0.5); pd.rotation.y = -0.45; g.add(pd);
-  CAMPO.animados.push((t) => { pd.position.y = hp + 1.5 + Math.sin(t * 0.9) * 0.03; });
-  const anel = new T.Mesh(new T.TorusGeometry(2.8, 0.09, 14, 140).rotateX(Math.PI / 2), luz(ESC.laranja, 2.6)); anel.position.y = 5.2; anel.userData.vivo = true; g.add(anel);
-  CAMPO.animados.push((t) => { anel.position.y = 5.2 + Math.sin(t * 0.7) * 0.12; });
-  [-1, 1].forEach((k) => { const p = planta(1.5, s); p.position.set(k * 2.7, hp, -1.5); g.add(p); });
-  novoLugar('base', 'globo-1', cx - 2.2, cz + 2.0, Math.PI, 'olhar', { olharPara: [cx - 2.3, y0 + 1.6, cz + 0.6], y: y0 + hp });
-  novoLugar('base', 'time-1', cx + 2.7, cz + 1.8, Math.PI - 0.5, 'olhar', { olharPara: [cx + 2.35, y0 + 1.8, cz + 0.5], y: y0 + hp });
-}
-
-/* ---------- As mini salas de coworking dos agentes (térreo, em arco, abertas para a frente) ---------- */
 const NICHOS = {
   builder: { fundo: 0xf6a531, lateral: 0xffe1b0, piso: 'madeira', quadro: ['planta', '#9fd0ff'], holo: 'planta', tapete: 0xffc94d },
   report: { fundo: 0x4a7be0, lateral: 0xd8e4fb, piso: 'madeira', quadro: ['documento', '#3d8bff'], holo: 'documento', tapete: 0x8fb4ff },
@@ -383,260 +272,182 @@ function emblemaDoAgente(id, g, x, y, z, a, s) {
   else if (id === 'pixel') { const pal = peca(GEO.cil, casco(0xf1c98e, 0.5), 0, 0.02, 0, 0.32, 0.04, 0.24, topo); pal.rotation.x = -0.25; [0xff4f7a, 0xffd23f, 0x22b8e6, 0x34c46a, 0x8e5bd6].forEach((c, k) => peca(GEO.esfera, padrao(c, 0.5), Math.cos(k * 1.2) * 0.18, 0.09, Math.sin(k * 1.2) * 0.12, 0.05, 0.03, 0.05, topo)); const pin = peca(GEO.cil12, casco(0xffd23f, 0.4), 0.12, 0.3, 0, 0.025, 0.5, 0.025, topo); pin.rotation.z = -0.6; }
   CAMPO.animados.push((t) => { e.position.y = y + Math.sin(t * 1.6 + x) * 0.04; });
 }
-function montarNichos(cena) {
-  const N = MUNDO.nicho, W = N.w, D = N.r1 - N.r0, H = N.h, piso = 0.18;
-  CAMPO.capsulas = new Map();
-  ORDEM_NICHOS.forEach((id, i) => {
-    const a = agentePorId(id), d = NICHOS[id], s = sorteio(100 + i * 17), ang = (i - 3) * N.passo;
-    const g = grupoPolar(cena, ang, 0, true), C = contextoPolar(g, {});
-    const zf = -N.r0, zt = -N.r1, zm = (zf + zt) / 2, R0 = zt;   // frente, fundo e meio (z local negativo)
-    const branco = casco(0xfffaf3, 0.32), destaque = casco(a.cor, 0.4), vid = guardado('vidroNicho', () => { const m = vidro(0xeaf4ff).clone(); m.opacity = 0.13; return m; });
-    // base arredondada com o filete aceso em volta, piso de madeira e o tapete colorido
-    bloco(W + 0.4, piso, D + 0.4, 0.09, branco, 0, 0, zm, g);
-    peca(GEO.caixa, luz(ESC.laranja, 2.8), 0, piso * 0.5, zf + 0.205, W + 0.25, 0.04, 0.01, g);
-    [-1, 1].forEach((k) => peca(GEO.caixa, luz(ESC.laranja, 2.4), k * (W / 2 + 0.205), piso * 0.5, zm, 0.01, 0.04, D + 0.25, g));
-    peca(GEO.caixa, materialDeParede(d.piso), 0, piso, zm, W - 0.08, 0.012, D - 0.08, g).castShadow = false;
-    const tap = peca(caixaRedonda(W * 0.6, 0.02, D * 0.45, 0.2), padrao(d.tapete, 0.95), 0.25, piso + 0.012, zm + 0.45, 1, 1, 1, g); tap.castShadow = false;
-    // parede do fundo colorida (a única parede cheia), com rodapé e letreiro de neon
-    peca(GEO.caixa, padrao(d.fundo, 0.7), 0, piso, zt + 0.03, W - 0.1, H - piso, 0.06, g).receiveShadow = true;
-    peca(GEO.caixa, casco(0xfffaf3, 0.4), 0, piso, zt + 0.07, W - 0.1, 0.1, 0.03, g);
-    const neon = new THREE.Mesh(GEO.plano, guardado('neonM:' + id, () => { const m = new THREE.MeshBasicMaterial({ map: texNeon(a.nome, a.css), transparent: true, depthWrite: false }); m.color.multiplyScalar(1.6); return m; }));
-    neon.scale.set(1.5, 0.47, 1); neon.position.set(0.55, H - 0.45, zt + 0.08); g.add(neon);
-    // estrutura: quatro colunas arredondadas, aro de cima (com luz na frente) e vidro nos lados e na frente
-    [[-1, zf], [1, zf], [-1, zt], [1, zt]].forEach(([k, z]) => { bloco(0.1, H - piso, 0.1, 0.045, branco, k * (W / 2), piso, z, g); peca(GEO.esfera, destaque, k * (W / 2), H + 0.02, z, 0.09, 0.09, 0.09, g); });
-    [zf, zt].forEach((z) => bloco(W + 0.1, 0.1, 0.1, 0.04, branco, 0, H - 0.05, z, g));
-    [-1, 1].forEach((k) => bloco(0.1, 0.1, D, 0.04, branco, k * (W / 2), H - 0.05, zm, g));
-    peca(GEO.caixa, luz(ESC.laranja, 3.2), 0, H - 0.12, zf + 0.075, W - 0.1, 0.035, 0.01, g);
-    [-1, 1].forEach((k) => { const v = peca(GEO.caixa, vid, k * (W / 2), piso, zm, 0.02, H - piso - 0.12, D - 0.14, g); v.castShadow = false; v.receiveShadow = false; v.renderOrder = 2; });
-    const vao = 1.25; [[-W / 2 + 0.07, -vao / 2], [vao / 2, W / 2 - 0.07]].forEach(([x0, x1]) => { const v = peca(GEO.caixa, vid, (x0 + x1) / 2, piso, zf, x1 - x0, H - piso - 0.12, 0.02, g); v.castShadow = false; v.receiveShadow = false; v.renderOrder = 2; });
-    [-vao / 2, vao / 2].forEach((x) => bloco(0.06, H - piso - 0.12, 0.08, 0.025, destaque, x, piso, zf, g));
-    // placa com o nome embaixo, na frente (como na foto)
-    bloco(W * 0.8, 0.3, 0.36, 0.12, branco, 0, 0, zf + 0.42, g);
-    const placa = new THREE.Mesh(GEO.plano, guardado('pn:' + id, () => { const m = new THREE.MeshBasicMaterial({ map: texPlacaNicho(a.nome, a.papel, a.css), transparent: true }); m.color.multiplyScalar(1.1); return m; }));
-    placa.scale.set(W * 0.76, W * 0.76 * 200 / 768, 1); placa.position.set(0, 0.4, zf + 0.61); placa.rotation.x = -0.32; g.add(placa);
-    // luminária pendurada no aro e uma planta pendente no canto
-    const pend = new THREE.Group(); pend.position.set(-0.3, H - 0.12, R0 + 1.15); g.add(pend);
-    peca(GEO.cil12, padrao(0x2b2f36, 0.5), 0, -0.55, 0, 0.008, 0.55, 0.008, pend);
-    peca(new THREE.SphereGeometry(0.17, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), destaque, 0, -0.55, 0, 1, 1, 1, pend).rotation.x = Math.PI;
-    peca(GEO.esfera, luz(0xffe2b8, 3), 0, -0.57, 0, 0.065, 0.03, 0.065, pend);
-    const pen = new THREE.Group(); pen.position.set(W / 2 - 0.25, H - 0.05, zf - 0.25); g.add(pen); peca(GEO.cil, casco(0xffffff, 0.4), 0, 0, 0, 0.15, 0.17, 0.15, pen);
-    for (let k = 0; k < 7; k++) { const f = peca(GEO.esfera, padrao([0x6fbf4a, 0x8fd06a, 0x5aa83f][k % 3], 0.8), (s() - 0.5) * 0.22, -0.12 - k * 0.15, (s() - 0.5) * 0.14, 0.09, 0.11, 0.07, pen); f.castShadow = false; }
-    // mesa virada para a câmera, cadeira, tela do fundo, aparador, prateleiras, holograma e os detalhes
-    const mz = R0 + 1.25, cz = R0 + 0.62, mx = -0.3;
-    C.por(mesaTrabalho(1.55, 0.62), mx, piso, mz, 0);
-    C.por(cadeira(ESC.couro), mx, piso, cz, 0);
-    detalhesDeMesa(g, mx, piso + MESA_H, mz + 0.05, a.cor, s);
-    const [tipoQ, corQ] = d.quadro;
-    const qd = quadro(1.25, 0.72, texTela(tipoQ, corQ, i + 50), ['barras', 'mapa'].includes(tipoQ)); qd.position.set(-0.75, piso + 1.02, zt + 0.08); g.add(qd);
-    const est = estante(0.95, 0.5, 0.22, s, [a.cor, 0xffffff, 0xff7a1a, 0xffd23f, 0x2b2f36]); est.position.set(1.25, piso + 1.3, zt + 0.15); g.add(est);
-    const apa = aparador(1.3, a.cor, s); apa.position.set(1.25, piso, zt + 0.3); g.add(apa);
-    const hp = placaHolo(0.9, 0.55, texTela(d.holo, corQ, i + 30), d.holo === 'documento' ? 0xffffff : 0xbfe6ff, d.holo === 'documento' ? 0.6 : 0.92);
-    hp.position.set(1.05, piso + 1.55, R0 + 1.55); hp.rotation.y = -0.4; g.add(hp);
-    CAMPO.animados.push((t) => { hp.position.y = piso + 1.55 + Math.sin(t * 1.1 + i) * 0.03; });
-    const pAlta = planta(0.95, s); pAlta.position.set(-W / 2 + 0.38, piso, zf - 0.42); g.add(pAlta);
-    const lixo = peca(GEO.cil, casco(a.cor, 0.45), mx + 0.95, piso, mz + 0.05, 0.1, 0.22, 0.1, g); lixo.castShadow = true;
-    // quadrinhos e relógio na parede do fundo, pufe colorido no chão
-    [[-1.7, 2.05, 0.32, 0.42], [-1.7, 1.48, 0.32, 0.3]].forEach(([x, y, w, h], k) => { const f = quadro(w, h, texTela(['onda', 'mapa', 'barras', 'cores'][(i + k) % 4], a.css, i * 3 + k), false); f.position.set(x, piso + y - h / 2, zt + 0.08); g.add(f); });
-    const rel = new THREE.Group(); rel.position.set(-0.75, piso + 2.15, zt + 0.1); g.add(rel);
-    peca(GEO.cil, casco(0xffffff, 0.35), 0, 0, 0, 0.17, 0.04, 0.17, rel).rotation.x = Math.PI / 2;
-    peca(new THREE.TorusGeometry(0.17, 0.02, 8, 32), destaque, 0, 0, 0.0, 1, 1, 1, rel);
-    const pont = peca(GEO.caixa, padrao(0x2b2f36, 0.5), 0, 0, 0.045, 0.012, 0.12, 0.006, rel); pont.userData.vivo = true; const pont2 = peca(GEO.caixa, padrao(ESC.laranja, 0.5), 0, 0, 0.05, 0.01, 0.15, 0.006, rel); pont2.userData.vivo = true;
-    pont.geometry = GEO.caixa; CAMPO.animados.push((t) => { pont.rotation.z = -t * 0.05; pont2.rotation.z = -t * 0.6; });
-    peca(GEO.esfera, padrao(d.tapete, 0.85), -1.35, piso + 0.16, zm + 0.55, 0.26, 0.17, 0.26, g);
-    emblemaDoAgente(id, g, 0, H + 0.05, zt + 0.25, a, s);
-    // suporte do fone na mesa (o fone sai dali quando o agente começa a trabalhar)
-    const sup = new THREE.Group(); C.por(sup, mx + 0.66, piso + MESA_H, mz - 0.14, 0);
-    peca(GEO.cil12, metal(0xd3d8de), 0, 0, 0, 0.012, 0.2, 0.012, sup); peca(GEO.cil, casco(a.cor, 0.4), 0, 0, 0, 0.06, 0.012, 0.06, sup);
-    decorarCapsula(a.id, C, piso, s, R0);
-    // no mapa de pisar a mini sala inteira é ocupada; o robô entra pelo vão da frente e passa voando por cima da mesa
-    const [cx0, cz0] = polar(-zm, ang);
-    navCaixa('base', cx0, cz0, W + 0.4, D + 0.4, -ang);
-    const porta = C.mundo(0, zf + 1.0);
-    CAMPO.capsulas.set(a.id, { g, ang, centro: [cx0, cz0], porta,
-      lugar: C.lugar('capsula-' + a.id, mx, cz, 0, 'sentar', { dono: a.id, y: piso, porta, sobrevoar: true }) });
+/* ---------- O piso do hub: grafite polido, borda com luz suave, caminhos finos até cada estação ---------- */
+function montarHub(cena) {
+  const T = THREE, g = new T.Group(); cena.add(g); const R = HUB.raio, s = sorteio(3);
+  const piso = new T.Mesh(new T.CircleGeometry(R, 160).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: 0x2b2a30, roughness: 0.3, metalness: 0.1, envMapIntensity: 0.8 }));
+  piso.receiveShadow = true; g.add(piso);
+  // anéis de placas mais claras (dão o desenho do piso sem poluir)
+  [[3.2, 3.32], [5.4, 5.48], [12.6, 12.68]].forEach(([a, b]) => { const m = new T.Mesh(new T.RingGeometry(a, b, 160).rotateX(-Math.PI / 2), padrao(0x46454c, 0.5)); m.position.y = 0.004; m.receiveShadow = true; g.add(m); });
+  // borda: mureta baixa com filete de luz branca-quente
+  peca(anelSetor(R, R + 0.45, 0, Math.PI * 2, 0.16, 160), casco(0xe9e6e1, 0.35), 0, 0, 0, 1, 1, 1, g);
+  peca(arcoDeitado(R + 0.01, 0.02, 0, Math.PI * 2, 200), luz(0xffd9b0, 1.8), 0, 0.12, 0, 1, 1, 1, g);
+  // fora do hub: um chão escuro que some na penumbra
+  const fora = new T.Mesh(new T.RingGeometry(R + 0.45, 90, 96).rotateX(-Math.PI / 2), padrao(0x222226, 0.8)); fora.position.y = -0.01; g.add(fora);
+  // caminhos finos (laranja suave) do centro até a frente de cada estação
+  const lin = luz(0xff8a3a, 1.25);
+  Object.values(HUB.estacoes).forEach(([x, z]) => {
+    const a = Math.atan2(x, z), p0 = [Math.sin(a) * 3.3, Math.cos(a) * 3.3], p2 = [x + Math.sign(x || 1) * 0.0, z + POSTO.d / 2 + 0.55];
+    const meio = [(p0[0] + p2[0]) / 2 + (p2[1] - p0[1]) * 0.15, (p0[1] + p2[1]) / 2 - (p2[0] - p0[0]) * 0.15];
+    const curva = new T.QuadraticBezierCurve3(new T.Vector3(p0[0], 0.012, p0[1]), new T.Vector3(meio[0], 0.012, meio[1]), new T.Vector3(p2[0], 0.012, p2[1]));
+    const m = new T.Mesh(new T.TubeGeometry(curva, 40, 0.025, 4, false), lin); m.scale.y = 0.3; g.add(m);
   });
+  // plantas grandes na borda, entre as estações, e postinhos de luz
+  [[-12.2, -5.5], [12.2, -5.5], [-11.5, 5.8], [11.5, 5.8], [-3.2, 11.6], [3.2, 11.6], [-3.6, -11.6], [3.6, -11.6]].forEach(([x, z], k) => { const p = planta(k < 4 ? 1.8 : 1.4, s, 'escuro'); p.position.set(x, 0, z); g.add(p); navCirculo('base', x, z, 0.55); });
+  return g;
+}
+// Postinho de luz baixo (os das fotos, na frente das estações)
+function postinho(g, x, z) {
+  peca(GEO.cil, casco(0xe9e6e1, 0.35), x, 0, z, 0.07, 0.42, 0.07, g);
+  peca(GEO.cil, luz(0xffe1bd, 2.4), x, 0.42, z, 0.06, 0.05, 0.06, g);
 }
 
-// Faixa "Time de IA" (como na foto) e a decoração do andar do meio: floreiras na beirada, bancos e tapetes
-function montarEnfeites(cena) {
-  const T = THREE, s = sorteio(9), Me = MUNDO.meio, N = MUNDO.nicho;
-  const [fx, fz] = polar(N.r1 + 0.1, 0);
-  const faixa = new T.Group(); faixa.position.set(fx, Me.y + 0.55, fz); cena.add(faixa);
-  [-1.6, 1.6].forEach((x) => peca(GEO.cil12, metal(0xdfe2e6, 0.3), x, -0.7, -0.05, 0.04, 0.75, 0.04, faixa));
-  bloco(4.4, 0.95, 0.3, 0.42, casco(0xff7a1a, 0.4), 0, 0, 0, faixa);
-  const tx = new T.Mesh(GEO.plano, guardado('faixaTime', () => { const m = new T.MeshBasicMaterial({ map: texPlacaFofa('Time de IA', '#c95a10', ''), transparent: true }); m.color.multiplyScalar(1.15); return m; }));
-  tx.scale.set(4.3, 1.43, 1); tx.position.set(0, 0.48, 0.17); faixa.add(tx);
-  peca(GEO.caixa, luz(0xffd2a8, 2.6), 0, 0.03, 0.16, 3.8, 0.04, 0.01, faixa);
-  // floreiras ao longo da beirada do andar do meio (atrás das mini salas) e no andar de cima
-  for (let a = -Me.meia + 0.05; a <= Me.meia - 0.05 + 1e-6; a += (Me.meia * 2 - 0.1) / 12) {
-    if (Math.abs(a) < 0.12) continue;
-    const [x, z] = polar(Me.r0 + 0.45, a); const f = new T.Group(); f.position.set(x, Me.y, z); f.rotation.y = -a; cena.add(f);
-    bloco(1.2, 0.35, 0.45, 0.12, casco(0xfffaf3, 0.4), 0, 0, 0, f);
-    for (let k = 0; k < 4; k++) { const b = peca(GEO.esfera, padrao([0x6fbf4a, 0x8fd06a, 0xff9ac2, 0xffd23f][k % 4], 0.8), -0.42 + k * 0.28, 0.42, (s() - 0.5) * 0.1, 0.17, 0.15, 0.17, f); b.castShadow = true; }
-    navCaixa('base', x, z, 1.2, 0.45, -a);
-  }
-  // bancos coloridos e tapetes redondos dos dois lados do Atlas
-  [-1, 1].forEach((k) => {
-    const [x, z] = polar(27.2, k * 0.2); const tap = new T.Mesh(new T.CircleGeometry(1.6, 48).rotateX(-Math.PI / 2), padrao(k < 0 ? 0x8fb4ff : 0xffa6d0, 0.95)); tap.position.set(x, Me.y + 0.012, z); tap.receiveShadow = true; cena.add(tap);
-    const banco = new T.Group(); banco.position.set(x, Me.y, z - 0.4); banco.rotation.y = 0; cena.add(banco);
-    bloco(1.8, 0.16, 0.55, 0.08, casco(k < 0 ? 0x4a7be0 : 0xe8559f, 0.45), 0, 0.3, 0, banco);
-    [-0.7, 0.7].forEach((xx) => bloco(0.1, 0.3, 0.45, 0.04, metal(0xdfe2e6, 0.3), xx, 0, 0, banco));
-    banco.add(sombraNoChao(2.2, 0.9, 0.4));
-    navCaixa('base', x, z - 0.4, 1.8, 0.55, 0);
-    novoLugar('base', 'banco-' + (k < 0 ? 'e' : 'd'), x, z - 0.3, 0, 'sentar', { y: Me.y });
-  });
-}
-
-/* ---------- Lounge do time (na frente, com sofás laranja) e o quiosque de café ---------- */
-function montarLounge(cena) {
-  const T = THREE, s = sorteio(77), { x: LX, z: LZ } = MUNDO.lounge, L = new T.Group(); L.position.set(LX, 0, LZ); cena.add(L);
-  const C = contexto(L, 0, LX, LZ, {});
-  const tap = new T.Mesh(new T.CircleGeometry(3.0, 72).rotateX(-Math.PI / 2), padrao(0x5b3f73, 0.95)); tap.position.y = 0.006; tap.receiveShadow = true; L.add(tap);
-  const tap2 = new T.Mesh(new T.RingGeometry(2.55, 2.75, 72).rotateX(-Math.PI / 2), padrao(0xffb37a, 0.95)); tap2.position.y = 0.01; L.add(tap2);
-  [3.9, 4.6].forEach((r) => peca(new T.TorusGeometry(r, 0.04, 8, 140).rotateX(Math.PI / 2), luz(ESC.laranja, 2.6), 0, 0.012, 0, 1, 1, 1, L));
-  const laranja = 0xe0601a;
-  C.por(sofa(2.4, laranja), -1.9, 0, 0, Math.PI / 2); C.por(sofa(2.4, laranja), 1.9, 0, 0, -Math.PI / 2);
-  C.por(sofa(1.4, 0xd9541a), 0, 0, -1.9, 0);
-  const mc = new T.Group(); C.por(mc, 0, 0, 0, 0);
-  peca(GEO.cil, casco(0xfffaf3, 0.3), 0, 0.32, 0, 0.8, 0.07, 0.8, mc); peca(GEO.cil, metal(0xc9ced6, 0.3), 0, 0, 0, 0.62, 0.32, 0.62, mc);
-  const seloM = new T.Mesh(new T.CircleGeometry(0.32, 6), guardado('seloRF', () => { const m = new T.MeshBasicMaterial({ map: texSelo('rf'), transparent: true }); m.color.multiplyScalar(1.25); return m; })); seloM.rotation.x = -Math.PI / 2; seloM.position.y = 0.395; mc.add(seloM);
-  mc.add(sombraNoChao(2.2, 2.2, 0.5));
-  [[0.45, 0.25, 0x4a7be0], [0.42, 0.28, 0xffd23f], [0.4, 0.31, 0xe8559f]].forEach(([x, yy, c], k) => bloco(0.3, 0.04, 0.22, 0.01, padrao(c, 0.7), x, 0.39 + k * 0.035, -0.3, mc));
-  const lum = new T.Group(); C.por(lum, 0, 0, 0, 0); peca(GEO.cil12, metal(0xd3d8de), 0.3, 0.39, 0.25, 0.012, 0.25, 0.012, lum); peca(new T.SphereGeometry(0.14, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), casco(0xfff1dc, 0.4), 0.3, 0.64, 0.25, 1, 0.8, 1, lum); peca(GEO.esfera, luz(0xffe2b8, 2.8), 0.3, 0.64, 0.25, 0.05, 0.03, 0.05, lum);
-  [[-2.6, -1.9], [2.6, -1.9]].forEach(([x, z]) => C.por(planta(1.2, s), x, 0, z, 0));
-  navCaixa('base', LX - 1.9, LZ, 0.8, 2.4, 0); navCaixa('base', LX + 1.9, LZ, 0.8, 2.4, 0); navCaixa('base', LX, LZ - 1.9, 1.4, 0.8, 0); navCirculo('base', LX, LZ, 0.8);
-  [-0.55, 0.55].forEach((z, k) => { C.lugar('sofa-' + k, -1.8, z, Math.PI / 2, 'sentar', { y: 0 }); C.lugar('sofa-' + (k + 2), 1.8, z, -Math.PI / 2, 'sentar', { y: 0 }); });
-  C.lugar('sofa-4', 0, -1.8, 0, 'sentar', { y: 0 });
-  // carrinho de café do lounge (toldo listrado, máquina, xícaras e frutas)
-  const K = new T.Group(); C.por(K, 4.3, 0, -0.6, -0.55);
-  bloco(1.6, 0.9, 0.7, 0.12, casco(0xffffff, 0.4), 0, 0.12, 0, K);
-  bloco(1.7, 0.07, 0.8, 0.03, casco(0xff8a2a, 0.45), 0, 1.02, 0, K);
-  [-0.6, 0.6].forEach((x) => [-0.25, 0.25].forEach((z) => peca(GEO.cilX, casco(0x2b2f36, 0.4), x, 0.1, z, 0.06, 0.1, 0.1, K)));
-  peca(GEO.caixa, luz(ESC.laranja, 2.6), 0, 0.2, 0.355, 1.4, 0.03, 0.01, K);
-  bloco(0.38, 0.48, 0.34, 0.07, casco(0x2b2f36, 0.35), -0.42, 1.09, -0.08, K);
-  peca(GEO.caixa, metal(0xd8dce2), -0.42, 1.25, 0.11, 0.1, 0.035, 0.05, K);
-  [0.0, 0.18].forEach((x) => peca(torneado([[0, 0], [0.045, 0], [0.05, 0.1], [0, 0.1]], 18), casco(0xffffff), x, 1.09, 0.15, 1, 1, 1, K));
-  peca(GEO.cil, casco(0xfffaf3), 0.5, 1.09, -0.05, 0.17, 0.06, 0.17, K);
-  [[0.46, -0.02, 0xff9a2a], [0.56, -0.1, 0x8fd06a], [0.5, 0.05, 0xffcf3a]].forEach(([x, z, c]) => peca(GEO.esfera, padrao(c, 0.45), x, 1.2, z, 0.06, 0.06, 0.06, K));
-  [-0.75, 0.75].forEach((x) => peca(GEO.cil12, casco(0xffffff, 0.4), x, 1.05, -0.3, 0.03, 1.3, 0.03, K));
-  const toldo = new T.Mesh(new T.BoxGeometry(1.9, 0.06, 1.0), new T.MeshStandardMaterial({ map: texListras('#ff8a2a', '#ffffff'), roughness: 0.7 })); toldo.position.set(0, 2.38, 0.05); toldo.rotation.x = 0.25; toldo.castShadow = true; K.add(toldo);
-  for (let k = 0; k < 5; k++) peca(new T.SphereGeometry(0.19, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), casco(k % 2 ? 0xffffff : 0xff8a2a, 0.5), -0.76 + k * 0.38, 2.27, 0.56, 1, 0.7, 0.4, K);
-  const menu = placaFofa('Café', '#ff8a2a', 'recarga do time', 1.1); menu.position.set(0, 2.75, -0.2); K.add(menu);
-  { const [kx, kz] = C.mundo(4.3, -0.6); navCaixa('base', kx, kz, 1.8, 0.9, -0.55); }
-  [[3.7, 0.25], [4.75, 0.15]].forEach(([x, z], k) => C.lugar('cafe-' + k, x, z, Math.PI - 0.55, 'cafe'));
-  // pontos soltos para passear, conversar e acenar (na frente e no andar do meio)
-  const pts = [[-6, 9.5], [-3.5, 8.0], [3.5, 8.0], [6, 9.5], [-8.5, 12.5], [8.5, 12.5], [-5, 15.2], [5, 15.2], [0, 7.6], [10.5, 9], [-10.5, 7.5]];
-  pts.forEach(([x, z], k) => novoLugar('base', 'praca-' + k, x, z, Math.atan2(-x * 0.2, 1), 'praca'));
-  [[-0.16, 27.0], [0.16, 27.0], [-0.2, 31.0], [0.2, 31.0]].forEach(([a, r], k) => { const [x, z] = polar(r, a); novoLugar('base', 'praca-meio-' + k, x, z, Math.PI - a * 0, 'praca', { y: MUNDO.meio.y }); });
-}
-
-/* ---------- As salas da empresa: andar de cima (e as pontas do andar do meio) ---------- */
-function arranjoDasSalas(n) {
-  const Al = MUNDO.alto, Me = MUNDO.meio, vagas = [];
-  const rmA = (Al.salaR0 + Al.salaR1) / 2, larguraR = 7.0, folga = 0.45;
-  vagas.push({ andar: 'alto', ang: 0, w: larguraR });
-  const cabeAlto = Math.max(0, n - 4), maxLado = Math.ceil(Math.max(cabeAlto, Math.min(n, 8)) / 2);
-  const ladoW = Math.min(5.6, ((Al.meia * rmA) - larguraR / 2 - folga * (maxLado + 0.5)) / Math.max(1, maxLado));
-  const altos = Math.min(n, Math.max(8, n - 4)), meios = n - altos;
-  for (let k = 0; k < altos; k++) { const lado = k % 2 ? 1 : -1, pos = Math.floor(k / 2); const dist = larguraR / 2 + folga + pos * (ladoW + folga) + ladoW / 2; vagas.push({ andar: 'alto', ang: lado * dist / rmA, w: ladoW }); }
-  const rmM = 29.2; [24 * GRAU, 35 * GRAU].forEach((a, i) => [-1, 1].forEach((lado) => { if (vagas.length - 1 < altos + meios) vagas.push({ andar: 'meio', ang: lado * a, w: 4.6 }); }));
-  return vagas.slice(0, n + 1);
-}
-function montarSalas(empresa) {
-  const grupo = new THREE.Group(); grupo.name = 'salas';
-  const setores = empresa ? setoresDa(empresa.id) : [];
-  const vagas = arranjoDasSalas(setores.length);
-  const salas = [{ reuniao: true, id: 'reuniao', nome: 'Sala de reunião' }].concat(setores.map((s) => ({ setor: s, id: s.id, nome: s.nome })));
-  CAMPO.salas = new Map();
-  salas.forEach((info, k) => { if (vagas[k]) CAMPO.salas.set(info.id, montarSala(grupo, info, vagas[k], empresa)); });
-  return grupo;
-}
-// Uma sala da empresa: aberta na frente, paredes grossas nos lados, placa colorida em cima, tela com os números no fundo
-function montarSala(grupo, info, vaga, empresa) {
-  const alto = vaga.andar === 'alto', y = alto ? MUNDO.alto.y : MUNDO.meio.y, ang = vaga.ang, w = vaga.w;
-  const r0 = alto ? MUNDO.alto.salaR0 : 26.6, r1 = alto ? MUNDO.alto.salaR1 : 32.0, H = alto ? MUNDO.alto.h : 2.8, prof = r1 - r0, zm = (r0 + r1) / 2;
-  const g = grupoPolar(grupo, ang, y, false);
-  const portaFora = polar(r0 - 0.75, ang);
-  const C = contextoPolar(g, { porta: portaFora, camada: 'salas', y });
-  const tipo = info.reuniao ? 'reuniao' : tipoDeSala(info.nome), s = sorteio(String(info.id).split('').reduce((t, c) => t + c.charCodeAt(0) * 7, 3));
-  const D = info.setor ? dadosDaSala(info.setor) : null;
-  const cor = { financeiro: 0x3fb58a, marketing: 0xff8a2a, comercial: 0x4a7be0, logistica: 0xf2b134, rh: 0xe8679f, operacoes: 0x7b8bd6, diretoria: 0x6a55a8, tecnologia: 0x2fa8e0, atendimento: 0x2cc0ad, reuniao: 0xff7a1a }[tipo] || 0x8fa3b8;
-  const corCss = '#' + cor.toString(16).padStart(6, '0');
-  const pisoSala = { financeiro: 'madeira', diretoria: 'escura', rh: 'madeira', marketing: 'clara', reuniao: 'madeira', comercial: 'madeira' }[tipo];
-  peca(GEO.caixa, pisoSala ? materialDeParede(pisoSala) : casco(0xece2d4, 0.5), 0, 0.005, zm, w - 0.1, 0.014, prof - 0.05, g).castShadow = false;
-  const fundoTipo = { financeiro: 'marmore', diretoria: 'escura', rh: 'madeira', reuniao: 'madeira', tecnologia: 'grafite', atendimento: 'azul' }[tipo];
-  peca(GEO.caixa, fundoTipo ? materialDeParede(fundoTipo) : padrao(cor, 0.8), 0, 0, r1 - 0.03, w, H, 0.06, g);
-  [-1, 1].forEach((k) => { bloco(0.28, H, prof + 0.1, 0.11, casco(0xfffaf3, 0.35), k * (w / 2 + 0.14), 0, zm, g); peca(GEO.caixa, padrao(k < 0 ? cor : 0xfff4e6, 0.85), k * (w / 2 - 0.005), 0.02, zm, 0.02, H - 0.08, prof - 0.08, g); });
-  bloco(w + 0.56, 0.34, 0.42, 0.13, casco(0xfffaf3, 0.35), 0, H - 0.06, r0, g);
-  peca(GEO.caixa, luz(ESC.laranja, 3), 0, H - 0.1, r0 - 0.22, w + 0.3, 0.04, 0.02, g);
-  peca(GEO.caixa, luz(0xfff0dc, 1.3), 0, H - 0.05, zm, Math.max(0.6, w * 0.5), 0.02, 0.45, g);
-  navCaixa('salas', ...polar(zm, ang), w + 0.56, prof + 0.3, Math.PI - ang);
-  // placa colorida em cima da frente: nome e situação (a cor da faixa é a da saúde do setor)
-  const sub = info.reuniao ? (empresa ? empresa.nome : 'Real Forte') : D.nomeSaude;
-  const placa = placaFofa(info.nome, info.reuniao ? LARANJA_CSS : corCss, sub, Math.min(2.3, w - 0.3)); placa.position.set(0, H + 0.5, r0 - 0.24); placa.rotation.y = Math.PI; g.add(placa);
-  if (!info.reuniao) { const bol = new THREE.Mesh(new THREE.CircleGeometry(0.13, 24), luz(COR_SAUDE[D.saude], 2.4)); bol.position.set(Math.min(2.3, w - 0.3) / 2 + 0.05, H + 0.62, r0 - 0.26); bol.rotation.y = Math.PI; g.add(bol); }
-  // selo e a tela grande do fundo (números do setor, ou a logo da empresa na Sala de reunião)
-  const largo = w >= 4.4, tvW = Math.min(2.1, w - (largo ? 1.9 : 0.7));
-  const selo = new THREE.Mesh(GEO.plano, guardado('selo:' + tipo, () => { const m = new THREE.MeshBasicMaterial({ map: texSelo(info.reuniao ? 'rf' : iconeDaSala(tipo)), transparent: true }); m.color.multiplyScalar(1.25); return m; }));
-  if (info.reuniao) { selo.scale.set(0.75, 0.75, 1); selo.position.set(0, 2.3, r1 - 0.08); }
-  else if (largo) { selo.scale.set(0.9, 0.9, 1); selo.position.set(-(w / 2 - 0.85), 1.9, r1 - 0.08); }
-  else { selo.scale.set(0.5, 0.5, 1); selo.position.set(0, 2.35, r1 - 0.08); }
-  selo.rotation.y = Math.PI; g.add(selo);
-  const telao = new THREE.Group(); telao.position.set(info.reuniao || !largo ? 0 : 0.6, 0.85, r1 - 0.1); telao.rotation.y = Math.PI; g.add(telao);
-  if (info.reuniao) { const lw = Math.min(2.4, w - 1.2); telao.add(quadro(lw, lw * 0.56, texLogoEmpresa(empresa ? logoDe(empresa) : '', empresa ? empresa.nome : 'Real Forte'), true)); }
-  else { const tx = texQuadroDoSetor(info.setor, D); tx.userData.descartavel = true; telao.add(quadro(tvW, tvW * 0.5625, tx, true)); }
-  mobiliarSala(tipo, C, 0, r0, r1, w, s);
-  const alvoTv = C.mundo(0, r1);
-  C.lugar('sala:' + info.id + ':a', -0.5, r0 + 1.2, 0, 'olhar', { sala: info.id, olharAlvo: alvoTv });
-  C.lugar('sala:' + info.id + ':b', 0.6, r0 + 1.4, -0.15, 'olhar', { sala: info.id, olharAlvo: alvoTv });
-  // caixa invisível para o clique e o contorno que acende quando o mouse passa
-  const caixa = new THREE.Mesh(new THREE.BoxGeometry(w, H, prof), new THREE.MeshBasicMaterial()); caixa.position.set(0, H / 2, zm); caixa.visible = false;
-  caixa.userData = { tipo: 'sala', id: info.id, setorId: info.setor ? info.setor.id : '', nome: info.nome, reuniao: !!info.reuniao, D }; g.add(caixa);
-  const contorno = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w - 0.1, H - 0.04, prof - 0.04)), new THREE.LineBasicMaterial({ color: new THREE.Color(ESC.laranja).multiplyScalar(2.5), transparent: true, opacity: 0, depthWrite: false }));
-  contorno.position.set(0, H / 2, zm); contorno.userData.vivo = true; g.add(contorno);
-  return { g, C, caixa, contorno, info, D, ang, centro: polar(zm, ang), porta: portaFora, y };
-}
-
-// O telão do Atlas: o pedido que chegou, quem ele chamou e o que está acontecendo
-function criarTelaoDoAtlas() {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 576; const tex = textura(c);
-  const desenhar = () => {
-    const q = c.getContext('2d'), W = c.width, H = c.height, P = CAMPO.pedido;
-    q.clearRect(0, 0, W, H); q.fillStyle = 'rgba(20,70,130,.42)'; retanguloRedondo(q, 6, 6, W - 12, H - 12, 34); q.fill();
-    q.strokeStyle = 'rgba(150,220,255,.9)'; q.lineWidth = 5; retanguloRedondo(q, 6, 6, W - 12, H - 12, 34); q.stroke();
-    q.fillStyle = '#ffb27a'; q.font = `800 40px ${FONTE}`; q.fillText('ATLAS', 50, 78);
-    q.fillStyle = 'rgba(220,240,255,.8)'; q.font = `500 26px ${FONTE}`; q.fillText(campoOuvindo() ? 'ouvindo você…' : P ? 'pedido em andamento' : 'pronto para o próximo pedido', 190, 76);
-    const quebrar = (txt, x, y, larg, tam, max) => { q.font = `600 ${tam}px ${FONTE}`; const ps = String(txt).split(' '); let l = '', n = 0; for (const p of ps) { const t = l ? l + ' ' + p : p; if (q.measureText(t).width > larg && l) { q.fillText(l, x, y + n * tam * 1.25); n++; l = p; if (n >= max) return; } else l = t; } if (l && n < max) q.fillText(l, x, y + n * tam * 1.25); };
-    if (!P) { q.fillStyle = '#ffffff'; quebrar('Fale comigo ou escreva na barra lá embaixo. Eu escolho quem do time resolve.', 50, 170, W - 100, 46, 3); return void (tex.needsUpdate = true); }
-    q.fillStyle = 'rgba(220,240,255,.75)'; q.font = `600 26px ${FONTE}`; q.fillText('VOCÊ PEDIU', 50, 150);
-    q.fillStyle = '#ffffff'; quebrar('“' + P.texto + '”', 50, 200, W - 100, 40, 3);
-    q.fillStyle = 'rgba(220,240,255,.75)'; q.font = `600 26px ${FONTE}`; q.fillText('QUEM VAI RESOLVER', 50, 380);
-    let x = 50; P.agentes.forEach((id) => { const a = agentePorId(id); q.font = `700 34px ${FONTE}`; const w = q.measureText(a.nome).width + 70; q.fillStyle = a.css; retanguloRedondo(q, x, 404, w, 62, 31); q.fill(); q.fillStyle = '#ffffff'; q.beginPath(); q.arc(x + 30, 435, 9, 0, 7); q.fill(); q.fillText(a.nome, x + 48, 447); x += w + 16; });
-    tex.needsUpdate = true;
-  };
-  desenhar(); CAMPO.telao = { tex, desenhar };
-  return CAMPO.telao;
+/* ---------- Atlas: mesa redonda com o holograma dos setores, cadeira, painéis de vidro dos lados ---------- */
+function montarAtlas(cena) {
+  const T = THREE, A = HUB.atlas, g = new T.Group(); g.position.set(A.x, 0, A.z); cena.add(g); const hp = A.palco, s = sorteio(41);
+  peca(GEO.cil, casco(0x48474d, 0.35), 0, 0, 0, 2.6, hp, 2.6, g);
+  peca(arcoDeitado(2.6, 0.022, 0, Math.PI * 2, 160), luz(ESC.laranja, 2.2), 0, hp - 0.03, 0, 1, 1, 1, g);
+  peca(new T.RingGeometry(2.25, 2.3, 120).rotateX(-Math.PI / 2), padrao(0x6a6970, 0.5), 0, hp + 0.004, 0, 1, 1, 1, g);
+  // mesa redonda (o holograma fica em cima)
+  const mesa = new T.Group(); mesa.position.set(0, hp, 0.55); g.add(mesa);
+  peca(torneado([[0, 0], [0.75, 0], [0.82, 0.05], [0.7, 0.12], [0.55, 0.55], [1.0, 0.62], [1.02, 0.68], [0, 0.68]], 48), casco(0xf2efea, 0.3), 0, 0, 0, 1, 1, 1, mesa);
+  peca(GEO.cil, padrao(0x1d1d22, 0.2, 0.3), 0, 0.68, 0, 0.92, 0.012, 0.92, mesa);
+  peca(arcoDeitado(0.97, 0.012, 0, Math.PI * 2, 120), luz(ESC.laranja, 2.6), 0, 0.68, 0, 1, 1, 1, mesa);
+  const raios = new T.Mesh(new T.CylinderGeometry(0.88, 0.88, 0.9, 48, 1, true), holo(0x7fd8ff, 0.07)); raios.position.y = 1.15; raios.userData.vivo = true; mesa.add(raios);
+  CAMPO.mesaHolo = { g: mesa, y: 0.7 };
+  // cadeira do Atlas atrás da mesa (ele fica de frente para você)
+  const cad = cadeira(0x2b2f36); cad.position.set(0, hp, -0.75); g.add(cad);
+  CAMPO.lugarAtlas = novoLugar('base', 'atlas', A.x, A.z - 0.75, 0, 'sentar', { dono: 'atlas', y: hp });
+  navCirculo('base', A.x, A.z + 0.55, 1.1); navCirculo('base', A.x, A.z - 0.75, 0.45);
+  // dois painéis de vidro flutuando dos lados (a lista do time de um lado, o globo do outro)
+  const telaTime = criarTelaDoTime();
+  const pd = placaHolo(1.25, 0.78, telaTime.tex, 0xd8efff, 0.92); pd.position.set(1.85, hp + 1.45, -0.55); pd.rotation.y = -0.5; g.add(pd);
+  const globo = new T.Group(); globo.position.set(-1.85, hp + 1.45, -0.5); g.add(globo); globo.userData.vivo = true;
+  const linhas = [];
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI; for (let k = 0; k < 40; k++) { const b0 = k / 40 * Math.PI * 2, b1 = (k + 1) / 40 * Math.PI * 2; linhas.push(Math.cos(b0) * Math.cos(a) * 0.36, Math.sin(b0) * 0.36, Math.cos(b0) * Math.sin(a) * 0.36, Math.cos(b1) * Math.cos(a) * 0.36, Math.sin(b1) * 0.36, Math.cos(b1) * Math.sin(a) * 0.36); } }
+  for (let j = 1; j < 6; j++) { const yy = Math.cos(j / 6 * Math.PI) * 0.36, r = Math.sin(j / 6 * Math.PI) * 0.36; for (let k = 0; k < 40; k++) { const b0 = k / 40 * Math.PI * 2, b1 = (k + 1) / 40 * Math.PI * 2; linhas.push(Math.cos(b0) * r, yy, Math.sin(b0) * r, Math.cos(b1) * r, yy, Math.sin(b1) * r); } }
+  const geoL = new T.BufferGeometry(); geoL.setAttribute('position', new T.Float32BufferAttribute(linhas, 3));
+  globo.add(new T.LineSegments(geoL, new T.LineBasicMaterial({ color: 0x8fdcff, transparent: true, opacity: 0.7, blending: T.AdditiveBlending, depthWrite: false })));
+  globo.add(new T.Mesh(new T.SphereGeometry(0.34, 28, 18), holo(0x2a7fd0, 0.16)));
+  CAMPO.animados.push((t) => { globo.rotation.y = t * 0.3; pd.position.y = hp + 1.45 + Math.sin(t * 0.9) * 0.03; raios.material.opacity = 0.06 + Math.sin(t * 2) * 0.015; });
+  [-1, 1].forEach((k) => { const p = planta(1.1, s); p.position.set(k * 2.1, hp, -1.5); g.add(p); });
+  // lugares em volta para olhar o holograma
+  [[-1.9, 1.9, Math.PI - 0.7], [1.9, 1.9, Math.PI + 0.7], [0, 2.75, Math.PI]].forEach(([x, z, a], k) => novoLugar('base', 'holo-' + k, A.x + x, A.z + z, a, 'olhar', { olharPara: [A.x, 1.2, A.z + 0.55], y: hp }));
 }
 // A tela do time ao lado do Atlas: lista dos agentes com o estado de agora (redesenhada pelo laço)
 function criarTelaDoTime() {
   const c = document.createElement('canvas'); c.width = 640; c.height = 400; const tex = textura(c);
   const desenhar = () => {
     const q = c.getContext('2d'), W = c.width, H = c.height;
-    q.clearRect(0, 0, W, H); q.fillStyle = 'rgba(30,90,150,.35)'; retanguloRedondo(q, 4, 4, W - 8, H - 8, 18); q.fill();
-    q.strokeStyle = 'rgba(140,210,255,.8)'; q.lineWidth = 3; retanguloRedondo(q, 4, 4, W - 8, H - 8, 18); q.stroke();
-    q.fillStyle = '#e6f6ff'; q.font = `700 30px ${FONTE}`; q.fillText('TIME DE IA', 30, 52);
+    q.clearRect(0, 0, W, H); q.fillStyle = 'rgba(40,90,140,.35)'; retanguloRedondo(q, 4, 4, W - 8, H - 8, 26); q.fill();
+    q.strokeStyle = 'rgba(170,220,255,.7)'; q.lineWidth = 3; retanguloRedondo(q, 4, 4, W - 8, H - 8, 26); q.stroke();
+    q.fillStyle = '#eef8ff'; q.font = `600 30px ${FONTE}`; q.fillText('Time de IA', 32, 54);
     AGENTES.slice(1).forEach((a, i) => {
-      const y = 92 + i * 42, r = CAMPO.robos && CAMPO.robos.get(a.id);
-      q.fillStyle = a.css; q.beginPath(); q.arc(42, y - 8, 9, 0, 7); q.fill();
-      q.fillStyle = '#ffffff'; q.font = `700 24px ${FONTE}`; q.fillText(a.nome, 64, y);
-      q.fillStyle = 'rgba(210,235,255,.85)'; q.font = `400 20px ${FONTE}`;
-      const t = r ? textoDoEstado(r) : 'Disponível'; let tt = t; while (q.measureText(tt).width > W - 250 && tt.length > 4) tt = tt.slice(0, -2); if (tt !== t) tt += '…';
-      q.fillText(tt, 200, y);
+      const y = 96 + i * 42, r = CAMPO.robos && CAMPO.robos.get(a.id);
+      q.fillStyle = a.css; q.beginPath(); q.arc(44, y - 8, 9, 0, 7); q.fill();
+      q.fillStyle = '#ffffff'; q.font = `600 24px ${FONTE}`; q.fillText(a.nome, 66, y);
+      q.fillStyle = 'rgba(220,238,255,.8)'; q.font = `400 20px ${FONTE}`;
+      const t = r ? estadoDoRobo(r) : 'Disponível'; q.fillText(t, 220, y);
     });
     tex.needsUpdate = true;
   };
   desenhar(); CAMPO.telaDoTime = { tex, desenhar };
   return CAMPO.telaDoTime;
+}
+
+/* ---------- As estações de coworking dos agentes (abertas, com mureta baixa curva atrás) ---------- */
+function montarEstacoes(cena) {
+  const P = POSTO, W = P.w, D = P.d, piso = P.piso;
+  CAMPO.capsulas = new Map();
+  ORDEM_NICHOS.forEach((id, i) => {
+    const a = agentePorId(id), d = NICHOS[id], s = sorteio(100 + i * 17), [x0, z0] = HUB.estacoes[id];
+    const g = new THREE.Group(); g.position.set(x0, 0, z0); cena.add(g);
+    const C = contexto(g, 0, x0, z0, {});
+    const destaque = casco(a.cor, 0.4), R0 = -1.0;
+    // base arredondada clara, tapete colorido
+    bloco(W, piso, D, 0.05, casco(0xe9e6e1, 0.4), 0, 0, 0, g);
+    peca(GEO.caixa, luz(ESC.laranja, 1.8), 0, piso * 0.5, D / 2 + 0.002, W - 0.3, 0.025, 0.01, g);
+    const tap = peca(caixaRedonda(W * 0.55, 0.02, D * 0.42, 0.18), padrao(d.tapete, 0.95), 0.2, piso, 0.45, 1, 1, 1, g); tap.castShadow = false;
+    // mureta baixa curva atrás (grafite), com a faixa da cor do agente por dentro e o filete em cima
+    const ra = 2.05, ab = 1.15, cz = 0.75;
+    peca(anelSetor(ra - 0.08, ra + 0.08, Math.PI - ab, Math.PI + ab, P.mureta, 64), padrao(0x45444a, 0.6), 0, piso, cz, 1, 1, 1, g);
+    peca(anelSetor(ra - 0.1, ra - 0.08, Math.PI - ab + 0.04, Math.PI + ab - 0.04, P.mureta - 0.15, 48), padrao(d.fundo, 0.7), 0, piso + 0.08, cz, 1, 1, 1, g);
+    peca(anelSetor(ra - 0.09, ra + 0.09, Math.PI - ab, Math.PI + ab, 0.04, 64), casco(0xe9e6e1, 0.35), 0, piso + P.mureta, cz, 1, 1, 1, g);
+    peca(arcoDeitado(ra - 0.095, 0.012, Math.PI - ab, Math.PI + ab, 64), luz(ESC.laranja, 2.2), 0, piso + P.mureta - 0.02, cz, 1, 1, 1, g);
+    [-1, 1].forEach((k) => peca(GEO.cil, casco(0xe9e6e1, 0.35), Math.sin(Math.PI + k * ab) * ra, piso, cz + Math.cos(Math.PI + k * ab) * ra, 0.1, P.mureta + 0.04, 0.1, g));
+    // placa com o nome em cima da mureta (pílula escura, como nas fotos)
+    const placa = new THREE.Mesh(GEO.plano, guardado('pn:' + id, () => { const m = new THREE.MeshBasicMaterial({ map: texPlacaNicho(a.nome, a.papel, a.css), transparent: true }); m.color.multiplyScalar(1.05); return m; }));
+    placa.scale.set(2.5, 2.5 * 200 / 768, 1); placa.position.set(0, piso + P.mureta + 0.38, cz - ra - 0.02); g.add(placa);
+    // mesa de frente para a câmera, cadeira, holograma, detalhes e os objetos de cada função
+    const mz = R0 + 1.15, czc = R0 + 0.52, mx = -0.25;
+    C.por(mesaTrabalho(1.5, 0.6), mx, piso, mz, 0);
+    C.por(cadeira(ESC.couro), mx, piso, czc, 0);
+    detalhesDeMesa(g, mx, piso + MESA_H, mz + 0.03, a.cor, s);
+    const [tipoQ, corQ] = d.quadro;
+    const hp = placaHolo(0.85, 0.52, texTela(d.holo, corQ, i + 30), d.holo === 'documento' ? 0xffffff : 0xbfe6ff, d.holo === 'documento' ? 0.6 : 0.9);
+    hp.position.set(1.05, piso + 1.5, R0 + 0.55); hp.rotation.y = -0.35; g.add(hp);
+    CAMPO.animados.push((t) => { hp.position.y = piso + 1.5 + Math.sin(t * 1.1 + i) * 0.03; });
+    const qd = quadro(0.9, 0.5, texTela(tipoQ, corQ, i + 50), ['barras', 'mapa'].includes(tipoQ)); qd.position.set(-0.95, piso + P.mureta + 0.02, cz - ra + 0.18); qd.rotation.x = -0.15; g.add(qd);
+    const sup = new THREE.Group(); C.por(sup, mx + 0.62, piso + MESA_H, mz - 0.14, 0);
+    peca(GEO.cil12, metal(0xd3d8de), 0, 0, 0, 0.012, 0.2, 0.012, sup); peca(GEO.cil, destaque, 0, 0, 0, 0.06, 0.012, 0.06, sup);
+    const pv = planta(0.62, s); pv.position.set(-1.55, piso, -0.75); g.add(pv);
+    postinho(g, -W / 2 + 0.15, D / 2 - 0.15); postinho(g, W / 2 - 0.15, D / 2 - 0.15);
+    decorarCapsula(a.id, C, piso, s, R0);
+    // no mapa de pisar a estação inteira é ocupada; o robô entra pela frente e passa por cima da mesa
+    navCaixa('base', x0, z0 - 0.1, W, D - 0.1, 0);
+    const porta = [x0, z0 + D / 2 + 0.75];
+    CAMPO.capsulas.set(a.id, { g, ang: 0, centro: [x0, z0], porta,
+      lugar: C.lugar('capsula-' + a.id, mx, czc, 0, 'sentar', { dono: a.id, y: piso, porta, sobrevoar: true }) });
+    // lugar para um colega vir dar uma olhada na estação
+    novoLugar('base', 'visita-' + id, x0 + 1.25, z0 + D / 2 + 0.6, Math.PI, 'olhar', { olharPara: [x0, 0.9, z0], estacao: a.nome });
+  });
+}
+
+/* ---------- Cantinho do descanso (pufes, mesinha e café) ---------- */
+function montarCanto(cena) {
+  const T = THREE, s = sorteio(77), { x: CX, z: CZ } = HUB.canto, g = new T.Group(); g.position.set(CX, 0, CZ); cena.add(g);
+  const tap = new T.Mesh(new T.CircleGeometry(1.9, 64).rotateX(-Math.PI / 2), padrao(0x6b5a7a, 0.95)); tap.position.y = 0.006; tap.receiveShadow = true; g.add(tap);
+  peca(GEO.cil, casco(0xf2efea, 0.3), 0, 0, 0.1, 0.42, 0.38, 0.42, g);
+  peca(torneado([[0, 0], [0.045, 0], [0.05, 0.1], [0, 0.1]], 18), casco(ESC.laranja, 0.4), 0.1, 0.38, 0.1, 1, 1, 1, g);
+  const pufes = [[-1.2, 0.3, 0xe0601a], [1.2, 0.3, 0x4a7be0], [-0.6, 1.25, 0xffbf1f], [0.7, 1.25, 0xe8559f]];
+  pufes.forEach(([x, z, c], k) => { peca(GEO.esfera, padrao(c, 0.85), x, 0.2, z, 0.38, 0.24, 0.38, g).castShadow = true; navCirculo('base', CX + x, CZ + z, 0.3); novoLugar('base', 'sofa-' + k, CX + x, CZ + z, Math.atan2(-x, 0.1 - z), 'sentar', { y: 0.02 }); });
+  navCirculo('base', CX, CZ + 0.1, 0.45);
+  // café: balcão pequeno com máquina e xícaras
+  const K = new T.Group(); K.position.set(2.6, 0, -0.6); K.rotation.y = -0.5; g.add(K);
+  bloco(1.3, 0.92, 0.6, 0.1, casco(0xf2efea, 0.35), 0, 0, 0, K);
+  bloco(1.38, 0.05, 0.68, 0.02, casco(0x45444a, 0.4), 0, 0.92, 0, K);
+  bloco(0.36, 0.44, 0.32, 0.06, casco(0x2b2f36, 0.35), -0.3, 0.97, -0.05, K);
+  [0.1, 0.3].forEach((x) => peca(torneado([[0, 0], [0.045, 0], [0.05, 0.1], [0, 0.1]], 18), casco(0xffffff), x, 0.97, 0.1, 1, 1, 1, K));
+  [[0.42, -0.1, 0xff9a2a], [0.5, 0.0, 0x8fd06a]].forEach(([x, z, c]) => peca(GEO.esfera, padrao(c, 0.45), x, 1.02, z, 0.06, 0.06, 0.06, K));
+  navCaixa('base', CX + 2.6, CZ - 0.6, 1.5, 0.8, -0.5);
+  const [kx, kz] = [CX + 2.6 + Math.sin(-0.5) * 0.9, CZ - 0.6 + Math.cos(-0.5) * 0.9];
+  novoLugar('base', 'cafe-0', kx, kz, -0.5 + Math.PI, 'cafe'); novoLugar('base', 'cafe-1', kx + 0.7, kz + 0.35, -0.5 + Math.PI, 'cafe');
+  const p = planta(1.2, s); p.position.set(-2.4, 0, -0.6); g.add(p); navCirculo('base', CX - 2.4, CZ - 0.6, 0.4);
+  // pontos soltos do hub (passear, conversar, acenar)
+  [[-3.2, -3.6], [3.2, -3.6], [-4.6, 2.6], [4.6, 2.6], [-2.4, 4.6], [2.4, 4.6], [-8.4, -3.4], [8.4, -3.4], [-8.6, 3.2], [8.6, 3.2], [-3.4, 10.4], [3.4, 10.4]].forEach(([x, z], k) => novoLugar('base', 'praca-' + k, x, z, Math.atan2(-x, -z), 'praca'));
+}
+
+/* ---------- Módulos dos setores (o holograma em cima da mesa do Atlas) ----------
+   Um bloquinho por setor: cor = saúde, altura = nota do check-up (sem nota: baixinho e cinza).
+   Remontado quando a empresa ou os setores mudam (atualizarSalas, no 07). */
+function montarModulos(empresa) {
+  const grupo = new THREE.Group(); grupo.name = 'modulos';
+  const M = CAMPO.mesaHolo, A = HUB.atlas; grupo.position.set(A.x, HUB.atlas.palco + M.y + 0.02, A.z + 0.55);
+  const setores = empresa ? setoresDa(empresa.id) : [];
+  CAMPO.salas = new Map();
+  const n = setores.length, raio = n <= 1 ? 0 : Math.min(0.62, 0.18 + n * 0.05);
+  setores.forEach((st, k) => {
+    const D = dadosDaSala(st), ang = (k / Math.max(1, n)) * Math.PI * 2 + 0.3, x = Math.sin(ang) * raio, z = Math.cos(ang) * raio;
+    const h = 0.08 + (D.nota == null ? 0 : D.nota / 100 * 0.42), cor = COR_SAUDE[D.saude];
+    const m = new THREE.Mesh(caixaRedonda(0.16, h, 0.16, 0.03), holo(cor, 0.55)); m.position.set(x, 0, z); m.renderOrder = 6; m.userData.vivo = true; grupo.add(m);
+    const borda = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.17, h, 0.17)), new THREE.LineBasicMaterial({ color: new THREE.Color(cor).multiplyScalar(1.8), transparent: true, opacity: 0.9, depthWrite: false }));
+    borda.position.set(x, h / 2, z); borda.userData.vivo = true; grupo.add(borda);
+    const caixa = new THREE.Mesh(new THREE.BoxGeometry(0.24, h + 0.1, 0.24), new THREE.MeshBasicMaterial()); caixa.position.set(x, h / 2, z); caixa.visible = false;
+    caixa.userData = { tipo: 'sala', id: st.id, setorId: st.id, nome: st.nome, D }; grupo.add(caixa);
+    CAMPO.salas.set(st.id, { g: m, caixa, contorno: borda, info: { id: st.id, nome: st.nome, setor: st }, D, centro: [A.x + x, A.z + 0.55 + z], y: grupo.position.y });
+  });
+  grupo.userData.vivo = true;
+  return grupo;
 }
 
 function dadosDaSala(s) {
@@ -681,7 +492,6 @@ function decorarCapsula(id, C, piso, s, R0) {
     bloco(0.34, 0.1, 0.22, 0.03, padrao(0x2b2f36, 0.6), 0, 0, 0, esc); bloco(0.26, 0.16, 0.2, 0.03, padrao(0xffbf1f, 0.35), 0, 0.1, 0, esc);
     const braco = peca(GEO.caixa, padrao(0xffbf1f, 0.35), 0.18, 0.2, 0, 0.3, 0.05, 0.05, esc); braco.rotation.z = 0.5;
     bloco(0.12, 0.09, 0.14, 0.02, padrao(0x8b929c, 0.5), 0.36, 0.08, 0, esc);
-    [-1, 1].forEach((k) => peca(new THREE.SphereGeometry(0.11, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), padrao(0xffbf1f, 0.35), -1.0 + k * 0.18, piso + 1.98, (R0 + 0.18), 1, 0.8, 1, g));
   } else if (id === 'report') {
     em(laptop(texTela('documento', '#3d8bff', 2)), mx, mt, mz + 0.05, 0);
     for (let k = 0; k < 3; k++) bloco(0.21, 0.04 + k * 0.012, 0.29, 0.004, padrao(0xffffff, 0.8), mx + 0.5, mt + k * 0.002, mz - 0.03 + k * 0.01, g).rotation.y = k * 0.1;
@@ -747,94 +557,3 @@ function decorarCapsula(id, C, piso, s, R0) {
 }
 
 
-// Mesa com cadeira atrás (quem senta olha para a porta, de frente para a câmera)
-function postoDeTrabalho(C, x, z, rot, telaTipo, cor, s, dois) {
-  const g = new THREE.Group(); C.por(g, x, 0, z, rot + Math.PI);
-  g.add(mesaTrabalho(1.3, 0.62));
-  const cad = cadeira(cor || ESC.couro); cad.position.set(0, 0, -0.62); g.add(cad);
-  if (dois) [-0.28, 0.28].forEach((dx, k) => { const m = monitor(0.42, 0.26, texTela(telaTipo, '#4fd1ff', s() * 100 | 0)); m.position.set(dx, MESA_H, 0.05); m.rotation.y = -dx * 0.6; g.add(m); });
-  else { const m = monitor(0.56, 0.33, texTela(telaTipo, '#4fd1ff', s() * 100 | 0)); m.position.set(0, MESA_H, 0.06); g.add(m); }
-  peca(GEO.caixa, padrao(0x2b2f36, 0.5), 0.3, MESA_H, -0.12, 0.3, 0.012, 0.1, g);
-  if (s() > 0.5) peca(torneado([[0, 0], [0.035, 0], [0.037, 0.08], [0, 0.08]], 16), casco(s() > 0.5 ? 0xffffff : ESC.laranja), -0.45, MESA_H, -0.05, 1, 1, 1, g);
-  
-  return g;
-}
-function mobiliarSala(tipo, C, h0, r0, r1, larg, s) {
-  const g = C.g, zf = r1 - 0.9, zm = (r0 + r1) / 2 + 0.3, lx = larg / 2 - 0.55;
-  const plantaEm = (x, z, k) => { const p = planta(k || 1.1, s); C.por(p, x, h0, z, 0); };
-  if (tipo === 'reuniao') {
-    const mesa = new THREE.Group(); C.por(mesa, 0, h0, zm, 0);
-    peca(caixaRedonda(3.0, 0.05, 1.15, 0.2), casco(0xf7f7f8, 0.2), 0, MESA_H - 0.05, 0, 1, 1, 1, mesa);
-    [-0.9, 0.9].forEach((x) => bloco(0.18, MESA_H - 0.05, 0.7, 0.06, metal(ESC.grafite, 0.4), x, 0, 0, mesa));
-    peca(GEO.caixa, luz(ESC.laranja, 2.4), 0, MESA_H - 0.06, 0.58, 2.6, 0.01, 0.01, mesa);
-    mesa.add(sombraNoChao(3.8, 2.0, 0.55));
-    
-    [-1.05, -0.35, 0.35, 1.05].forEach((x, k) => [-1, 1].forEach((lado) => {
-      const c = cadeira(ESC.couro); C.por(c, x, h0, zm + lado * 0.85, lado > 0 ? Math.PI : 0);
-      C.lugar('reuniao-' + k + (lado > 0 ? 'f' : 't'), x, zm + lado * 0.85, lado > 0 ? Math.PI : 0, 'sentar', { y: h0, sala: 'reuniao', reuniao: true });
-    }));
-    const cred = new THREE.Group(); C.por(cred, 0, h0, r1 - 0.42, Math.PI); bloco(2.6, 0.5, 0.42, 0.04, padrao(0x2b2f36, 0.4, 0.2), 0, 0, 0, cred);
-    plantaEm(-lx + 0.1, r1 - 0.7, 1.3); plantaEm(lx - 0.1, r1 - 0.7, 1.3);
-    return;
-  }
-  if (tipo === 'financeiro') {
-    postoDeTrabalho(C, -0.95, zf - 0.55, 0.12, 'linhas', ESC.grafite, s, true); postoDeTrabalho(C, 1.15, zf - 0.55, -0.12, 'barras', ESC.grafite, s, true);
-    const arq = new THREE.Group(); C.por(arq, lx - 0.1, h0, r0 + 0.9, -Math.PI / 2 - 0.15); bloco(0.5, 0.95, 0.5, 0.02, padrao(0x3a3f47, 0.45, 0.4), 0, 0, 0, arq); [0.3, 0.6, 0.85].forEach((y) => peca(GEO.caixa, metal(0xd6dadf), 0, y, 0.255, 0.16, 0.02, 0.02, arq)); 
-    plantaEm(-lx + 0.05, r0 + 0.8, 1.2);
-  } else if (tipo === 'marketing') {
-    postoDeTrabalho(C, 0.9, zf - 0.5, -0.15, 'onda', ESC.couro, s, false);
-    const mood = new THREE.Group(); C.por(mood, -lx + 0.35, h0, zm - 0.1, Math.PI / 2 - 0.35); const q = quadro(1.3, 0.9, texTela('moodboard', '#e0459b', 21)); q.position.y = 0.75; mood.add(q);
-    [-0.6, 0.6].forEach((x) => peca(GEO.cil12, metal(ESC.grafite), x, 0, 0, 0.02, 1.7, 0.02, mood)); 
-    const anelL = new THREE.Group(); C.por(anelL, -0.6, h0, r1 - 1.0, Math.PI + 0.4); peca(GEO.cil12, metal(ESC.grafite), 0, 0, 0, 0.015, 1.45, 0.015, anelL);
-    peca(new THREE.TorusGeometry(0.24, 0.025, 10, 48), luz(0xfff1e0, 2.2), 0, 1.6, 0, 1, 1, 1, anelL); 
-    const pol = new THREE.Group(); C.por(pol, lx - 0.25, h0, r0 + 1.0, -Math.PI / 2 - 0.5); bloco(0.75, 0.3, 0.7, 0.12, couro(ESC.couro), 0, 0.12, 0, pol); bloco(0.75, 0.42, 0.18, 0.08, couro(ESC.couro), 0, 0.3, -0.28, pol); 
-    plantaEm(lx - 0.1, r1 - 0.75, 1.2);
-  } else if (tipo === 'comercial') {
-    postoDeTrabalho(C, -1.0, zf - 0.5, 0.1, 'funil', ESC.couro, s, false); postoDeTrabalho(C, 1.1, zf - 0.5, -0.1, 'barras', ESC.couro, s, false);
-    const mr = mesaRedonda(0.45, MESA_H); C.por(mr, 0.1, h0, r0 + 1.25, 0); 
-    [-0.7, 0.9].forEach((x) => C.por(cadeira(ESC.grafite), 0.1 + x, h0, r0 + 1.25, x < 0 ? Math.PI / 2 : -Math.PI / 2));
-    plantaEm(-lx + 0.1, r0 + 0.75, 1.2);
-  } else if (tipo === 'logistica') {
-    [-1, 1].forEach((k) => {
-      const rack = new THREE.Group(); C.por(rack, k * (lx - 0.25), h0, zm - 0.1, k * Math.PI / 2 * -1); const az = metal(0x3d5a80, 0.5);
-      [-0.75, 0.75].forEach((x) => [-0.22, 0.22].forEach((z) => peca(GEO.caixa, az, x, 0, z, 0.05, 1.7, 0.05, rack)));
-      [0.05, 0.62, 1.2].forEach((y) => { peca(GEO.caixa, metal(0xff8a2a, 0.5), 0, y, 0, 1.55, 0.04, 0.5, rack); for (let i = 0; i < 3; i++) if (s() > 0.2) caixaPapelao(0.38 + s() * 0.1, 0.22 + s() * 0.2, 0.36, rack, -0.5 + i * 0.5, y + 0.04, 0); });
-      
-    });
-    postoDeTrabalho(C, 0.2, zf - 0.45, 0, 'mapa', ESC.couro, s, true);
-    const pal = new THREE.Group(); C.por(pal, -0.9, h0, r0 + 0.95, 0.3); bloco(0.9, 0.1, 0.7, 0.01, padrao(0xb8915c, 0.9), 0, 0, 0, pal);
-    for (let i = 0; i < 4; i++) caixaPapelao(0.4, 0.3, 0.32, pal, -0.22 + (i % 2) * 0.44, 0.1 + Math.floor(i / 2) * 0.3, 0); 
-    const kb = quadro(1.1, 0.62, texTela('kanban', '#4fd1ff', 31)); C.por(kb, 1.15, h0 + 1.0, r0 + 0.25, Math.PI);
-  } else if (tipo === 'rh') {
-    const tap = new THREE.Mesh(new THREE.CircleGeometry(1.15, 48).rotateX(-Math.PI / 2), padrao(0xd8cfc2, 0.98)); C.por(tap, -0.4, h0 + 0.016, zm - 0.1, 0);
-    const sf = sofa(1.9); C.por(sf, -0.4, h0, zm - 0.95, 0); 
-    const mc = mesaRedonda(0.35, 0.3); C.por(mc, -0.4, h0, zm - 0.05, 0); 
-    const pol = new THREE.Group(); C.por(pol, 0.95, h0, zm + 0.1, -Math.PI / 2 - 0.4); bloco(0.75, 0.3, 0.7, 0.12, padrao(ESC.tecido, 0.9), 0, 0.12, 0, pol); bloco(0.75, 0.42, 0.18, 0.08, padrao(ESC.tecido, 0.9), 0, 0.3, -0.28, pol); 
-    const est = estante(1.4, 1.6, 0.32, s); C.por(est, lx - 0.15, h0, zf - 0.3, -Math.PI / 2 - 0.25); 
-    plantaEm(-lx + 0.1, r1 - 0.75, 1.4); plantaEm(lx - 0.05, r0 + 0.7, 1.1);
-  } else if (tipo === 'diretoria') {
-    const mesa = new THREE.Group(); C.por(mesa, 0.3, h0, zf - 0.55, Math.PI);
-    bloco(1.9, 0.06, 0.85, 0.02, guardado('mesaDir', () => new THREE.MeshStandardMaterial({ map: texMadeira('escura'), roughness: 0.3 })), 0, MESA_H - 0.06, 0, mesa);
-    bloco(1.7, MESA_H - 0.06, 0.7, 0.04, padrao(0x2b2f36, 0.4, 0.3), 0, 0, 0, mesa); peca(GEO.caixa, luz(ESC.laranja, 2.4), 0, 0.3, 0.36, 1.6, 0.012, 0.01, mesa);
-    const cd = cadeira(0x2b2f36); cd.scale.set(1.15, 1.15, 1.15); cd.position.set(0, 0, -0.72); mesa.add(cd);
-    const mo = monitor(0.58, 0.34, texTela('linhas', '#4fd1ff', 41)); mo.position.set(-0.3, MESA_H, 0.05); mesa.add(mo);
-    
-    [-0.15, 0.75].forEach((x) => C.por(cadeira(ESC.couro), 0.3 + x - 0.3, h0, zf - 1.45, Math.PI));
-    const est = estante(1.3, 1.7, 0.32, s, [0x5a3a2a, 0x2b2f36, 0xc8a052, 0xd9d3c7]); C.por(est, -lx + 0.15, h0, zm - 0.2, Math.PI / 2 + 0.2); 
-    plantaEm(lx - 0.1, r0 + 0.8, 1.3);
-  } else if (tipo === 'tecnologia') {
-    postoDeTrabalho(C, -0.9, zf - 0.5, 0.1, 'codigo', ESC.grafite, s, true); postoDeTrabalho(C, 1.1, zf - 0.5, -0.1, 'rede', ESC.grafite, s, true);
-    const rk = new THREE.Group(); C.por(rk, lx - 0.2, h0, r0 + 1.0, -Math.PI / 2 - 0.2); bloco(0.6, 1.8, 0.7, 0.03, padrao(0x15171b, 0.35, 0.4), 0, 0, 0, rk);
-    for (let k = 0; k < 10; k++) { const l = peca(GEO.caixa, luz(k % 4 ? 0x34c46a : ESC.laranja, 3), -0.2 + (k % 3) * 0.05, 0.2 + k * 0.15, 0.355, 0.03, 0.012, 0.005, rk); l.userData.vivo = true; CAMPO.animados.push((t) => { l.visible = Math.sin(t * (1.7 + k * 0.6) + k) > -0.4; }); }
-    
-    plantaEm(-lx + 0.1, r0 + 0.8, 1.1);
-  } else if (tipo === 'atendimento') {
-    [-1.1, 0.1, 1.3].forEach((x, k) => postoDeTrabalho(C, x, zf - 0.5 - (k === 1 ? 0.1 : 0), (1 - k) * 0.12, k === 1 ? 'kanban' : 'linhas', ESC.couro, s, false));
-    plantaEm(-lx + 0.1, r0 + 0.8, 1.2); plantaEm(lx - 0.1, r0 + 0.8, 1.0);
-  } else {   // operações e escritório comum
-    postoDeTrabalho(C, -0.95, zf - 0.5, 0.1, tipo === 'operacoes' ? 'barras' : 'linhas', ESC.couro, s, false); postoDeTrabalho(C, 1.1, zf - 0.5, -0.1, tipo === 'operacoes' ? 'kanban' : 'barras', ESC.couro, s, false);
-    if (tipo === 'operacoes') { const kb = quadro(1.2, 0.68, texTela('kanban', '#4fd1ff', 33)); C.por(kb, -lx + 0.2, h0 + 0.95, zm, Math.PI / 2 - 0.2); }
-    const est = estante(1.2, 1.4, 0.32, s); C.por(est, lx - 0.15, h0, r0 + 1.1, -Math.PI / 2 - 0.25); 
-    plantaEm(-lx + 0.1, r0 + 0.8, 1.2);
-  }
-}

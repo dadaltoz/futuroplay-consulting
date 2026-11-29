@@ -31,14 +31,10 @@ def camera(pg, alvo, raio, theta, phi, espera=900):
     pg.evaluate(f"(() => {{ CAM.anim = null; CAM.mexeu = true; CAM.alvo.set({alvo[0]}, {alvo[1]}, {alvo[2]}); CAM.raio = {raio}; CAM.theta = {theta}; CAM.phi = {phi}; }})()")
     pg.wait_for_timeout(espera)
 FOTOS = [
-    ('01-geral', (0, 1.6, 1.8), 63, 0, 1.1),
-    ('02-lado', (0, 1.6, 1.8), 60, -0.5, 1.1),
-    ('03-salinhas', (0, 1.6, 4), 20, 0, 1.2),
+    ('01-geral', (0, 0, 0.9), 35, 0, 0.74),
+    ('02-lado', (0, 0, 0.9), 35, -0.35, 0.7),
     ('04-builder', None, 0, 0, 0),
-    ('05-central', (0, 3.8, -3), 11, 0, 1.15),
-    ('06-salas', (0, 6.0, -11), 18, 0, 1.12),
-    ('07-sala-perto', None, 0, 0, 0),
-    ('08-lounge', (0, 0.8, 12.4), 11, 0.3, 1.1),
+    ('05-atlas', (0, 1.1, 0.2), 9, 0, 0.85),
 ]
 with sync_playwright() as p:
     exe = '/opt/pw-browsers/chromium' if pathlib.Path('/opt/pw-browsers/chromium').exists() else None   # navegador já instalado na máquina, se houver
@@ -53,54 +49,54 @@ with sync_playwright() as p:
     print('desenhos por quadro:', pg.evaluate('CAMPO.renderer.info.render.calls'), '| triângulos:', pg.evaluate('CAMPO.renderer.info.render.triangles'))
     for nome, alvo, raio, th, ph in FOTOS:
         if nome == '04-builder': pg.evaluate("verCapsula('builder'); CAM.anim && (CAM.anim.ms = 1)"); pg.wait_for_timeout(900)
-        elif nome == '07-sala-perto': pg.evaluate("verSala('ex-logistica'); CAM.anim && (CAM.anim.ms = 1)"); pg.wait_for_timeout(900)
         else: camera(pg, alvo, raio, th, ph)
         pg.screenshot(path=str(OUT / f'{nome}.png'), timeout=120000)
     if MODO == 'tudo':
-        # robôs: ninguém dentro de móvel (casa ocupada do mapa) depois de um tempo andando
+        # o relógio do 3D anda devagar sem placa de vídeo: aqui ele é acelerado (só no teste)
+        pg.evaluate("window.__acelera = setInterval(() => { CAMPO.t += 0.05; passoDosRobos(CAMPO.t, 0.05); }, 25)")
         pg.evaluate("recentrarCampo()"); pg.wait_for_timeout(1000)
-        presos = []
-        for k in range(10):
-            pg.wait_for_timeout(2500)
-            r = pg.evaluate("[...CAMPO.robos.values()].filter(r => r.id !== 'atlas' && r.caminho && !(r.voos && r.voos.has(r.i)) && !livreEm(r.g.position.x, r.g.position.z)).map(r => r.id + '@' + r.g.position.x.toFixed(1) + ',' + r.g.position.z.toFixed(1))")
-            presos += r
-        print('andando dentro de móvel ou parede (amostras):', presos[:10])
+        fora = pg.evaluate("""(() => { const f = []; for (let k = 0; k < 1200; k++) { CAMPO.t += 0.05; passoDosRobos(CAMPO.t, 0.05);
+          if (k % 10 === 0) CAMPO.robos.forEach(r => { if (r.id !== 'atlas' && r.caminho && r.i < r.caminho.length - 1 && !(r.voos && r.voos.has(r.i)) && !livreEm(r.g.position.x, r.g.position.z) && Math.hypot(r.g.position.x - r.caminho[0][0], r.g.position.z - r.caminho[0][1]) > 0.7 && Math.hypot(r.g.position.x - r.caminho.at(-1)[0], r.g.position.z - r.caminho.at(-1)[1]) > 0.7) f.push(r.id + '@' + r.g.position.x.toFixed(1) + ',' + r.g.position.z.toFixed(1)); }); } return f; })()""")
+        print('andando dentro de móvel (longe da saída e da chegada, que ficam encostadas no móvel):', len(fora), fora[:8])
         print('atividades:', pg.evaluate("[...CAMPO.robos.values()].map(r => r.id + ':' + textoDoEstado(r))"))
         pg.screenshot(path=str(OUT / '10-vida.png'), timeout=120000)
-        # cartão do robô
-        pg.click('.esc-ag[data-agente="sherlock"]'); pg.wait_for_timeout(600)
-        print('cartão:', pg.evaluate("!document.querySelector('.esc-cartao').hidden"), pg.evaluate("document.querySelector('.esc-cartao h3').textContent"))
-        pg.screenshot(path=str(OUT / '11-cartao.png'), timeout=120000)
-        # pedido ao Atlas: Sherlock lê o maior gargalo do painel; Pixel fica aguardando a ferramenta
-        pg.click('.esc-fechar'); pg.click('.esc-comando input'); pg.wait_for_timeout(1200)
-        print('ouvindo ao clicar na barra:', pg.evaluate("[...CAMPO.robos.values()].map(r => estadoDoRobo(r))[1]"))
-        pg.screenshot(path=str(OUT / '15-ouvindo-barra.png'), timeout=120000)
-        pg.fill('.esc-comando input', 'Sherlock, qual o maior gargalo da empresa?'); pg.press('.esc-comando input', 'Enter'); pg.wait_for_timeout(2500)
-        pg.screenshot(path=str(OUT / '16-pedido.png'), timeout=120000)
-        print('chamados:', pg.evaluate("CAMPO.pedido && CAMPO.pedido.agentes"), '| fala:', pg.evaluate("CAMPO.falaAtlas && CAMPO.falaAtlas.texto"))
-        pg.wait_for_timeout(16000)
-        print('Sherlock:', pg.evaluate("CAMPO.robos.get('sherlock').tarefa && CAMPO.robos.get('sherlock').tarefa.etapa"), '| fala:', pg.evaluate("CAMPO.falaAtlas && CAMPO.falaAtlas.texto"))
-        pg.evaluate("verCapsula('sherlock'); CAM.anim && (CAM.anim.ms = 1)"); pg.wait_for_timeout(1000); pg.screenshot(path=str(OUT / '17-sherlock-trabalhando.png'), timeout=120000)
-        pg.fill('.esc-comando input', 'faça um post bonito para o instagram'); pg.press('.esc-comando input', 'Enter'); pg.wait_for_timeout(18000)
-        print('Pixel:', pg.evaluate("CAMPO.robos.get('pixel').tarefa && CAMPO.robos.get('pixel').tarefa.etapa"), '| fala:', pg.evaluate("CAMPO.falaAtlas && CAMPO.falaAtlas.texto"))
-        pg.evaluate("recentrarCampo()"); pg.wait_for_timeout(1200)
-        # ouvindo: todos olham para a câmera
-        pg.evaluate("CAMPO.ouvindo = true"); pg.wait_for_timeout(1500); pg.screenshot(path=str(OUT / '12-ouvindo.png'), timeout=120000)
-        print('ouvindo:', pg.evaluate("[...CAMPO.robos.values()].map(r => estadoDoRobo(r)).join(',')")); pg.evaluate("CAMPO.ouvindo = false")
-        # outra empresa no seletor
-        pg.select_option('[data-escolher-empresa]', 'outra'); pg.wait_for_timeout(1500)
-        print('salas da outra:', pg.evaluate('[...CAMPO.salas.keys()]'), '| setores de exemplo somem:', pg.evaluate("!CAMPO.salas.has('ex-logistica')"))
-        pg.select_option('[data-escolher-empresa]', 'exemplo'); pg.wait_for_timeout(1500)
-        # apresentação: só a empresa apresentada
+        # Time de IA
+        pg.click('[data-sq="time"]'); pg.wait_for_timeout(700); pg.click('.sq-ag[data-id="sherlock"]'); pg.wait_for_timeout(700)
+        print('folha do time:', pg.evaluate("document.querySelector('.sq-folha h3').textContent"))
+        pg.screenshot(path=str(OUT / '11-time.png'), timeout=120000)
+        pg.click('[data-sq="fecharFolha"]'); pg.wait_for_timeout(500)
+        # Dynamic Island: abrir, todos olham, pedido ao Sherlock (resposta real do painel)
+        pg.click('.sq-ilha'); pg.wait_for_timeout(900)
+        print('ilha aberta:', pg.evaluate("CAMPO.ilha.dataset.estado"), '| robôs:', pg.evaluate("[...CAMPO.robos.values()].map(r => estadoDoRobo(r))[2]"))
+        pg.screenshot(path=str(OUT / '15-ilha-aberta.png'), timeout=120000)
+        pg.fill('.sq-ilha input', 'Sherlock, qual o maior gargalo da empresa?'); pg.press('.sq-ilha input', 'Enter'); pg.wait_for_timeout(1500)
+        print('ilha:', pg.evaluate("CAMPO.ilha.dataset.estado"), '| chamados:', pg.evaluate("CAMPO.pedido && CAMPO.pedido.agentes"))
+        pg.screenshot(path=str(OUT / '16-delegado.png'), timeout=120000)
+        pg.wait_for_timeout(3500); pg.screenshot(path=str(OUT / '16b-executando.png'), timeout=120000)
+        pg.wait_for_timeout(9000)
+        print('Sherlock:', pg.evaluate("CAMPO.robos.get('sherlock').tarefa && CAMPO.robos.get('sherlock').tarefa.etapa"), '| ilha:', pg.evaluate("CAMPO.ilha.dataset.estado"), '|', pg.evaluate("CAMPO.resultado && CAMPO.resultado.texto"))
+        pg.screenshot(path=str(OUT / '17-concluido.png'), timeout=120000)
+        pg.evaluate("abrirPainel('sherlock')"); pg.wait_for_timeout(900)
+        print('painel:', pg.evaluate("UI_SQ.painel"), pg.evaluate("document.querySelector('.sq-painel h3').textContent"))
+        pg.screenshot(path=str(OUT / '18-painel.png'), timeout=120000)
+        pg.click('[data-sq="fecharPainel"]'); pg.wait_for_timeout(400)
+        if pg.locator('[data-sq="fecharResultado"]').count(): pg.click('[data-sq="fecharResultado"]')
+        pg.click('.sq-ilha'); pg.fill('.sq-ilha input', 'faça um post bonito para o instagram'); pg.press('.sq-ilha input', 'Enter'); pg.wait_for_timeout(13000)
+        print('Pixel:', pg.evaluate("CAMPO.robos.get('pixel').tarefa && CAMPO.robos.get('pixel').tarefa.etapa"), '| ilha:', pg.evaluate("CAMPO.ilha.dataset.estado"))
+        pg.screenshot(path=str(OUT / '19-aguardando.png'), timeout=120000)
+        # trocar de empresa pela pílula e ver os setores
+        pg.click('[data-sq="empresas"]'); pg.wait_for_timeout(400); pg.screenshot(path=str(OUT / '20-empresas.png'), timeout=120000)
+        pg.click('[data-sq="escolher"][data-id="exemplo"]'); pg.wait_for_timeout(2500)
+        print('módulos:', pg.evaluate('[...CAMPO.salas.keys()]'))
+        pg.click('[data-sq="setores"]'); pg.wait_for_timeout(600); pg.click('[data-sq="setor"][data-id="ex-logistica"]'); pg.wait_for_timeout(1500)
+        pg.screenshot(path=str(OUT / '21-setores.png'), timeout=120000)
+        print('setor aberto:', pg.evaluate("UI_SQ.setorAberto"), '| link:', pg.evaluate("document.querySelector('.sq-mod.aberto a').getAttribute('href')"))
+        # apresentação: só a empresa apresentada, sem a interface
         pg.evaluate("location.hash = 'ap-exemplo'"); pg.wait_for_timeout(2500)
-        print('apresentação:', pg.evaluate('CAMPO.ap'), '| salas:', pg.evaluate('[...CAMPO.salas.keys()]'), '| "Secreto" na tela:', pg.evaluate("document.body.innerText.includes('Secreto')"))
+        print('apresentação:', pg.evaluate('CAMPO.ap'), '| "Secreto" visível:', pg.evaluate("[...document.querySelectorAll('body *')].filter(e => e.offsetParent !== null && e.children.length === 0 && /Secreto/.test(e.textContent)).length"))
         pg.screenshot(path=str(OUT / '13-apresentacao.png'), timeout=120000)
         pg.keyboard.press('Escape'); pg.wait_for_timeout(800); print('Esc volta para:', pg.evaluate('location.hash'))
-        # clique numa sala abre o setor
-        pg.evaluate("location.hash = 'inicio'"); pg.wait_for_timeout(2000)
-        pos = pg.evaluate("(() => { const s = CAMPO.salas.get('ex-logistica'); const v = new THREE.Vector3(s.centro[0], s.y + 1.4, s.centro[1]).project(CAMPO.camera); const r = CAMPO.el.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; })()")
-        pg.mouse.move(pos[0], pos[1]); pg.wait_for_timeout(400); pg.screenshot(path=str(OUT / '14-sala-hover.png'), timeout=120000)
-        pg.mouse.click(pos[0], pos[1]); pg.wait_for_timeout(1500); print('clique na sala abriu:', pg.evaluate('location.hash'))
+        pg.evaluate("clearInterval(window.__acelera)")
     # celular
     pm = nav.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True); pm.add_init_script(falso); rotas(pm)
     qm = pm.new_page(); qm.on('pageerror', lambda e: erros.append(f'pageerror cel: {e}'))

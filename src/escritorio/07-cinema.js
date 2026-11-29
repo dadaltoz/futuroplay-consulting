@@ -12,7 +12,7 @@ const POS = { ativo: false };
 function criarRenderizador() {
   const T = THREE;
   const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', alpha: false });
-  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, telaPequena() ? 1.5 : 1.75));
+  r.setPixelRatio(CAMPO.leve ? 1 : Math.min(window.devicePixelRatio || 1, telaPequena() ? 1.5 : 1.75));
   r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 0.8;
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
   r.shadowMap.autoUpdate = false;   // o que faz sombra não se mexe: o mapa de sombra é feito uma vez (e de novo quando as salas mudam)
@@ -36,13 +36,13 @@ function ambienteDeReflexo(renderer) {
 }
 function montarLuzes(cena) {
   const T = THREE;
-  cena.add(new T.HemisphereLight(0xffe9d6, 0x6a4a5a, 0.24));
-  const sol = new T.DirectionalLight(0xffdcb8, 0.62); sol.position.set(-16, 30, 26); sol.target.position.set(0, 0, -4);
-  sol.castShadow = true; const sc = sol.shadow.camera; sc.left = -30; sc.right = 30; sc.top = 30; sc.bottom = -30; sc.far = 110; sc.near = 5; sc.far = 80;
+  cena.add(new T.HemisphereLight(0xf1ecff, 0x4a4248, 0.34));
+  const sol = new T.DirectionalLight(0xfff0e0, 0.85); sol.position.set(-10, 26, 14); sol.target.position.set(0, 0, 0);
+  sol.castShadow = true; const sc = sol.shadow.camera; sc.left = -17; sc.right = 17; sc.top = 17; sc.bottom = -17; sc.far = 80; sc.near = 5; sc.far = 80;
   sol.shadow.mapSize.set(telaPequena() ? 2048 : 4096, telaPequena() ? 2048 : 4096); sol.shadow.bias = -0.0003; sol.shadow.normalBias = 0.025;
   cena.add(sol, sol.target);
   const frente = new T.DirectionalLight(0xffd2b0, 0.25); frente.position.set(10, 8, 30); cena.add(frente);
-  const contra = new T.DirectionalLight(0xb9a6ff, 0.22); contra.position.set(6, 12, -30); cena.add(contra);   // luz lilás de trás (contorno de desenho)
+  const contra = new T.DirectionalLight(0xcfd6ff, 0.3); contra.position.set(6, 12, -30); cena.add(contra);   // luz lilás de trás (contorno de desenho)
 }
 
 /* ---------- Pós-processamento: brilho das luzes + cor de cinema + vinheta ---------- */
@@ -85,7 +85,7 @@ function tamanhoPos(w, h) {
 }
 function desenharQuadro() {
   const R = CAMPO.renderer, cena = CAMPO.cena, cam = CAMPO.camera;
-  if (!POS.ativo || !POS.cena) { R.setRenderTarget(null); R.render(cena, cam); return; }
+  if (!POS.ativo || !POS.cena || CAMPO.leve) { R.setRenderTarget(null); R.render(cena, cam); return; }   // efeitos leves: desenha direto, sem o brilho
   const T = POS.T, passe = (mat, alvo) => { T.quad.material = mat; R.setRenderTarget(alvo); R.render(T.cenaQ, T.camQ); };
   R.setRenderTarget(POS.cena); R.render(cena, cam);
   T.claro.uniforms.tCena.value = POS.cena.texture; passe(T.claro, POS.claro);
@@ -125,13 +125,13 @@ function iniciarEscritorio() {
   CAMPO.animados = []; CAMPO.raio = new T.Raycaster();
   const R = criarRenderizador();
   const cena = new T.Scene(); CAMPO.cena = cena;
-  cena.background = new T.Color(0x2a2240); cena.fog = new T.Fog(0x6b5478, 140, 330);
+  cena.background = new T.Color(0x18181c); cena.fog = new T.Fog(0x18181c, 34, 70);
   cena.environment = ambienteDeReflexo(R);
-  CAMPO.camera = new T.PerspectiveCamera(26, 1.6, 0.5, 500);
+  CAMPO.camera = new T.PerspectiveCamera(30, 1.6, 0.5, 300);
   CAM.alvo = new T.Vector3(); Object.assign(CAM, visaoGeral());
   montarLuzes(cena);
   const base = new T.Group(); base.name = 'base'; cena.add(base);
-  montarSalao(base); montarCentral(base); montarNichos(base); montarLounge(base); montarEnfeites(base);
+  montarHub(base); montarAtlas(base); montarEstacoes(base); montarCanto(base);
   assar(base);
   navCombinar();
   colocarRobos(cena);
@@ -155,11 +155,11 @@ function atualizarSalas(empresaId) {
     CAMPO.grupoSalas.traverse((o) => { if (o.isMesh && o.userData.assado) o.geometry.dispose(); if (o.material && o.material.map && o.material.map.userData && o.material.map.userData.descartavel) o.material.map.dispose(); });
   }
   navLimparSalas();
-  const g = montarSalas(e); CAMPO.grupoSalas = g; CAMPO.cena.add(g);
-  g.traverse((o) => { if (o.isMesh && o.material && o.material.map && o.material.map.isCanvasTexture && !TEX.has(o.material.map)) { /* texturas da sala ficam com a sala */ } });
-  assar(g); navCombinar(); CAMPO.renderer.shadowMap.needsUpdate = true;
-  // salas novas da mesma empresa nascem com uma animação rápida de montagem
+  const g = montarModulos(e); CAMPO.grupoSalas = g; CAMPO.cena.add(g);
+  navCombinar(); CAMPO.renderer.shadowMap.needsUpdate = true;
+  // setor novo da mesma empresa: o módulo nasce com uma animação rápida de montagem
   if (antes && mesmaEmpresa) CAMPO.salas.forEach((s, id) => { if (!antes.has(id)) { s.nascendo = CAMPO.t; s.g.scale.set(1, 0.02, 1); } });
+  if (typeof atualizarPainelSetores === 'function') atualizarPainelSetores();
   if (CAMPO.robos) CAMPO.robos.forEach((r) => {
     if (r.lugar && r.lugar.camada === 'salas') { r.lugar = null; }
     if (r.atividade && r.atividade.tipo === 'visitar') { r.caminho = null; r.atividade.chegou = true; r.atividade.ate = 0; }
@@ -168,8 +168,11 @@ function atualizarSalas(empresaId) {
 function passoDasSalas(t, dt) {
   if (!CAMPO.salas) return;
   CAMPO.salas.forEach((s) => {
-    const alvo = s.alvoBrilho || 0; s.brilho = misturar(s.brilho || 0, alvo, Math.min(1, dt * 10)); s.contorno.material.opacity = s.brilho * 0.9;
-    if (s.nascendo != null) { const k = Math.min(1, (t - s.nascendo) / 1.4), e = 1 - Math.pow(1 - k, 3); s.g.scale.y = Math.max(0.02, e); s.contorno.material.opacity = Math.max(s.contorno.material.opacity, 1 - k); if (k >= 1) s.nascendo = null; }
+    // módulo apontado (ou escolhido no painel de setores) acende e cresce um pouco
+    const alvo = s.alvoBrilho || 0; s.brilho = misturar(s.brilho || 0, alvo, Math.min(1, dt * 10));
+    s.g.material.opacity = 0.5 + s.brilho * 0.4; const k0 = 1 + s.brilho * 0.25; s.g.scale.x = s.g.scale.z = k0;
+    if (s.nascendo != null) { const k = Math.min(1, (t - s.nascendo) / 1.4), e = 1 - Math.pow(1 - k, 3); s.g.scale.y = Math.max(0.02, e); if (k >= 1) s.nascendo = null; }
+    s.g.position.y = Math.sin(t * 1.4 + s.centro[0] * 9) * 0.01;
   });
 }
 
@@ -189,7 +192,7 @@ function quadroDoEscritorio(agora) {
   ajustarTamanho();
   passoDosRobos(t, dt); passoDasSalas(t, dt);
   CAMPO.animados.forEach((f) => f(t, dt));
-  passoCamera();
+  passoCamera(); atualizarEtiquetas();
   if (t - (CAMPO.textosEm || 0) > 0.4) { CAMPO.textosEm = t; atualizarTextosDoTime(); atualizarFalaAtlas(); if (CAMPO.telao) CAMPO.telao.desenhar(); }
   if (t - (CAMPO.telaTimeEm || 0) > 1.0 && CAMPO.telaDoTime) { CAMPO.telaTimeEm = t; CAMPO.telaDoTime.desenhar(); }
   desenharQuadro();
