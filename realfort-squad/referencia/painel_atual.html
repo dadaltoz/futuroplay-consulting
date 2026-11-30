@@ -169,15 +169,16 @@ button { background: none; border: 0; cursor: pointer; }
 .pergunte:focus-within { box-shadow: 0 0 0 calc(var(--u)*2) rgba(255,160,80,.6), 0 calc(var(--u)*10) calc(var(--u)*30) rgba(20,10,5,.3); }
 
 /* resposta do Atlas (balão acima da barra) */
-.resposta { left: calc(var(--u) * 523); top: calc(var(--u) * 790); width: calc(var(--u) * 540); min-height: calc(var(--u) * 84);
-  border-radius: calc(var(--u) * 22); padding: calc(var(--u) * 14) calc(var(--u) * 18); display: flex; gap: calc(var(--u) * 14); align-items: center;
-  opacity: 0; transform: translateY(calc(var(--u) * 14)) scale(.98); pointer-events: none; transition: opacity .35s, transform .45s cubic-bezier(.2,.9,.2,1.1); }
-.resposta.on { opacity: 1; transform: none; pointer-events: auto; }
+/* o balão fica preso pela BORDA DE BAIXO (logo acima da barra): resposta longa cresce para cima, nunca some atrás da barra */
+.resposta { left: calc(var(--u) * 523); top: calc(var(--u) * 876); width: calc(var(--u) * 540); min-height: calc(var(--u) * 84);
+  border-radius: calc(var(--u) * 22); padding: calc(var(--u) * 14) calc(var(--u) * 18); display: flex; gap: calc(var(--u) * 14); align-items: flex-start;
+  opacity: 0; transform: translateY(calc(-100% + var(--u) * 14)) scale(.98); transform-origin: bottom center; pointer-events: none; transition: opacity .35s, transform .45s cubic-bezier(.2,.9,.2,1.1); }
+.resposta.on { opacity: 1; transform: translateY(-100%); pointer-events: auto; }
 .resposta img { width: calc(var(--u) * 50); height: calc(var(--u) * 50); border-radius: 50%; object-fit: cover; flex: none; }
 .resposta small { display: block; font-size: calc(var(--u) * 12.5); opacity: .7; margin-bottom: calc(var(--u) * 3); }
 .resposta p { font-size: calc(var(--u) * 16); line-height: 1.35; }
 .resposta p b { color: #ffc48a; font-weight: 600; }
-.resposta p { max-height: calc(var(--u) * 230); overflow-y: auto; scrollbar-width: thin; }
+.resposta p { max-height: calc(var(--u) * 300); overflow-y: auto; scrollbar-width: thin; padding-right: calc(var(--u) * 4); }
 .pensando-fala { display: inline-flex; gap: calc(var(--u) * 5); padding: calc(var(--u) * 6) 0; }
 .pensando-fala i { width: calc(var(--u) * 8); height: calc(var(--u) * 8); border-radius: 50%; background: #ffb066; animation: pularFala 1.2s infinite; }
 .pensando-fala i:nth-child(2) { animation-delay: .15s; } .pensando-fala i:nth-child(3) { animation-delay: .3s; }
