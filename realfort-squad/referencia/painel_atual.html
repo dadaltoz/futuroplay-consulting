@@ -1052,21 +1052,31 @@ var holo = [["624,360 690,355 690,450 628,455"], ["901,373 952,383 950,457 899,4
 // cantos da TELA do tablet (medidos com zoom 7x; o polígono antigo pegava a moldura, o braço dela e o papel)
 var cpTab = el("clipPath", { id: "tablet" }, $("#vivos defs")); el("polygon", { points: "356,384 401,391 386,430 346,430 343,408" }, cpTab);
 var gTab = el("g", { "clip-path": "url(#tablet)" }, cEfeitos), tracos = [], CORES_PIXEL = ["#ff6fae", "#4fd1ff", "#ffd23f", "#7cf29a", "#ffffff"];
+// Um traço de pincel por vez: curva lisa (uma só curva, sem rabisco), grossa e macia, que se desenha devagar,
+// fica um pouco na tela e some. Seguindo a inclinação da tela do tablet.
 function novoTraco() {
-  var x = sorteia(352, 390), y = sorteia(392, 424), d = "M" + x.toFixed(1) + " " + y.toFixed(1);   // começa dentro da tela
-  for (var i = 0; i < 3; i++) d += " q" + sorteia(-8, 8).toFixed(1) + " " + sorteia(-7, 7).toFixed(1) + " " + sorteia(-10, 10).toFixed(1) + " " + sorteia(-6, 6).toFixed(1);
-  var p = el("path", { d: d, fill: "none", stroke: CORES_PIXEL[Math.floor(Math.random() * 5)], "stroke-width": sorteia(1.6, 3.2), "stroke-linecap": "round", opacity: .9 }, gTab);
+  var x = sorteia(356, 384), y = sorteia(396, 420), dx = sorteia(10, 18) * (Math.random() < .5 ? -1 : 1), dy = sorteia(-6, 6);
+  var d = "M" + x.toFixed(1) + " " + y.toFixed(1) + " C" + (x + dx * .3).toFixed(1) + " " + (y - sorteia(4, 9)).toFixed(1) + " " +
+          (x + dx * .7).toFixed(1) + " " + (y + dy + sorteia(-4, 4)).toFixed(1) + " " + (x + dx).toFixed(1) + " " + (y + dy).toFixed(1);
+  var cor = CORES_PIXEL[Math.floor(Math.random() * 5)];
+  if (corTablet) { corTablet.setAttribute("stop-color", cor); robo.pixel.luzAlvo = Math.min(1, (robo.pixel.luzAlvo || 0) + .5); }
+  var p = el("path", { d: d, fill: "none", stroke: cor, "stroke-width": sorteia(2.4, 3.6), "stroke-linecap": "round", opacity: 0 }, gTab);
   var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
-  tracos.push({ p: p, L: L, ini: performance.now(), dur: sorteia(700, 1400) });
-  if (tracos.length > 9) { var v = tracos.shift(); v.p.remove(); }
+  tracos.push({ p: p, L: L, ini: performance.now(), dur: sorteia(1100, 1700), vida: sorteia(3500, 5000) });
+  if (tracos.length > 4) { var v = tracos.shift(); v.p.remove(); }
 }
 // Sherlock: reflexo na lente da lupa (anda junto com a lupa)
 var reflexoLupa = el("ellipse", { cx: 1216, cy: 365, rx: 6, ry: 3.5, fill: "rgba(255,255,255,.45)", "class": "somaluz" }, robo.sherlock.extra.lupa.g);
 // Report: vapor do café
 var vapor = [0, 1, 2].map(function (i) { return el("path", { d: "", fill: "none", stroke: "rgba(255,255,255,.22)", "stroke-width": 2.6, "stroke-linecap": "round" }, cEfeitos); });
 // Fix: faíscas
-var faiscas = el("g", { opacity: 0 }, cEfeitos);
-[[0, -7], [6, -4], [-5, -5], [7, 2], [-6, 3]].forEach(function (v) { el("path", { d: "M1233 616l" + v[0] + " " + v[1], stroke: "#ffe27a", "stroke-width": 1.4, "stroke-linecap": "round" }, faiscas); });
+// Fix: brilho que corre pelo metal da chave (recortado no contorno da chave)
+var cpChave = el("clipPath", { id: "chaveMetal" }, $("#vivos defs"));
+el("polygon", { points: "1222,618 1228,610 1240,609 1249,614 1248,626 1242,634 1240,644 1250,648 1253,658 1250,668 1254,680 1249,684 1243,676 1238,670 1228,668 1224,658 1228,648 1234,642 1232,634 1224,628" }, cpChave);
+var gBrilho = el("linearGradient", { id: "gBrilhoChave", x1: "0", y1: "0", x2: "1", y2: "0" }, $("#vivos defs"));
+el("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": "0" }, gBrilho); el("stop", { offset: ".5", "stop-color": "#fff", "stop-opacity": ".9" }, gBrilho); el("stop", { offset: "1", "stop-color": "#fff", "stop-opacity": "0" }, gBrilho);
+var brilhoChave = el("rect", { x: 1226, y: 600, width: 14, height: 90, fill: "url(#gBrilhoChave)", "class": "somaluz", opacity: 0 }, el("g", { "clip-path": "url(#chaveMetal)" }, cEfeitos));
+brilhoChave.setAttribute("transform", "rotate(0)");
 // notas musicais (desenhadas, nunca emoji)
 var NOTA = "M0 0v-9.5l6 -1.8v8.3", notas = [];
 function soltarNota(r) {
@@ -1090,17 +1100,21 @@ var fio = el("path", { d: "", fill: "none", stroke: "#ffb067", "stroke-width": 2
 /* ---------- laptops de costas (Atlas, Builder, Data): a tela não aparece; a luz dela pisca no ritmo das teclas ---------- */
 // [cx, cy, rx, ry] em pixels da foto: o peito (logo acima da tampa) e a mão de quem digita, que ficam de frente para a tela.
 // É um tom azulado por cima (luz de tela em robô branco fica azulada; "somar luz" não aparece em superfície clara).
+var corTablet = null;   // cor da luz do tablet da Pixel (muda a cada traço)
 var REFLEXOS = {
   atlas:   [[732, 418, 40, 12]],
   builder: [[604, 272, 22, 9], [566, 309, 10, 8]],
-  data:    [[1012, 270, 26, 10], [1052, 310, 11, 9]]
+  data:    [[1012, 270, 26, 10], [1052, 310, 11, 9]],
+  pixel:   [[322, 424, 20, 11], [338, 392, 10, 14]]   // a mão com a caneta e o lado do rosto virado para o tablet: luz da cor do último traço
 };
 (function () {
   var gr = el("radialGradient", { id: "luzTela" }, $("#vivos defs"));
   el("stop", { offset: "0", "stop-color": "#8fd0ff", "stop-opacity": ".7" }, gr); el("stop", { offset: ".55", "stop-color": "#8fd0ff", "stop-opacity": ".38" }, gr);
   el("stop", { offset: "1", "stop-color": "#8fd0ff", "stop-opacity": "0" }, gr);
+  var gt = el("radialGradient", { id: "luzTablet" }, $("#vivos defs"));
+  corTablet = el("stop", { offset: "0", "stop-color": "#ff6fae", "stop-opacity": ".6" }, gt); el("stop", { offset: "1", "stop-color": "#ff6fae", "stop-opacity": "0" }, gt);
   Object.keys(REFLEXOS).forEach(function (id) {
-    robo[id].reflexos = REFLEXOS[id].map(function (e) { return el("ellipse", { cx: e[0], cy: e[1], rx: e[2], ry: e[3], fill: "url(#luzTela)", opacity: 0 }, cEfeitos); });
+    robo[id].reflexos = REFLEXOS[id].map(function (e) { return el("ellipse", { cx: e[0], cy: e[1], rx: e[2], ry: e[3], fill: id === "pixel" ? "url(#luzTablet)" : "url(#luzTela)", opacity: 0 }, cEfeitos); });
     robo[id].luzTela = 0;
   });
 })();
@@ -1233,12 +1247,12 @@ function quadro(agora) {
     if (digitando && mov && agora > r.proxTecla) {
       r.proxTecla = agora + sorteia(90, 145) / (r.forte > agora ? 1.3 : 1);
       if (r.maos.length) { r.maoDaVez = Math.random() < .75 ? (r.maoDaVez + 1) % r.maos.length : r.maoDaVez; r.maos[r.maoDaVez].batida = agora; }
-      teclou(id); r.luzTela = 1;
+      teclou(id); r.luzAlvo = Math.min(1, (r.luzAlvo || 0) + .12);
     }
 
     // CABEÇA: respiração + balanço da música + atenção (microfone)
     var alvoRot = mov ? Math.sin(s * 1.6 + r.fase) * .45 : 0, alvoDy = mov ? Math.sin(s * 1.6 + r.fase) * .5 : 0, alvoEsc = 1;
-    if (musica) { alvoRot += Math.sin(batida * Math.PI) * 1.8; alvoDy += pulso * .9; }
+    if (musica) { alvoRot += Math.sin(batida * Math.PI) * .9; alvoDy += pulso * .5; }   // curtindo, sem exagero
     if (digitando && mov) alvoDy += .35;                                     // cabeça um tico baixa, olhando o teclado
     if (dorme) { alvoRot = 3; alvoDy = 2.2; }
     if (ouvindo) { alvoRot = Math.sin(s * .9 + r.fase) * 1.1; alvoDy = -1.6; alvoEsc = 1.02; }
@@ -1248,31 +1262,22 @@ function quadro(agora) {
     posar(cab);
     r.aneis.forEach(function (a) { attr(a, "opacity", ouvindo ? ".25" : musica ? (.3 + pulso * .6).toFixed(1) : r.foneEmCima ? ".45" : "0"); });
 
-    // MÃOS: cada tecla desce 1,6 px em 45 ms e volta em 70 ms
-    r.maos.forEach(function (m) {
-      var dt = agora - m.batida, d = dt < 45 ? dt / 45 : dt < 115 ? 1 - (dt - 45) / 70 : 0;
-      m.dy = mov ? 1.6 * d : 0; m.rot = mov ? .6 * d : 0; posar(m);
-    });
+    /* CORPO PARADO, LUZ VIVA (jeito cinemagraph, pedido do Lucas).
+       Mexer o recorte da mão para cima e para baixo parecia foto editada: o braço e o corpo não acompanham.
+       Agora mãos, caneta, lupa, chave e papel ficam exatamente como na foto. O trabalho aparece na LUZ:
+       telas escrevendo, a luz da tela no peito e na mão (sobe com a digitação e cai devagar), traços no tablet,
+       gráficos, brilho correndo no metal da chave e na lente da lupa, vapor do café, rosto de LED e fone. */
     var X = r.extra;
-    if (X.caneta) {   // Pixel desenhando: a caneta faz pequenos traços
-      var on = digitando && mov; X.caneta.dx = on ? Math.sin(s * 9) * 2.2 : X.caneta.dx * .9; X.caneta.dy = on ? Math.cos(s * 7) * 1.6 : X.caneta.dy * .9; posar(X.caneta);
-    }
-    if (X.lupa) {     // Sherlock: lupa sobe e desce, balança
-      X.lupa.dy = mov && !ouvindo ? Math.sin(s * 1.3) * 2.8 : X.lupa.dy * .9; X.lupa.rot = mov && !ouvindo ? Math.sin(s * .8) * 2.5 : X.lupa.rot * .9; posar(X.lupa);
-      reflexoLupa.setAttribute("cx", (1216 + Math.sin(s * 1.1) * 4).toFixed(1));
-    }
-    if (X.chave) {    // Fix: aperta parafuso (catraca: vai devagar, volta rápido), 4 voltas e pausa
-      var ciclo = (s + r.fase) % 4.2, giro = 0;
-      if (ciclo < 2.4 && !ouvindo && !dorme && mov) { var c = (ciclo % .6) / .6; giro = c < .75 ? -8 + 16 * (c / .75) : 8 - 16 * ((c - .75) / .25); }
-      X.chave.rot += (giro - X.chave.rot) * .35; posar(X.chave);
-      var fa = ciclo > 2.4 && ciclo < 2.75 && mov && !ouvindo; attr(faiscas, "opacity", fa ? (1 - (ciclo - 2.4) / .35).toFixed(1) : "0");
-    }
-    if (X.papel) {    // Report: segura e ajeita o papel
-      X.papel.rot = mov ? Math.sin(s * .7 + 1) * .9 : 0; X.papel.dy = mov ? Math.sin(s * 1.4) * .6 : 0; posar(X.papel);
+    if (X.lupa) reflexoLupa.setAttribute("cx", (1216 + Math.sin(s * .55 + 1) * 5).toFixed(1));   // reflexo passeando devagar na lente
+    if (X.chave) {   // Fix trabalhando: um brilho corre pelo metal da chave de vez em quando (a chave não se mexe)
+      var ciclo = (s + r.fase) % 5.5, f = ciclo / 1.1;
+      attr(brilhoChave, "opacity", ciclo < 1.1 && mov && !ouvindo && !dorme ? (Math.sin(f * Math.PI) * .75).toFixed(2) : "0");
+      if (ciclo < 1.1) brilhoChave.setAttribute("transform", "translate(" + (f * 26 - 13).toFixed(1) + " " + (f * 60 - 30).toFixed(1) + ")");
     }
 
     // luz da tela dos laptops de costas
-    if (r.reflexos) { r.luzTela *= .92; r.reflexos.forEach(function (e, i) { attr(e, "opacity", (r.luzTela * (i ? .8 : .95)).toFixed(2)); }); }
+    if (r.reflexos) { r.luzAlvo = (r.luzAlvo || 0) * .985; r.luzTela += (r.luzAlvo - r.luzTela) * .08;
+      r.reflexos.forEach(function (e, i) { attr(e, "opacity", (r.luzTela * (i ? .7 : .85)).toFixed(2)); }); }
 
     // NOTAS da música
     if (musica && agora > r.proxNota && r.A.fones.length) { soltarNota(r); r.proxNota = agora + sorteia(800, 1600); }
@@ -1316,10 +1321,15 @@ function quadro(agora) {
     girarGlobo(s);
   }
   // Pixel: um traço novo a cada ~0,9 s enquanto desenha
-  if (mov && robo.pixel.rajadaAte > agora && modo !== "ouvindo" && Math.random() < .03) novoTraco();
-  tracos.forEach(function (t) { var f = curva((agora - t.ini) / t.dur); t.p.style.strokeDashoffset = (t.L * (1 - f)).toFixed(1); t.p.setAttribute("opacity", (.9 - .07 * (tracos.length - tracos.indexOf(t))).toFixed(2)); });
+  if (mov && robo.pixel.rajadaAte > agora && modo !== "ouvindo" && agora > (estado.proxTraco || 0)) { novoTraco(); estado.proxTraco = agora + sorteia(1300, 2200); }
+  tracos = tracos.filter(function (t) {   // desenha (ease), segura e some devagar
+    var idade = agora - t.ini, f = curva(idade / t.dur), e = f * f * (3 - 2 * f);
+    if (idade > t.vida) { t.p.remove(); return false; }
+    t.p.style.strokeDashoffset = (t.L * (1 - e)).toFixed(1);
+    t.p.setAttribute("opacity", (.78 * Math.min(1, idade / 200) * Math.min(1, (t.vida - idade) / 900)).toFixed(2)); return true;
+  });
   // vapor (na hora do café sobe mais forte e mais alto)
-  passoFolha(agora, mov, modo === "ouvindo"); passoCafe(agora, mov, modo === "ouvindo");
+  passoCafe(agora, mov, modo === "ouvindo");   // a folha do Report não vira mais (era recorte girando: parecia montagem)
   var forte = cafe.ate > agora ? 1.8 : 1;
   vapor.forEach(function (v, i) {
     var f = ((s / 3) + i / 3) % 1, x = 662 + (i - 1) * 6, y = 710 - f * 30 * forte, o = Math.sin(f * Math.PI) * (mov ? 1 : 0);
@@ -1662,7 +1672,7 @@ if (PONTE) atualizarDoPainel();
 $("#btAjuda").addEventListener("click", function () { fecharTudo(); abrirAjuda(); });
 return { atualizar: atualizarDoPainel, abrirAgente: abrirAgente, comemorar: comemorarTodos, fecharTudo: fecharTudo,
   // peças de dentro, para as conferências (ferramentas/conferir*.py) e para olhar no console
-  interno: { robo: robo, tela: tela, folha: folha, cafe: cafe, estado: estado, desenhar: desenhar, posar: posar, expressao: expressao, olharPara: olharPara,
+  interno: { robo: robo, tela: tela, folha: folha, cafe: cafe, novoTraco: novoTraco, estado: estado, desenhar: desenhar, posar: posar, expressao: expressao, olharPara: olharPara,
              relatorio: function () { return relatorio; } } };
 }
 </script>

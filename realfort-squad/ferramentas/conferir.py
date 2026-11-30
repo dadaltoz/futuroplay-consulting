@@ -28,12 +28,20 @@ with sync_playwright() as p:
     confere(dif.mean() < 8, f'parado parece a foto (diferença média {dif.mean():.1f} de 255)')
     # (2) vivo: 3 s, conta robôs com mão/tela/caneta/chave/lupa/papel mexendo
     pg.reload(); pg.wait_for_timeout(2500); pg.evaluate(ABRIR)
-    pg.evaluate("""() => { window.__mexeu = {}; const ant = {}; window.__t = setInterval(() => { Object.keys(robo).forEach(id => { const r = robo[id];
-      const pecas = r.maos.concat(Object.values(r.extra)); const v = pecas.map(p => p.ultimo || '').join('|') + (tela[id] ? tela[id].atual + ':' + (tela[id].linhas[tela[id].atual] || {getAttribute: () => ''}).getAttribute('width') : '');
-      if (ant[id] !== undefined && ant[id] !== v) window.__mexeu[id] = true; ant[id] = v; }); }, 100); }""")
+    # "trabalhando" = a LUZ muda (o corpo fica parado, jeito cinemagraph): texto na tela, luz da tela no peito,
+    # traços no tablet, barras, brilho na chave, globo girando, reflexo da lupa, vapor
+    pg.evaluate("""() => { window.__mexeu = {}; const ant = {}; const sinal = (id) => { const r = robo[id];
+        return [(r.reflexos || []).map(e => e.getAttribute('opacity')).join(','), tela[id] ? tela[id].atual + ':' + (tela[id].linhas[tela[id].atual] || {getAttribute: () => ''}).getAttribute('width') + ':' + tela[id].luz.getAttribute('opacity') : '',
+          id === 'pixel' ? document.querySelectorAll('#vivos [clip-path="url(#tablet)"] path').length + ':' + [...document.querySelectorAll('#vivos [clip-path="url(#tablet)"] path')].map(p => p.style.strokeDashoffset).join(',') : '',
+          id === 'data' ? [...document.querySelectorAll('#vivos rect.somaluz')].slice(0, 10).map(b => b.getAttribute('height')).join(',') : '',
+          id === 'fix' ? document.querySelector('#vivos [clip-path="url(#chaveMetal)"] rect').getAttribute('opacity') : '',
+          id === 'scout' ? document.querySelector('.globo').toDataURL().length : '',
+          id === 'sherlock' ? document.querySelector('#vivos ellipse.somaluz').getAttribute('cx') : '',
+          id === 'report' ? [...document.querySelectorAll('#vivos path')].filter(p => (p.getAttribute('stroke') || '').startsWith('rgba(255,255,255')).map(p => p.getAttribute('opacity')).join(',') : ''].join('|'); };
+      window.__t = setInterval(() => { Object.keys(robo).forEach(id => { const v = sinal(id); if (ant[id] !== undefined && ant[id] !== v) window.__mexeu[id] = true; ant[id] = v; }); }, 100); }""")
     pg.wait_for_timeout(3000)
     mexeram = pg.evaluate("Object.keys(window.__mexeu)")
-    confere(len(mexeram) >= 5, f'em 3 s, {len(mexeram)} robôs trabalhando: {mexeram}')
+    confere(len(mexeram) >= 5, f'em 3 s, {len(mexeram)} robôs com a luz do trabalho mudando: {mexeram}')
     # (3) microfone
     pg.click('#micAtlas'); pg.wait_for_timeout(700)
     estado = pg.evaluate("Object.keys(robo).map(id => [id, robo[id].expr, robo[id].olhar.style.transform])")
