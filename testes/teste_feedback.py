@@ -1,5 +1,5 @@
 """Teste do Feedback do Lucas: a página de resposta (Codigo.gs de verdade num Google de mentira)
-e a tela do Lucas no painel (configuração em branco, link, colar respostas, médias, PDF).
+(a tela do Feedback saiu do painel a pedido do Lucas; o teste só confere que ela não aparece mais).
 uso: python3 teste_feedback.py [html do painel]   (fotos em testes/saida23)"""
 import json, pathlib, sys, glob, subprocess
 from urllib.parse import urlparse, parse_qs
@@ -83,94 +83,16 @@ with sync_playwright() as p:
     pg.click('#enviar'); pg.wait_for_timeout(300)
     confere('Avise o Lucas' in pg.inner_text('#erro') and not pg.is_disabled('#enviar'), 'Codigo.gs errado publicado: avisa em português e o botão não trava')
 
-    # ----- Tela do Lucas no painel -----
+    # ----- Painel: o Feedback do Lucas saiu do Lab (pedido do Lucas, 30/11). Só a página do Google continua, fora do painel -----
     SEM = {}
     for f in glob.glob(str(BASE / 'dados' / 'vivo/*/*.json')):
         q = pathlib.Path(f); SEM[f'{q.parent.name}/{q.stem}'] = json.loads(q.read_text())
-    (OUT / 'painel.html').write_text(f"""<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>body{{margin:0}}[hidden]{{display:none!important}}</style></head><body>{HTML.read_text()}</body></html>""")
+    (OUT / 'painel.html').write_text("<!doctype html><html><head><meta charset=utf-8><style>[hidden]{display:none!important}</style></head><body>" + HTML.read_text() + "</body></html>")
     falso = (BASE / 'olhar.py').read_text().split('falso = """', 1)[1].split('""" %', 1)[0] % json.dumps(SEM)
-    ctx = nav.new_context(viewport={'width': 1440, 'height': 920}); ctx.add_init_script(falso)
-    for url, arq in [('jspdf@2.5.1/dist/jspdf.umd.min.js', 'jspdf/dist/jspdf.umd.min.js'), ('jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js', 'jspdf-autotable/dist/jspdf.plugin.autotable.min.js')]:
-        ctx.route('https://cdn.jsdelivr.net/npm/' + url, (lambda a: (lambda r: r.fulfill(path=str(BASE / 'node_modules' / a), content_type='application/javascript')))(arq))
-    ctx.route('https://fonts.googleapis.com/**', lambda r: r.abort())
+    ctx = nav.new_context(viewport={'width': 1440, 'height': 920}); ctx.add_init_script(falso); ctx.route('https://cdn.jsdelivr.net/npm/**', lambda r: r.abort())
     pg = ctx.new_page(); pg.on('pageerror', lambda e: erros.append(str(e)))
-    pg.goto((OUT / 'painel.html').as_uri() + '#feedback'); pg.wait_for_timeout(900)
-    falta = pg.evaluate("[...document.querySelectorAll('.fb-falta li b')].map(x => x.textContent)")
-    confere(len(falta) == 5 and pg.is_disabled('[data-acao="feedbackTrazer"]') and pg.locator('.fb-link').count() == 0, 'tudo em branco: lista 5 coisas a declarar, sem link e sem trazer respostas')
-    confere(pg.evaluate("[...document.querySelectorAll('.fb-falta li span')].every(x => x.textContent.startsWith('Quem declara: Lucas'))"), 'cada item diz quem declara')
-    confere(pg.evaluate("!document.querySelector('input[name=fb-modo]:checked') && !document.querySelector('input[name=fb-quem]:checked') && document.getElementById('fb-setores').value === ''"), 'configuração nasce em branco (nada marcado)')
-    pg.screenshot(path=str(OUT / '10-painel-em-branco.png'), full_page=True)
-    URL = 'https://script.google.com/macros/s/AKfycbTESTE123/exec'
-    pg.fill('#fb-url', URL); pg.fill('#fb-setores', 'Logística\nComercial\nFinanceiro\nlogística'); pg.fill('#fb-criterios', 'Pontualidade\nClareza na comunicação\nIniciativa')
-    pg.check('input[name=fb-modo][value=anonima]'); pg.check('input[name=fb-quem][value=todos]')
-    confere(pg.is_visible('#fb-campo-minimo'), 'anônima: aparece o campo do mínimo de respostas')
-    pg.click('#fb-guardar'); pg.wait_for_timeout(500)
-    falta = pg.evaluate("[...document.querySelectorAll('.fb-falta li b')].map(x => x.textContent)")
-    confere(len(falta) == 1 and 'mínimo de respostas' in falta[0], 'anônima sem mínimo: falta só o mínimo (os resultados esperam)')
-    link = pg.inner_text('.fb-link code'); q = parse_qs(urlparse(link).query)
-    confere(link.startswith(URL) and q['s'] == ['Logística|Comercial|Financeiro'] and q['c'] == ['Pontualidade|Clareza na comunicação|Iniciativa'] and q['m'] == ['anonima'], 'link pronto com setores (sem repetido), critérios e modo')
-    pg.fill('#fb-minimo', '2'); pg.click('#fb-guardar'); pg.wait_for_timeout(500)
-    confere(pg.locator('.fb-falta').count() == 0 and not pg.is_disabled('[data-acao="feedbackTrazer"]'), 'tudo declarado: some o aviso e libera trazer respostas')
-    COLADO = '\n'.join(['codigo\trecebido_em\tsetor\tnotas\to_que_funcionou\to_que_podia_melhorar\tnome\tenvio',
-        'F-0000000A\t2026-11-16T10:00:00\tLogística\tPontualidade: 4 | Clareza na comunicação: 5 | Iniciativa: 3\tOrganizou as rotas.\tAvisar antes.\t\tx1',
-        'F-0000000B\t2026-11-16T11:00:00\tLogística\tPontualidade: 5 | Clareza na comunicação: 4 | Iniciativa: 4\t\tMais presença no galpão.\t\tx2',
-        'F-0000000C\t2026-11-16T12:00:00\tComercial\tPontualidade: 2 | Clareza na comunicação: 3 | Iniciativa: 5\tBoa planilha.\t\t\tx3',
-        'F-0000000D\t2026-11-16T13:00:00\tLogística\tPontualidade: 3 | Organização: 4\t\t\t\tx4',
-        'linha qualquer\tque não é resposta', 'F-0000000E\t2026-11-16\tLogística\tPontualidade: 9\t\t\t\tx5'])
-    pg.click('[data-acao="feedbackTrazer"]'); pg.fill('#f-feedback', COLADO); pg.wait_for_timeout(200)
-    prev = pg.inner_text('#previa-feedback')
-    confere('4 respostas novas' in prev and '2 linhas ignoradas' in prev, 'prévia: 4 respostas novas e 2 linhas ignoradas (sem código e nota 9)')
-    pg.dblclick('#botao-salvar'); pg.wait_for_timeout(800)
-    confere(pg.evaluate('S.feedback.length') == 4, 'clique duplo ao trazer: 4 respostas guardadas, sem repetir')
-    cel = pg.evaluate("""(() => { const t = document.querySelector('.fb-tabela'); const cab = [...t.querySelectorAll('thead th')].map(x => x.childNodes[0].textContent.trim());
-      const lin = {}; t.querySelectorAll('tbody tr').forEach(tr => { lin[tr.querySelector('th').childNodes[0].textContent.trim()] = [...tr.querySelectorAll('td')].map(x => x.textContent.trim()); }); return { cab, lin }; })()""")
-    # Conta à mão: Logística = A, B, D; Comercial = C (1 resposta, mínimo 2: escondido)
-    confere(cel['cab'] == ['Critério', 'Logística', 'Comercial', 'Geral'], 'colunas: setores com resposta e o geral')
-    confere(cel['lin']['Pontualidade'] == ['4,0', 'poucas respostas', '4,0'], f"Pontualidade: Logística (4+5+3)/3 = 4,0; Comercial escondido e fora do geral; geral 4,0 → {cel['lin']['Pontualidade']}")
-    confere(cel['lin']['Clareza na comunicação'] == ['4,5', 'poucas respostas', '4,5'], f"Clareza: Logística (5+4)/2 = 4,5; geral sem o Comercial 4,5 → {cel['lin']['Clareza na comunicação']}")
-    confere(cel['lin']['Iniciativa'] == ['3,5', 'poucas respostas', '3,5'], f"Iniciativa: Logística (3+4)/2 = 3,5; geral sem o Comercial 3,5 → {cel['lin']['Iniciativa']}")
-    confere('3 respostas (sem os setores escondidos)' in pg.inner_text('.fb-tabela thead'), 'o geral diz que deixou o setor escondido de fora')
-    confere(cel['lin'].get('Organização') == ['4,0', 'poucas respostas', '4,0'] and pg.locator('.fb-tabela small:has-text("fora da lista atual")').count() == 1, 'critério antigo entra marcado "fora da lista atual"')
-    txt = pg.inner_text('.painel:has(.fb-tabela)')
-    confere('ainda sem resposta: Financeiro' in txt and 'Logística: 3' in txt, 'respostas por setor e setor ainda sem resposta')
-    confere('Organizou as rotas.' in txt and 'Boa planilha.' not in txt and 'menos de 2 respostas' in txt, 'comentários por setor; o setor escondido não mostra comentário')
-    # Quando o Comercial passa do mínimo, ele aparece e volta para o geral: (4+5+3+2)/4 = 3,5
-    pg.evaluate("gravar('feedback', 'F-0000000F', { codigo: 'F-0000000F', setor: 'Comercial', notas: [{ criterio: 'Pontualidade', nota: 4 }], funcionou: '', melhorar: '' }).then(() => render(true))"); pg.wait_for_timeout(400)
-    lin = pg.evaluate("[...document.querySelector('.fb-tabela tbody tr').querySelectorAll('td')].map(x => x.textContent.trim())")
-    confere(lin == ['4,0', '3,0', '3,6'], f"Comercial com 2 respostas: média (2+4)/2 = 3,0 e geral (4+5+3+2+4)/5 = 3,6 → {lin}")
-    pg.evaluate("apagarRegistro('feedback', 'F-0000000F').then(() => render(true))"); pg.wait_for_timeout(300)
-    pg.screenshot(path=str(OUT / '11-resultados.png'), full_page=True)
-    pg.click('[data-acao="feedbackTrazer"]'); pg.fill('#f-feedback', COLADO); pg.wait_for_timeout(200)
-    confere('0 respostas novas' in pg.inner_text('#previa-feedback') and pg.is_disabled('#botao-salvar'), 'colar de novo: nada entra repetido')
-    pg.keyboard.press('Escape')
-    # PDF
-    pdf = pg.evaluate("(() => { const c = configFeedback(); const d = montarPDFFeedback(window.jspdf.jsPDF, c, resultadosFeedback(respostasFeedback(c), c)); return d.output('datauristring'); })()")
-    import base64
-    (OUT / 'relatorio.pdf').write_bytes(base64.b64decode(pdf.split(',', 1)[1]))
-    subprocess.run(['pdftoppm', '-png', '-r', '70', '-f', '1', '-l', '1', str(OUT / 'relatorio.pdf'), str(OUT / '12-pdf')], check=True)
-    confere((OUT / 'relatorio.pdf').stat().st_size > 3000, 'relatório em PDF gerado')
-    pg.click('[data-acao="feedbackPDF"]'); pg.wait_for_timeout(800)
-    confere(pg.evaluate("!!(window.__arquivo && /^Feedback do Lucas - .*\\.pdf$/.test(window.__arquivo.filename))"), 'botão do PDF salva "Feedback do Lucas - data.pdf"')
-    # Regra "só quem tem a planilha": nada fica guardado e avisa do que sobrou
-    pg.click('input[name=fb-quem][value=planilha]'); pg.click('#fb-guardar'); pg.wait_for_timeout(500)
-    confere('Há 4 respostas guardadas' in pg.inner_text('#principal') and pg.locator('.fb-tabela').count() == 0, 'mudou para "só a planilha": avisa das 4 guardadas e não mostra as antigas')
-    pg.click('[data-acao="feedbackTrazer"]'); pg.fill('#f-feedback', COLADO); pg.wait_for_timeout(200); pg.click('#botao-salvar'); pg.wait_for_timeout(500)
-    confere(pg.locator('.fb-tabela').count() == 1 and pg.evaluate('S.feedback.length') == 4 and pg.evaluate('UI.feedbackColadas.length') == 4, '"só a planilha": mostra o que foi colado sem guardar nada novo')
-    pg.on('dialog', lambda d: d.accept())
-    pg.click('[data-acao="feedbackApagarGuardadas"]'); pg.wait_for_timeout(600)
-    confere(pg.evaluate('S.feedback.length') == 0, 'apagar do painel: as guardadas saem (a planilha continua)')
-    # Regra "quem pode editar": quem só lê vê o recado
-    pg.click('input[name=fb-quem][value=editores]'); pg.click('#fb-guardar'); pg.wait_for_timeout(500)
-    pg.evaluate('S.podeEditar = false; render(true)'); pg.wait_for_timeout(300)
-    confere('só para quem pode editar' in pg.inner_text('#principal') and not pg.is_visible('.fb-config'), 'quem só lê: não vê resultados nem a configuração')
-    pg.evaluate('S.podeEditar = true; render(true)')
-    # Celular, tema escuro
-    ctx2 = nav.new_context(viewport={'width': 390, 'height': 844}, color_scheme='dark'); ctx2.add_init_script(falso); ctx2.route('https://fonts.googleapis.com/**', lambda r: r.abort()); ctx2.route('https://cdn.jsdelivr.net/**', lambda r: r.abort())
-    pc = ctx2.new_page(); pc.on('pageerror', lambda e: erros.append(str(e))); pc.goto((OUT / 'painel.html').as_uri() + '#feedback'); pc.wait_for_timeout(800)
-    pc.evaluate(f"gravar('config', 'geral', Object.assign({{}}, S.config, {{ feedback: {{ url: '{URL}', setores: ['Logística', 'Comercial'], criterios: ['Pontualidade', 'Clareza'], modo: 'identificada', quemVe: 'todos', minimo: '' }} }})).then(() => render(true))"); pc.wait_for_timeout(400)
-    pc.evaluate("gravar('feedback', 'F-00000001', { codigo: 'F-00000001', setor: 'Logística', notas: [{ criterio: 'Pontualidade', nota: 5 }, { criterio: 'Clareza', nota: 4 }], funcionou: 'Ajudou muito.', melhorar: '', nome: 'Marta' }).then(() => render(true))"); pc.wait_for_timeout(400)
-    confere('Marta' in pc.inner_text('#principal') and pc.locator('.fb-falta').count() == 0, 'identificada: o nome aparece junto do comentário (e não pede mínimo)')
-    pc.screenshot(path=str(OUT / '13-celular-escuro.png'), full_page=True)
+    pg.goto((OUT / 'painel.html').as_uri() + '#feedback'); pg.wait_for_timeout(1500)
+    confere(not pg.evaluate("[...document.querySelectorAll('.lado-link')].some(a => a.textContent.includes('Feedback'))") and pg.evaluate("rotaAtual().v") == 'inicio', 'painel: sem Feedback do Lucas na barra; #feedback cai no Início')
     confere(not erros, 'sem erro de página ' + str(erros[:3]))
     nav.close()
 print('\nRESULTADO:', 'tudo certo' if not falhas else f'{len(falhas)} falha(s)')

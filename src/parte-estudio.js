@@ -833,12 +833,12 @@ ${REGRAS_FABRICA}
 VERSÃO ATUAL:
 ${atual.html}`
     : promptFabrica(P);
-  ES.fb.estado = 'construindo'; ES.fb.codigo = ''; ES.fb.erro = ''; ES.fb.etapa = 1; render(true);
+  ES.fb.estado = 'construindo'; ES.fb.codigo = ''; ES.fb.erro = ''; ES.fb.etapa = 1; ES.fb.controle = new AbortController(); render(true);
   const conversa = [{ role: 'user', content: prompt }]; let texto = '';
   try {
     for (let volta = 0; volta < 3; volta++) {
       const antes = texto;
-      const r = await ia(volta ? conversa : prompt, { modelTier: 'complex', onText: ({ text }) => { ES.fb.codigo = antes + text; mostrarCodigoAoVivo(); } });
+      const r = await ia(volta ? conversa : prompt, { modelTier: 'complex', signal: ES.fb.controle.signal, onText: ({ text }) => { ES.fb.codigo = antes + text; mostrarCodigoAoVivo(); } });
       texto = antes + r.text;
       if (!r.truncated && /<\/html>\s*(```)?\s*$/i.test(texto.trim())) break;
       // cortou no meio: pede para continuar exatamente de onde parou
@@ -850,10 +850,11 @@ ${atual.html}`
     ES.fb.atual = ES.fb.versoes.length - 1; ES.fb.estado = 'pronto'; ES.fb.ver = 'previa'; ES.fb.ajuste = '';
     toast(ajuste ? `Versão ${ES.fb.versoes.length} pronta.` : 'Ferramenta pronta. Teste na prévia antes de baixar.');
   } catch (x) {
-    ES.fb.estado = ES.fb.versoes.length ? 'pronto' : 'erro';
-    ES.fb.erro = x && x.code === 'formato' ? 'A resposta não veio como página. Tente de novo.' : mensagemErroIA(x);
-    if (ES.fb.versoes.length) toast(ES.fb.erro, 'erro');
-  } finally { render(true); }
+    const parou = x && x.code === 'cancelled';   // o Lucas tocou em Parar
+    ES.fb.estado = ES.fb.versoes.length ? 'pronto' : parou ? 'parado' : 'erro';
+    ES.fb.erro = parou ? '' : x && x.code === 'formato' ? 'A resposta não veio como página. Tente de novo.' : mensagemErroIA(x);
+    if (parou) toast('Construção parada.'); else if (ES.fb.versoes.length) toast(ES.fb.erro, 'erro');
+  } finally { ES.fb.controle = null; render(true); }
 }
 function mostrarCodigoAoVivo() {
   const pre = document.getElementById('fb-codigo-vivo'); if (!pre) return;
@@ -875,7 +876,7 @@ function telaFabrica() {
     <label class="fb-abrir">${icone('documento')}Já tem a página? Abra o .html para ajustar<input type="file" id="fb-abrir" accept=".html,.htm,text/html" hidden></label></section>`;
   let palco;
   if (F.estado === 'construindo') palco = `<div class="fb-obra">${salaDoTime(ETAPAS_FABRICA, 1, 'O Builder está construindo')}
-      <div class="fb-codigo escuro"><div class="fb-codigo-cab"><span class="semaforo"><i></i><i></i><i></i></span><span id="fb-linhas">${plural((F.codigo || '').split('\n').length, 'linha escrita', 'linhas escritas')}</span></div><pre id="fb-codigo-vivo">${esc((F.codigo || '').slice(-6000))}</pre></div></div>`;
+      <div class="fb-codigo escuro"><div class="fb-codigo-cab"><span class="semaforo"><i></i><i></i><i></i></span><button class="fb-parar" data-acao="pararFabrica">${icone('parar')}Parar</button><span id="fb-linhas">${plural((F.codigo || '').split('\n').length, 'linha escrita', 'linhas escritas')}</span></div><pre id="fb-codigo-vivo">${esc((F.codigo || '').slice(-6000))}</pre></div></div>`;
   else if (!V) palco = `<div class="fb-vazio">${rosto('builder', 'grande')}<h3>A ferramenta aparece aqui</h3><p class="sub">Escreva o pedido ao lado. O Builder constrói a página, você testa aqui mesmo e baixa o .html.</p>${F.erro ? `<p class="erro-form">${esc(F.erro)}</p>` : ''}</div>`;
   else {
     const nomeArq = nomeArquivo(P.nome || 'ferramenta') + '.html';
@@ -883,7 +884,8 @@ function telaFabrica() {
         <div class="vistas" role="group" aria-label="Ver">${[['previa', 'Prévia'], ['codigo', 'Código']].map(([k, n]) => `<button aria-pressed="${F.ver === k}" data-acao="fabricaVer" data-id="${k}">${n}</button>`).join('')}</div>
         ${F.ver === 'previa' ? `<div class="vistas" role="group" aria-label="Tela">${[['computador', 'Computador'], ['celular', 'Celular']].map(([k, n]) => `<button aria-pressed="${F.tela === k}" data-acao="fabricaTela" data-id="${k}">${n}</button>`).join('')}</div>` : ''}
         ${F.versoes.length > 1 ? `<div class="fb-versoes">${F.versoes.map((v, i) => `<button class="chip" aria-pressed="${i === F.atual}" data-acao="fabricaVersao" data-id="${i}" title="${esc(v.ajuste || 'primeira versão')}">v${i + 1}</button>`).join('')}</div>` : ''}
-        <span class="acoes"><button class="btn peq" data-acao="copiarFerramenta">${icone('copiar')}Copiar código</button><button class="btn peq primario" data-acao="baixarFerramenta">${icone('baixar')}Baixar .html</button></span></div>
+        <span class="acoes"><button class="btn peq" data-acao="copiarFerramenta">${icone('copiar')}Copiar código</button><button class="btn peq primario" data-acao="baixarFerramenta">${icone('baixar')}Baixar .html</button>
+          <button class="btn peq fb-fechar" data-acao="fecharFerramenta" title="Fecha esta ferramenta e limpa o pedido">${icone('x')}Fechar e começar outra</button></span></div>
       ${F.ver === 'codigo' ? `<div class="fb-codigo escuro"><div class="fb-codigo-cab"><span class="semaforo"><i></i><i></i><i></i></span><span>${esc(nomeArq)} · ${plural(V.html.split('\n').length, 'linha', 'linhas')}</span></div><pre>${esc(V.html)}</pre></div>`
         : `<div class="fb-janela ${F.tela}"><div class="fb-janela-cab"><span class="semaforo"><i></i><i></i><i></i></span><span class="fb-endereco">${icone('documento')}${esc(nomeArq)}</span></div><iframe id="fb-frame" title="Prévia da ferramenta" sandbox="allow-scripts allow-forms allow-modals allow-downloads"></iframe></div>`}
       <div class="fb-depois">
@@ -897,7 +899,7 @@ function telaFabrica() {
 async function baixarFerramenta() {
   const V = ES.fb.versoes[ES.fb.atual]; if (!V) return;
   if (!downloads) { toast('Baixar funciona com o painel aberto pelo Claude. Use Copiar código.', 'erro'); return; }
-  try { const r = await downloads.save({ filename: nomeArquivo(pedidoFabrica().nome || 'ferramenta') + '.html', data: new Blob([V.html], { type: 'text/html' }) }); if (r && r.status === 'saved') toast('Página salva. Abra no navegador para usar.'); }
+  try { const r = await downloads.save({ filename: nomeArquivo(pedidoFabrica().nome || 'ferramenta') + '.html', data: new Blob([V.html], { type: 'text/html' }) }); if (r && r.status === 'saved') { V.baixada = true; toast('Página salva. Abra no navegador para usar.'); } }
   catch (x) { if (!(x && x.code === 'declined')) toast('Não deu para baixar agora.', 'erro'); }
 }
 // Leva um pedido pronto para a Fábrica (vindo do Builder no setor ou da reunião)
@@ -925,6 +927,7 @@ function posRenderEstudio() {
   const alvo = document.getElementById('rn-alvo');
   if (alvo && ES.rn.rolar) { ES.rn.rolar = false; alvo.scrollIntoView({ block: 'center', behavior: movimentoReduzido() ? 'auto' : 'smooth' }); }
   if (document.getElementById('fb-codigo-vivo')) mostrarCodigoAoVivo();
+  const lugarMapa = document.getElementById('mapa-lugar'); if (lugarMapa) montarMapa(lugarMapa);   // mapa mental da Pixel (vivo, não é refeito a cada redesenho)
 }
 
 /* ---------- 5. Sugestões prontas para cada agente (gaveta do Squad) ----------
@@ -966,8 +969,8 @@ function sugestoesDoAgente(id, empresaId, setorId) {
     if (g) add(`Já resolvemos algo parecido com “${g.titulo}”?`, 'Procura na Biblioteca de soluções', { abrir: 'biblioteca', busca: g.titulo, fala: 'Procurando na Biblioteca.' });
     add('Abrir a Biblioteca de soluções', 'Tudo o que a Real Forte já resolveu', { abrir: 'biblioteca', fala: 'Abrindo a Biblioteca.' });
   } else if (id === 'pixel') {
+    if (e) add(`Mapa mental da ${e.nome}`, 'Setores, travas e oportunidades, tudo ligado', { abrir: 'mapa-' + e.id, fala: 'Montando o mapa mental. Arraste e toque para explorar.' });
     if (e) add(`Apresentar a ${e.nome}`, 'Modo apresentação, sem outras empresas', { abrir: 'ap-' + e.id, fala: 'Modo apresentação ligado.' });
-    if (e) add(`Página da ${e.nome}`, 'Setores, check-up e gargalos', { abrir: 'e-' + e.id, fala: 'Abrindo a empresa.' });
   } else if (id === 'fix') {
     const emExec = e ? S.gargalos.filter((x) => x.empresaId === e.id && situacaoDe(x) === 'Em execução') : [];
     if (emExec.length) add(`${plural(emExec.length, 'melhoria em execução', 'melhorias em execução')}`, e.nome, { abrir: 'sg-' + emExec[0].setorId, fala: 'Abrindo o que está em execução.' });
@@ -986,6 +989,7 @@ function fazerSugestao(s) {
 // Pedido escrito no Squad que é de um dos espaços novos (reunião, planilha, construir)
 function atalhoDoEstudio(texto) {
   const t = normal(texto);
+  if (/\bmapa mental|\bmapa da\b|\bmapa do\b/.test(t)) { const e = empresaDoSquad(); return { agente: 'pixel', abrir: e ? 'mapa-' + e.id : 'mapa', fala: 'Montando o mapa mental.' }; }
   if (/\b(reuniao|reunioes|ata|transcri|gravar|gravacao|rf voz)/.test(t)) return { agente: 'atlas', abrir: /nova|gravar|gravacao/.test(t) || !reunioesOrdenadas().length ? 'rn-nova' : 'reunioes', fala: 'Abrindo o RF Voz.' };
   if (/\b(planilha|csv|xlsx|excel|tabela)/.test(t) && !/\bferramenta/.test(t)) return { agente: 'data', abrir: 'planilha', fala: 'Manda a planilha que eu leio.' };
   if (/\b(constro|construir|construa|fabrica|cria a ferramenta|criar a ferramenta|faz a ferramenta|fazer a ferramenta)/.test(t)) return { agente: 'builder', abrir: 'fabrica', fala: 'Abrindo a Fábrica.' };
@@ -1020,7 +1024,15 @@ const ACOES_ESTUDIO = {
   fabricaTela: (k) => { ES.fb.tela = k; render(true); },
   fabricaVersao: (i) => { ES.fb.atual = Number(i); render(true); },
   copiarFerramenta: () => { const V = ES.fb.versoes[ES.fb.atual]; if (V) copiarTexto(V.html, 'Código copiado.'); },
-  baixarFerramenta: () => baixarFerramenta()
+  baixarFerramenta: () => baixarFerramenta(),
+  pararFabrica: () => { if (ES.fb.controle) ES.fb.controle.abort(); },
+  // Fechar e começar outra (pedido do Lucas): some a ferramenta (todas as versões) e o pedido; a tela volta em branco
+  fecharFerramenta: () => {
+    const F = ES.fb; if (!F.versoes.length) return;
+    if (!F.versoes.some((v) => v.baixada) && !confirm('Fechar esta ferramenta e começar outra? Ela ainda não foi baixada: as versões e o pedido somem.')) return;
+    F.versoes = []; F.atual = -1; F.estado = 'parado'; F.erro = ''; F.ajuste = ''; F.ver = 'previa'; F.pedido = null; render(true); window.scrollTo(0, 0);
+    const c = document.getElementById('fb-nome'); if (c) c.focus();
+  }
 };
 
 /* ---------- 7. Campos dos espaços (salvam no rascunho sem redesenhar a tela) ---------- */
@@ -1064,3 +1076,422 @@ document.addEventListener('submit', (ev) => {
 document.addEventListener('dragover', (ev) => { const z = ev.target.closest && ev.target.closest('#pl-solta'); if (z) { ev.preventDefault(); z.classList.add('sobre'); } });
 document.addEventListener('dragleave', (ev) => { const z = ev.target.closest && ev.target.closest('#pl-solta'); if (z) z.classList.remove('sobre'); });
 document.addEventListener('drop', (ev) => { const z = ev.target.closest && ev.target.closest('#pl-solta'); if (!z) return; ev.preventDefault(); z.classList.remove('sobre'); abrirArquivoPlanilha(ev.dataTransfer.files && ev.dataTransfer.files[0]); });
+
+/* =====================================================================
+   8. ATLAS CONVERSA (pedido do Lucas: "que eu possa conversar sobre tudo e ele entenda")
+   ENTRA: o que o Lucas escreve ou fala no "Pergunte ao Atlas" (ou manda na gaveta de um agente).
+   SAI:   a resposta do Atlas (ou do agente chamado), em português, curta. O Atlas tem memória desta visita
+          (as últimas mensagens) e consulta o painel por ferramentas: setor, empresa, gargalo, biblioteca,
+          reunião, RF Sinais. Também FAZ: abre telas, gera relatório (com prévia e aprovação), pede ferramentas
+          ao Builder, abre o mapa mental do Pixel, troca a empresa do escritório. Cada ferramenta acende o agente dela.
+   REGRAS: número, nome e fato do cliente só do painel; regra de negócio de outra área vira pergunta com o dono;
+          conhecimento geral pode, mas dito como geral. Apresentando para o cliente: só a empresa apresentada.
+   SEM IA: volta o caminho antigo (palavras-chave e respostas prontas do Sherlock e do Data).
+   F5: a memória da conversa some.
+   ===================================================================== */
+const ATLAS = { historico: [], ocupado: false };
+const atlasLigado = () => !!(ia && typeof ia === 'function');
+// Nome escrito pelo Lucas → setor/empresa do painel (nome inteiro primeiro, depois uma palavra forte)
+function acharPorNome(lista, texto) {
+  const t = normal(texto); if (!t) return null;
+  return lista.find((x) => normal(x.nome) === t) || lista.find((x) => normal(x.nome).includes(t) || t.includes(normal(x.nome)))
+    || lista.find((x) => normal(x.nome).split(/\s+/).some((w) => w.length >= 4 && t.includes(w))) || null;
+}
+const empresasVisiveis = () => (SQ.ap ? [empresaPorId(SQ.ap)].filter(Boolean) : empresasAtivas());   // apresentando: só a empresa apresentada
+function resumoEmpresa(e) {
+  const ck = checkupDa(e.id), c = contagem(gargalosDa(e.id));
+  return { nome: e.nome, segmento: e.segmento || '', cidade: e.cidade || '', nota_checkup: ck.nota, horas_devolvidas_por_mes: somaHoras(itensDa(e.id)) || 0, gargalos_por_situacao: c,
+    setores: setoresDa(e.id).map((s) => { const d = diagnosticoDe(s); return { nome: s.nome, responsavel: s.responsavel || '', saude: (SAUDE[d.saude] || SAUDE.sem).nome, nota: d.nota,
+      gargalos_abertos: itensDo(s.id).filter((g) => !ehOport(g) && situacaoDe(g) !== 'Resolvido').length, oportunidades: itensDo(s.id).filter(ehOport).length, anotacoes: notasDo(s.id).length }; }) };
+}
+function contextoDoAtlas() {
+  const e = empresaDoSquad(), r = rotaAtual();
+  const abertos = e ? itensDa(e.id).filter((g) => situacaoDe(g) !== 'Resolvido').slice(0, 15).map((g) => ({ titulo: g.titulo, tipo: ehOport(g) ? 'oportunidade' : 'gargalo', setor: (setorPorId(g.setorId) || {}).nome || '', situacao: situacaoDe(g) })) : [];
+  return { hoje: dataBR(hojeISO()), consultor: nomeConsultor() || 'Lucas', tela_aberta: r.v, apresentando_para_o_cliente: !!SQ.ap,
+    empresa_no_escritorio: e ? Object.assign(resumoEmpresa(e), { itens_abertos: abertos }) : null,
+    outras_empresas: SQ.ap ? [] : empresasAtivas().filter((x) => !e || x.id !== e.id).map((x) => x.nome),
+    reunioes_recentes: reunioesOrdenadas().filter((x) => !SQ.ap || x.empresaId === SQ.ap).slice(0, 5).map((x) => ({ titulo: x.titulo, data: dataBR(x.data), empresa: (empresaPorId(x.empresaId) || {}).nome || '', lida_pelo_time: !!x.analise })),
+    rf_sinais_novos: SQ.ap ? 0 : sinaisNovos(), itens_na_biblioteca: itensBiblioteca().length };
+}
+// Ferramentas que o Atlas usa. "agente" = quem acende no escritório quando ela roda. Ações que mudam de tela esperam a resposta terminar.
+function ferramentasDoAtlas(depois) {
+  const empresaDe = (nome) => (nome ? acharPorNome(empresasVisiveis(), nome) : empresaDoSquad());
+  const setorDe = (nome, empresa) => { const e = empresaDe(empresa); return e ? acharPorNome(setoresDa(e.id), nome) : null; };
+  const nega = (o) => { throw new Error(o); };
+  const F = [
+    { agente: 'sherlock', name: 'ver_setor', description: 'Detalhes de um setor: nota e saúde do check-up, pontos do check-up que não são "sim", gargalos e oportunidades (situação, horas), últimas anotações do "o que eu vi".',
+      inputSchema: { type: 'object', properties: { setor: { type: 'string' }, empresa: { type: 'string', description: 'vazio = a empresa do escritório' } }, required: ['setor'] },
+      execute: ({ setor, empresa }) => { const s = setorDe(setor, empresa); if (!s) nega('Setor não encontrado no painel.'); const d = diagnosticoDe(s);
+        return { setor: s.nome, responsavel: s.responsavel || '', saude: (SAUDE[d.saude] || SAUDE.sem).nome, nota: d.nota, checkup_sem_sim: d.itens.filter((x) => x.r && x.r !== 'sim').map((x) => ({ pergunta: x.texto, resposta: x.r === 'nao' ? 'Não' : 'Em parte', visto: x.ev })),
+          itens: itensDo(s.id).map((g) => ({ titulo: g.titulo, tipo: ehOport(g) ? 'oportunidade' : 'gargalo', situacao: situacaoDe(g), horas_antes: g.horasAntes || '', horas_depois: g.horasDepois || '', proposta: String(g.proposta || '').slice(0, 300) })),
+          anotacoes: notasDo(s.id).slice(0, 6).map((n) => ({ data: dataBR(n.data), texto: String(n.texto || '').slice(0, 500) })) }; } },
+    { agente: 'data', name: 'ver_empresa', description: 'Números e setores de uma empresa do painel (nota do check-up, horas devolvidas, gargalos por situação, saúde de cada setor).',
+      inputSchema: { type: 'object', properties: { empresa: { type: 'string' } }, required: ['empresa'] },
+      execute: ({ empresa }) => { const e = empresaDe(empresa); if (!e) nega('Empresa não encontrada (ou não pode aparecer agora).'); return resumoEmpresa(e); } },
+    { agente: 'sherlock', name: 'ver_gargalo', description: 'Tudo de um gargalo ou oportunidade pelo título: observação, proposta, situação, horas antes e depois, histórico.',
+      inputSchema: { type: 'object', properties: { titulo: { type: 'string' } }, required: ['titulo'] },
+      execute: ({ titulo }) => { const vis = new Set(empresasVisiveis().map((x) => x.id)); const g = acharPorNome(S.gargalos.filter((x) => vis.has(x.empresaId)).map((x) => Object.assign({}, x, { nome: x.titulo })), titulo);
+        if (!g) nega('Não achei esse item.'); return { titulo: g.titulo, tipo: ehOport(g) ? 'oportunidade' : 'gargalo', empresa: (empresaPorId(g.empresaId) || {}).nome, setor: (setorPorId(g.setorId) || {}).nome, situacao: situacaoDe(g),
+          observacao: g.observacao || '', proposta: g.proposta || '', horas_antes: g.horasAntes || '', horas_depois: g.horasDepois || '', historico: (g.movimentos || []).slice(0, 6) }; } },
+    { agente: 'scout', name: 'buscar_biblioteca', description: 'Procura na Biblioteca de soluções (casos resolvidos e metodologias da Real Forte) algo parecido com o texto.',
+      inputSchema: { type: 'object', properties: { texto: { type: 'string' } }, required: ['texto'] },
+      execute: ({ texto }) => parecidos(texto, itensBiblioteca(), ['titulo', 'problema', 'solucao'], null, 5).map((b) => ({ titulo: b.titulo, problema: String(b.problema || '').slice(0, 300), solucao: String(b.solucao || '').slice(0, 300) })) },
+    { agente: 'atlas', name: 'ver_reuniao', description: 'Leitura de uma reunião do RF Voz (resumo, combinados, o que trava, perguntas). Sem título = a mais recente.',
+      inputSchema: { type: 'object', properties: { titulo: { type: 'string' } } },
+      execute: ({ titulo }) => { const lista = reunioesOrdenadas().filter((x) => !SQ.ap || x.empresaId === SQ.ap); const r = titulo ? acharPorNome(lista.map((x) => Object.assign({}, x, { nome: x.titulo })), titulo) : lista[0];
+        if (!r) nega('Nenhuma reunião com esse nome.'); const A = r.analise;
+        return A ? { titulo: r.titulo, data: dataBR(r.data), resumo: A.resumo, combinados: A.combinados, gargalos: A.gargalos.map((g) => g.titulo), perguntas: A.perguntas } : { titulo: r.titulo, data: dataBR(r.data), aviso: 'o time ainda não leu; trecho do começo:', inicio: r.transcricao.slice(0, 1500) }; } },
+    { agente: 'sherlock', name: 'ver_sinais', description: 'RF Sinais recebidos (o que os setores das empresas mandaram pelo link): código, empresa, setor, o que trava, frequência.',
+      inputSchema: { type: 'object', properties: { empresa: { type: 'string' } } },
+      execute: ({ empresa }) => { if (SQ.ap) nega('Apresentando: os sinais não aparecem agora.'); const e = empresa ? empresaDe(empresa) : null;
+        return S.sinais.filter((x) => !e || normal(x.empresa) === normal(e.nome) || x.empresaId === e.id).slice(0, 12).map((x) => ({ codigo: x.codigo, empresa: x.empresa, setor: x.setor, texto: String(x.texto || '').slice(0, 300), frequencia: x.frequencia, estado: x.estado || 'novo' })); } },
+    { agente: 'atlas', name: 'abrir_tela', description: 'Abre uma tela do painel depois da resposta. tela: inicio, empresa, setor, checkup, rf_voz, nova_reuniao, planilha, fabrica, mapa_mental, biblioteca, sinais, rf_intelligence, ajustes. aba (setor): diagnostico, o_que_eu_vi, gargalos, oportunidades, relatorio.',
+      inputSchema: { type: 'object', properties: { tela: { type: 'string' }, empresa: { type: 'string' }, setor: { type: 'string' }, aba: { type: 'string' } }, required: ['tela'] },
+      execute: ({ tela, empresa, setor, aba }) => {
+        const e = empresaDe(empresa), s = setor ? setorDe(setor, empresa) : null;
+        const ABA = { diagnostico: 's-', o_que_eu_vi: 'sv-', gargalos: 'sg-', oportunidades: 'so-', relatorio: 'sr-' };
+        const h = { inicio: 'inicio', empresa: e && 'e-' + e.id, setor: s && (ABA[aba] || 's-') + s.id, checkup: e && 'ck-' + e.id, rf_voz: 'reunioes', nova_reuniao: 'rn-nova', planilha: 'planilha', fabrica: 'fabrica',
+          mapa_mental: e && 'mapa-' + e.id, biblioteca: 'biblioteca', sinais: 'sinais', rf_intelligence: 'ia', ajustes: 'ajustes' }[tela];
+        if (!h) nega('Não sei abrir essa tela (ou faltou a empresa/setor).'); if (SQ.ap && !/^(mapa-|e-|ck-)/.test(h)) nega('Apresentando para o cliente: fico nesta tela.');
+        depois.push(() => { location.hash = h; }); return { vai_abrir: h }; } },
+    { agente: 'report', name: 'gerar_relatorio', description: 'O Report gera o PDF (do setor ou da empresa do escritório) e mostra a prévia; só salva com aprovação do Lucas.',
+      inputSchema: { type: 'object', properties: { tipo: { type: 'string', enum: ['setor', 'empresa'] }, setor: { type: 'string' } }, required: ['tipo'] },
+      execute: ({ tipo, setor }) => { const e = empresaDoSquad(); if (!e) nega('Escolha uma empresa no escritório primeiro.'); const s = tipo === 'setor' ? setorDe(setor) : null; if (tipo === 'setor' && !s) nega('Setor não encontrado.');
+        depois.push((cb) => cb.relatorio(s ? { tipo: 'setor', id: s.id, nome: s.nome } : { tipo: 'empresa', id: e.id, nome: e.nome })); return { vai_gerar: s ? 'relatório do setor ' + s.nome : 'relatório da empresa ' + e.nome }; } },
+    { agente: 'builder', name: 'sugerir_ferramentas', description: 'O Builder lê o setor (anotações, gargalos, check-up, sinais) e sugere até 5 ferramentas que o Lucas constrói. Abre a aba Oportunidades do setor.',
+      inputSchema: { type: 'object', properties: { setor: { type: 'string' } }, required: ['setor'] },
+      execute: ({ setor }) => { if (SQ.ap) nega('Apresentando: fica para depois.'); const s = setorDe(setor); if (!s) nega('Setor não encontrado.'); depois.push(() => { location.hash = 'so-' + s.id; setTimeout(() => sugerirFerramentas(s.id), 350); }); return { vai_ler: s.nome }; } },
+    { agente: 'pixel', name: 'mapa_mental', description: 'A Pixel abre o mapa mental interativo da empresa (setores, gargalos, oportunidades, check-up, sinais e reuniões ligados).',
+      inputSchema: { type: 'object', properties: { empresa: { type: 'string' } } },
+      execute: ({ empresa }) => { const e = empresaDe(empresa); if (!e) nega('Empresa não encontrada.'); depois.push(() => { location.hash = 'mapa-' + e.id; }); return { vai_abrir: 'mapa mental da ' + e.nome }; } },
+    { agente: 'atlas', name: 'trocar_empresa', description: 'Troca a empresa que está no escritório (Squad).',
+      inputSchema: { type: 'object', properties: { empresa: { type: 'string' } }, required: ['empresa'] },
+      execute: ({ empresa }) => { if (SQ.ap) nega('Apresentando: não troco de empresa.'); const e = acharPorNome(empresasAtivas(), empresa); if (!e) nega('Empresa não encontrada.'); escolherEmpresaDoEscritorio(e.id); if (SQ.api) SQ.api.atualizar(); return { agora: e.nome }; } }
+  ];
+  return F;
+}
+function instrucoesDoAtlas(agenteId) {
+  const a = TIME[agenteId] || TIME.atlas;
+  return `Você é ${a.nome} (${a.funcao.toLowerCase()}), do time de IA da Real Forte Consultoria, consultoria de processos que diagnostica setores de empresas e constrói ferramentas simples (Excel, Google Sheets, página no navegador).
+Você conversa com o ${nomeConsultor() || 'Lucas'}, o consultor, dentro do painel "Real Forte Lab". Converse sobre qualquer assunto que ele trouxer: os clientes, o trabalho, processos, Excel, IA, ideias, dúvidas do dia a dia.
+Time: Atlas (coordena), Sherlock (investiga gargalos), Data (números), Builder (constrói ferramentas), Report (relatórios em PDF), Scout (pesquisa na Biblioteca), Pixel (visual e mapa mental), Fix (execução). Se usar uma ferramenta de outro agente, diga que passou para ele.
+
+Regras:
+- Fatos, números, nomes e situações de cliente: só o que está no CONTEXTO ou no que as ferramentas devolveram. Se não tem no painel, diga que não tem e como conseguir (anotar no setor, gravar a reunião, pedir ao setor). Nunca invente.
+- Conhecimento geral (boas práticas, Excel, processos) pode, mas deixe claro que é geral, não do cliente.
+- Percentual, prazo, limite, meta, preço, desconto, validade, jornada: não escolha número. Diga de quem é a decisão (comercial, logística, RH, responsável pelo setor) e escreva a pergunta para levar.
+- Para fazer algo (abrir tela, gerar relatório, sugerir ferramentas, mapa mental, trocar de empresa), use as ferramentas. Diga em uma frase o que vai acontecer.
+${SQ.ap ? '- AGORA O LUCAS ESTÁ APRESENTANDO PARA O CLIENTE: fale só da empresa apresentada, não cite outras empresas, não abra outras telas.\n' : ''}- Português do Brasil, informal e direto, como colega de trabalho. Curto: até 4 frases, ou uma lista de até 5 itens curtos. Sem markdown pesado (pode usar • para lista).`;
+}
+// Conversa: cb.escrevendo(texto parcial), cb.agente(id) para acender no escritório, cb.relatorio(p) do Report. Devolve { texto, depois() }
+async function conversarComAtlas(texto, agenteId, cb) {
+  cb = cb || {};
+  if (!atlasLigado()) throw new Error('sem IA');
+  ATLAS.ocupado = true;
+  const depois = [], usadas = [];
+  const tools = ferramentasDoAtlas(depois).map((f) => ({ name: f.name, description: f.description, inputSchema: f.inputSchema,
+    execute: async (args) => { usadas.push(f.name); if (cb.agente) cb.agente(f.agente); return f.execute(args || {}); } }));
+  const pergunta = `${instrucoesDoAtlas(agenteId)}\n\nCONTEXTO DO PAINEL AGORA:\n${JSON.stringify(contextoDoAtlas())}\n\nMENSAGEM DO LUCAS${agenteId && agenteId !== 'atlas' ? ' (mandada para ' + TIME[agenteId].nome + ')' : ''}:\n${texto}`;
+  const mensagens = ATLAS.historico.slice(-10).concat([{ role: 'user', content: pergunta }]);
+  try {
+    const r = await ia(mensagens, { tools, cache: false, onText: ({ text }) => { if (cb.escrevendo && text) cb.escrevendo(text); } });
+    const resposta = String((r && r.text) || '').trim() || 'Feito.';
+    ATLAS.historico.push({ role: 'user', content: texto }, { role: 'assistant', content: resposta });
+    if (ATLAS.historico.length > 20) ATLAS.historico.splice(0, ATLAS.historico.length - 20);
+    return { texto: resposta, usadas, depois: () => depois.forEach((f) => { try { f(cb); } catch (x) { console.warn(x); } }) };
+  } finally { ATLAS.ocupado = false; }
+}
+
+/* =====================================================================
+   9. MAPA MENTAL (Pixel) — pedido do Lucas: "mapas mentais super inteligentes, dinâmicos, bonitos e interativos"
+   ENTRA: tudo o que o painel tem da empresa: setores (saúde e nota), gargalos e oportunidades (situação), pontos do
+          check-up que não são "sim", RF Sinais e reuniões do RF Voz.
+   SAI:   o mapa vivo (#mapa-<empresa>): a empresa no centro, os setores em volta, os itens de cada setor nas pontas.
+          Arrastar, zoom (roda, pinça, botões), tocar num setor abre ou fecha os galhos, tocar num item mostra o
+          detalhe com o botão para abrir no painel, filtros por tipo, procurar, baixar a imagem (PNG).
+          "Pixel, lê o mapa": a IA agrupa itens de setores diferentes em temas (3 a 6), cada tema citando os itens;
+          item que não existe é descartado. Os temas viram nós ligados aos itens.
+   SEM DADO: empresa sem setor: o mapa mostra só o centro e diz o que cadastrar.
+   F5: a posição dos nós e os temas somem (nada é guardado); os dados vêm sempre do painel.
+   ===================================================================== */
+const MAPA = { el: null, empresaId: '', nos: [], ligas: [], zoom: 1, x: 0, y: 0, rodando: false, alfa: 0, fechados: new Set(), filtro: new Set(), selecionado: '', busca: '', temas: null, lendo: false, assinatura: '' };
+const TIPOS_MAPA = { gargalo: 'Gargalos', oportunidade: 'Oportunidades', checkup: 'Check-up', sinal: 'RF Sinais', reuniao: 'Reuniões', tema: 'Temas do Pixel' };
+// cor de verdade (o PNG baixado não entende var(--…))
+function corCSS(nome, reserva) { try { const v = getComputedStyle(document.documentElement).getPropertyValue(nome).trim(); return v || reserva; } catch (_) { return reserva; } }
+function dadosDoMapa(e) {
+  const nos = [], ligas = [], C = { navy: '#0F2342', laranja: '#D9681A' };
+  const corSit = { 'Aberto': corCSS('--st-aberto', '#7D889B'), 'Proposta pronta': corCSS('--st-proposta', '#D9681A'), 'Apresentado': corCSS('--st-apresentado', '#2F5EA8'), 'Em execução': corCSS('--st-execucao', '#A86E12'), 'Resolvido': corCSS('--st-resolvido', '#1F8A4C') };
+  const corSaude = { critico: '#E5484D', atencao: '#F0A020', saudavel: '#30A46C', andamento: '#4D8FF0', sem: '#98A2B3' };
+  nos.push({ id: 'e', tipo: 'empresa', rot: e.nome, cor: C.navy, r: 58, nivel: 0, det: resumoEmpresa(e), hash: 'e-' + e.id });
+  setoresDa(e.id).forEach((s) => {
+    const d = diagnosticoDe(s), sid = 's:' + s.id;
+    nos.push({ id: sid, tipo: 'setor', rot: s.nome, cor: corSaude[d.saude] || corSaude.sem, nota: d.nota, r: 36, nivel: 1, det: { saude: (SAUDE[d.saude] || SAUDE.sem).nome, nota: d.nota, responsavel: s.responsavel || '' }, hash: 's-' + s.id });
+    ligas.push({ a: 'e', b: sid });
+    const filhos = [];
+    itensDo(s.id).forEach((g) => filhos.push({ id: 'g:' + g.id, tipo: ehOport(g) ? 'oportunidade' : 'gargalo', rot: g.titulo, cor: ehOport(g) ? '#30A46C' : corSit[situacaoDe(g)], det: { situacao: situacaoDe(g), texto: g.observacao || '', proposta: g.proposta || '', horas: horasLivres(g) }, hash: (ehOport(g) ? 'so-' : 'sg-') + s.id }));
+    d.itens.filter((x) => x.r === 'nao' || x.r === 'parte').forEach((x) => filhos.push({ id: 'c:' + x.id, tipo: 'checkup', rot: x.texto.replace(/\?$/, ''), cor: x.r === 'nao' ? '#E5484D' : '#F0A020', det: { resposta: x.r === 'nao' ? 'Não' : 'Em parte', texto: x.ev || '' }, hash: 's-' + s.id }));
+    S.sinais.filter((x) => (x.empresaId === e.id || normal(x.empresa) === normal(e.nome)) && temTexto(x.setor) && (normal(x.setor).includes(normal(s.nome)) || normal(s.nome).includes(normal(x.setor))))
+      .forEach((x) => filhos.push({ id: 'x:' + x.codigo, tipo: 'sinal', rot: String(x.texto || '').slice(0, 60), cor: '#4D8FF0', det: { texto: x.texto || '', frequencia: x.frequencia || '', codigo: x.codigo }, hash: 'sinais' }));
+    reunioesOrdenadas().filter((r) => r.setorId === s.id).forEach((r) => filhos.push({ id: 'r:' + r.id, tipo: 'reuniao', rot: r.titulo, cor: '#8E5BD6', det: { data: dataBR(r.data), texto: r.analise ? r.analise.resumo : 'Ainda não lida pelo time.' }, hash: 'rn-' + r.id }));
+    filhos.forEach((f) => { f.r = 9; f.nivel = 2; f.pai = sid; nos.push(f); ligas.push({ a: sid, b: f.id }); });
+  });
+  reunioesOrdenadas().filter((r) => r.empresaId === e.id && !r.setorId).forEach((r) => { const id = 'r:' + r.id; nos.push({ id, tipo: 'reuniao', rot: r.titulo, cor: '#8E5BD6', r: 10, nivel: 1, det: { data: dataBR(r.data), texto: r.analise ? r.analise.resumo : 'Ainda não lida pelo time.' }, hash: 'rn-' + r.id }); ligas.push({ a: 'e', b: id }); });
+  return { nos, ligas };
+}
+// Posição inicial: radial (setores em volta, itens em leque); quem já estava na tela fica onde estava
+function posicionarMapa(nos, antigos) {
+  const setores = nos.filter((n) => n.nivel === 1), ESP = 34, X1 = 300, X2 = 400;
+  // metade dos setores à direita, metade à esquerda; cada setor ocupa a altura da lista dele
+  const lados = [[], []]; setores.forEach((s, i) => lados[i % 2].push(s));
+  lados.forEach((lista, lado) => {
+    const sinal = lado === 0 ? 1 : -1, alt = lista.map((s) => Math.max(110, (MAPA.fechados.has(s.id) ? 1 : nos.filter((n) => n.pai === s.id).length) * ESP + 40));
+    let y = -alt.reduce((a, b) => a + b, 0) / 2;
+    lista.forEach((s, k) => {
+      const meio = y + alt[k] / 2; s.lado = sinal; s.x0 = sinal * X1; s.y0 = meio;
+      const filhos = nos.filter((n) => n.pai === s.id);
+      filhos.forEach((f, m) => { f.lado = sinal; f.x0 = sinal * X2; f.y0 = meio + (m - (filhos.length - 1) / 2) * ESP; });
+      y += alt[k];
+    });
+  });
+  // temas da Pixel: na coluna do meio (livre entre os dois lados), um em cima e outro embaixo da empresa
+  nos.filter((n) => n.tipo === 'tema').forEach((t, i) => { const k = Math.floor(i / 2) + 1; t.x0 = 0; t.y0 = (i % 2 ? 1 : -1) * (60 + k * 62); t.lado = 0; });
+  nos.forEach((n) => { if (n.nivel === 0) { n.x0 = 0; n.y0 = 0; n.lado = 0; } const v = antigos.get(n.id);
+    if (v && Number.isFinite(v.x)) { n.x = v.x; n.y = v.y; } else { const pai = nos.find((p) => p.id === n.pai); n.x = pai && Number.isFinite(pai.x) ? pai.x : 0; n.y = pai && Number.isFinite(pai.y) ? pai.y : 0; n.nasce = true; }
+    if (v && v.movido) { n.x0 = v.x0; n.y0 = v.y0; n.movido = true; }
+    n.vx = 0; n.vy = 0; });
+}
+function telaMapa(empresaId) {
+  const lista = empresasVisiveis(), e = empresaPorId(empresaId) || (lista.length === 1 ? lista[0] : null) || empresaDoSquad();
+  if (!e) return `<header class="cab"><div><p class="olho">Pixel · criação visual</p><h1>Mapa mental</h1></div></header><div class="vazio"><h3>Cadastre uma empresa primeiro</h3></div>`;
+  return `<header class="cab"><div><p class="olho">Pixel · criação visual</p><h1>Mapa mental</h1><p class="sub">${esc(e.nome)}: setores, o que trava, o que dá para melhorar e o que o time ouviu, tudo ligado. Arraste, dê zoom, toque para abrir.</p></div>
+    ${SQ.ap || lista.length < 2 ? '' : `<div class="acoes"><select class="mapa-empresa" data-mapa-empresa aria-label="Empresa">${lista.map((x) => `<option value="${esc(x.id)}" ${x.id === e.id ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select></div>`}</header>
+    <div id="mapa-lugar" class="mapa-lugar" data-empresa="${esc(e.id)}"></div>${rodapeMapa()}`;
+}
+function rodapeMapa() {
+  return `<details class="como-funciona estudio-como"><summary>Como funciona</summary><dl><dt>O que faz</dt><dd>Desenha a empresa inteira num mapa vivo: setores em volta, e em cada setor os gargalos, oportunidades, pontos do check-up, RF Sinais e reuniões.</dd>
+    <dt>O que entra</dt><dd>Só o que já está no painel. Nada é inventado: um item que não existe não aparece.</dd><dt>De onde sai</dt><dd>Das telas da empresa, dos setores, do RF Sinais e do RF Voz.</dd>
+    <dt>O que devolve</dt><dd>O mapa para explorar ou apresentar e a imagem em PNG. "Pixel, lê o mapa" liga itens de setores diferentes que falam da mesma coisa.</dd>
+    <dt>Quem responde pela regra</dt><dd>A cor do setor vem do check-up; a do item, da situação dele. Quem muda é você, nas telas de sempre.</dd><dt>Quando der erro</dt><dd>Toque em Centralizar. Se a leitura do Pixel falhar, peça de novo.</dd><dt>Recarregar a página</dt><dd>As posições e os temas do Pixel somem; o mapa é refeito com os dados do painel.</dd></dl></details>`;
+}
+// Monta (ou reaproveita) o mapa vivo dentro do lugar da tela. Ele não é refeito a cada redesenho do painel.
+function montarMapa(lugar) {
+  const e = empresaPorId(lugar.dataset.empresa); if (!e) return;
+  const D = dadosDoMapa(e), ass = e.id + '|' + D.nos.map((n) => n.id + n.cor).join(',');
+  if (!MAPA.el) criarMapaEl();
+  if (MAPA.empresaId !== e.id) { MAPA.temas = null; MAPA.fechados = new Set(); MAPA.selecionado = ''; MAPA.filtro = new Set(); MAPA.zoom = 0; }
+  if (MAPA.assinatura !== ass) {
+    const antigos = new Map(MAPA.empresaId === e.id ? MAPA.nos.map((n) => [n.id, n]) : []);
+    MAPA.nos = D.nos; MAPA.ligas = D.ligas; MAPA.empresaId = e.id; MAPA.assinatura = ass;
+    if (MAPA.temas) juntarTemas();
+    posicionarMapa(MAPA.nos, antigos); desenharMapa(true); aquecer();
+  }
+  if (MAPA.el.parentNode !== lugar) lugar.appendChild(MAPA.el);
+  if (!MAPA.zoom) requestAnimationFrame(() => centralizarMapa(false));
+  pintarCartaoMapa();
+}
+function criarMapaEl() {
+  const el = document.createElement('div'); el.className = 'mapa';
+  el.innerHTML = `<svg class="mapa-svg" role="img" aria-label="Mapa mental"><defs><pattern id="mapa-pontos" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.3" class="mapa-ponto"/></pattern>
+      <radialGradient id="mapa-centro" cx="35%" cy="30%"><stop offset="0" stop-color="#2B4F86"/><stop offset="1" stop-color="#0F2342"/></radialGradient>
+      <filter id="mapa-sombra" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F2342" flood-opacity=".18"/></filter></defs>
+      <rect class="mapa-fundo" width="100%" height="100%" fill="url(#mapa-pontos)"/><g class="mapa-mundo"><g class="mapa-ligas"></g><g class="mapa-nos"></g></g></svg>
+    <div class="mapa-topo"><div class="mapa-filtros"></div><label class="mapa-busca">${icone('busca')}<input type="text" placeholder="Procurar no mapa" aria-label="Procurar no mapa"></label></div>
+    <div class="mapa-zoom"><button data-z="+" aria-label="Aproximar">+</button><button data-z="-" aria-label="Afastar">−</button><button data-z="c" aria-label="Centralizar" title="Centralizar">${icone('grade')}</button></div>
+    <div class="mapa-pixel"></div><aside class="mapa-cartao" hidden></aside>`;
+  MAPA.el = el;
+  const svg = el.querySelector('svg');
+  // arrastar o fundo = mover; arrastar um nó = mover o nó; pinça = zoom
+  const toques = new Map(); let arrasto = null, pinca = null, moveu = false;
+  svg.addEventListener('pointerdown', (ev) => {
+    svg.setPointerCapture(ev.pointerId); toques.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); moveu = false;
+    if (toques.size === 2) { const [p1, p2] = [...toques.values()]; pinca = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y), z: MAPA.zoom }; arrasto = null; return; }
+    const g = ev.target.closest('[data-no]'); const n = g && MAPA.nos.find((x) => x.id === g.dataset.no);
+    arrasto = n ? { no: n, x: ev.clientX, y: ev.clientY } : { fundo: true, x: ev.clientX, y: ev.clientY, ox: MAPA.x, oy: MAPA.y };
+  });
+  svg.addEventListener('pointermove', (ev) => {
+    if (!toques.has(ev.pointerId)) return; toques.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pinca && toques.size === 2) { const [p1, p2] = [...toques.values()]; zoomEm((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, pinca.z * Math.hypot(p1.x - p2.x, p1.y - p2.y) / pinca.d); return; }
+    if (!arrasto) return; const dx = ev.clientX - arrasto.x, dy = ev.clientY - arrasto.y; if (Math.abs(dx) + Math.abs(dy) > 4) moveu = true;
+    if (arrasto.fundo) { MAPA.x = arrasto.ox + dx; MAPA.y = arrasto.oy + dy; aplicarVista(); }
+    else if (moveu) { const n = arrasto.no, mx = dx / MAPA.zoom, my = dy / MAPA.zoom; n.x += mx; n.y += my; n.x0 = n.x; n.y0 = n.y; n.movido = true; n.preso = true;
+      if (n.tipo === 'setor') MAPA.nos.filter((f) => f.pai === n.id).forEach((f) => { f.x0 += mx; f.y0 += my; f.movido = true; });   // o galho vai junto, com mola
+      arrasto.x = ev.clientX; arrasto.y = ev.clientY; atualizarPosicoes(); aquecer(); }
+  });
+  const soltar = (ev) => {
+    toques.delete(ev.pointerId); if (toques.size < 2) pinca = null;
+    if (arrasto && !moveu && !arrasto.fundo) tocarNo(arrasto.no); else if (arrasto && !moveu && arrasto.fundo) { MAPA.selecionado = ''; destacar(); pintarCartaoMapa(); }
+    if (arrasto && arrasto.no) arrasto.no.preso = false; arrasto = null;
+  };
+  svg.addEventListener('pointerup', soltar); svg.addEventListener('pointercancel', soltar);
+  svg.addEventListener('wheel', (ev) => { ev.preventDefault(); zoomEm(ev.clientX, ev.clientY, MAPA.zoom * Math.exp(-ev.deltaY * 0.0015)); }, { passive: false });
+  el.querySelector('.mapa-zoom').addEventListener('click', (ev) => { const b = ev.target.closest('[data-z]'); if (!b) return; const r = svg.getBoundingClientRect();
+    if (b.dataset.z === 'c') centralizarMapa(true); else zoomEm(r.left + r.width / 2, r.top + r.height / 2, MAPA.zoom * (b.dataset.z === '+' ? 1.25 : 0.8), true); });
+  el.querySelector('.mapa-busca input').addEventListener('input', (ev) => { MAPA.busca = ev.target.value; destacar(); });
+  el.addEventListener('click', (ev) => {
+    const f = ev.target.closest('[data-filtro]'); if (f) { const k = f.dataset.filtro; if (MAPA.filtro.has(k)) MAPA.filtro.delete(k); else MAPA.filtro.add(k); desenharMapa(); aquecer(); return; }
+    const a = ev.target.closest('[data-mapa]'); if (!a) return;
+    if (a.dataset.mapa === 'fechar') { MAPA.selecionado = ''; destacar(); pintarCartaoMapa(); }
+    else if (a.dataset.mapa === 'abrir') { const n = MAPA.nos.find((x) => x.id === MAPA.selecionado); if (n && n.hash) location.hash = n.hash; }
+    else if (a.dataset.mapa === 'ler') lerMapaComPixel();
+    else if (a.dataset.mapa === 'png') baixarMapaPNG();
+  });
+}
+const visivelNoMapa = (n) => !(n.pai && MAPA.fechados.has(n.pai)) && !MAPA.filtro.has(n.tipo) && !(n.tipo === 'tema' && MAPA.filtro.has('tema'));
+// Desenha os nós e as ligas (o movimento só muda as posições, em atualizarPosicoes)
+function desenharMapa() {
+  if (!MAPA.el) return;
+  const medir = document.createElement('canvas').getContext('2d'); medir.font = '600 13px -apple-system, "SF Pro Text", Inter, sans-serif';
+  const nos = MAPA.nos.filter(visivelNoMapa), ids = new Set(nos.map((n) => n.id));
+  const ligas = MAPA.ligas.filter((l) => ids.has(l.a) && ids.has(l.b));
+  MAPA.el.querySelector('.mapa-ligas').innerHTML = ligas.map((l, i) => { const b = MAPA.nos.find((n) => n.id === l.b);
+    return `<path data-liga="${i}" class="liga ${l.tema ? 'tema' : ''}" stroke="${esc(l.tema ? l.cor : b.cor)}" data-a="${esc(l.a)}" data-b="${esc(l.b)}"/>`; }).join('');
+  MAPA.el.querySelector('.mapa-nos').innerHTML = nos.map((n) => {
+    const rot = n.rot.length > 44 ? n.rot.slice(0, 42) + '…' : n.rot, nasce = n.nasce ? ' nasce' : '';
+    if (n.tipo === 'empresa') { const linhas = quebrarRotulo(n.rot, 14).slice(0, 3);
+      return `<g class="no centro${nasce}" data-no="e" filter="url(#mapa-sombra)"><circle r="${n.r}" fill="url(#mapa-centro)"/><circle r="${n.r + 7}" class="halo" stroke="#D9681A"/>
+        ${linhas.map((t, k) => `<text class="rot-centro" y="${(k - (linhas.length - 1) / 2) * 17 + 5}">${esc(t)}</text>`).join('')}</g>`; }
+    if (n.tipo === 'setor') { const fechado = MAPA.fechados.has(n.id), qtd = MAPA.nos.filter((x) => x.pai === n.id).length;
+      return `<g class="no setor${nasce}" data-no="${esc(n.id)}" filter="url(#mapa-sombra)"><circle r="${n.r}" class="corpo"/><circle r="${n.r}" class="anel-setor" stroke="${esc(n.cor)}"/>
+        <text class="nota-setor" y="6">${n.nota == null ? '–' : n.nota}</text><text class="rot-setor" y="${n.r + 20}">${esc(rot)}</text>
+        ${qtd ? `<g class="contador" transform="translate(${n.r * 0.72},${-n.r * 0.72})"><circle r="11" fill="${fechado ? '#D9681A' : '#0F2342'}"/><text y="4">${fechado ? '+' + qtd : qtd}</text></g>` : ''}</g>`; }
+    if (n.tipo === 'tema') { const w = medir.measureText(rot).width + 34;
+      return `<g class="no tema${nasce}" data-no="${esc(n.id)}" filter="url(#mapa-sombra)"><rect x="${-w / 2}" y="-17" width="${w}" height="34" rx="17" fill="${esc(n.cor)}"/><text class="rot-tema" y="5">${esc(rot)}</text></g>`; }
+    const w = medir.measureText(rot).width, esq = n.lado < 0;
+    return `<g class="no folha${nasce}" data-no="${esc(n.id)}"><rect class="pilula" x="${esq ? -(w + 24) : -14}" y="-14" width="${w + 38}" height="28" rx="14"/><circle r="${n.r - 2}" fill="${esc(n.cor)}"/><text class="rot-folha" x="${esq ? -14 : 14}" y="4.5" text-anchor="${esq ? 'end' : 'start'}">${esc(rot)}</text></g>`;
+  }).join('');
+  MAPA.nos.forEach((n) => { n.nasce = false; });
+  pintarFiltros(); atualizarPosicoes(); destacar();
+}
+function quebrarRotulo(t, max) { const out = []; let linha = ''; String(t).split(/\s+/).forEach((w) => { if ((linha + ' ' + w).trim().length > max && linha) { out.push(linha); linha = w; } else linha = (linha + ' ' + w).trim(); }); if (linha) out.push(linha); return out; }
+function pintarFiltros() {
+  const presentes = new Set(MAPA.nos.map((n) => n.tipo));
+  MAPA.el.querySelector('.mapa-filtros').innerHTML = Object.entries(TIPOS_MAPA).filter(([k]) => presentes.has(k)).map(([k, nome]) => { const n = MAPA.nos.filter((x) => x.tipo === k).length;
+    return `<button class="mapa-chip t-${k}" data-filtro="${k}" aria-pressed="${!MAPA.filtro.has(k)}"><i></i>${nome} <b>${n}</b></button>`; }).join('');
+  const lendo = MAPA.lendo;
+  MAPA.el.querySelector('.mapa-pixel').innerHTML = `${rosto('pixel')}<div><b>${lendo ? 'A Pixel está lendo o mapa…' : MAPA.temas ? plural(MAPA.temas.length, 'tema ligado', 'temas ligados') + ' pela Pixel' : 'Pixel'}</b><span>${lendo ? 'Procurando o que se repete entre os setores' : MAPA.temas ? (MAPA.temas.descartados ? MAPA.temas.descartados + ' descartado(s): citavam item que não existe' : 'Cada tema liga itens de verdade do painel') : 'Ligo o que se repete entre os setores'}</span></div>
+    ${lendo ? '<span class="digitando"><i></i><i></i><i></i></span>' : `<button class="btn peq acento" data-mapa="ler" ${ia ? '' : 'disabled'}>${icone('ia')}${MAPA.temas ? 'Ler de novo' : 'Ler o mapa'}</button>`}<button class="btn peq" data-mapa="png" title="Baixar a imagem">${icone('baixar')}PNG</button>`;
+}
+// Movimento: cada nó desliza com mola até a casa dele (a casa vem de posicionarMapa ou de onde você soltou)
+function aquecer() { if (!MAPA.rodando) { MAPA.rodando = true; requestAnimationFrame(passoMapa); } }
+function passoMapa() {
+  let parado = true;
+  MAPA.nos.forEach((n) => {
+    if (!Number.isFinite(n.x) || !Number.isFinite(n.y)) { n.x = n.x0 || 0; n.y = n.y0 || 0; n.vx = 0; n.vy = 0; }
+    if (n.preso || n.x0 == null) return;
+    n.vx = (n.vx + (n.x0 - n.x) * 0.075) * 0.78; n.vy = (n.vy + (n.y0 - n.y) * 0.075) * 0.78;
+    n.x += n.vx; n.y += n.vy; if (Math.abs(n.vx) + Math.abs(n.vy) > 0.05 || Math.abs(n.x0 - n.x) + Math.abs(n.y0 - n.y) > 0.5) parado = false;
+  });
+  atualizarPosicoes();
+  if (!parado && MAPA.el && MAPA.el.isConnected) requestAnimationFrame(passoMapa); else MAPA.rodando = false;
+}
+function atualizarPosicoes() {
+  if (!MAPA.el) return;
+  const por = new Map(MAPA.nos.map((n) => [n.id, n]));
+  MAPA.el.querySelectorAll('[data-no]').forEach((g) => { const n = por.get(g.dataset.no); if (n) g.setAttribute('transform', `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`); });
+  MAPA.el.querySelectorAll('[data-liga]').forEach((p) => { const a = por.get(p.dataset.a), b = por.get(p.dataset.b); if (!a || !b) return;
+    if (p.classList.contains('tema')) { p.setAttribute('d', `M${a.x.toFixed(1)},${a.y.toFixed(1)} C${a.x.toFixed(1)},${((a.y + b.y) / 2).toFixed(1)} ${b.x.toFixed(1)},${((a.y + b.y) / 2).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`); return; }
+    const sx = a.x + (b.lado || 0) * (a.r || 0), meio = (sx + b.x) / 2;   // sai da borda do círculo e entra pela bolinha do item
+    p.setAttribute('d', `M${sx.toFixed(1)},${a.y.toFixed(1)} C${meio.toFixed(1)},${a.y.toFixed(1)} ${meio.toFixed(1)},${b.y.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`); });
+}
+function aplicarVista(suave) {
+  const g = MAPA.el.querySelector('.mapa-mundo'); g.style.transition = suave ? 'transform .45s cubic-bezier(.2,.9,.25,1)' : 'none';
+  g.style.transform = `translate(${MAPA.x}px,${MAPA.y}px) scale(${MAPA.zoom})`;
+}
+function zoomEm(cx, cy, z, suave) {
+  const r = MAPA.el.querySelector('svg').getBoundingClientRect(); z = Math.min(2.6, Math.max(0.25, z));
+  const px = cx - r.left, py = cy - r.top; MAPA.x = px - (px - MAPA.x) * (z / MAPA.zoom); MAPA.y = py - (py - MAPA.y) * (z / MAPA.zoom); MAPA.zoom = z; aplicarVista(suave);
+}
+function centralizarMapa(suave) {
+  if (!MAPA.el || !MAPA.el.isConnected) return;
+  const r = MAPA.el.querySelector('svg').getBoundingClientRect(), nos = MAPA.nos.filter(visivelNoMapa); if (!r.width) return;
+  const xs = nos.map((n) => n.x0 != null ? n.x0 : n.x), ys = nos.map((n) => n.y0 != null ? n.y0 : n.y);
+  const w = Math.max(...xs) - Math.min(...xs) + 720, h = Math.max(...ys) - Math.min(...ys) + 160;
+  MAPA.zoom = Math.min(1.1, Math.max(Math.min(0.62, r.width / w), Math.min(r.width / w, r.height / h)));
+  MAPA.x = r.width / 2 - ((Math.max(...xs) + Math.min(...xs)) / 2) * MAPA.zoom; MAPA.y = r.height / 2 - (h * MAPA.zoom > r.height ? 0 : ((Math.max(...ys) + Math.min(...ys)) / 2)) * MAPA.zoom; aplicarVista(suave);
+}
+function tocarNo(n) {
+  if (n.tipo === 'setor' && MAPA.selecionado === n.id) { if (MAPA.fechados.has(n.id)) MAPA.fechados.delete(n.id); else MAPA.fechados.add(n.id);
+    MAPA.nos.filter((x) => x.pai === n.id).forEach((f) => { f.x = n.x; f.y = n.y; f.nasce = true; }); posicionarMapa(MAPA.nos, new Map(MAPA.nos.map((x) => [x.id, x]))); desenharMapa(); aquecer(); }
+  MAPA.selecionado = n.id; destacar(); pintarCartaoMapa();
+}
+// Realce: o nó tocado, os vizinhos e as ligas entre eles; o resto fica apagado. A busca acende o que bate.
+function destacar() {
+  if (!MAPA.el) return;
+  const sel = MAPA.selecionado, viz = new Set(sel ? [sel] : []), busca = comparavel(MAPA.busca);
+  if (sel) MAPA.ligas.forEach((l) => { if (l.a === sel) viz.add(l.b); if (l.b === sel) viz.add(l.a); });
+  const achou = busca ? new Set(MAPA.nos.filter((n) => comparavel(n.rot).includes(busca)).map((n) => n.id)) : null;
+  MAPA.el.querySelectorAll('[data-no]').forEach((g) => { const id = g.dataset.no; g.classList.toggle('apagado', (sel && !viz.has(id)) || (achou && !achou.has(id) && id !== 'e')); g.classList.toggle('escolhido', id === sel); g.classList.toggle('achado', !!(achou && achou.has(id))); });
+  MAPA.el.querySelectorAll('[data-liga]').forEach((p) => p.classList.toggle('apagado', !!sel && !(viz.has(p.dataset.a) && viz.has(p.dataset.b) && (p.dataset.a === sel || p.dataset.b === sel))));
+}
+function pintarCartaoMapa() {
+  const c = MAPA.el && MAPA.el.querySelector('.mapa-cartao'); if (!c) return;
+  const n = MAPA.nos.find((x) => x.id === MAPA.selecionado); if (!n) { c.hidden = true; return; }
+  const d = n.det || {}, NOME = { empresa: 'Empresa', setor: 'Setor', gargalo: 'Gargalo', oportunidade: 'Oportunidade', checkup: 'Check-up', sinal: 'RF Sinal', reuniao: 'Reunião', tema: 'Tema da Pixel' };
+  const pai = MAPA.nos.find((x) => x.id === n.pai);
+  let corpo = '';
+  if (n.tipo === 'empresa') corpo = `<p>${plural(d.setores.length, 'setor', 'setores')} · nota do check-up ${d.nota_checkup == null ? '—' : d.nota_checkup} · ${fmtHoras(d.horas_devolvidas_por_mes)} h/mês devolvidas</p>`;
+  else if (n.tipo === 'setor') corpo = `<p><b>${esc(d.saude)}</b>${d.nota != null ? ' · nota ' + d.nota : ''}${d.responsavel ? ' · ' + esc(d.responsavel) : ''}</p><p class="meta">${MAPA.fechados.has(n.id) ? 'Toque de novo para abrir os galhos.' : 'Toque de novo para fechar os galhos.'}</p>`;
+  else if (n.tipo === 'tema') corpo = `<p>${esc(d.texto)}</p><p class="meta">Liga ${plural(d.itens, 'item', 'itens')} de ${plural(d.setores, 'setor', 'setores')}.</p>`;
+  else corpo = `${d.situacao ? `<span class="pill ${CLASSE[d.situacao] || ''}">${esc(d.situacao)}</span>` : ''}${d.resposta ? `<span class="tag">${esc(d.resposta)}</span>` : ''}${d.data ? `<span class="tag">${esc(d.data)}</span>` : ''}${d.frequencia ? `<span class="tag">${esc(d.frequencia)}</span>` : ''}
+    ${d.texto ? `<p>${esc(String(d.texto).slice(0, 320))}${String(d.texto).length > 320 ? '…' : ''}</p>` : ''}${d.proposta ? `<p class="meta"><b>Proposta:</b> ${esc(String(d.proposta).slice(0, 200))}</p>` : ''}${d.horas ? `<p class="meta">${fmtHoras(d.horas)} h/mês devolvidas</p>` : ''}`;
+  c.innerHTML = `<div class="mc-cab"><span class="mc-ponto" style="background:${esc(n.cor)}"></span><div><small>${NOME[n.tipo]}${pai ? ' · ' + esc(pai.rot) : ''}</small><b>${esc(n.rot)}</b></div><button class="icone-btn" data-mapa="fechar" aria-label="Fechar">${icone('x')}</button></div>
+    <div class="mc-corpo">${corpo}</div>${n.hash && !(SQ.ap && !/^(e-)/.test(n.hash)) ? `<button class="btn peq primario" data-mapa="abrir">${icone('fora')}Abrir no painel</button>` : ''}`;
+  c.hidden = false;
+}
+// Pixel lê o mapa: a IA agrupa itens de setores diferentes em temas; o código confere cada item citado
+async function lerMapaComPixel() {
+  if (!ia || MAPA.lendo) return;
+  const e = empresaPorId(MAPA.empresaId); if (!e) return;
+  const itens = MAPA.nos.filter((n) => n.nivel === 2 || n.tipo === 'reuniao').map((n) => ({ id: n.id, tipo: n.tipo, setor: (MAPA.nos.find((s) => s.id === n.pai) || {}).rot || '', texto: n.rot + (n.det && n.det.texto ? ' — ' + String(n.det.texto).slice(0, 160) : '') }));
+  if (itens.length < 3) { toast('Ainda tem pouco no mapa para ligar. Anote mais nos setores.'); return; }
+  MAPA.lendo = true; pintarFiltros();
+  try {
+    const r = await ia.json(`Você é a Pixel, do time de IA da Real Forte Consultoria. Este é o mapa mental da empresa ${e.nome}.
+Agrupe ITENS de setores diferentes que falam da mesma causa ou do mesmo assunto (ex.: "controle no papel", "informação que não chega", "retrabalho de digitação").
+Regras: de 3 a 6 temas; cada tema com pelo menos 2 itens, de preferência de setores diferentes; use só os ids da lista; não invente nada; nome do tema até 4 palavras; "explicacao" em 1 frase, em português do Brasil.
+Formato (só JSON): {"temas":[{"nome":"","explicacao":"","itens":["g:...","c:..."]}]}
+ITENS: ${JSON.stringify(itens)}`);
+    const ids = new Set(itens.map((x) => x.id)); let descartados = 0;
+    const temas = (r && Array.isArray(r.temas) ? r.temas : []).map((t) => ({ nome: String(t.nome || '').trim(), explicacao: String(t.explicacao || '').trim(), itens: [...new Set((Array.isArray(t.itens) ? t.itens : []).map(String))].filter((i) => { const ok = ids.has(i); if (!ok) descartados++; return ok; }) }))
+      .filter((t) => t.nome && t.itens.length >= 2).slice(0, 6);
+    temas.descartados = descartados; MAPA.temas = temas; MAPA.assinatura = '';   // o montarMapa refaz o mapa e põe os temas
+    MAPA.selecionado = '';   // mostra o mapa inteiro com os temas
+    const lugar = document.getElementById('mapa-lugar'); if (lugar) { montarMapa(lugar); centralizarMapa(true); }
+    toast(temas.length ? `A Pixel ligou ${plural(temas.length, 'tema', 'temas')}.` : 'A Pixel não achou tema que se repete entre os setores.');
+  } catch (x) { toast(mensagemErroIA(x), 'erro'); }
+  finally { MAPA.lendo = false; if (MAPA.el) pintarFiltros(); }
+}
+// Põe os temas no mapa: um nó colorido perto dos itens dele, ligado a cada item por linha tracejada
+function juntarTemas() {
+  const CORES = ['#D9681A', '#8E5BD6', '#1F8A9C', '#C2417A', '#2F5EA8', '#6B8E23'];
+  MAPA.nos = MAPA.nos.filter((n) => n.tipo !== 'tema'); MAPA.ligas = MAPA.ligas.filter((l) => !l.tema);
+  (MAPA.temas || []).forEach((t, i) => {
+    const id = 't:' + i, itens = t.itens.map((x) => MAPA.nos.find((n) => n.id === x)).filter(Boolean); if (!itens.length) return;
+    const cx = itens.reduce((s, n) => s + (n.x0 || 0), 0) / itens.length, cy = itens.reduce((s, n) => s + (n.y0 || 0), 0) / itens.length, d = Math.hypot(cx, cy) || 1, R = 640;
+    const setores = new Set(itens.map((n) => n.pai)).size;
+    const x0 = cx / d * R * 0, y0 = -R;   // nasce já com posição (nó sem posição estragava o movimento); a casa certa vem de posicionarMapa
+    MAPA.nos.push({ id, tipo: 'tema', rot: t.nome, cor: CORES[i % CORES.length], r: 18, nivel: 3, x0, y0, x: x0, y: y0, vx: 0, vy: 0, nasce: true, det: { texto: t.explicacao, itens: itens.length, setores } });
+    itens.forEach((n) => MAPA.ligas.push({ a: id, b: n.id, tema: true, cor: CORES[i % CORES.length] }));
+  });
+}
+// PNG: o SVG com as cores já resolvidas vira imagem num canvas (2x)
+async function baixarMapaPNG() {
+  if (!downloads) { toast('Baixar funciona com o painel aberto pelo Claude.', 'erro'); return; }
+  const svg = MAPA.el.querySelector('svg'), r = svg.getBoundingClientRect(), copia = svg.cloneNode(true);
+  copia.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); copia.setAttribute('width', r.width); copia.setAttribute('height', r.height);
+  const estilo = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+  estilo.textContent = `text{font-family:-apple-system,"Segoe UI",Inter,Arial,sans-serif}.mapa-fundo{fill:#F5F5F7}.mapa-ponto{fill:#D1D1D6}.liga{fill:none;stroke-width:1.6;opacity:.55}.liga.tema{stroke-dasharray:5 5;stroke-width:1.8}.corpo,.pilula{fill:#fff}.anel-setor{fill:none;stroke-width:5}.halo{fill:none;stroke-width:2;opacity:.5}
+    .rot-centro{fill:#fff;font-size:15px;font-weight:700;text-anchor:middle}.nota-setor{font-size:18px;font-weight:700;fill:#111A2A;text-anchor:middle}.rot-setor{font-size:14px;font-weight:700;fill:#111A2A;text-anchor:middle}.rot-folha{font-size:13px;font-weight:600;fill:#111A2A}.rot-tema{font-size:13px;font-weight:700;fill:#fff;text-anchor:middle}.contador text{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle}.apagado{opacity:1}`;
+  copia.insertBefore(estilo, copia.firstChild);
+  const fundo = copia.querySelector('.mapa-fundo'); fundo.setAttribute('fill', '#F5F5F7');
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copia)], { type: 'image/svg+xml' }));
+  try {
+    const img = new Image(); await new Promise((ok, falha) => { img.onload = ok; img.onerror = falha; img.src = url; });
+    const c = document.createElement('canvas'); c.width = r.width * 2; c.height = r.height * 2; const g = c.getContext('2d'); g.scale(2, 2); g.fillStyle = '#F5F5F7'; g.fillRect(0, 0, r.width, r.height); g.drawImage(img, 0, 0);
+    const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
+    const res = await downloads.save({ filename: `Mapa mental - ${nomeArquivo((empresaPorId(MAPA.empresaId) || {}).nome || 'empresa')}.png`, data: blob });
+    if (res && res.status === 'saved') toast('Imagem do mapa salva.');
+  } catch (x) { if (!(x && x.code === 'declined')) toast('Não deu para gerar a imagem agora.', 'erro'); }
+  finally { URL.revokeObjectURL(url); }
+}
+document.addEventListener('change', (ev) => { const el = ev.target; if (el && el.dataset && el.dataset.mapaEmpresa != null) location.hash = 'mapa-' + el.value; });

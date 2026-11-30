@@ -89,7 +89,8 @@ with sync_playwright() as p:
         txt = subprocess.run(['pdftotext', str(OUT / 'relatorio.pdf'), '-'], capture_output=True, text=True).stdout
         confere('Logística' in txt and 'Distribuidora Exemplo' in txt, 'o PDF salvo é o relatório da Logística da Distribuidora Exemplo')
     confere(pg.evaluate(f"{SOMBRA}.querySelector('#repT1').textContent") == 'Relatório entregue', 'card: relatório entregue')
-    # Sherlock responde com o painel; Pixel avisa que a ferramenta não está ligada
+    # Sem IA (caminho antigo): Sherlock responde com o painel; Pixel avisa que a ferramenta não está ligada. Com IA vira conversa (teste_estudio.py)
+    pg.evaluate('() => { window.__iaGuardada = ia; ia = null; }')
     pg.fill('#pergunta', 'Sherlock, qual o maior gargalo?'); pg.press('#pergunta', 'Enter'); pg.wait_for_timeout(1900)
     fala = pg.evaluate(f"{SOMBRA}.querySelector('#respTxt').textContent")
     confere('maior gargalo aberto' in fala, f'Sherlock responde com o painel: {fala[:90]}')
@@ -97,6 +98,7 @@ with sync_playwright() as p:
     pg.fill('#pergunta', 'quero uma arte para o post'); pg.press('#pergunta', 'Enter'); pg.wait_for_timeout(600)
     fala = pg.evaluate(f"{SOMBRA}.querySelector('#respTxt').textContent")
     confere('Pixel' in fala and 'não está ligada' in fala, f'Pixel: pedido anotado, sem fingir: {fala[:90]}')
+    pg.evaluate('() => { ia = window.__iaGuardada; }')
     # playlist no fone
     pg.click('[data-fone="pixel"]'); pg.wait_for_timeout(700)
     confere(pg.evaluate(f"{SOMBRA}.querySelector('#player').classList.contains('on')"), 'fone da Pixel abre a playlist')

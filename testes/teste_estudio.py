@@ -191,6 +191,15 @@ with sync_playwright() as p:
     pg.screenshot(path=str(FOTOS / '13-fabrica-celular.png'))
     pg.click('[data-acao="baixarFerramenta"]'); pg.wait_for_timeout(500)
     confere(pg.evaluate("window.__arquivo.filename") == 'Conferencia de carga.html', 'Baixar .html entrega o arquivo')
+    pg.click('[data-acao="fecharFerramenta"]'); pg.wait_for_timeout(400)
+    confere(pg.evaluate("!document.getElementById('fb-frame') && !!document.querySelector('.fb-vazio') && document.getElementById('fb-nome').value === ''"), 'Fechar e começar outra: a ferramenta e o pedido somem, tela em branco')
+    pg.fill('#fb-descricao', 'Outra ferramenta qualquer')
+    # Parar no meio da construção
+    pg.evaluate("() => { ia = Object.assign((p, o) => new Promise((ok, falha) => { o.signal.addEventListener('abort', () => falha({ code: 'cancelled' })); }), { json: ia.json }); }")
+    pg.click('[data-acao="construirFerramenta"]'); pg.wait_for_timeout(300)
+    pg.click('[data-acao="pararFabrica"]'); pg.wait_for_timeout(400)
+    confere(pg.evaluate("ES.fb.estado") == 'parado' and pg.evaluate("!!document.querySelector('.fb-vazio')"), 'Parar a construção no meio: volta ao começo, sem erro')
+    confere(pg.evaluate("!document.querySelector('.cmd-botao') || document.querySelector('.cmd-botao').hidden") and not pg.evaluate("[...document.querySelectorAll('.lado-link')].some(a => a.textContent.includes('Feedback'))"), 'sem a órbita no canto e sem Feedback do Lucas')
 
     # ---------- Squad: sugestões prontas e atalhos ----------
     pg.evaluate("location.hash = 'inicio'"); pg.wait_for_timeout(1800)
@@ -212,6 +221,55 @@ with sync_playwright() as p:
     pg.evaluate("location.hash = 'ap-exemplo'"); pg.wait_for_timeout(1500)
     pg.evaluate("SQ.api.abrirAgente('atlas')"); pg.wait_for_timeout(400)
     confere(pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelectorAll('.sug').length") == 0, 'modo apresentação: sem sugestões na gaveta')
+
+    # ---------- Atlas conversa (IA com as ferramentas do painel) ----------
+    pg.evaluate("location.hash = 'inicio'"); pg.wait_for_timeout(1500)
+    pg.evaluate("escolherEmpresaDoEscritorio('exemplo'); SQ.api.atualizar()")
+    pg.evaluate("""() => { window.__usou = []; ia = Object.assign(async (msgs, o) => {
+        window.__msgs = msgs; const t = o.tools || [];
+        const vs = await t.find(x => x.name === 'ver_setor').execute({ setor: 'logística' }); window.__usou.push('ver_setor');
+        await t.find(x => x.name === 'abrir_tela').execute({ tela: 'setor', setor: 'Logística', aba: 'gargalos' }); window.__usou.push('abrir_tela');
+        const txt = 'Na ' + vs.setor + ' a nota é ' + vs.nota + ' e tem ' + vs.itens.length + ' itens. Abrindo os gargalos.';
+        if (o.onText) o.onText({ text: txt.slice(0, 20) }); return { text: txt }; }, { json: ia.json }); }""")
+    pg.fill('#pergunta', 'como tá a logística? me mostra'); pg.press('#pergunta', 'Enter'); pg.wait_for_timeout(900)
+    fala = pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelector('#respTxt').textContent")
+    confere('Na Logística a nota é 60' in fala, f'Atlas conversa: responde com o que a ferramenta leu do painel ({fala[:70]})')
+    confere('CONTEXTO DO PAINEL' in pg.evaluate("window.__msgs[window.__msgs.length - 1].content") and 'Distribuidora Exemplo' in pg.evaluate("window.__msgs[window.__msgs.length - 1].content"), 'o Atlas recebe o contexto do painel (empresa do escritório)')
+    pg.screenshot(path=str(FOTOS / '15-atlas-conversa.png'))
+    pg.wait_for_timeout(1800)
+    confere(pg.evaluate("location.hash") == '#sg-ex-logistica', 'a ação pedida acontece depois da resposta (abriu os gargalos da Logística)')
+    confere(pg.evaluate("ATLAS.historico.length") == 2, 'memória da conversa nesta visita')
+
+    # ---------- Mapa mental (Pixel) ----------
+    pg.evaluate("location.hash = 'mapa-exemplo'"); pg.wait_for_timeout(3000)
+    n = pg.evaluate("document.querySelectorAll('.mapa [data-no]').length")
+    confere(n >= 10 and pg.evaluate("!!document.querySelector('.mapa [data-no=\"e\"]')"), f'mapa mental: empresa no centro, setores e itens ({n} nós)')
+    pg.screenshot(path=str(FOTOS / '16-mapa.png'))
+    sid = pg.evaluate("MAPA.nos.find(n => n.tipo === 'setor' && MAPA.nos.some(f => f.pai === n.id)).id")
+    filhos = pg.evaluate(f"MAPA.nos.filter(f => f.pai === '{sid}').length")
+    pg.evaluate(f"tocarNo(MAPA.nos.find(n => n.id === '{sid}'))"); pg.wait_for_timeout(300)
+    confere(not pg.is_hidden('.mapa-cartao'), 'tocar no setor mostra o cartão do setor')
+    pg.evaluate(f"tocarNo(MAPA.nos.find(n => n.id === '{sid}'))"); pg.wait_for_timeout(600)
+    confere(pg.evaluate(f"MAPA.fechados.has('{sid}')") and pg.evaluate(f"document.querySelectorAll('.mapa [data-no]').length") == n - filhos, 'tocar de novo fecha os galhos do setor')
+    pg.evaluate(f"tocarNo(MAPA.nos.find(n => n.id === '{sid}'))"); pg.wait_for_timeout(600)
+    g = pg.evaluate("MAPA.nos.find(n => n.tipo === 'gargalo').id")
+    pg.evaluate(f"tocarNo(MAPA.nos.find(n => n.id === '{g}'))"); pg.wait_for_timeout(400)
+    confere('Gargalo' in pg.inner_text('.mapa-cartao') and pg.evaluate("document.querySelectorAll('.mapa .no.apagado').length") > 0, 'tocar num gargalo: detalhe e o resto do mapa apagado')
+    pg.screenshot(path=str(FOTOS / '17-mapa-detalhe.png'))
+    pg.click('.mapa-chip.t-gargalo'); pg.wait_for_timeout(400)
+    confere(pg.evaluate("document.querySelectorAll('.mapa [data-no^=\"g:\"]').length") == pg.evaluate("MAPA.nos.filter(n => n.tipo === 'oportunidade').length"), 'filtro: some os gargalos')
+    pg.click('.mapa-chip.t-gargalo'); pg.wait_for_timeout(300)
+    ids = pg.evaluate("MAPA.nos.filter(n => n.nivel === 2).map(n => n.id)")
+    pg.evaluate("(ids) => { ia.json = async (p) => p.includes('mapa mental da empresa') ? { temas: [{ nome: 'Controle no papel', explicacao: 'Vários setores anotam no papel.', itens: [ids[0], ids[1], 'g:inventado'] }, { nome: 'Só um item', explicacao: 'x', itens: [ids[2]] }] } : {}; }", ids)
+    pg.click('[data-mapa="ler"]'); pg.wait_for_timeout(1500)
+    confere(pg.evaluate("MAPA.nos.filter(n => n.tipo === 'tema').length") == 1 and pg.evaluate("MAPA.temas.descartados") == 1, 'Pixel lê o mapa: 1 tema ligado; item inventado descartado; tema com 1 item só cai')
+    pg.wait_for_timeout(1200); pg.evaluate("centralizarMapa(false)"); pg.wait_for_timeout(500)
+    pg.screenshot(path=str(FOTOS / '18-mapa-temas.png'))
+    pg.click('[data-mapa="png"]'); pg.wait_for_timeout(1500)
+    confere(pg.evaluate("window.__arquivo.filename").endswith('.png'), 'baixar o mapa em PNG')
+    (FOTOS / 'mapa.png').write_bytes(base64.b64decode(pg.evaluate("window.__arquivo.base64")))
+    pg.evaluate("render(true)"); pg.wait_for_timeout(300)
+    confere(pg.evaluate("MAPA.nos.filter(n => n.tipo === 'tema').length") == 1, 'redesenhar o painel não refaz o mapa (temas e posições ficam)')
     confere(not erros, f'sem erro na página {erros[:3]}')
     nav.close()
 print('\n' + ('TUDO CERTO' if not falhas else f'{len(falhas)} FALHA(S)'))

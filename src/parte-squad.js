@@ -11,7 +11,7 @@
    - Sherlock e Data respondem com os números do painel; os outros anotam o pedido (ferramenta ainda não ligada);
    - a barra de menu do Mac leva para as outras telas do painel.
    No Início o Squad é o painel principal do Real Forte Lab: fica no meio da tela, com a barra lateral do Lab ao lado
-   (empresas, RF Intelligence, Biblioteca, RF Sinais, Feedback, Ajustes), como era o painel de antes.
+   (empresas, RF Intelligence, Biblioteca, RF Sinais, Ajustes), como era o painel de antes.
    Modo apresentação (#ap-<empresa>): tela cheia, só a empresa apresentada aparece; Esc volta para a página dela.
    ===================================================================== */
 
@@ -106,9 +106,9 @@ const PONTE_SQUAD = {
   // telas do painel no menu Janela (e na busca)
   paginas: () => [
     { nome: 'RF Intelligence', hash: '#ia' }, { nome: 'Biblioteca de soluções', hash: '#biblioteca' },
-    { nome: 'RF Sinais', hash: '#sinais', selo: sinaisNovos() ? String(sinaisNovos()) : '' }, { nome: 'Feedback do Lucas', hash: '#feedback' },
+    { nome: 'RF Sinais', hash: '#sinais', selo: sinaisNovos() ? String(sinaisNovos()) : '' },
     { nome: 'Ajustes do painel', hash: '#ajustes' },
-    { nome: 'RF Voz (reuniões)', hash: '#reunioes' }, { nome: 'Leitor de planilha', hash: '#planilha' }, { nome: 'Fábrica de ferramentas', hash: '#fabrica' }
+    { nome: 'RF Voz (reuniões)', hash: '#reunioes' }, { nome: 'Leitor de planilha', hash: '#planilha' }, { nome: 'Fábrica de ferramentas', hash: '#fabrica' }, { nome: 'Mapa mental', hash: '#mapa' }
   ],
   abrir: (hash) => { location.hash = hash; },
   qualRelatorio: (texto, setorId) => qualRelatorio(texto, setorId),
@@ -125,6 +125,9 @@ const PONTE_SQUAD = {
   fazerSugestao: (s) => fazerSugestao(s),
   // Pedido que é de um espaço do Estúdio (reunião, planilha, construir ferramenta)
   atalho: (texto) => (SQ.ap ? null : atalhoDoEstudio(texto)),
+  // Atlas conversa de verdade (IA com as ferramentas do painel; parte-estudio.js). Sem IA: o caminho antigo
+  iaLigada: () => atlasLigado(),
+  conversar: (texto, agenteId, cb) => conversarComAtlas(texto, agenteId, cb),
   backup: () => baixarBackup(),
   sairApresentacao: () => { if (SQ.ap) location.hash = 'e-' + SQ.ap; }
 };

@@ -396,6 +396,7 @@ Vale para os dois microfones: o da pílula do Atlas e o da barra "Pergunte ao At
 | Ajuste fino 2 (pedido do Lucas) | ✅ **Sem a barra de menu do Mac** (não é para parecer um MacBook): o palco mostra a foto de y = 35 para baixo (1586 × 957), tudo continua nas coordenadas da foto dentro de `.quadro`. ✅ **Mãos e objetos recortados pelo contorno** (`CONTORNOS` em `pecas.py`), não mais retângulo: antes a barriga, o peito, a borda do laptop e o teclado mexiam junto com a mão (a "barriga mexendo" da Pixel). O fundo embaixo deles é repintado (`cena_fundo.*`, é ele que o montar usa). Braço esquerdo do Atlas cortado na tampa do laptop (`corte`). Catraca do Fix ±8°. ✅ Anéis dos fones ovais e no lugar do LED de cada fone. ✅ Tela do tablet da Pixel, monitor do Builder e teclado do Sherlock remedidos (antes pegavam moldura, braço e tampa). ✅ Nome longo da empresa numa linha só, com reticências |
 | Extra (pedido do Lucas) | ✅ **Playlist:** clicar no fone abre um mini player no jeito do Apple Music (capa, faixa, tempo real, voltar, tocar/pausar, avançar, "A seguir"). Pausar no player faz o robô parar de curtir; tocar faz ele curtir. Builder e Sherlock dizem que estão sem música. A gaveta do agente mostra "Ouvindo" com botão "Playlist" |
 | Sugestões prontas (pedido do Lucas, 30/11) | ✅ Ligado ao painel, a gaveta de cada agente abre com **"Sugestões para agora"**: até 4 pedidos montados com os dados da empresa (setor mais crítico, última reunião, setor com mais anotações). Um toque e o agente faz (`PONTE.sugestoes`, `fazerSugestao`). Pedido de reunião, planilha ou construir ferramenta no "Pergunte ao Atlas" abre o espaço certo do painel (`PONTE.atalho`). Apresentando para o cliente: nenhuma sugestão. |
+| Atlas conversa (pedido do Lucas, 30/11) | ✅ Com IA, o "Pergunte ao Atlas" (e o "Mandar tarefa" da gaveta) vira conversa: `conversar()` → `PONTE.conversar` (IA com as ferramentas do painel). Enquanto pensa, o agente acende e o balão mostra três pontinhos; quando ele usa a ferramenta de outro agente, o Atlas passa e esse agente acende. Ações diretas (Report gerando PDF, Builder lendo o setor) seguem o caminho rápido. Sem IA, volta o caminho antigo. |
 
 ## 14. Como conferir se ficou igual (método)
 
@@ -633,6 +634,11 @@ button { background: none; border: 0; cursor: pointer; }
 .resposta small { display: block; font-size: calc(var(--u) * 12.5); opacity: .7; margin-bottom: calc(var(--u) * 3); }
 .resposta p { font-size: calc(var(--u) * 16); line-height: 1.35; }
 .resposta p b { color: #ffc48a; font-weight: 600; }
+.resposta p { max-height: calc(var(--u) * 230); overflow-y: auto; scrollbar-width: thin; }
+.pensando-fala { display: inline-flex; gap: calc(var(--u) * 5); padding: calc(var(--u) * 6) 0; }
+.pensando-fala i { width: calc(var(--u) * 8); height: calc(var(--u) * 8); border-radius: 50%; background: #ffb066; animation: pularFala 1.2s infinite; }
+.pensando-fala i:nth-child(2) { animation-delay: .15s; } .pensando-fala i:nth-child(3) { animation-delay: .3s; }
+@keyframes pularFala { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(calc(var(--u) * -5)); opacity: 1; } }
 
 /* ---------- painéis (gaveta da direita, popovers, paleta de busca) ---------- */
 .veu { position: absolute; inset: 0; background: rgba(10,6,4,.18); opacity: 0; pointer-events: none; transition: opacity .3s; }
@@ -1163,14 +1169,36 @@ $("#resBusca").addEventListener("click", function (e) {
 
 /* ---------- Atlas: recebe a pergunta e passa para o agente certo ---------- */
 var timerFala;
-function falar(id, html) {
-  var a = acha(id);
+// ms = quanto tempo o balão fica (resposta longa do Atlas fica mais)
+function falar(id, html, ms) {
+  var a = acha(id), dura = ms || 8000;
   $("#respAv").src = AVATAR[id]; $("#respQuem").textContent = a.nome + " · " + a.funcao; $("#respTxt").innerHTML = html;
   $("#resposta").classList.add("on"); $("#atlas").classList.add("falando");
   clearTimeout(timerFala);
   timerFala = setTimeout(function () { $("#atlas").classList.remove("falando"); }, 2400);
-  setTimeout(function () { if (Date.now() - ultimaFala > 7800) $("#resposta").classList.remove("on"); }, 8000);
+  setTimeout(function () { if (Date.now() - ultimaFala > dura - 200) $("#resposta").classList.remove("on"); }, dura);
   ultimaFala = Date.now();
+}
+// texto da IA no balão: escapado, quebra de linha e **negrito**
+function formatarFala(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>"); }
+/* Conversa de verdade (ligado ao painel com IA): o agente responde com o que o painel sabe e faz o que foi pedido.
+   Enquanto pensa, ele acende; quando usa a ferramenta de outro agente, o Atlas passa e esse agente acende também. */
+function conversar(t, id) {
+  var quem = id && id !== "atlas" ? id : "atlas";
+  AGENTES.forEach(function (x) { acender(x.id, false); });
+  if (quem !== "atlas") atlasPassa(quem);
+  acender(quem, true);
+  falar(quem, '<span class="pensando-fala"><i></i><i></i><i></i></span>', 60000);
+  PONTE.conversar(t, quem, {
+    escrevendo: function (txt) { falar(quem, formatarFala(txt), 60000); },
+    agente: function (ag) { if (ag && ag !== quem && acha(ag)) { atlasPassa(ag); acender(ag, true); setTimeout(function () { if (estado.aberto !== ag) acender(ag, false); }, 3200); } },
+    relatorio: function (p) { gerarRelatorio(p); }
+  }).then(function (r) {
+    estado.resposta[quem] = r.texto.slice(0, 140);
+    falar(quem, formatarFala(r.texto), Math.min(45000, 9000 + r.texto.length * 55));
+    setTimeout(function () { if (estado.aberto !== quem) acender(quem, false); }, 2500);
+    setTimeout(r.depois, 1400);
+  }, function () { acender(quem, false); falar("atlas", "Não consegui pensar agora. Tente de novo em instantes."); });
 }
 var ultimaFala = 0;
 function quemFaz(texto) {
@@ -1211,6 +1239,10 @@ function processarPedido(t, idForcado) {
   var at = !idForcado && PONTE.atalho ? PONTE.atalho(t) : null;
   if (at) { fazerSugestao(at.agente, { agente: at.agente, abrir: at.abrir, fala: at.fala }); return; }
   var a = idForcado ? acha(idForcado) : quemFaz(t);
+  // com IA: tudo vira conversa (o Atlas entende e usa as ferramentas). Só as ações diretas seguem o caminho rápido:
+  // Report gerando o PDF e Builder lendo o setor
+  var direta = a && (a.id === "report" || (a.id === "builder" && /ferrament/i.test(t)));
+  if (!direta && PONTE.conversar && PONTE.iaLigada && PONTE.iaLigada()) { conversar(t, a ? a.id : ""); return; }
   AGENTES.forEach(function (x) { acender(x.id, false); });
   if (!a && PONTE.escolherAgente) {   // nenhuma palavra bateu: o Atlas pergunta à IA quem resolve
     falar("atlas", "Deixa eu ver quem resolve isso…"); $("#atlas").classList.add("falando");
