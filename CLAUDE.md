@@ -3,9 +3,9 @@
 Painel em um arquivo HTML só, publicado como Artifact no claude.ai. Quem constrói é o Lucas Smarssaro Dadalto. A Real Forte é a consultoria do pai dele. O painel serve aos consultores: empresas, setores, check-up, "o que eu vi", gargalos e oportunidades, biblioteca de soluções, RF Intelligence, RF Sinais e o **Realfort Squad** na tela Início: o escritório do time de IA feito a partir de uma FOTO aprovada pelo Lucas (pasta `realfort-squad/`), com interface de vidro no jeito Apple (pílula do Atlas, etiquetas, gavetas, Quick Look). Ele é o painel principal do Início, ao lado da barra lateral do Lab (empresas, RF Intelligence, Biblioteca, RF Sinais, Feedback, Ajustes), com a lista de empresas embaixo. Sem barra de menu do Mac (pedido do Lucas: não é para parecer um MacBook). O hub 3D, o anfiteatro, a cidade com ilhas e o protótipo em pixel art foram apagados (estão no histórico do git).
 
 - **Artifact publicado (sempre atualizar este, nunca criar outro):** https://claude.ai/artifact/6fryTDCEREKpMdKnRKihm8
-- Última versão publicada: **v104** (visual Apple em todo o Lab + Estúdio do Squad: RF Voz, Leitor de planilha, Fábrica de ferramentas + sugestões prontas nos agentes).
+- Última versão publicada: **v105** (visual Apple em todo o Lab + Estúdio do Squad: RF Voz, Leitor de planilha, Fábrica de ferramentas + sugestões prontas nos agentes).
 - Os DADOS do painel (empresas, anotações, gargalos, arquivos, fotos, áudios) ficam guardados NO artifact (capabilities `db` e `assets`). Publicar num artifact novo = painel vazio. Sempre publicar no mesmo link, passando a URL acima.
-- Capabilities em uso: `sample` (`{images:true}`, IA), `assets`, `db`, `downloads`, `user`, `dictation` (gravar a reunião no RF Voz; entrou na v104). Na republicação, não passar `capabilities` (assim elas continuam). Se um dia precisar declarar de novo, mandar o conjunto inteiro: `{assets:{}, db:{}, downloads:{}, sample:{images:true}, user:{}, dictation:{}}`.
+- Capabilities em uso: `sample` (`{images:true}`, IA), `assets`, `db`, `downloads`, `user`, `dictation` (gravar a reunião no RF Voz; entrou na v105). Na republicação, não passar `capabilities` (assim elas continuam). Se um dia precisar declarar de novo, mandar o conjunto inteiro: `{assets:{}, db:{}, downloads:{}, sample:{images:true}, user:{}, dictation:{}}`.
 
 ## Como montar
 
@@ -76,7 +76,7 @@ Atenção: `parte-app.js` começa com `<script>` e termina com `</script>`; cód
 4. Sem login, sem banco externo, sem dependência nova de fora (Three.js já é a exceção).
 5. Resposta direta, em português informal, sem enrolação. **Terminar toda resposta com uma linha: "O que eu fiz de diferente: …"**
 6. **Privacidade de cliente:** no modo apresentação (`SQ.ap`) nenhuma outra empresa pode aparecer (nem escondida no DOM).
-8. **Visual Apple em tudo** (pedido do Lucas, v104): parecer app da Apple, com as cores da Real Forte. Simples e bonito; uma ação laranja por vez. Coisa nova usa os tokens e componentes de `parte-apple.css`.
+8. **Visual Apple em tudo** (pedido do Lucas, v105): parecer app da Apple, com as cores da Real Forte. Simples e bonito; uma ação laranja por vez. Coisa nova usa os tokens e componentes de `parte-apple.css`.
 9. Ele é exigente com visual: quer acabamento profissional, nada de "maquete" ou "jogo barato". Sempre olhar as fotos antes de entregar.
 
 ## Armadilhas conhecidas
