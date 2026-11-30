@@ -1256,7 +1256,7 @@ function dadosDoMapa(e) {
   const nos = [], ligas = [], C = { navy: '#0F2342', laranja: '#D9681A' };
   const corSit = { 'Aberto': corCSS('--st-aberto', '#7D889B'), 'Proposta pronta': corCSS('--st-proposta', '#D9681A'), 'Apresentado': corCSS('--st-apresentado', '#2F5EA8'), 'Em execução': corCSS('--st-execucao', '#A86E12'), 'Resolvido': corCSS('--st-resolvido', '#1F8A4C') };
   const corSaude = { critico: '#E5484D', atencao: '#F0A020', saudavel: '#30A46C', andamento: '#4D8FF0', sem: '#98A2B3' };
-  nos.push({ id: 'e', tipo: 'empresa', rot: e.nome, cor: C.navy, r: 58, nivel: 0, det: resumoEmpresa(e), hash: 'e-' + e.id });
+  nos.push({ id: 'e', tipo: 'empresa', rot: e.nome, logo: logoDe(e), cor: C.navy, r: logoDe(e) ? 70 : 58, nivel: 0, det: resumoEmpresa(e), hash: 'e-' + e.id });
   setoresDa(e.id).forEach((s) => {
     const d = diagnosticoDe(s), sid = 's:' + s.id;
     nos.push({ id: sid, tipo: 'setor', rot: s.nome, cor: corSaude[d.saude] || corSaude.sem, nota: d.nota, r: 36, nivel: 1, det: { saude: (SAUDE[d.saude] || SAUDE.sem).nome, nota: d.nota, responsavel: s.responsavel || '' }, hash: 's-' + s.id });
@@ -1381,6 +1381,11 @@ function desenharMapa() {
     return `<path data-liga="${i}" class="liga ${l.tema ? 'tema' : ''}" stroke="${esc(l.tema ? l.cor : b.cor)}" data-a="${esc(l.a)}" data-b="${esc(l.b)}"/>`; }).join('');
   MAPA.el.querySelector('.mapa-nos').innerHTML = nos.map((n) => {
     const rot = n.rot.length > 44 ? n.rot.slice(0, 42) + '…' : n.rot, nasce = n.nasce ? ' nasce' : '';
+    // centro: a foto (logo) da empresa num círculo branco (pedido do Lucas); sem foto, o nome
+    if (n.tipo === 'empresa' && n.logo) {
+      return `<g class="no centro${nasce}" data-no="e" filter="url(#mapa-sombra)"><title>${esc(n.rot)}</title><clipPath id="mapa-corte-logo"><circle r="${n.r - 4}"/></clipPath>
+        <circle r="${n.r}" fill="#fff"/><image href="${esc(n.logo)}" x="${-(n.r - 9)}" y="${-(n.r - 9)}" width="${(n.r - 9) * 2}" height="${(n.r - 9) * 2}" preserveAspectRatio="xMidYMid meet" clip-path="url(#mapa-corte-logo)"/>
+        <circle r="${n.r}" fill="none" stroke="rgba(15,35,66,.12)" stroke-width="1"/><circle r="${n.r + 7}" class="halo" stroke="#D9681A"/></g>`; }
     if (n.tipo === 'empresa') { const linhas = quebrarRotulo(n.rot, 14).slice(0, 3);
       return `<g class="no centro${nasce}" data-no="e" filter="url(#mapa-sombra)"><circle r="${n.r}" fill="url(#mapa-centro)"/><circle r="${n.r + 7}" class="halo" stroke="#D9681A"/>
         ${linhas.map((t, k) => `<text class="rot-centro" y="${(k - (linhas.length - 1) / 2) * 17 + 5}">${esc(t)}</text>`).join('')}</g>`; }
@@ -1518,6 +1523,10 @@ async function baixarMapaPNG() {
     .rot-centro{fill:#fff;font-size:15px;font-weight:700;text-anchor:middle}.nota-setor{font-size:18px;font-weight:700;fill:#111A2A;text-anchor:middle}.rot-setor{font-size:14px;font-weight:700;fill:#111A2A;text-anchor:middle}.rot-folha{font-size:13px;font-weight:600;fill:#111A2A}.rot-tema{font-size:13px;font-weight:700;fill:#fff;text-anchor:middle}.contador text{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle}.apagado{opacity:1}`;
   copia.insertBefore(estilo, copia.firstChild);
   const fundo = copia.querySelector('.mapa-fundo'); fundo.setAttribute('fill', '#F5F5F7');
+  for (const im of copia.querySelectorAll('image')) {
+    const h = im.getAttribute('href') || ''; if (!h || h.startsWith('data:')) continue;
+    try { const b = await (await fetch(h)).blob(); im.setAttribute('href', await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); })); } catch (_) { im.remove(); }
+  }
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copia)], { type: 'image/svg+xml' }));
   try {
     const img = new Image(); await new Promise((ok, falha) => { img.onload = ok; img.onerror = falha; img.src = url; });
