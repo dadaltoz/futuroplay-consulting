@@ -274,10 +274,26 @@ with sync_playwright() as p:
     # ---------- RF Sinais: excluir de vez (e não volta na próxima busca) ----------
     pg.evaluate("() => gravar('sinais', 'RF-T0001', { codigo: 'RF-T0001', empresa: 'Distribuidora Exemplo', setor: 'Logística', texto: 'Sinal de teste', estado: 'novo', recebidoEm: agoraISO() })")
     pg.evaluate("location.hash = 'sinais'"); pg.wait_for_timeout(800)
-    pg.once('dialog', lambda d: d.accept())
-    pg.click('[data-acao="sinalExcluir"][data-id="RF-T0001"]'); pg.wait_for_timeout(700)
+    pg.evaluate("() => { window.confirm = () => false; }")   # como no Claude: a janelinha do navegador é bloqueada e volta "não"
+    pg.click('[data-acao="sinalExcluir"][data-id="RF-T0001"]'); pg.wait_for_timeout(400)
+    confere(pg.is_visible('#conf-sim'), 'Excluir abre a confirmação do próprio painel (o confirm do navegador é bloqueado no Claude)')
+    pg.screenshot(path=str(FOTOS / '19-sinal-confirmar.png'))
+    pg.click('#conf-sim'); pg.wait_for_timeout(700)
     confere(not pg.evaluate("S.sinais.some(x => x.id === 'RF-T0001')") and 'RF-T0001' in pg.evaluate("S.config.sinaisExcluidos || []"), 'Excluir sinal: sai do painel e fica na lista para não voltar')
-    pg.screenshot(path=str(FOTOS / '19-sinal-excluido.png'))
+    # excluir todos da lista
+    pg.evaluate("() => Promise.all([gravar('sinais', 'RF-T0002', { codigo: 'RF-T0002', empresa: 'Distribuidora Exemplo', setor: 'Logística', texto: 'Dois', estado: 'arquivado' }), gravar('sinais', 'RF-T0003', { codigo: 'RF-T0003', empresa: 'Distribuidora Exemplo', setor: 'Logística', texto: 'Três', estado: 'arquivado' })])")
+    pg.click('[data-acao="sinaisFiltro"][data-id="arquivado"]'); pg.wait_for_timeout(500)
+    pg.screenshot(path=str(FOTOS / '20-sinais-arquivados.png'))
+    pg.click('[data-acao="sinaisExcluirLista"]'); pg.wait_for_timeout(300); pg.click('#conf-sim'); pg.wait_for_timeout(900)
+    confere(not pg.evaluate("S.sinais.some(x => x.estado === 'arquivado')") and 'RF-T0003' in pg.evaluate("S.config.sinaisExcluidos"), 'Excluir todos os arquivados de uma vez')
+
+    # ---------- RF Voz: excluir reunião (com o confirm do navegador bloqueado, como no Claude) ----------
+    pg.evaluate("location.hash = 'reunioes'"); pg.wait_for_timeout(700)
+    rid = pg.evaluate("S.reunioes[0].id")
+    pg.hover('.rn-item'); pg.click(f'.rn-item [data-acao="apagarReuniao"][data-id="{rid}"]'); pg.wait_for_timeout(300)
+    pg.screenshot(path=str(FOTOS / '21-voz-excluir.png'))
+    pg.click('#conf-sim'); pg.wait_for_timeout(600)
+    confere(not pg.evaluate("S.reunioes.length") and pg.evaluate("location.hash") == '#reunioes', 'RF Voz: excluir a reunião pela lixeira da lista')
     confere(not erros, f'sem erro na página {erros[:3]}')
     nav.close()
 print('\n' + ('TUDO CERTO' if not falhas else f'{len(falhas)} FALHA(S)'))

@@ -1961,7 +1961,7 @@ function telaSinais() {
         <span class="botoes"><button class="btn peq" data-acao="sinaisConvite" data-id="${esc(e.id)}">${icone('copiar')}Copiar convite</button><button class="btn peq" data-acao="sinaisLink" data-id="${esc(e.id)}">${icone('copiar')}Só o link</button></span></div>`).join('')}</div>`
         : '<p class="vazio-mini">Cadastre uma empresa para ter o link dela.</p>'}
     </div></section>`;
-  const filtros = `<div class="filtros" role="group" aria-label="Filtrar sinais">${ESTADOS_SINAL.map(([k, n]) => `<button class="chip" data-acao="sinaisFiltro" data-id="${k}" aria-pressed="${filtro === k}">${n} <span class="meta">${conta(k)}</span></button>`).join('')}</div>`;
+  const filtros = `<div class="sinais-barra"><div class="filtros" role="group" aria-label="Filtrar sinais">${ESTADOS_SINAL.map(([k, n]) => `<button class="chip" data-acao="sinaisFiltro" data-id="${k}" aria-pressed="${filtro === k}">${n} <span class="meta">${conta(k)}</span></button>`).join('')}</div>${lista.length ? `<button class="btn peq perigo so-editor" data-acao="sinaisExcluirLista">${icone('lixo')}Excluir ${lista.length > 1 ? 'todos os ' + lista.length : 'este'}</button>` : ''}</div>`;
   const vazio = filtro === 'novo'
     ? `<div class="vazio"><h3>Nenhum sinal novo</h3><p>${todos.length ? 'Tudo o que chegou já foi decidido.' : 'Mande o convite de uma empresa. Quando chegar o e-mail “RF Sinais”, use <b>Buscar sinais</b>.'}</p></div>`
     : '<p class="vazio-mini">Nada por aqui.</p>';
@@ -2097,7 +2097,7 @@ function abrirVirarGargalo(id) {
    O gargalo que já nasceu dele continua no setor. */
 async function excluirSinal(id) {
   const x = S.sinais.find((s) => s.id === id); if (!x) return;
-  if (!confirm(`Excluir o sinal ${x.codigo || ''}? Ele sai do painel de vez e não volta quando você buscar os sinais. Na planilha do Google a linha continua.`)) return;
+  if (!(await confirmar(`Excluir o sinal ${x.codigo || ''}?`, 'Ele sai do painel de vez e não volta quando você buscar os sinais. Na planilha do Google a linha continua.'))) return;
   const anterior = Object.assign({}, x), lista = (S.config.sinaisExcluidos || []).filter((c) => c !== id).concat(id);
   try {
     await gravar('config', 'geral', Object.assign({}, S.config, { sinaisExcluidos: lista }));
@@ -2106,6 +2106,17 @@ async function excluirSinal(id) {
       try { await gravar('sinais', id, anterior); await gravar('config', 'geral', Object.assign({}, S.config, { sinaisExcluidos: (S.config.sinaisExcluidos || []).filter((c) => c !== id) })); render(true); }
       catch (f) { toast(f.message, 'erro'); } } });
     render(true);
+  } catch (f) { toast(f.message, 'erro'); }
+}
+// Excluir de uma vez todos os sinais da lista que está na tela (Novos, Viraram gargalo ou Arquivados)
+async function excluirSinaisDaLista() {
+  const filtro = UI.sinaisFiltro || 'novo', lista = S.sinais.filter((x) => (x.estado || 'novo') === filtro); if (!lista.length) return;
+  const nome = (ESTADOS_SINAL.find(([k]) => k === filtro) || [, ''])[1];
+  if (!(await confirmar(`Excluir ${plural(lista.length, 'sinal', 'sinais')} de “${nome}”?`, 'Saem do painel de vez e não voltam quando você buscar os sinais. Na planilha do Google as linhas continuam. Os gargalos que já nasceram deles continuam.', 'Excluir todos'))) return;
+  try {
+    await gravar('config', 'geral', Object.assign({}, S.config, { sinaisExcluidos: [...new Set((S.config.sinaisExcluidos || []).concat(lista.map((x) => x.id)))] }));
+    for (const x of lista) await apagarRegistro('sinais', x.id);
+    toast(plural(lista.length, 'sinal excluído.', 'sinais excluídos.')); render(true);
   } catch (f) { toast(f.message, 'erro'); }
 }
 async function mudarEstadoSinal(id, estado, mensagem) {
@@ -2297,7 +2308,7 @@ async function gerarLeituraPassagem(id) {
   const s = setorPorId(id); if (!s || !ia || UI.relLendo) return;
   if (!itensDo(s.id).length && !notasDo(s.id).length) { UI.relErro = { id, texto: 'Sem registros neste setor: escreva o que você viu ou cadastre os gargalos antes de gerar a leitura.' }; render(true); return; }
   const atual = passagemDe(s).leitura;
-  if (atual && CAMPOS_LEITURA.some(([k]) => temTexto(atual[k])) && !confirm('Gerar de novo troca o texto da leitura que está aí (inclusive o que você ajustou). Continuar?')) return;
+  if (atual && CAMPOS_LEITURA.some(([k]) => temTexto(atual[k])) && !(await confirmar('Gerar a leitura de novo?', 'Troca o texto da leitura que está aí (inclusive o que você ajustou). Continuar?', 'Gerar de novo', false))) return;
   UI.relLendo = id; UI.relErro = null; render(true);
   try {
     const r = await ia.json(promptPassagem(s));
@@ -3714,10 +3725,11 @@ const ACOES = {
   sinalVirar: (id) => abrirVirarGargalo(id),
   sinalArquivar: (id) => mudarEstadoSinal(id, 'arquivado', 'Sinal arquivado.'),
   sinalExcluir: (id) => excluirSinal(id),
+  sinaisExcluirLista: () => excluirSinaisDaLista(),
   sinalReabrir: (id) => mudarEstadoSinal(id, 'novo', 'O sinal voltou para os novos.'),
   // Relatório da passagem pelo setor
   relPessoa: (id) => { const s = setorPorId(id); if (!s) return; rascunhoPassagem(s).pessoas.push({ nome: '', funcao: '', atividades: '', melhorar: '', proposta: '', antes: '', depois: '', situacao: '' }); render(true); const n = rascunhoPassagem(s).pessoas.length - 1; setTimeout(() => { const c = $(`#rel-p${n}-nome`); if (c) c.focus(); }, 30); },
-  relTirarPessoa: (id, alvo) => { const s = setorPorId(id); if (!s) return; const R = rascunhoPassagem(s), i = Number(alvo.dataset.i), p = R.pessoas[i]; if (p && CAMPOS_PESSOA.some(([k]) => temTexto(p[k])) && !confirm(`Tirar ${p.nome || 'esta pessoa'} do relatório?`)) return; R.pessoas.splice(i, 1); render(true); },
+  relTirarPessoa: async (id, alvo) => { const s = setorPorId(id); if (!s) return; const R = rascunhoPassagem(s), i = Number(alvo.dataset.i), p = R.pessoas[i]; if (p && CAMPOS_PESSOA.some(([k]) => temTexto(p[k])) && !(await confirmar(`Tirar ${p.nome || 'esta pessoa'} do relatório?`, '', 'Tirar'))) return; R.pessoas.splice(i, 1); render(true); },
   relGuardar: (id) => guardarPassagem(id),
   relLeitura: (id) => gerarLeituraPassagem(id),
   relPDF: (id) => gerarPDFPassagem(id),

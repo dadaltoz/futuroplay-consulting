@@ -515,3 +515,10 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 
 /* RF Sinais: Excluir fica no canto direito, separado das ações do dia a dia */
 .sinal-acoes .sinal-excluir{margin-left:auto}
+.sinais-barra{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rn-item{position:relative}
+.rn-item-lixo{border:0;background:transparent;color:var(--faint);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;opacity:0;transition:opacity .15s,background .15s}
+.rn-item:hover .rn-item-lixo,.rn-item-lixo:focus-visible{opacity:1}
+.rn-item-lixo:hover{background:var(--bad-soft);color:var(--bad)}
+.rn-item.ativo .rn-item-lixo{color:rgba(255,255,255,.7)}
+@media (hover:none){.rn-item-lixo{opacity:1}}

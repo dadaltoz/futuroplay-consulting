@@ -29,6 +29,7 @@ with sync_playwright() as p:
     ctx.route('https://fonts.googleapis.com/**', lambda r: r.abort())
     pg = ctx.new_page(); pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.on('dialog', lambda d: d.accept())
+    ctx.add_init_script("document.addEventListener('click', () => {}); new MutationObserver(() => { const b = document.getElementById('conf-sim'); if (b && !b.dataset.auto) { b.dataset.auto = '1'; setTimeout(() => b.click(), 50); } }).observe(document, { subtree: true, childList: true });")   # 'tem certeza?' do painel: aceita sozinho
     pg.goto((OUT / 'painel.html').as_uri() + '#sr-ex-logistica'); pg.wait_for_timeout(900)
     # IA simulada (a de verdade só existe no painel publicado)
     pg.evaluate("(L) => { window.__pedidos = []; ia = Object.assign(async () => ({ text: '' }), { json: async (p) => { window.__pedidos.push(p); if (window.__iaFalha) throw new Error('falhou'); return L; } }); render(true); }", LEITURA)

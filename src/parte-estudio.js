@@ -112,7 +112,8 @@ function telaReunioes(id) {
   const r = id && id !== 'nova' ? reuniaoPorId(id) : null;
   const itens = lista.map((x) => { const e = empresaPorId(x.empresaId), s = setorPorId(x.setorId);
     return `<a class="rn-item ${r && r.id === x.id ? 'ativo' : ''}" href="#rn-${esc(x.id)}"><div class="rn-item-t"><b>${esc(x.titulo || 'Reunião sem título')}</b><span>${esc(dataBR(x.data))}${e ? ' · ' + esc(e.nome) : ''}${s ? ' · ' + esc(s.nome) : ''}</span></div>
-      ${x.analise ? `<span class="rn-time" title="Lida pelo time">${['atlas', 'sherlock', 'data', 'builder'].map((k) => rosto(k)).join('')}</span>` : '<span class="rn-nao-lida">não lida</span>'}</a>`; }).join('');
+      ${x.analise ? `<span class="rn-time" title="Lida pelo time">${['atlas', 'sherlock', 'data', 'builder'].map((k) => rosto(k)).join('')}</span>` : '<span class="rn-nao-lida">não lida</span>'}
+      <button class="rn-item-lixo so-editor" data-acao="apagarReuniao" data-id="${esc(x.id)}" aria-label="Excluir “${esc(x.titulo || 'reunião')}”" title="Excluir">${icone('lixo')}</button></a>`; }).join('');
   const lado = `<aside class="rn-lista"><a class="rn-nova ${id === 'nova' ? 'ativo' : ''}" href="#rn-nova"><span class="rec"></span>Nova reunião</a>
     ${itens || '<p class="vazio-mini">Nenhuma reunião guardada ainda.</p>'}</aside>`;
   let miolo;
@@ -303,7 +304,7 @@ function detalheReuniao(r) {
     <div class="rn-det-cab"><div><p class="olho">${esc(dataBR(r.data))}${e ? ' · ' + esc(e.nome) : ''}${s ? ' · ' + esc(s.nome) : ''}</p><h2 class="rn-det-titulo">${esc(r.titulo)}</h2>
       <p class="meta">${plural(n, 'palavra', 'palavras')}${r.participantes ? ' · ' + esc(r.participantes) : ''}${A ? ' · lida ' + esc(relativo(r.analisadaEm)) : ''}</p></div>
       <div class="acoes">${A && !lendo ? `<button class="btn" data-acao="ataReuniao" data-id="${esc(r.id)}">${rosto('report', 'mini')}Ata em PDF</button><button class="btn fantasma so-editor" data-acao="analisarReuniao" data-id="${esc(r.id)}" ${ia ? '' : 'disabled'}>Ler de novo</button>` : ''}
-        <button class="icone-btn so-editor" data-acao="apagarReuniao" data-id="${esc(r.id)}" aria-label="Apagar reunião" title="Apagar reunião">${icone('lixo')}</button></div></div>
+        <button class="btn perigo so-editor" data-acao="apagarReuniao" data-id="${esc(r.id)}">${icone('lixo')}Excluir</button></div></div>
     ${mapaConversa(r.transcricao)}
     ${lendo ? '' : `<div class="abas" role="tablist">${abas.map(([k, nome]) => `<button class="aba ${ES.rn.aba === k ? 'ativa' : ''}" data-acao="abaReuniao" data-id="${k}" role="tab" aria-selected="${ES.rn.aba === k}">${nome}</button>`).join('')}</div>`}
     ${corpo}
@@ -910,6 +911,22 @@ function levarParaFabrica(p) {
 }
 
 /* ---------- 4. Coisas comuns ---------- */
+/* Pergunta "tem certeza?" numa janela do próprio painel. O confirm() do navegador NÃO funciona dentro do Claude
+   (o painel roda numa moldura que bloqueia essas janelinhas e ele devolve "não" sem mostrar nada). Devolve true/false. */
+function confirmar(titulo, texto, rotulo, perigo) {
+  return new Promise((resolver) => {
+    const d = document.getElementById('dlg'); if (!d) { resolver(false); return; }
+    if (d.open) d.close();
+    d.className = 'dlg';
+    d.innerHTML = `<div class="dlg-form"><div class="dlg-cab"><div><h2 id="dlg-titulo">${esc(titulo)}</h2>${texto ? `<p>${esc(texto)}</p>` : ''}</div></div>
+      <div class="dlg-rodape"><div class="dir"><button type="button" class="btn" id="conf-nao">Cancelar</button><button type="button" class="btn ${perigo === false ? 'acento' : 'perigo cheio'}" id="conf-sim">${perigo === false ? '' : icone('lixo')}${esc(rotulo || 'Excluir')}</button></div></div></div>`;
+    let resposta = false;
+    d.addEventListener('close', () => resolver(resposta), { once: true });
+    d.querySelector('#conf-nao').onclick = () => d.close();
+    d.querySelector('#conf-sim').onclick = () => { resposta = true; d.close(); };
+    d.showModal(); d.querySelector('#conf-nao').focus();
+  });
+}
 // Rodapé de cada espaço (a peça se explica sozinha: o que faz, o que entra, de onde sai, o que devolve, quem responde, erro)
 function rodapeEstudio(qual) {
   const T = {
@@ -1012,8 +1029,8 @@ const ACOES_ESTUDIO = {
   copiarCombinados: (id) => { const r = reuniaoPorId(id); if (r) copiarTexto(textoCombinados(r), 'Combinados copiados. Cole no WhatsApp ou no e-mail.'); },
   copiarResumoReuniao: (id) => { const r = reuniaoPorId(id); if (r && r.analise) copiarTexto(`${r.titulo} (${dataBR(r.data)})\n\n${r.analise.resumo}\n\n` + r.analise.pontos.map((p) => '- ' + p.texto).join('\n'), 'Resumo copiado.'); },
   ataReuniao: (id) => ataReuniao(id),
-  apagarReuniao: async (id) => { const r = reuniaoPorId(id); if (!r || !confirm(`Apagar a reunião “${r.titulo}”? A transcrição e a leitura do time somem.`)) return;
-    try { await apagarRegistro('reunioes', id); location.hash = 'reunioes'; toast('Reunião apagada.'); } catch (x) { toast(x.message, 'erro'); } },
+  apagarReuniao: async (id) => { const r = reuniaoPorId(id); if (!r || !(await confirmar(`Excluir a reunião “${r.titulo}”?`, 'A transcrição e a leitura do time somem do painel. Os gargalos que você já guardou dela continuam.', 'Excluir'))) return;
+    try { await apagarRegistro('reunioes', id); if (location.hash === '#rn-' + id) location.hash = 'reunioes'; else render(true); toast('Reunião excluída.'); } catch (x) { toast(x.message, 'erro'); } },
   lerColagem: () => { const c = document.getElementById('pl-texto'); const t = c ? c.value : ''; if (!t.trim()) { toast('Cole as linhas primeiro.'); if (c) c.focus(); return; } novaPlanilha(lerTextoTabela(t), 'Linhas coladas'); },
   trocarPlanilha: () => { ES.pl = null; ES.plIA = null; render(true); },
   leituraPlanilha: () => leituraPlanilha(),
@@ -1027,9 +1044,9 @@ const ACOES_ESTUDIO = {
   baixarFerramenta: () => baixarFerramenta(),
   pararFabrica: () => { if (ES.fb.controle) ES.fb.controle.abort(); },
   // Fechar e começar outra (pedido do Lucas): some a ferramenta (todas as versões) e o pedido; a tela volta em branco
-  fecharFerramenta: () => {
+  fecharFerramenta: async () => {
     const F = ES.fb; if (!F.versoes.length) return;
-    if (!F.versoes.some((v) => v.baixada) && !confirm('Fechar esta ferramenta e começar outra? Ela ainda não foi baixada: as versões e o pedido somem.')) return;
+    if (!F.versoes.some((v) => v.baixada) && !(await confirmar('Fechar esta ferramenta e começar outra?', 'Ela ainda não foi baixada: as versões e o pedido somem.', 'Fechar e começar outra'))) return;
     F.versoes = []; F.atual = -1; F.estado = 'parado'; F.erro = ''; F.ajuste = ''; F.ver = 'previa'; F.pedido = null; render(true); window.scrollTo(0, 0);
     const c = document.getElementById('fb-nome'); if (c) c.focus();
   }

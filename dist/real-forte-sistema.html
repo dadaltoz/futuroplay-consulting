@@ -1546,6 +1546,13 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 
 /* RF Sinais: Excluir fica no canto direito, separado das ações do dia a dia */
 .sinal-acoes .sinal-excluir{margin-left:auto}
+.sinais-barra{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rn-item{position:relative}
+.rn-item-lixo{border:0;background:transparent;color:var(--faint);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;opacity:0;transition:opacity .15s,background .15s}
+.rn-item:hover .rn-item-lixo,.rn-item-lixo:focus-visible{opacity:1}
+.rn-item-lixo:hover{background:var(--bad-soft);color:var(--bad)}
+.rn-item.ativo .rn-item-lixo{color:rgba(255,255,255,.7)}
+@media (hover:none){.rn-item-lixo{opacity:1}}
 </style>
 
 <div class="app" id="app">
@@ -3758,7 +3765,8 @@ function telaReunioes(id) {
   const r = id && id !== 'nova' ? reuniaoPorId(id) : null;
   const itens = lista.map((x) => { const e = empresaPorId(x.empresaId), s = setorPorId(x.setorId);
     return `<a class="rn-item ${r && r.id === x.id ? 'ativo' : ''}" href="#rn-${esc(x.id)}"><div class="rn-item-t"><b>${esc(x.titulo || 'Reunião sem título')}</b><span>${esc(dataBR(x.data))}${e ? ' · ' + esc(e.nome) : ''}${s ? ' · ' + esc(s.nome) : ''}</span></div>
-      ${x.analise ? `<span class="rn-time" title="Lida pelo time">${['atlas', 'sherlock', 'data', 'builder'].map((k) => rosto(k)).join('')}</span>` : '<span class="rn-nao-lida">não lida</span>'}</a>`; }).join('');
+      ${x.analise ? `<span class="rn-time" title="Lida pelo time">${['atlas', 'sherlock', 'data', 'builder'].map((k) => rosto(k)).join('')}</span>` : '<span class="rn-nao-lida">não lida</span>'}
+      <button class="rn-item-lixo so-editor" data-acao="apagarReuniao" data-id="${esc(x.id)}" aria-label="Excluir “${esc(x.titulo || 'reunião')}”" title="Excluir">${icone('lixo')}</button></a>`; }).join('');
   const lado = `<aside class="rn-lista"><a class="rn-nova ${id === 'nova' ? 'ativo' : ''}" href="#rn-nova"><span class="rec"></span>Nova reunião</a>
     ${itens || '<p class="vazio-mini">Nenhuma reunião guardada ainda.</p>'}</aside>`;
   let miolo;
@@ -3949,7 +3957,7 @@ function detalheReuniao(r) {
     <div class="rn-det-cab"><div><p class="olho">${esc(dataBR(r.data))}${e ? ' · ' + esc(e.nome) : ''}${s ? ' · ' + esc(s.nome) : ''}</p><h2 class="rn-det-titulo">${esc(r.titulo)}</h2>
       <p class="meta">${plural(n, 'palavra', 'palavras')}${r.participantes ? ' · ' + esc(r.participantes) : ''}${A ? ' · lida ' + esc(relativo(r.analisadaEm)) : ''}</p></div>
       <div class="acoes">${A && !lendo ? `<button class="btn" data-acao="ataReuniao" data-id="${esc(r.id)}">${rosto('report', 'mini')}Ata em PDF</button><button class="btn fantasma so-editor" data-acao="analisarReuniao" data-id="${esc(r.id)}" ${ia ? '' : 'disabled'}>Ler de novo</button>` : ''}
-        <button class="icone-btn so-editor" data-acao="apagarReuniao" data-id="${esc(r.id)}" aria-label="Apagar reunião" title="Apagar reunião">${icone('lixo')}</button></div></div>
+        <button class="btn perigo so-editor" data-acao="apagarReuniao" data-id="${esc(r.id)}">${icone('lixo')}Excluir</button></div></div>
     ${mapaConversa(r.transcricao)}
     ${lendo ? '' : `<div class="abas" role="tablist">${abas.map(([k, nome]) => `<button class="aba ${ES.rn.aba === k ? 'ativa' : ''}" data-acao="abaReuniao" data-id="${k}" role="tab" aria-selected="${ES.rn.aba === k}">${nome}</button>`).join('')}</div>`}
     ${corpo}
@@ -4556,6 +4564,22 @@ function levarParaFabrica(p) {
 }
 
 /* ---------- 4. Coisas comuns ---------- */
+/* Pergunta "tem certeza?" numa janela do próprio painel. O confirm() do navegador NÃO funciona dentro do Claude
+   (o painel roda numa moldura que bloqueia essas janelinhas e ele devolve "não" sem mostrar nada). Devolve true/false. */
+function confirmar(titulo, texto, rotulo, perigo) {
+  return new Promise((resolver) => {
+    const d = document.getElementById('dlg'); if (!d) { resolver(false); return; }
+    if (d.open) d.close();
+    d.className = 'dlg';
+    d.innerHTML = `<div class="dlg-form"><div class="dlg-cab"><div><h2 id="dlg-titulo">${esc(titulo)}</h2>${texto ? `<p>${esc(texto)}</p>` : ''}</div></div>
+      <div class="dlg-rodape"><div class="dir"><button type="button" class="btn" id="conf-nao">Cancelar</button><button type="button" class="btn ${perigo === false ? 'acento' : 'perigo cheio'}" id="conf-sim">${perigo === false ? '' : icone('lixo')}${esc(rotulo || 'Excluir')}</button></div></div></div>`;
+    let resposta = false;
+    d.addEventListener('close', () => resolver(resposta), { once: true });
+    d.querySelector('#conf-nao').onclick = () => d.close();
+    d.querySelector('#conf-sim').onclick = () => { resposta = true; d.close(); };
+    d.showModal(); d.querySelector('#conf-nao').focus();
+  });
+}
 // Rodapé de cada espaço (a peça se explica sozinha: o que faz, o que entra, de onde sai, o que devolve, quem responde, erro)
 function rodapeEstudio(qual) {
   const T = {
@@ -4658,8 +4682,8 @@ const ACOES_ESTUDIO = {
   copiarCombinados: (id) => { const r = reuniaoPorId(id); if (r) copiarTexto(textoCombinados(r), 'Combinados copiados. Cole no WhatsApp ou no e-mail.'); },
   copiarResumoReuniao: (id) => { const r = reuniaoPorId(id); if (r && r.analise) copiarTexto(`${r.titulo} (${dataBR(r.data)})\n\n${r.analise.resumo}\n\n` + r.analise.pontos.map((p) => '- ' + p.texto).join('\n'), 'Resumo copiado.'); },
   ataReuniao: (id) => ataReuniao(id),
-  apagarReuniao: async (id) => { const r = reuniaoPorId(id); if (!r || !confirm(`Apagar a reunião “${r.titulo}”? A transcrição e a leitura do time somem.`)) return;
-    try { await apagarRegistro('reunioes', id); location.hash = 'reunioes'; toast('Reunião apagada.'); } catch (x) { toast(x.message, 'erro'); } },
+  apagarReuniao: async (id) => { const r = reuniaoPorId(id); if (!r || !(await confirmar(`Excluir a reunião “${r.titulo}”?`, 'A transcrição e a leitura do time somem do painel. Os gargalos que você já guardou dela continuam.', 'Excluir'))) return;
+    try { await apagarRegistro('reunioes', id); if (location.hash === '#rn-' + id) location.hash = 'reunioes'; else render(true); toast('Reunião excluída.'); } catch (x) { toast(x.message, 'erro'); } },
   lerColagem: () => { const c = document.getElementById('pl-texto'); const t = c ? c.value : ''; if (!t.trim()) { toast('Cole as linhas primeiro.'); if (c) c.focus(); return; } novaPlanilha(lerTextoTabela(t), 'Linhas coladas'); },
   trocarPlanilha: () => { ES.pl = null; ES.plIA = null; render(true); },
   leituraPlanilha: () => leituraPlanilha(),
@@ -4673,9 +4697,9 @@ const ACOES_ESTUDIO = {
   baixarFerramenta: () => baixarFerramenta(),
   pararFabrica: () => { if (ES.fb.controle) ES.fb.controle.abort(); },
   // Fechar e começar outra (pedido do Lucas): some a ferramenta (todas as versões) e o pedido; a tela volta em branco
-  fecharFerramenta: () => {
+  fecharFerramenta: async () => {
     const F = ES.fb; if (!F.versoes.length) return;
-    if (!F.versoes.some((v) => v.baixada) && !confirm('Fechar esta ferramenta e começar outra? Ela ainda não foi baixada: as versões e o pedido somem.')) return;
+    if (!F.versoes.some((v) => v.baixada) && !(await confirmar('Fechar esta ferramenta e começar outra?', 'Ela ainda não foi baixada: as versões e o pedido somem.', 'Fechar e começar outra'))) return;
     F.versoes = []; F.atual = -1; F.estado = 'parado'; F.erro = ''; F.ajuste = ''; F.ver = 'previa'; F.pedido = null; render(true); window.scrollTo(0, 0);
     const c = document.getElementById('fb-nome'); if (c) c.focus();
   }
@@ -7106,7 +7130,7 @@ function telaSinais() {
         <span class="botoes"><button class="btn peq" data-acao="sinaisConvite" data-id="${esc(e.id)}">${icone('copiar')}Copiar convite</button><button class="btn peq" data-acao="sinaisLink" data-id="${esc(e.id)}">${icone('copiar')}Só o link</button></span></div>`).join('')}</div>`
         : '<p class="vazio-mini">Cadastre uma empresa para ter o link dela.</p>'}
     </div></section>`;
-  const filtros = `<div class="filtros" role="group" aria-label="Filtrar sinais">${ESTADOS_SINAL.map(([k, n]) => `<button class="chip" data-acao="sinaisFiltro" data-id="${k}" aria-pressed="${filtro === k}">${n} <span class="meta">${conta(k)}</span></button>`).join('')}</div>`;
+  const filtros = `<div class="sinais-barra"><div class="filtros" role="group" aria-label="Filtrar sinais">${ESTADOS_SINAL.map(([k, n]) => `<button class="chip" data-acao="sinaisFiltro" data-id="${k}" aria-pressed="${filtro === k}">${n} <span class="meta">${conta(k)}</span></button>`).join('')}</div>${lista.length ? `<button class="btn peq perigo so-editor" data-acao="sinaisExcluirLista">${icone('lixo')}Excluir ${lista.length > 1 ? 'todos os ' + lista.length : 'este'}</button>` : ''}</div>`;
   const vazio = filtro === 'novo'
     ? `<div class="vazio"><h3>Nenhum sinal novo</h3><p>${todos.length ? 'Tudo o que chegou já foi decidido.' : 'Mande o convite de uma empresa. Quando chegar o e-mail “RF Sinais”, use <b>Buscar sinais</b>.'}</p></div>`
     : '<p class="vazio-mini">Nada por aqui.</p>';
@@ -7242,7 +7266,7 @@ function abrirVirarGargalo(id) {
    O gargalo que já nasceu dele continua no setor. */
 async function excluirSinal(id) {
   const x = S.sinais.find((s) => s.id === id); if (!x) return;
-  if (!confirm(`Excluir o sinal ${x.codigo || ''}? Ele sai do painel de vez e não volta quando você buscar os sinais. Na planilha do Google a linha continua.`)) return;
+  if (!(await confirmar(`Excluir o sinal ${x.codigo || ''}?`, 'Ele sai do painel de vez e não volta quando você buscar os sinais. Na planilha do Google a linha continua.'))) return;
   const anterior = Object.assign({}, x), lista = (S.config.sinaisExcluidos || []).filter((c) => c !== id).concat(id);
   try {
     await gravar('config', 'geral', Object.assign({}, S.config, { sinaisExcluidos: lista }));
@@ -7251,6 +7275,17 @@ async function excluirSinal(id) {
       try { await gravar('sinais', id, anterior); await gravar('config', 'geral', Object.assign({}, S.config, { sinaisExcluidos: (S.config.sinaisExcluidos || []).filter((c) => c !== id) })); render(true); }
       catch (f) { toast(f.message, 'erro'); } } });
     render(true);
+  } catch (f) { toast(f.message, 'erro'); }
+}
+// Excluir de uma vez todos os sinais da lista que está na tela (Novos, Viraram gargalo ou Arquivados)
+async function excluirSinaisDaLista() {
+  const filtro = UI.sinaisFiltro || 'novo', lista = S.sinais.filter((x) => (x.estado || 'novo') === filtro); if (!lista.length) return;
+  const nome = (ESTADOS_SINAL.find(([k]) => k === filtro) || [, ''])[1];
+  if (!(await confirmar(`Excluir ${plural(lista.length, 'sinal', 'sinais')} de “${nome}”?`, 'Saem do painel de vez e não voltam quando você buscar os sinais. Na planilha do Google as linhas continuam. Os gargalos que já nasceram deles continuam.', 'Excluir todos'))) return;
+  try {
+    await gravar('config', 'geral', Object.assign({}, S.config, { sinaisExcluidos: [...new Set((S.config.sinaisExcluidos || []).concat(lista.map((x) => x.id)))] }));
+    for (const x of lista) await apagarRegistro('sinais', x.id);
+    toast(plural(lista.length, 'sinal excluído.', 'sinais excluídos.')); render(true);
   } catch (f) { toast(f.message, 'erro'); }
 }
 async function mudarEstadoSinal(id, estado, mensagem) {
@@ -7442,7 +7477,7 @@ async function gerarLeituraPassagem(id) {
   const s = setorPorId(id); if (!s || !ia || UI.relLendo) return;
   if (!itensDo(s.id).length && !notasDo(s.id).length) { UI.relErro = { id, texto: 'Sem registros neste setor: escreva o que você viu ou cadastre os gargalos antes de gerar a leitura.' }; render(true); return; }
   const atual = passagemDe(s).leitura;
-  if (atual && CAMPOS_LEITURA.some(([k]) => temTexto(atual[k])) && !confirm('Gerar de novo troca o texto da leitura que está aí (inclusive o que você ajustou). Continuar?')) return;
+  if (atual && CAMPOS_LEITURA.some(([k]) => temTexto(atual[k])) && !(await confirmar('Gerar a leitura de novo?', 'Troca o texto da leitura que está aí (inclusive o que você ajustou). Continuar?', 'Gerar de novo', false))) return;
   UI.relLendo = id; UI.relErro = null; render(true);
   try {
     const r = await ia.json(promptPassagem(s));
@@ -8859,10 +8894,11 @@ const ACOES = {
   sinalVirar: (id) => abrirVirarGargalo(id),
   sinalArquivar: (id) => mudarEstadoSinal(id, 'arquivado', 'Sinal arquivado.'),
   sinalExcluir: (id) => excluirSinal(id),
+  sinaisExcluirLista: () => excluirSinaisDaLista(),
   sinalReabrir: (id) => mudarEstadoSinal(id, 'novo', 'O sinal voltou para os novos.'),
   // Relatório da passagem pelo setor
   relPessoa: (id) => { const s = setorPorId(id); if (!s) return; rascunhoPassagem(s).pessoas.push({ nome: '', funcao: '', atividades: '', melhorar: '', proposta: '', antes: '', depois: '', situacao: '' }); render(true); const n = rascunhoPassagem(s).pessoas.length - 1; setTimeout(() => { const c = $(`#rel-p${n}-nome`); if (c) c.focus(); }, 30); },
-  relTirarPessoa: (id, alvo) => { const s = setorPorId(id); if (!s) return; const R = rascunhoPassagem(s), i = Number(alvo.dataset.i), p = R.pessoas[i]; if (p && CAMPOS_PESSOA.some(([k]) => temTexto(p[k])) && !confirm(`Tirar ${p.nome || 'esta pessoa'} do relatório?`)) return; R.pessoas.splice(i, 1); render(true); },
+  relTirarPessoa: async (id, alvo) => { const s = setorPorId(id); if (!s) return; const R = rascunhoPassagem(s), i = Number(alvo.dataset.i), p = R.pessoas[i]; if (p && CAMPOS_PESSOA.some(([k]) => temTexto(p[k])) && !(await confirmar(`Tirar ${p.nome || 'esta pessoa'} do relatório?`, '', 'Tirar'))) return; R.pessoas.splice(i, 1); render(true); },
   relGuardar: (id) => guardarPassagem(id),
   relLeitura: (id) => gerarLeituraPassagem(id),
   relPDF: (id) => gerarPDFPassagem(id),

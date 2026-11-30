@@ -3,7 +3,7 @@
 Painel em um arquivo HTML só, publicado como Artifact no claude.ai. Quem constrói é o Lucas Smarssaro Dadalto. A Real Forte é a consultoria do pai dele. O painel serve aos consultores: empresas, setores, check-up, "o que eu vi", gargalos e oportunidades, biblioteca de soluções, RF Intelligence, RF Sinais, o Estúdio (RF Voz, Leitor de planilha, Fábrica, Mapa mental) e o **Realfort Squad** na tela Início: o escritório do time de IA feito a partir de uma FOTO aprovada pelo Lucas (pasta `realfort-squad/`), com interface de vidro no jeito Apple (pílula do Atlas, etiquetas, gavetas, Quick Look). Ele é o painel principal do Início, ao lado da barra lateral do Lab (empresas, RF Intelligence, Biblioteca, RF Sinais, Ajustes), com a lista de empresas embaixo. Sem barra de menu do Mac (pedido do Lucas: não é para parecer um MacBook). O hub 3D, o anfiteatro, a cidade com ilhas e o protótipo em pixel art foram apagados (estão no histórico do git).
 
 - **Artifact publicado (sempre atualizar este, nunca criar outro):** https://claude.ai/artifact/6fryTDCEREKpMdKnRKihm8
-- Última versão publicada: **v107** (Excluir sinal no RF Sinais). Antes: **v106** (Atlas conversa, mapa mental da Pixel, Fábrica com "Fechar e começar outra", sem órbita no canto, sem Feedback do Lucas). Antes: **v105** (visual Apple em todo o Lab + Estúdio do Squad: RF Voz, Leitor de planilha, Fábrica de ferramentas + sugestões prontas nos agentes).
+- Última versão publicada: **v108** (Excluir reunião no RF Voz e sinais funcionando: confirmação do próprio painel). Antes: **v107** (Excluir sinal no RF Sinais). Antes: **v106** (Atlas conversa, mapa mental da Pixel, Fábrica com "Fechar e começar outra", sem órbita no canto, sem Feedback do Lucas). Antes: **v105** (visual Apple em todo o Lab + Estúdio do Squad: RF Voz, Leitor de planilha, Fábrica de ferramentas + sugestões prontas nos agentes).
 - Os DADOS do painel (empresas, anotações, gargalos, arquivos, fotos, áudios) ficam guardados NO artifact (capabilities `db` e `assets`). Publicar num artifact novo = painel vazio. Sempre publicar no mesmo link, passando a URL acima.
 - Capabilities em uso: `sample` (`{images:true}`, IA), `assets`, `db`, `downloads`, `user`, `dictation` (gravar a reunião no RF Voz; entrou na v105). Na republicação, não passar `capabilities` (assim elas continuam). Se um dia precisar declarar de novo, mandar o conjunto inteiro: `{assets:{}, db:{}, downloads:{}, sample:{images:true}, user:{}, dictation:{}}`.
 
@@ -83,6 +83,8 @@ Atenção: `parte-app.js` começa com `<script>` e termina com `</script>`; cód
 9. Ele é exigente com visual: quer acabamento profissional, nada de "maquete" ou "jogo barato". Sempre olhar as fotos antes de entregar.
 
 ## Armadilhas conhecidas
+
+- **`confirm()` / `alert()` / `prompt()` do navegador NÃO funcionam dentro do Claude** (a moldura do artifact bloqueia e o `confirm` volta "não" sem mostrar nada: o botão parece morto). Usar `confirmar(titulo, texto, rotulo)` (em `parte-estudio.js`), que abre a janela do próprio painel e devolve true/false.
 
 - **Comentário `//` no meio da linha** comenta o resto da linha. Quando inserir código por substituição de texto, usar `/* */` ou deixar o `//` no fim da linha. Já quebrou o código 4 vezes.
 - O cofre de arquivos (`assets`) só aceita foto, áudio, vídeo, PDF e texto, até 20 MB. Planilha e arquivo grande vão num "envelope" .json em base64, cortado em partes de 14 MB (`guardarArquivo` / `baixarAnexo`).
