@@ -122,7 +122,8 @@ const PONTE_SQUAD = {
   escolherAgente: (texto, agentes) => escolherAgentePelaIA(texto, agentes),
   // Sugestões prontas na gaveta de cada agente (parte-estudio.js). Apresentando para o cliente: nenhuma (nada de outra tela)
   sugestoes: (agenteId, setorId) => (SQ.ap ? [] : sugestoesDoAgente(agenteId, (empresaDoSquad() || {}).id, setorId)),
-  fazerSugestao: (s) => fazerSugestao(s),
+  preparar: (s) => prepararSugestao(s),   // trabalha sem mudar de tela; o escritório mostra pronto e o Lucas toca em Abrir
+  prepararFerramentas: (setorId) => prepararFerramentas(setorId),
   // Pedido que é de um espaço do Estúdio (reunião, planilha, construir ferramenta)
   atalho: (texto) => (SQ.ap ? null : atalhoDoEstudio(texto)),
   // Atlas conversa de verdade (IA com as ferramentas do painel; parte-estudio.js). Sem IA: o caminho antigo

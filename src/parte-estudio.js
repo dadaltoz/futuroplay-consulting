@@ -961,55 +961,69 @@ function sugestoesDoAgente(id, empresaId, setorId) {
   const L = [];
   const add = (texto, porque, o) => L.push(Object.assign({ texto, porque }, o));
   if (id === 'atlas') {
-    if (ultima) add(`Resumir “${ultima.titulo}”`, `${dataBR(ultima.data)}${ultima.analise ? ' · já lida pelo time' : ' · ainda não lida'}`, { abrir: 'rn-' + ultima.id, fala: 'Abrindo a reunião no RF Voz.' });
-    add('Gravar uma reunião', 'O time lê e devolve resumo e combinados', { abrir: 'rn-nova', fala: 'Abrindo o RF Voz. Pode gravar ou colar a conversa.' });
+    if (ultima) add(`Resumir “${ultima.titulo}”`, `${dataBR(ultima.data)}${ultima.analise ? ' · já lida pelo time' : ' · ainda não lida'}`, { abrir: 'rn-' + ultima.id, fala: 'Separei a reunião. Toque em Abrir quando quiser.' });
+    add('Gravar uma reunião', 'O time lê e devolve resumo e combinados', { abrir: 'rn-nova', fala: 'O RF Voz está pronto para gravar. Toque em Abrir quando quiser.' });
     if (e && s) add(`Qual setor está mais crítico?`, `${e.nome}`, { pedido: 'Sherlock, qual setor está mais crítico?', agente: 'sherlock' });
   } else if (id === 'sherlock') {
     if (s) add(`O que mais trava ${s.nome}?`, 'Lê os gargalos e o check-up do setor', { pedido: `o que mais trava ${s.nome}` });
     if (e) add('Qual setor está mais crítico?', e.nome, { pedido: 'qual setor está mais crítico' });
-    if (ultima && ultima.analise) add(`Travas da reunião “${ultima.titulo}”`, plural(ultima.analise.gargalos.length, 'trava achada', 'travas achadas'), { abrir: 'rn-' + ultima.id, fala: 'Abrindo o que eu achei na reunião.' });
+    if (ultima && ultima.analise) add(`Travas da reunião “${ultima.titulo}”`, plural(ultima.analise.gargalos.length, 'trava achada', 'travas achadas'), { abrir: 'rn-' + ultima.id, fala: 'Separei o que achei na reunião. Toque em Abrir.' });
   } else if (id === 'data') {
-    add('Ler uma planilha', '.xlsx ou .csv que a área exporta', { abrir: 'planilha', fala: 'Manda a planilha. Eu faço as contas e mostro.' });
+    add('Ler uma planilha', '.xlsx ou .csv que a área exporta', { abrir: 'planilha', fala: 'Pronto para ler. Toque em Abrir e manda a planilha.' });
     if (e) add(`Números da ${e.nome}`, 'Horas devolvidas, gargalos e check-up', { pedido: `números da ${e.nome}` });
-    if (ultima && ultima.analise && ultima.analise.numeros.length) add(`Números ditos em “${ultima.titulo}”`, plural(ultima.analise.numeros.length, 'número', 'números'), { abrir: 'rn-' + ultima.id, fala: 'Abrindo os números que foram ditos.' });
+    if (ultima && ultima.analise && ultima.analise.numeros.length) add(`Números ditos em “${ultima.titulo}”`, plural(ultima.analise.numeros.length, 'número', 'números'), { abrir: 'rn-' + ultima.id, fala: 'Separei os números ditos. Toque em Abrir.' });
   } else if (id === 'builder') {
     if (comNotas && comNotas.n) add(`Ferramentas para ${comNotas.x.nome}`, plural(comNotas.n, 'anotação ou gargalo para ler', 'anotações e gargalos para ler'), { pedido: `ferramentas para ${comNotas.x.nome}` });
-    add('Construir uma ferramenta', 'Da ideia à página pronta para baixar', { abrir: 'fabrica', fala: 'Bora construir. Me diz o que a ferramenta precisa fazer.' });
+    add('Construir uma ferramenta', 'Da ideia à página pronta para baixar', { abrir: 'fabrica', fala: 'Bora construir. A Fábrica está pronta: toque em Abrir quando quiser.' });
     const op = e ? S.gargalos.filter((g) => g.empresaId === e.id && ehOport(g) && situacaoDe(g) === 'Aberto' && /ferramenta/i.test(g.proposta || ''))[0] : null;
-    if (op) add(`Construir: ${op.titulo}`, 'Oportunidade guardada, ainda aberta', { fabrica: { nome: op.titulo, empresaId: op.empresaId, setorId: op.setorId, descricao: [op.observacao, op.proposta].filter(Boolean).join('\n') }, fala: 'Peguei a oportunidade. Abrindo a Fábrica com o pedido pronto.' });
+    if (op) add(`Construir: ${op.titulo}`, 'Oportunidade guardada, ainda aberta', { fabrica: { nome: op.titulo, empresaId: op.empresaId, setorId: op.setorId, descricao: [op.observacao, op.proposta].filter(Boolean).join('\n') }, fala: 'Peguei a oportunidade e deixei o pedido pronto na Fábrica. Toque em Abrir.' });
   } else if (id === 'report') {
     if (s) add(`Relatório do setor ${s.nome}`, 'PDF com prévia; só salva se você aprovar', { pedido: `relatório do setor ${s.nome}` });
     if (e) add(`Relatório da ${e.nome}`, 'A empresa inteira', { pedido: `relatório da empresa ${e.nome}` });
-    if (ultima && ultima.analise) add(`Ata de “${ultima.titulo}”`, dataBR(ultima.data), { ata: ultima.id, fala: 'Montando a ata.' });
+    if (ultima && ultima.analise) add(`Ata de “${ultima.titulo}”`, dataBR(ultima.data), { ata: ultima.id, fala: 'Montando a ata. Aviso aqui quando estiver pronta.' });
   } else if (id === 'scout') {
     const g = e ? S.gargalos.filter((x) => x.empresaId === e.id && situacaoDe(x) !== 'Resolvido')[0] : null;
-    if (g) add(`Já resolvemos algo parecido com “${g.titulo}”?`, 'Procura na Biblioteca de soluções', { abrir: 'biblioteca', busca: g.titulo, fala: 'Procurando na Biblioteca.' });
-    add('Abrir a Biblioteca de soluções', 'Tudo o que a Real Forte já resolveu', { abrir: 'biblioteca', fala: 'Abrindo a Biblioteca.' });
+    if (g) add(`Já resolvemos algo parecido com “${g.titulo}”?`, 'Procura na Biblioteca de soluções', { abrir: 'biblioteca', busca: g.titulo, fala: 'Procurando na Biblioteca. Aviso aqui quando achar.' });
+    add('Abrir a Biblioteca de soluções', 'Tudo o que a Real Forte já resolveu', { abrir: 'biblioteca', fala: 'Separei a Biblioteca. Está pronta ali em cima: toque em Abrir.' });
   } else if (id === 'pixel') {
-    if (e) add(`Mapa mental da ${e.nome}`, 'Setores, travas e oportunidades, tudo ligado', { abrir: 'mapa-' + e.id, fala: 'Montando o mapa mental. Arraste e toque para explorar.' });
-    if (e) add(`Apresentar a ${e.nome}`, 'Modo apresentação, sem outras empresas', { abrir: 'ap-' + e.id, fala: 'Modo apresentação ligado.' });
+    if (e) add(`Mapa mental da ${e.nome}`, 'Setores, travas e oportunidades, tudo ligado', { abrir: 'mapa-' + e.id, fala: 'Montando o mapa mental. Aviso aqui quando estiver pronto.' });
+    if (e) add(`Apresentar a ${e.nome}`, 'Modo apresentação, sem outras empresas', { abrir: 'ap-' + e.id, fala: 'A apresentação está pronta. Toque em Abrir quando for mostrar.' });
   } else if (id === 'fix') {
     const emExec = e ? S.gargalos.filter((x) => x.empresaId === e.id && situacaoDe(x) === 'Em execução') : [];
-    if (emExec.length) add(`${plural(emExec.length, 'melhoria em execução', 'melhorias em execução')}`, e.nome, { abrir: 'sg-' + emExec[0].setorId, fala: 'Abrindo o que está em execução.' });
-    if (s) add(`Gargalos de ${s.nome}`, 'O quadro do setor', { abrir: 'sg-' + s.id, fala: 'Abrindo os gargalos do setor.' });
+    if (emExec.length) add(`${plural(emExec.length, 'melhoria em execução', 'melhorias em execução')}`, e.nome, { abrir: 'sg-' + emExec[0].setorId, fala: 'Separei o que está em execução. Toque em Abrir.' });
+    if (s) add(`Gargalos de ${s.nome}`, 'O quadro do setor', { abrir: 'sg-' + s.id, fala: 'Separei os gargalos do setor. Toque em Abrir.' });
   }
   return L.slice(0, 4);
 }
 // Faz a sugestão (chamada pelo Squad pela PONTE)
-function fazerSugestao(s) {
-  if (!s) return;
-  if (s.ata) { ataReuniao(s.ata); return; }
-  if (s.fabrica) { levarParaFabrica(s.fabrica); return; }
-  if (s.busca) UI.bibBusca = s.busca;
-  if (s.abrir) location.hash = s.abrir;
+/* Prepara o que a sugestão pede, sem mudar de tela: devolve { titulo?, abrir() }. O escritório mostra "trabalhando",
+   depois "pronto", e só abre quando o Lucas toca em Abrir (pedido dele: "não me leva até lá sem eu querer"). */
+function prepararSugestao(s) {
+  if (!s) return Promise.reject(new Error('nada a fazer'));
+  if (s.ata) return Promise.resolve({ abrir: () => ataReuniao(s.ata) });
+  if (s.fabrica) return Promise.resolve({ abrir: () => levarParaFabrica(s.fabrica) });
+  if (s.ferramentas) return prepararFerramentas(s.ferramentas);
+  return Promise.resolve({ abrir: () => { if (s.busca) UI.bibBusca = s.busca; location.hash = s.abrir; } });
+}
+// Builder lê o setor em segundo plano; o resultado fica guardado até o Lucas abrir
+async function prepararFerramentas(setorId) {
+  const s = setorPorId(setorId); if (!s) throw new Error('setor não encontrado');
+  if (!ia) throw new Error('a IA não está ligada');
+  await sugerirFerramentas(setorId);
+  const F = UI.ferramentas;
+  if (!F || F.setorId !== setorId) throw new Error('não deu certo');
+  if (F.estado === 'erro') throw new Error(F.erro || 'não deu certo');
+  const resultado = F;
+  return { titulo: F.estado === 'pronto' && F.lista.length ? `${plural(F.lista.length, 'ferramenta', 'ferramentas')} para ${s.nome}` : `Ferramentas para ${s.nome}`,
+    abrir: () => { UI.ferramentas = resultado; location.hash = 'so-' + setorId; } };
 }
 // Pedido escrito no Squad que é de um dos espaços novos (reunião, planilha, construir)
 function atalhoDoEstudio(texto) {
   const t = normal(texto);
-  if (/\bmapa mental|\bmapa da\b|\bmapa do\b/.test(t)) { const e = empresaDoSquad(); return { agente: 'pixel', abrir: e ? 'mapa-' + e.id : 'mapa', fala: 'Montando o mapa mental.' }; }
-  if (/\b(reuniao|reunioes|ata|transcri|gravar|gravacao|rf voz)/.test(t)) return { agente: 'atlas', abrir: /nova|gravar|gravacao/.test(t) || !reunioesOrdenadas().length ? 'rn-nova' : 'reunioes', fala: 'Abrindo o RF Voz.' };
-  if (/\b(planilha|csv|xlsx|excel|tabela)/.test(t) && !/\bferramenta/.test(t)) return { agente: 'data', abrir: 'planilha', fala: 'Manda a planilha que eu leio.' };
-  if (/\b(constro|construir|construa|fabrica|cria a ferramenta|criar a ferramenta|faz a ferramenta|fazer a ferramenta)/.test(t)) return { agente: 'builder', abrir: 'fabrica', fala: 'Abrindo a Fábrica.' };
+  if (/\bmapa mental|\bmapa da\b|\bmapa do\b/.test(t)) { const e = empresaDoSquad(); return { agente: 'pixel', titulo: e ? 'Mapa mental da ' + e.nome : 'Mapa mental', abrir: e ? 'mapa-' + e.id : 'mapa', fala: 'Montando o mapa mental. Aviso aqui quando estiver pronto.' }; }
+  if (/\b(reuniao|reunioes|ata|transcri|gravar|gravacao|rf voz)/.test(t)) return { agente: 'atlas', titulo: 'RF Voz', abrir: /nova|gravar|gravacao/.test(t) || !reunioesOrdenadas().length ? 'rn-nova' : 'reunioes', fala: 'Separei o RF Voz. Toque em Abrir quando quiser.' };
+  if (/\b(planilha|csv|xlsx|excel|tabela)/.test(t) && !/\bferramenta/.test(t)) return { agente: 'data', titulo: 'Leitor de planilha', abrir: 'planilha', fala: 'Pronto para ler. Toque em Abrir e manda a planilha.' };
+  if (/\b(constro|construir|construa|fabrica|cria a ferramenta|criar a ferramenta|faz a ferramenta|fazer a ferramenta)/.test(t)) return { agente: 'builder', titulo: 'Fábrica de ferramentas', abrir: 'fabrica', fala: 'Deixei a Fábrica pronta. Toque em Abrir quando quiser.' };
   return null;
 }
 
@@ -1131,6 +1145,8 @@ function contextoDoAtlas() {
     rf_sinais_novos: SQ.ap ? 0 : sinaisNovos(), itens_na_biblioteca: itensBiblioteca().length };
 }
 // Ferramentas que o Atlas usa. "agente" = quem acende no escritório quando ela roda. Ações que mudam de tela esperam a resposta terminar.
+const NOME_TELA = { inicio: 'Início', empresa: 'Empresa', setor: 'Setor', checkup: 'Check-up', rf_voz: 'RF Voz', nova_reuniao: 'Nova reunião', planilha: 'Leitor de planilha', fabrica: 'Fábrica de ferramentas',
+  mapa_mental: 'Mapa mental', biblioteca: 'Biblioteca de soluções', sinais: 'RF Sinais', rf_intelligence: 'RF Intelligence', ajustes: 'Ajustes' };
 function ferramentasDoAtlas(depois) {
   const empresaDe = (nome) => (nome ? acharPorNome(empresasVisiveis(), nome) : empresaDoSquad());
   const setorDe = (nome, empresa) => { const e = empresaDe(empresa); return e ? acharPorNome(setoresDa(e.id), nome) : null; };
@@ -1170,17 +1186,18 @@ function ferramentasDoAtlas(depois) {
         const h = { inicio: 'inicio', empresa: e && 'e-' + e.id, setor: s && (ABA[aba] || 's-') + s.id, checkup: e && 'ck-' + e.id, rf_voz: 'reunioes', nova_reuniao: 'rn-nova', planilha: 'planilha', fabrica: 'fabrica',
           mapa_mental: e && 'mapa-' + e.id, biblioteca: 'biblioteca', sinais: 'sinais', rf_intelligence: 'ia', ajustes: 'ajustes' }[tela];
         if (!h) nega('Não sei abrir essa tela (ou faltou a empresa/setor).'); if (SQ.ap && !/^(mapa-|e-|ck-)/.test(h)) nega('Apresentando para o cliente: fico nesta tela.');
-        depois.push(() => { location.hash = h; }); return { vai_abrir: h }; } },
+        depois.push({ agente: 'atlas', titulo: NOME_TELA[tela] + (s ? ' · ' + s.nome : e && tela !== 'inicio' ? ' · ' + e.nome : ''), preparar: () => Promise.resolve({ abrir: () => { location.hash = h; } }) });
+        return { pronto_na_bandeja: h }; } },
     { agente: 'report', name: 'gerar_relatorio', description: 'O Report gera o PDF (do setor ou da empresa do escritório) e mostra a prévia; só salva com aprovação do Lucas.',
       inputSchema: { type: 'object', properties: { tipo: { type: 'string', enum: ['setor', 'empresa'] }, setor: { type: 'string' } }, required: ['tipo'] },
       execute: ({ tipo, setor }) => { const e = empresaDoSquad(); if (!e) nega('Escolha uma empresa no escritório primeiro.'); const s = tipo === 'setor' ? setorDe(setor) : null; if (tipo === 'setor' && !s) nega('Setor não encontrado.');
-        depois.push((cb) => cb.relatorio(s ? { tipo: 'setor', id: s.id, nome: s.nome } : { tipo: 'empresa', id: e.id, nome: e.nome })); return { vai_gerar: s ? 'relatório do setor ' + s.nome : 'relatório da empresa ' + e.nome }; } },
+        depois.push({ relatorio: s ? { tipo: 'setor', id: s.id, nome: s.nome } : { tipo: 'empresa', id: e.id, nome: e.nome } }); return { vai_gerar: s ? 'relatório do setor ' + s.nome : 'relatório da empresa ' + e.nome }; } },
     { agente: 'builder', name: 'sugerir_ferramentas', description: 'O Builder lê o setor (anotações, gargalos, check-up, sinais) e sugere até 5 ferramentas que o Lucas constrói. Abre a aba Oportunidades do setor.',
       inputSchema: { type: 'object', properties: { setor: { type: 'string' } }, required: ['setor'] },
-      execute: ({ setor }) => { if (SQ.ap) nega('Apresentando: fica para depois.'); const s = setorDe(setor); if (!s) nega('Setor não encontrado.'); depois.push(() => { location.hash = 'so-' + s.id; setTimeout(() => sugerirFerramentas(s.id), 350); }); return { vai_ler: s.nome }; } },
+      execute: ({ setor }) => { if (SQ.ap) nega('Apresentando: fica para depois.'); const s = setorDe(setor); if (!s) nega('Setor não encontrado.'); depois.push({ agente: 'builder', titulo: 'Ferramentas para ' + s.nome, preparar: () => prepararFerramentas(s.id) }); return { vai_ler: s.nome }; } },
     { agente: 'pixel', name: 'mapa_mental', description: 'A Pixel abre o mapa mental interativo da empresa (setores, gargalos, oportunidades, check-up, sinais e reuniões ligados).',
       inputSchema: { type: 'object', properties: { empresa: { type: 'string' } } },
-      execute: ({ empresa }) => { const e = empresaDe(empresa); if (!e) nega('Empresa não encontrada.'); depois.push(() => { location.hash = 'mapa-' + e.id; }); return { vai_abrir: 'mapa mental da ' + e.nome }; } },
+      execute: ({ empresa }) => { const e = empresaDe(empresa); if (!e) nega('Empresa não encontrada.'); depois.push({ agente: 'pixel', titulo: 'Mapa mental da ' + e.nome, preparar: () => Promise.resolve({ abrir: () => { location.hash = 'mapa-' + e.id; } }) }); return { pronto_na_bandeja: 'mapa mental da ' + e.nome }; } },
     { agente: 'atlas', name: 'trocar_empresa', description: 'Troca a empresa que está no escritório (Squad).',
       inputSchema: { type: 'object', properties: { empresa: { type: 'string' } }, required: ['empresa'] },
       execute: ({ empresa }) => { if (SQ.ap) nega('Apresentando: não troco de empresa.'); const e = acharPorNome(empresasAtivas(), empresa); if (!e) nega('Empresa não encontrada.'); escolherEmpresaDoEscritorio(e.id); if (SQ.api) SQ.api.atualizar(); return { agora: e.nome }; } }
@@ -1197,7 +1214,7 @@ Regras:
 - Fatos, números, nomes e situações de cliente: só o que está no CONTEXTO ou no que as ferramentas devolveram. Se não tem no painel, diga que não tem e como conseguir (anotar no setor, gravar a reunião, pedir ao setor). Nunca invente.
 - Conhecimento geral (boas práticas, Excel, processos) pode, mas deixe claro que é geral, não do cliente.
 - Percentual, prazo, limite, meta, preço, desconto, validade, jornada: não escolha número. Diga de quem é a decisão (comercial, logística, RH, responsável pelo setor) e escreva a pergunta para levar.
-- Para fazer algo (abrir tela, gerar relatório, sugerir ferramentas, mapa mental, trocar de empresa), use as ferramentas. Diga em uma frase o que vai acontecer.
+- Para fazer algo (abrir tela, gerar relatório, sugerir ferramentas, mapa mental, trocar de empresa), use as ferramentas. NADA muda de tela sozinho: o agente trabalha e o resultado aparece pronto na bandeja do escritório; o Lucas toca em "Abrir" quando quiser. Diga isso em uma frase.
 ${SQ.ap ? '- AGORA O LUCAS ESTÁ APRESENTANDO PARA O CLIENTE: fale só da empresa apresentada, não cite outras empresas, não abra outras telas.\n' : ''}- Português do Brasil, informal e direto, como colega de trabalho. Curto: até 4 frases, ou uma lista de até 5 itens curtos. Sem markdown pesado (pode usar • para lista).`;
 }
 // Conversa: cb.escrevendo(texto parcial), cb.agente(id) para acender no escritório, cb.relatorio(p) do Report. Devolve { texto, depois() }
@@ -1215,7 +1232,7 @@ async function conversarComAtlas(texto, agenteId, cb) {
     const resposta = String((r && r.text) || '').trim() || 'Feito.';
     ATLAS.historico.push({ role: 'user', content: texto }, { role: 'assistant', content: resposta });
     if (ATLAS.historico.length > 20) ATLAS.historico.splice(0, ATLAS.historico.length - 20);
-    return { texto: resposta, usadas, depois: () => depois.forEach((f) => { try { f(cb); } catch (x) { console.warn(x); } }) };
+    return { texto: resposta, usadas, entregas: depois };   // o escritório põe cada uma na bandeja (trabalhando → pronto → Abrir)
   } finally { ATLAS.ocupado = false; }
 }
 

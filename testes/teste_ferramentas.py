@@ -59,7 +59,12 @@ with sync_playwright() as p:
     pg.evaluate("location.hash = 'inicio'"); pg.wait_for_timeout(1500)
     pg.evaluate("escolherEmpresaDoEscritorio('exemplo'); SQ.api.atualizar()"); pg.wait_for_timeout(300)
     pg.fill('#pergunta', 'Builder, que ferramentas dá para fazer na logística?'); pg.press('#pergunta', 'Enter'); pg.wait_for_timeout(2600)
-    confere(pg.evaluate("location.hash") == '#so-ex-logistica' and pg.evaluate("!!document.querySelector('.sugestoes.ferr')"), 'pelo Squad: o Builder abre as Oportunidades da Logística e lê')
+    for _ in range(30):
+        if pg.evaluate("!!document.getElementById('squad-host').shadowRoot.querySelector('[data-ir-entrega]')"): break
+        pg.wait_for_timeout(200)
+    confere(pg.evaluate("location.hash") == '#inicio' and 'ferramenta' in pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelector('#etiquetas').textContent"), 'pelo Squad: o Builder lê no escritório e fica pronto na bandeja (sem mudar de tela)')
+    pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelector('[data-ir-entrega]').click()"); pg.wait_for_timeout(800)
+    confere(pg.evaluate("location.hash") == '#so-ex-logistica' and pg.evaluate("document.querySelectorAll('.ferramenta').length") == 5, 'Abrir: leva às Oportunidades da Logística com as 5 sugestões já lidas')
     confere(not erros, f'sem erro na página {erros[:3]}')
     nav.close()
 print('\n' + ('TUDO CERTO' if not falhas else f'{len(falhas)} FALHA(S)'))

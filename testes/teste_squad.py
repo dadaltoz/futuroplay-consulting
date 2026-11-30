@@ -47,7 +47,7 @@ with sync_playwright() as p:
     confere(vis('.lado'), 'Início: o Real Forte Lab continua (barra lateral com empresas, Biblioteca, RF Sinais…)')
     confere(pg.evaluate("document.getElementById('squad-host').parentNode.id") == 'squad-lugar', 'o Squad é o painel principal, dentro da tela Início')
     confere(pg.evaluate(f"!{SOMBRA}.querySelector('.barra-menu, .relogio, #menubar')"), 'sem a barra de menu do Mac (não parece um MacBook)')
-    confere(pg.evaluate(f"{SOMBRA}.querySelectorAll('#etiquetas .etq').length") == 6, '6 etiquetas de vidro (Atlas está pintado na mesa; Report é o card)')
+    confere(pg.evaluate(f"[...{SOMBRA}.querySelectorAll('#etiquetas .etq')].filter(e => e.getClientRects().length).length") == 7, '7 etiquetas de vidro à vista (o Report ganhou a dele; a do Atlas só aparece quando ele tem entrega)')
     confere(pg.evaluate("getComputedStyle(document.getElementById('squad-host').shadowRoot.querySelector('.etq')).backdropFilter").startswith('blur'), 'vidro de verdade (desfoque) nas etiquetas')
     pg.screenshot(path=str(OUT / '01-inicio.png'))
     # empresa: escolhe a Distribuidora Exemplo pelo menu do topo
@@ -63,18 +63,18 @@ with sync_playwright() as p:
     confere(len(setores) == 7 and 'Logística' in setores, f'Setores = os da empresa: {setores}')
     pg.click('#conteudo [data-setor-id="ex-logistica"]'); pg.wait_for_timeout(400)
     pg.screenshot(path=str(OUT / '03-setores.png'))
-    confere('Logística' in pg.evaluate(f"{SOMBRA}.querySelector('#repT2').textContent"), 'card do Report mostra o setor marcado')
+    confere(not pg.evaluate(f"{SOMBRA}.querySelector('#report').getClientRects().length"), 'o card fixo do Report não aparece mais no painel (pedido do Lucas)')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     # Report de verdade pelo Pergunte ao Atlas
     pg.evaluate("window.__arquivo = null"); pg.fill('#pergunta', 'Report, faz o relatório do setor de logística'); pg.press('#pergunta', 'Enter')
     pg.wait_for_timeout(1300)
-    confere(pg.evaluate(f"{SOMBRA}.querySelector('#repT1').textContent") == 'Gerando relatório...', 'card: gerando relatório')
+    confere('trabalhando' in pg.evaluate(f"{SOMBRA}.querySelector('#etiquetas').textContent"), 'bandeja: Report trabalhando')
     for _ in range(40):
-        if pg.evaluate(f"{SOMBRA}.querySelector('#repT1').textContent") == 'Relatório pronto': break
+        if pg.evaluate(f"!!{SOMBRA}.querySelector('[data-ir-entrega]')"): break
         pg.wait_for_timeout(250)
-    confere(pg.evaluate(f"{SOMBRA}.querySelector('#repT1').textContent") == 'Relatório pronto', 'card: relatório pronto')
+    confere(pg.evaluate(f"!!{SOMBRA}.querySelector('.etq.pronto')") and not pg.evaluate("!!document.querySelector('.ql')"), 'bandeja: relatório pronto, e a prévia NÃO abre sozinha')
     pg.wait_for_timeout(500); pg.screenshot(path=str(OUT / '04-pronto.png'))
-    pg.click('#report')
+    pg.click('[data-ir-entrega]')
     for _ in range(60):
         if pg.evaluate("!!document.querySelector('.ql') && document.querySelectorAll('.ql-pagina').length >= 2"): break
         pg.wait_for_timeout(250)
@@ -88,7 +88,6 @@ with sync_playwright() as p:
         (OUT / 'relatorio.pdf').write_bytes(base64.b64decode(arq['base64']))
         txt = subprocess.run(['pdftotext', str(OUT / 'relatorio.pdf'), '-'], capture_output=True, text=True).stdout
         confere('Logística' in txt and 'Distribuidora Exemplo' in txt, 'o PDF salvo é o relatório da Logística da Distribuidora Exemplo')
-    confere(pg.evaluate(f"{SOMBRA}.querySelector('#repT1').textContent") == 'Relatório entregue', 'card: relatório entregue')
     # Sem IA (caminho antigo): Sherlock responde com o painel; Pixel avisa que a ferramenta não está ligada. Com IA vira conversa (teste_estudio.py)
     pg.evaluate('() => { window.__iaGuardada = ia; ia = null; }')
     pg.fill('#pergunta', 'Sherlock, qual o maior gargalo?'); pg.press('#pergunta', 'Enter'); pg.wait_for_timeout(1900)

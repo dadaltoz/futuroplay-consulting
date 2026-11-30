@@ -209,14 +209,33 @@ with sync_playwright() as p:
     confere(any('Relatório do setor' in s for s in sug) and any('Ata de' in s for s in sug), f'gaveta do Report: sugestões prontas com os dados da empresa {sug}')
     pg.screenshot(path=str(FOTOS / '14-squad-sugestoes.png'))
     pg.evaluate("SQ.api.abrirAgente('data')"); pg.wait_for_timeout(400)
-    pg.evaluate("[...document.getElementById('squad-host').shadowRoot.querySelectorAll('.sug')].find(b => b.textContent.includes('Ler uma planilha')).click()"); pg.wait_for_timeout(1800)
-    confere(pg.evaluate("location.hash") == '#planilha', 'tocar em "Ler uma planilha" na gaveta do Data abre o Leitor')
+    pg.evaluate("[...document.getElementById('squad-host').shadowRoot.querySelectorAll('.sug')].find(b => b.textContent.includes('Ler uma planilha')).click()"); pg.wait_for_timeout(400)
+    for _ in range(30):
+        if pg.evaluate("!!document.getElementById('squad-host').shadowRoot.querySelector('[data-ir-entrega]')"): break
+        pg.wait_for_timeout(200)
+    confere(pg.evaluate("location.hash") == '#inicio' and pg.evaluate("!!document.getElementById('squad-host').shadowRoot.querySelector('.etq.pronto')"), '"Ler uma planilha" na gaveta do Data: fica pronto na bandeja, sem mudar de tela')
+    pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelector('[data-ir-entrega]').click()"); pg.wait_for_timeout(700)
+    confere(pg.evaluate("location.hash") == '#planilha', '"Ler uma planilha" na gaveta do Data: tocar em Abrir leva até lá')
+
     pg.evaluate("location.hash = 'inicio'"); pg.wait_for_timeout(1500)
-    pg.fill('#pergunta', 'Builder, constrói uma ferramenta de devolução'); pg.press('#pergunta', 'Enter'); pg.wait_for_timeout(1800)
-    confere(pg.evaluate("location.hash") == '#fabrica', '"Builder, constrói…" no Pergunte ao Atlas abre a Fábrica')
+    pg.fill('#pergunta', 'Builder, constrói uma ferramenta de devolução'); pg.press('#pergunta', 'Enter'); pg.wait_for_timeout(400)
+    for _ in range(30):
+        if pg.evaluate("!!document.getElementById('squad-host').shadowRoot.querySelector('[data-ir-entrega]')"): break
+        pg.wait_for_timeout(200)
+    confere(pg.evaluate("location.hash") == '#inicio' and pg.evaluate("!!document.getElementById('squad-host').shadowRoot.querySelector('.etq.pronto')"), '"Builder, constrói…": fica pronto na bandeja, sem mudar de tela')
+    pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelector('[data-ir-entrega]').click()"); pg.wait_for_timeout(700)
+    confere(pg.evaluate("location.hash") == '#fabrica', '"Builder, constrói…": tocar em Abrir leva até lá')
+
     pg.evaluate("location.hash = 'inicio'"); pg.wait_for_timeout(1500)
-    pg.fill('#pergunta', 'resume a reunião de ontem'); pg.press('#pergunta', 'Enter'); pg.wait_for_timeout(1800)
-    confere(pg.evaluate("location.hash") == '#reunioes', '"resume a reunião" abre o RF Voz')
+    pg.fill('#pergunta', 'resume a reunião de ontem'); pg.press('#pergunta', 'Enter'); pg.wait_for_timeout(1700)
+    pg.screenshot(path=str(FOTOS / '14b-bandeja.png'))
+    for _ in range(30):
+        if pg.evaluate("!!document.getElementById('squad-host').shadowRoot.querySelector('[data-ir-entrega]')"): break
+        pg.wait_for_timeout(200)
+    confere(pg.evaluate("location.hash") == '#inicio' and pg.evaluate("!!document.getElementById('squad-host').shadowRoot.querySelector('.etq.pronto')"), '"resume a reunião": fica pronto na bandeja, sem mudar de tela')
+    pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelector('[data-ir-entrega]').click()"); pg.wait_for_timeout(700)
+    confere(pg.evaluate("location.hash") == '#reunioes', '"resume a reunião": tocar em Abrir leva até lá')
+
     # apresentação: nenhuma sugestão (nada de outra tela na frente do cliente)
     pg.evaluate("location.hash = 'ap-exemplo'"); pg.wait_for_timeout(1500)
     pg.evaluate("SQ.api.abrirAgente('atlas')"); pg.wait_for_timeout(400)
@@ -237,7 +256,13 @@ with sync_playwright() as p:
     confere('CONTEXTO DO PAINEL' in pg.evaluate("window.__msgs[window.__msgs.length - 1].content") and 'Distribuidora Exemplo' in pg.evaluate("window.__msgs[window.__msgs.length - 1].content"), 'o Atlas recebe o contexto do painel (empresa do escritório)')
     pg.screenshot(path=str(FOTOS / '15-atlas-conversa.png'))
     pg.wait_for_timeout(1800)
-    confere(pg.evaluate("location.hash") == '#sg-ex-logistica', 'a ação pedida acontece depois da resposta (abriu os gargalos da Logística)')
+    for _ in range(30):
+        if pg.evaluate("!!document.getElementById('squad-host').shadowRoot.querySelector('[data-ir-entrega]')"): break
+        pg.wait_for_timeout(200)
+    confere(pg.evaluate("location.hash") == '#inicio' and pg.evaluate("!!document.getElementById('squad-host').shadowRoot.querySelector('.etq.pronto')"), 'Atlas: a tela pedida: fica pronto na bandeja, sem mudar de tela')
+    pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelector('[data-ir-entrega]').click()"); pg.wait_for_timeout(700)
+    confere(pg.evaluate("location.hash") == '#sg-ex-logistica', 'Atlas: a tela pedida: tocar em Abrir leva até lá')
+
     confere(pg.evaluate("ATLAS.historico.length") == 2, 'memória da conversa nesta visita')
 
     # ---------- Mapa mental (Pixel) ----------

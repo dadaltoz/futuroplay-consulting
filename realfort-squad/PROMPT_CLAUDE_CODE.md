@@ -396,6 +396,7 @@ Vale para os dois microfones: o da pílula do Atlas e o da barra "Pergunte ao At
 | Ajuste fino 2 (pedido do Lucas) | ✅ **Sem a barra de menu do Mac** (não é para parecer um MacBook): o palco mostra a foto de y = 35 para baixo (1586 × 957), tudo continua nas coordenadas da foto dentro de `.quadro`. ✅ **Mãos e objetos recortados pelo contorno** (`CONTORNOS` em `pecas.py`), não mais retângulo: antes a barriga, o peito, a borda do laptop e o teclado mexiam junto com a mão (a "barriga mexendo" da Pixel). O fundo embaixo deles é repintado (`cena_fundo.*`, é ele que o montar usa). Braço esquerdo do Atlas cortado na tampa do laptop (`corte`). Catraca do Fix ±8°. ✅ Anéis dos fones ovais e no lugar do LED de cada fone. ✅ Tela do tablet da Pixel, monitor do Builder e teclado do Sherlock remedidos (antes pegavam moldura, braço e tampa). ✅ Nome longo da empresa numa linha só, com reticências |
 | Extra (pedido do Lucas) | ✅ **Playlist:** clicar no fone abre um mini player no jeito do Apple Music (capa, faixa, tempo real, voltar, tocar/pausar, avançar, "A seguir"). Pausar no player faz o robô parar de curtir; tocar faz ele curtir. Builder e Sherlock dizem que estão sem música. A gaveta do agente mostra "Ouvindo" com botão "Playlist" |
 | Sugestões prontas (pedido do Lucas, 30/11) | ✅ Ligado ao painel, a gaveta de cada agente abre com **"Sugestões para agora"**: até 4 pedidos montados com os dados da empresa (setor mais crítico, última reunião, setor com mais anotações). Um toque e o agente faz (`PONTE.sugestoes`, `fazerSugestao`). Pedido de reunião, planilha ou construir ferramenta no "Pergunte ao Atlas" abre o espaço certo do painel (`PONTE.atalho`). Apresentando para o cliente: nenhuma sugestão. |
+| Bandeja de entregas (pedido do Lucas, 30/11) | ✅ Pedido não muda de tela sozinho: o agente trabalha no escritório (etiqueta com anel girando), a bandeja (`#entregas`, embaixo do seletor de empresa) mostra "trabalhando…" e depois "pronto · Abrir". Só o toque em Abrir leva até lá (`trabalho`, `novaEntrega`, `pronta`, `falhou`). O card fixo do Report saiu no painel; o relatório também vai para a bandeja (a prévia só abre no Abrir). |
 | Atlas conversa (pedido do Lucas, 30/11) | ✅ Com IA, o "Pergunte ao Atlas" (e o "Mandar tarefa" da gaveta) vira conversa: `conversar()` → `PONTE.conversar` (IA com as ferramentas do painel). Enquanto pensa, o agente acende e o balão mostra três pontinhos; quando ele usa a ferramenta de outro agente, o Atlas passa e esse agente acende. Ações diretas (Report gerando PDF, Builder lendo o setor) seguem o caminho rápido. Sem IA, volta o caminho antigo. |
 
 ## 14. Como conferir se ficou igual (método)
@@ -626,6 +627,35 @@ button { background: none; border: 0; cursor: pointer; }
 .pergunte:focus-within { box-shadow: 0 0 0 calc(var(--u)*2) rgba(255,160,80,.6), 0 calc(var(--u)*10) calc(var(--u)*30) rgba(20,10,5,.3); }
 
 /* resposta do Atlas (balão acima da barra) */
+/* entrega na etiqueta do agente (pedido do Lucas): trabalhando = loading da Apple no lugar do ícone; pronto = check verde
+   + cápsula "pronto · Abrir" logo embaixo. Só o toque em Abrir muda de tela. */
+.etq .etq-ic { display: grid; place-items: center; width: calc(var(--u) * 28); height: calc(var(--u) * 28); flex: none; }
+.etq .etq-ic svg { width: 100%; height: 100%; }
+.etq.so-entrega { display: none; }
+.etq.so-entrega.trabalhando, .etq.so-entrega.pronto, .etq.so-entrega.erro { display: flex; }
+.spin-apple { animation: girarApple .85s steps(8) infinite; }
+@keyframes girarApple { to { transform: rotate(360deg); } }
+.check-apple { animation: checkChega .5s cubic-bezier(.2,.9,.25,1.4) both; }
+.check-apple path { stroke-dasharray: 20; stroke-dashoffset: 20; animation: checkRisca .35s .15s ease-out forwards; }
+@keyframes checkChega { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes checkRisca { to { stroke-dashoffset: 0; } }
+.etq.pronto { box-shadow: 0 0 0 calc(var(--u) * 1.5) rgba(52,199,89,.75), 0 0 calc(var(--u) * 22) rgba(52,199,89,.4); }
+.etq-entrega { display: none; align-items: center; gap: calc(var(--u) * 8); max-width: calc(var(--u) * 330); padding: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 22); background: rgba(18,22,34,.72); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+  box-shadow: inset 0 0 0 calc(var(--u) * 1) rgba(255,255,255,.14), 0 calc(var(--u) * 10) calc(var(--u) * 26) rgba(0,0,0,.35); color: #fff; z-index: 5; }
+.etq-entrega.on { display: flex; animation: entregaChega .45s cubic-bezier(.2,.9,.25,1.15) both; }
+@keyframes entregaChega { from { opacity: 0; transform: translateY(calc(var(--u) * -8)) scale(.96); } to { opacity: 1; transform: none; } }
+.etq-entrega .tx { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.etq-entrega small { font-size: calc(var(--u) * 12); opacity: .7; }
+.etq-entrega.erro small { color: #ffb4a8; opacity: 1; }
+.etq-entrega b { font-size: calc(var(--u) * 14.5); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.etq-entrega .ir { height: calc(var(--u) * 34); padding: 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 17); background: #ff7a1a; font-size: calc(var(--u) * 14.5); font-weight: 600; flex: none; }
+.etq-entrega .ir:hover { background: #ff8c38; }
+.etq-entrega .x { width: calc(var(--u) * 26); height: calc(var(--u) * 26); border-radius: 50%; opacity: .55; flex: none; font-size: calc(var(--u) * 16); line-height: 1; }
+.etq-entrega .x:hover { opacity: 1; background: rgba(255,255,255,.14); }
+@media (prefers-reduced-motion: reduce) { .spin-apple, .check-apple, .check-apple path, .etq-entrega.on { animation: none; stroke-dashoffset: 0; } }
+/* ligado ao painel: o card fixo do Report sai (pedido do Lucas); o relatório aparece na bandeja de entregas */
+#palco.ligado #report { display: none; }
 /* o balão fica preso pela BORDA DE BAIXO (logo acima da barra): resposta longa cresce para cima, nunca some atrás da barra */
 .resposta { left: calc(var(--u) * 523); top: calc(var(--u) * 876); width: calc(var(--u) * 540); min-height: calc(var(--u) * 84);
   border-radius: calc(var(--u) * 22); padding: calc(var(--u) * 14) calc(var(--u) * 18); display: flex; gap: calc(var(--u) * 14); align-items: flex-start;
@@ -964,10 +994,14 @@ var AGENTES = [
   { id: "report", nome: "Report", funcao: "Relatórios", cx: 765, cy: 670, r: 120,
     faz: "Junta o trabalho do time e entrega o relatório do setor no fim do período.", palavras: ["relatório", "relatorio", "resumo", "fechamento", "report"] }
 ];
+// etiquetas que só existem ligado ao painel (o card do Report saiu; o Atlas está pintado na mesa e ganha uma só quando tem entrega)
+var ETQ_PAINEL = { report: { x: 905, y: 640, l: 150, icone: "documento" }, atlas: { x: 1010, y: 470, l: 150, icone: "estrela", soEntrega: true } };
 var SETORES = ["Marketing", "Merchandising", "Vendas", "Logística", "RH"];
 var AVATAR = { /* rostos recortados da própria cena */ __AVATARES__ };
 
 var ICONES = {
+  documento: '<svg viewBox="0 0 28 28" fill="none"><path d="M8 3.5h8.5l5 5v15a1.5 1.5 0 01-1.5 1.5H8A1.5 1.5 0 016.5 23.5v-18.5A1.5 1.5 0 018 3.5z" stroke="#fff" stroke-width="2"/><path d="M16 3.8v5h5M10 14h8M10 18h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+  estrela: '<svg viewBox="0 0 28 28" fill="none"><path d="M12 3.5c.6 4.4 2.2 6.8 7 7.6-4.8.8-6.4 3.2-7 7.6-.6-4.4-2.2-6.8-7-7.6 4.8-.8 6.4-3.2 7-7.6z" fill="#fff"/><path d="M21 15.5c.3 2.2 1 3.3 3.3 3.7-2.3.4-3 1.5-3.3 3.7-.3-2.2-1-3.3-3.3-3.7 2.3-.4 3-1.5 3.3-3.7z" fill="#fff" opacity=".85"/></svg>',
   martelo: '<svg viewBox="0 0 28 28" fill="none"><path d="M5 23l9.5-9.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M12.5 7.5l4-3c1.5-1 3.6-.5 4.6.6l2.4 2.6-2.2 2-1.4-1.2-2 2 2.6 2.6-2.2 2.2-6-6z" fill="#fff"/></svg>',
   grafico: '<svg viewBox="0 0 28 28" fill="none"><path d="M4 4v20h20" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M9 19v-5M13 19V9M17 19v-7M21 19V6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
   paleta: '<svg viewBox="0 0 28 28"><path d="M14 3.5C8 3.5 3.5 7.8 3.5 13.3c0 5.2 4.2 9.6 9.4 9.6 1.6 0 2.4-1 2.4-2.1 0-1.4-1.2-1.8-1.2-3 0-1.1.9-1.9 2.1-1.9h2.7c3.3 0 5.6-2.2 5.6-5.3C24.5 6.9 19.9 3.5 14 3.5z" fill="#b46ce8"/><circle cx="9" cy="12" r="1.9" fill="#ffd23f"/><circle cx="12.5" cy="8" r="1.9" fill="#4fd1ff"/><circle cx="17.5" cy="8.3" r="1.9" fill="#ff6fae"/><circle cx="20.3" cy="12.3" r="1.7" fill="#7cf29a"/></svg>',
@@ -994,11 +1028,16 @@ AGENTES.forEach(function (a) {
   var t = document.createElement("div"); t.className = "alvo"; t.dataset.agente = a.id; t.title = a.nome + " — " + a.funcao;
   t.style.cssText = "left:" + px(a.cx - a.r * .62) + ";top:" + px(a.cy - a.r * .62) + ";width:" + px(a.r * 1.24) + ";height:" + px(a.r * 1.1);
   $("#alvos").appendChild(t);
-  if (a.x == null) return;
-  var e = document.createElement("button"); e.className = "abs etq vidro"; e.dataset.agente = a.id; e.id = "et_" + a.id;
-  e.style.cssText = "left:" + px(a.x) + ";top:" + px(a.y) + ";width:" + px(a.l);
-  e.innerHTML = ICONES[a.icone] + "<span><b>" + esc(a.nome) + "</b><small>" + esc(a.funcao) + "</small></span>";
+  // ligado ao painel: o Report (sem o card) e o Atlas (só quando tem entrega) ganham etiqueta, para o "pronto" aparecer ao lado deles
+  var pos = a.x != null ? a : (PONTE && ETQ_PAINEL[a.id]) || null;
+  if (!pos) return;
+  var e = document.createElement("button"); e.className = "abs etq vidro" + (pos.soEntrega ? " so-entrega" : ""); e.dataset.agente = a.id; e.id = "et_" + a.id;
+  e.style.cssText = "left:" + px(pos.x) + ";top:" + px(pos.y) + ";width:" + px(pos.l);
+  e.innerHTML = '<span class="etq-ic">' + ICONES[a.icone || pos.icone] + "</span><span><b>" + esc(a.nome) + "</b><small>" + esc(a.funcao) + "</small></span>";
   $("#etiquetas").appendChild(e);
+  var c = document.createElement("div"); c.className = "abs etq-entrega" + (pos.x + pos.l > 1400 ? " direita" : ""); c.id = "ee_" + a.id;   // a cápsula do "pronto · Abrir", logo embaixo da etiqueta
+  c.style.cssText = (pos.x + pos.l > 1400 ? "right:" + px(1586 - pos.x - pos.l) : "left:" + px(pos.x)) + ";top:" + px(pos.y + 58);
+  $("#etiquetas").appendChild(c);
 });
 // onda do Atlas: barras cinza nas pontas, laranja no meio
 (function () {
@@ -1094,7 +1133,7 @@ function abrirAgente(id) {
     b.addEventListener("click", function () { var s = sugestoes[Number(b.dataset.sug)]; if (!s) return; fecharTudo(); fazerSugestao(id, s); });
   });
   RAIZ.querySelectorAll("[data-ferramentas]").forEach(function (b) {
-    b.addEventListener("click", function () { var sid = b.dataset.ferramentas; fecharTudo(); atlasPassa("builder"); setTimeout(function () { PONTE.ferramentas(sid); }, 1200); });
+    b.addEventListener("click", function () { var sid = b.dataset.ferramentas; fecharTudo(); atlasPassa("builder"); trabalho("builder", "Ferramentas para " + (setorEscolhido() || {}).nome, PONTE.prepararFerramentas(sid)); });
   });
   RAIZ.querySelectorAll("[data-gerar]").forEach(function (b) {
     b.addEventListener("click", function () { var c = PONTE.cliente(), s = setorEscolhido(); fecharTudo();
@@ -1198,7 +1237,10 @@ function conversar(t, id) {
     estado.resposta[quem] = r.texto.slice(0, 140);
     falar(quem, formatarFala(r.texto), Math.min(45000, 9000 + r.texto.length * 55));
     setTimeout(function () { if (estado.aberto !== quem) acender(quem, false); }, 2500);
-    setTimeout(r.depois, 1400);
+    (r.entregas || []).forEach(function (d) {
+      if (d.relatorio) { gerarRelatorio(d.relatorio); return; }
+      trabalho(d.agente, d.titulo, d.preparar());
+    });
   }, function () { acender(quem, false); falar("atlas", "Não consegui pensar agora. Tente de novo em instantes."); });
 }
 var ultimaFala = 0;
@@ -1226,6 +1268,59 @@ $("#formPergunta").addEventListener("submit", function (e) {
 /* Pedido de verdade (ligado ao painel). idForcado = pedido feito na gaveta de um agente.
    Report: gera o PDF (setor ou empresa) e mostra a prévia. Sherlock e Data: respondem com os números do painel.
    Os outros: o Atlas passa, e avisa que a ferramenta dele ainda não está ligada (o pedido fica anotado na fila). */
+/* ---------- Entregas: o agente trabalha onde está e avisa quando fica pronto ----------
+   novaEntrega(agente, titulo) mostra "trabalhando"; pronta(e, abrir) troca por "Pronto · Abrir"; falhou(e, texto) mostra o erro.
+   Nada muda de tela sozinho: quem decide ir é você, tocando em Abrir. */
+var entregas = [];
+var SPIN_APPLE = '<svg class="spin-apple" viewBox="0 0 28 28">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (k) {
+  return '<rect x="12.7" y="2.5" width="2.6" height="7.4" rx="1.3" fill="#fff" opacity="' + ((k + 1) / 8).toFixed(2) + '" transform="rotate(' + (k * 45) + ' 14 14)"/>'; }).join("") + '</svg>';
+var CHECK_APPLE = '<svg class="check-apple" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" fill="#34C759"/><path d="M8.3 14.6l3.9 3.9 7.6-8.2" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var ALERTA_APPLE = '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" fill="#FF9F0A"/><path d="M14 8v7.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="14" cy="19.6" r="1.7" fill="#fff"/></svg>';
+function pintarEntregas() {
+  AGENTES.forEach(function (a) {
+    var et = $("#et_" + a.id), caixa = $("#ee_" + a.id); if (!et) return;
+    var minhas = entregas.filter(function (e) { return e.agente === a.id; }), e = minhas[0], estadoAntes = et.dataset.estado || "";
+    var est = e ? e.estado : "";
+    et.classList.toggle("trabalhando", est === "trabalhando"); et.classList.toggle("pronto", est === "pronto"); et.classList.toggle("erro", est === "erro");
+    if (est !== estadoAntes) {   // só troca o ícone quando o estado muda (senão o check refaz a animação)
+      et.querySelector(".etq-ic").innerHTML = est === "trabalhando" ? SPIN_APPLE : est === "pronto" ? CHECK_APPLE : est === "erro" ? ALERTA_APPLE : ICONES[a.icone || (ETQ_PAINEL[a.id] || {}).icone];
+      et.querySelector("small").textContent = est === "trabalhando" ? "trabalhando…" : est === "pronto" ? "pronto" : est === "erro" ? "não deu certo" : a.funcao;
+      et.dataset.estado = est;
+    }
+    if (!caixa) return;
+    var mostrar = e && e.estado !== "trabalhando";
+    caixa.classList.toggle("on", !!mostrar); caixa.classList.toggle("erro", !!(e && e.estado === "erro"));
+    caixa.innerHTML = mostrar ? '<div class="tx"><small>' + (e.estado === "pronto" ? "Pronto" + (minhas.length > 1 ? " · +" + (minhas.length - 1) : "") : esc(e.erro || "não deu certo")) + '</small><b>' + esc(e.titulo) + '</b></div>' +
+      (e.estado === "pronto" ? '<button class="ir" data-ir-entrega="' + e.id + '">Abrir</button>' : '') + '<button class="x" data-tirar-entrega="' + e.id + '" aria-label="Dispensar">×</button>' : "";
+  });
+}
+function novaEntrega(agente, titulo) {
+  var e = { id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), agente: agente, titulo: titulo, estado: "trabalhando", desde: performance.now() };
+  entregas = entregas.filter(function (x) { return !(x.agente === agente && x.titulo === titulo); }); entregas.unshift(e); entregas = entregas.slice(0, 6); pintarEntregas();
+  if (robo[agente]) expressao(agente, "foco");
+  return e;
+}
+function pronta(e, abrir) {
+  setTimeout(function () {   // um respiro para dar para ver o agente trabalhando
+    if (entregas.indexOf(e) < 0) return; e.estado = "pronto"; e.abrir = abrir; pintarEntregas();
+    if (robo[e.agente]) { expressao(e.agente, "feliz"); }
+  }, Math.max(0, 1500 - (performance.now() - e.desde)));
+}
+function falhou(e, texto) { if (entregas.indexOf(e) < 0) return; e.estado = "erro"; e.erro = texto || "não deu certo"; pintarEntregas(); if (robo[e.agente]) expressao(e.agente, "pensando"); }
+// trabalho(agente, título, promessa): a promessa devolve { titulo?, abrir() }
+function trabalho(agente, titulo, promessa) {
+  var e = novaEntrega(agente, titulo);
+  Promise.resolve(promessa).then(function (r) { if (r && r.titulo) e.titulo = r.titulo; pronta(e, r && r.abrir); }, function (x) { falhou(e, x && x.message); });
+  return e;
+}
+RAIZ.addEventListener("click", function (ev) {
+  var ir = ev.target.closest("[data-ir-entrega]"), tirar = ev.target.closest("[data-tirar-entrega]");
+  if (!ir && !tirar) return;
+  ev.stopPropagation();
+  var id = (ir || tirar).getAttribute(ir ? "data-ir-entrega" : "data-tirar-entrega"), e = entregas.filter(function (x) { return x.id === id; })[0];
+  entregas = entregas.filter(function (x) { return x.id !== id; }); pintarEntregas();
+  if (ir && e && e.abrir) e.abrir();
+}, true);   /* na captura: tocar em Abrir não abre a gaveta do agente */
 // Sugestão tocada na gaveta: pedido pronto (segue o caminho do "Pergunte ao Atlas") ou uma tela do painel
 function fazerSugestao(id, s) {
   if (s.pedido) { processarPedido(s.pedido, s.agente || id); return; }
@@ -1233,12 +1328,13 @@ function fazerSugestao(id, s) {
   AGENTES.forEach(function (x) { acender(x.id, false); });
   if (quem.id !== "atlas") atlasPassa(quem.id);
   acender(quem.id, true); if (s.fala) falar(quem.id, esc(s.fala));
-  setTimeout(function () { acender(quem.id, false); PONTE.fazerSugestao(s); }, s.ata ? 300 : 1100);
+  setTimeout(function () { acender(quem.id, false); }, 2500);
+  trabalho(quem.id, s.titulo || s.texto, PONTE.preparar(s));   // fica na bandeja; você toca em Abrir quando quiser
 }
 function processarPedido(t, idForcado) {
   // reunião, planilha ou construir ferramenta: o agente certo abre o espaço dele no painel
   var at = !idForcado && PONTE.atalho ? PONTE.atalho(t) : null;
-  if (at) { fazerSugestao(at.agente, { agente: at.agente, abrir: at.abrir, fala: at.fala }); return; }
+  if (at) { fazerSugestao(at.agente, { agente: at.agente, titulo: at.titulo, abrir: at.abrir, fala: at.fala }); return; }
   var a = idForcado ? acha(idForcado) : quemFaz(t);
   // com IA: tudo vira conversa (o Atlas entende e usa as ferramentas). Só as ações diretas seguem o caminho rápido:
   // Report gerando o PDF e Builder lendo o setor
@@ -1262,8 +1358,8 @@ function executarPedido(a, t) {
   if (a.id === "builder" && PONTE.ferramentas) {   // Builder: ferramentas para o setor (abre a aba Oportunidades do setor)
     var b = PONTE.setorDoPedido(t, estado.setorId);
     if (b.duvida) { setTimeout(function () { falar("builder", esc(b.duvida)); }, 600); return; }
-    falar("atlas", "Passei para <b>Builder</b>: ferramentas para " + esc(b.nome) + ". Abrindo as oportunidades do setor.");
-    setTimeout(function () { PONTE.ferramentas(b.id); }, 1400); return;
+    falar("atlas", "Passei para <b>Builder</b>: ferramentas para " + esc(b.nome) + ". Ele avisa aqui quando estiver pronto.");
+    trabalho("builder", "Ferramentas para " + b.nome, PONTE.prepararFerramentas(b.id)); return;
   }
   if (a.id === "report") {
     var p = PONTE.qualRelatorio(t, estado.setorId);
@@ -2137,17 +2233,19 @@ function gerarRelatorio(p) {
   if (relatorio.estado === "gerando") { falar("report", "Já estou gerando um relatório. Um de cada vez."); return; }
   var titulo = p.tipo === "setor" ? "relatório do setor " + p.nome : "relatório da empresa " + p.nome, empresa = (PONTE.cliente() || {}).id;
   relatorio = { estado: "gerando", nome: p.nome, titulo: titulo, empresa: empresa }; pintarRelatorio();
+  var ent = PONTE ? novaEntrega("report", titulo.charAt(0).toUpperCase() + titulo.slice(1)) : null;
   var r = robo.report, agora = performance.now();
   r.presoAte = 0; r.forte = agora + 3000; r.rajadaAte = agora + 3000; r.proxOlhar = 0; expressao("report", "foco");
   var inicio = performance.now();
   Promise.resolve().then(function () { return PONTE.relatorio(p); }).catch(function (x) { return { erro: "Não deu para gerar o PDF agora (" + (x && x.message || x) + ")." }; })
     .then(function (G) { return new Promise(function (ok) { setTimeout(function () { ok(G); }, Math.max(0, 1800 - (performance.now() - inicio))); }); })   // dá para ver o Report trabalhando
     .then(function (G) {
-      if (relatorio.estado !== "gerando" || relatorio.empresa !== empresa) return;   // trocou de empresa no meio: descarta
-      if (!G || G.erro) { relatorio = { estado: "erro", nome: p.nome, titulo: titulo, empresa: empresa }; pintarRelatorio(); expressao("report", "pensando");
+      if (relatorio.estado !== "gerando" || relatorio.empresa !== empresa) { if (ent) falhou(ent, "trocou de empresa no meio"); return; }   // trocou de empresa no meio: descarta
+      if (!G || G.erro) { if (ent) falhou(ent, "não deu para gerar"); relatorio = { estado: "erro", nome: p.nome, titulo: titulo, empresa: empresa }; pintarRelatorio(); expressao("report", "pensando");
         setTimeout(function () { expressao("report", "feliz"); }, 2200); falar("report", esc(G && G.erro || "Não deu para gerar o PDF agora.")); return; }
       relatorio = { estado: "pronto", nome: p.nome, titulo: titulo, empresa: empresa, G: G }; pintarRelatorio(); reportComemora();
-      falar("report", "<b>" + esc(G.titulo) + "</b> pronto. Toque no card para ver como ficou e salvar." + (G.falta && G.falta.length ? " Tem campo em branco: aparece na prévia." : ""));
+      var meu = relatorio; if (ent) pronta(ent, function () { if (relatorio === meu) abrirPreviaRelatorio(); });
+      falar("report", "<b>" + esc(G.titulo) + "</b> pronto. Toque em Abrir quando quiser ver e salvar." + (G.falta && G.falta.length ? " Tem campo em branco: aparece na prévia." : ""));
     });
 }
 function abrirPreviaRelatorio() {
