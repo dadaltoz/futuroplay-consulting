@@ -512,3 +512,6 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mapa-chip,:root:not([data-theme="light"]) .mapa-busca,:root:not([data-theme="light"]) .mapa-zoom,:root:not([data-theme="light"]) .mapa-pixel,:root:not([data-theme="light"]) .mapa-cartao{background:rgba(30,36,50,.78)}}
 @media (max-width:700px){.mapa-lugar{height:72vh;min-height:460px}.mapa-topo{flex-direction:column}.mapa-busca input{width:120px}.mapa-pixel span{display:none}.mapa-cartao{top:auto;bottom:64px}}
 @media (prefers-reduced-motion: reduce){.liga.tema,.no .halo,.no.nasce{animation:none}}
+
+/* RF Sinais: Excluir fica no canto direito, separado das ações do dia a dia */
+.sinal-acoes .sinal-excluir{margin-left:auto}

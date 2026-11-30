@@ -270,6 +270,14 @@ with sync_playwright() as p:
     (FOTOS / 'mapa.png').write_bytes(base64.b64decode(pg.evaluate("window.__arquivo.base64")))
     pg.evaluate("render(true)"); pg.wait_for_timeout(300)
     confere(pg.evaluate("MAPA.nos.filter(n => n.tipo === 'tema').length") == 1, 'redesenhar o painel não refaz o mapa (temas e posições ficam)')
+
+    # ---------- RF Sinais: excluir de vez (e não volta na próxima busca) ----------
+    pg.evaluate("() => gravar('sinais', 'RF-T0001', { codigo: 'RF-T0001', empresa: 'Distribuidora Exemplo', setor: 'Logística', texto: 'Sinal de teste', estado: 'novo', recebidoEm: agoraISO() })")
+    pg.evaluate("location.hash = 'sinais'"); pg.wait_for_timeout(800)
+    pg.once('dialog', lambda d: d.accept())
+    pg.click('[data-acao="sinalExcluir"][data-id="RF-T0001"]'); pg.wait_for_timeout(700)
+    confere(not pg.evaluate("S.sinais.some(x => x.id === 'RF-T0001')") and 'RF-T0001' in pg.evaluate("S.config.sinaisExcluidos || []"), 'Excluir sinal: sai do painel e fica na lista para não voltar')
+    pg.screenshot(path=str(FOTOS / '19-sinal-excluido.png'))
     confere(not erros, f'sem erro na página {erros[:3]}')
     nav.close()
 print('\n' + ('TUDO CERTO' if not falhas else f'{len(falhas)} FALHA(S)'))

@@ -1991,6 +1991,7 @@ function cartaoSinal(x) {
       ${estado === 'novo' ? `<button class="btn primario peq" data-acao="sinalVirar" data-id="${esc(x.id)}">${icone('seta')}Virar gargalo</button><button class="btn peq" data-acao="sinalArquivar" data-id="${esc(x.id)}">${icone('arquivo')}Arquivar</button>` : ''}
       ${estado === 'gargalo' && g ? `<a class="btn peq" href="#sg-${esc(g.setorId)}">${icone('seta')}Ver gargalo</a>` : ''}
       ${estado !== 'novo' ? `<button class="btn peq" data-acao="sinalReabrir" data-id="${esc(x.id)}">Voltar para novos</button>` : ''}
+      <button class="btn peq perigo sinal-excluir" data-acao="sinalExcluir" data-id="${esc(x.id)}">${icone('lixo')}Excluir</button>
     </div>
   </article>`;
 }
@@ -2012,7 +2013,7 @@ function abrirBuscarSinais() {
   let novos = [];
   function atualizar() {
     const lidos = lerSinais(area.value);
-    const ja = new Set(S.sinais.map((x) => x.id));
+    const ja = new Set(S.sinais.map((x) => x.id).concat(S.config.sinaisExcluidos || []));   // excluído no painel não volta na próxima busca
     novos = lidos.filter((x) => !ja.has(x.id));
     previa.hidden = !area.value.trim();
     previa.innerHTML = lidos.length
@@ -2090,6 +2091,22 @@ function abrirVirarGargalo(id) {
   });
   if (!dlg.open) dlg.showModal();
   setTimeout(() => $('#f-titulo').focus(), 30);
+}
+/* Excluir o sinal (pedido do Lucas): sai do painel de vez. O código fica numa lista (config.sinaisExcluidos) para a
+   próxima "Buscar sinais" não trazer de volta. Na planilha do Google a linha continua: quem apaga lá é o Lucas.
+   O gargalo que já nasceu dele continua no setor. */
+async function excluirSinal(id) {
+  const x = S.sinais.find((s) => s.id === id); if (!x) return;
+  if (!confirm(`Excluir o sinal ${x.codigo || ''}? Ele sai do painel de vez e não volta quando você buscar os sinais. Na planilha do Google a linha continua.`)) return;
+  const anterior = Object.assign({}, x), lista = (S.config.sinaisExcluidos || []).filter((c) => c !== id).concat(id);
+  try {
+    await gravar('config', 'geral', Object.assign({}, S.config, { sinaisExcluidos: lista }));
+    await apagarRegistro('sinais', id);
+    toast('Sinal excluído.', '', { rotulo: 'Desfazer', fn: async () => {
+      try { await gravar('sinais', id, anterior); await gravar('config', 'geral', Object.assign({}, S.config, { sinaisExcluidos: (S.config.sinaisExcluidos || []).filter((c) => c !== id) })); render(true); }
+      catch (f) { toast(f.message, 'erro'); } } });
+    render(true);
+  } catch (f) { toast(f.message, 'erro'); }
 }
 async function mudarEstadoSinal(id, estado, mensagem) {
   const x = S.sinais.find((s) => s.id === id); if (!x) return;
@@ -3696,6 +3713,7 @@ const ACOES = {
   sinaisLink: (id) => { const e = empresaPorId(id); if (e) copiarTexto(linkSinais(e), 'Link copiado.'); },
   sinalVirar: (id) => abrirVirarGargalo(id),
   sinalArquivar: (id) => mudarEstadoSinal(id, 'arquivado', 'Sinal arquivado.'),
+  sinalExcluir: (id) => excluirSinal(id),
   sinalReabrir: (id) => mudarEstadoSinal(id, 'novo', 'O sinal voltou para os novos.'),
   // Relatório da passagem pelo setor
   relPessoa: (id) => { const s = setorPorId(id); if (!s) return; rascunhoPassagem(s).pessoas.push({ nome: '', funcao: '', atividades: '', melhorar: '', proposta: '', antes: '', depois: '', situacao: '' }); render(true); const n = rascunhoPassagem(s).pessoas.length - 1; setTimeout(() => { const c = $(`#rel-p${n}-nome`); if (c) c.focus(); }, 30); },
