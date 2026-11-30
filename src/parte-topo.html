@@ -499,6 +499,24 @@ textarea.prompt{font-family:var(--f-mono);font-size:12.6px;line-height:1.6;min-h
 .sugestoes-cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sugestoes .sugestao{background:var(--surface)}
 .sugestoes .pensando{padding:6px 0}
+/* Builder: ferramentas para o setor (aba Oportunidades) */
+.ferr-pedir{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--raio);background:var(--surface);padding:12px 14px}
+.ferr-pedir div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ferramenta .ferr-cab{display:flex;flex-direction:column;gap:6px}
+.ferramenta h3{font-size:16px}
+.ferr-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:2px 0;font-size:13.5px}
+.ferr-dl dt{color:var(--muted);font-weight:600}
+.ferr-dl dd{margin:0;min-width:0}
+.aviso-regra{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:8px 10px;border-radius:10px;background:var(--st-execucao-soft,rgba(240,180,41,.14));color:var(--ink)}
+.aviso-regra .ic svg,.ferr-bib .ic svg{width:15px;height:15px}
+.ferr-bib{display:flex;gap:8px;align-items:center;font-size:13px}
+.ferr-evid summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600}
+.ferr-evid ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.ferr-evid li .tag{margin-right:4px}
+.ferr-espec{border:1px solid var(--line);border-radius:10px;background:var(--surface-2,var(--surface));padding:10px 12px}
+.ferr-espec-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.ferr-espec pre{margin:0;white-space:pre-wrap;font:13px/1.5 var(--f-texto,inherit);max-height:360px;overflow:auto}
+@media (max-width:560px){.ferr-dl{grid-template-columns:1fr}.ferr-dl dt{margin-top:4px}}
 /* Gargalo: cartão que abre e fecha no próprio lugar */
 .lista-gargalos{display:flex;flex-direction:column;gap:10px}
 .novo-g{display:flex;gap:8px;background:var(--surface);border:1px dashed var(--line-2);border-radius:var(--raio);padding:6px 6px 6px 14px;align-items:center;transition:border-color .15s}

@@ -3,7 +3,7 @@
 Painel em um arquivo HTML só, publicado como Artifact no claude.ai. Quem constrói é o Lucas Smarssaro Dadalto. A Real Forte é a consultoria do pai dele. O painel serve aos consultores: empresas, setores, check-up, "o que eu vi", gargalos e oportunidades, biblioteca de soluções, RF Intelligence, RF Sinais e o **Realfort Squad** na tela Início: o escritório do time de IA feito a partir de uma FOTO aprovada pelo Lucas (pasta `realfort-squad/`), com interface de vidro no jeito Apple (pílula do Atlas, etiquetas, gavetas, Quick Look). Ele é o painel principal do Início, ao lado da barra lateral do Lab (empresas, RF Intelligence, Biblioteca, RF Sinais, Feedback, Ajustes), com a lista de empresas embaixo. Sem barra de menu do Mac (pedido do Lucas: não é para parecer um MacBook). O hub 3D, o anfiteatro, a cidade com ilhas e o protótipo em pixel art foram apagados (estão no histórico do git).
 
 - **Artifact publicado (sempre atualizar este, nunca criar outro):** https://claude.ai/artifact/6fryTDCEREKpMdKnRKihm8
-- Última versão publicada: **v102** (animação em jeito cinemagraph: corpo parado, luz viva).
+- Última versão publicada: **v103** (Builder sugere ferramentas para o setor).
 - Os DADOS do painel (empresas, anotações, gargalos, arquivos, fotos, áudios) ficam guardados NO artifact (capabilities `db` e `assets`). Publicar num artifact novo = painel vazio. Sempre publicar no mesmo link, passando a URL acima.
 - Capabilities em uso: `sample` (IA), `assets`, `db`, `downloads`, `user`. Na republicação, não passar `capabilities` (assim elas continuam).
 
@@ -46,6 +46,7 @@ Nunca redesenhar robô, mesa ou escritório em código (CSS, Canvas, Three.js): 
   Dentro da função, use sempre `$`/`RAIZ` (nunca `document.querySelector`): dentro do painel o Squad está numa sombra.
 - **Regras do Squad no painel (não inventar):** a animação de trabalho é ambiente (o pacote quer todos digitando); o que é RESULTADO é sempre verdade:
   Report gera o PDF de verdade e só salva com aprovação; Sherlock e Data respondem com números do painel; os outros dizem que a ferramenta ainda não está ligada e o pedido fica na fila (memória). O card do Report mostra parado / gerando / pronto / entregue, sem porcentagem inventada.
+- **Builder sugere ferramentas (pedido do Lucas):** na aba Oportunidades do setor (botão "Sugerir ferramentas") ou pelo Squad ("Builder, que ferramentas dá para fazer na Logística?", ou a gaveta do Builder). Lê anotações, gargalos/oportunidades, check-up (o que não é "sim"), RF Sinais do setor e a Biblioteca (`leituraDoSetor`, `promptFerramentas`, `sugerirFerramentas` em `parte-app.js`). Até 5, só Excel / Google Sheets / página no navegador; sem evidência citada (A1, G2, C3, S-…) a sugestão é descartada; horas em branco (quem informa é o responsável pelo setor); regra de outra área avisada sem número. Botões: Guardar como oportunidade (situação "Aberto"), Pedir a especificação (texto da IA no cartão, com Copiar), Descartar. F5 apaga o que não foi guardado. Teste: `testes/teste_ferramentas.py`.
 - **Animação = cinemagraph (pedido do Lucas, 30/11):** mãos e objetos NÃO se mexem (recorte subindo e descendo parecia foto editada). O trabalho aparece na luz: telas, luz da tela no corpo, traços no tablet, brilho na chave, reflexo na lupa, barras, globo, vapor, rosto de LED e fone. Não voltar a animar recorte de mão.
 - **Peças que mexem:** mãos e objetos são recortados pelo CONTORNO (`CONTORNOS` em `ferramentas/pecas.py`) e o fundo embaixo é repintado (`assets/cena_fundo.*`). Peça nova = contorno novo (medir com zoom 6x) + rodar `pecas.py` e `montar.py`. Nunca voltar ao retângulo: ele arrasta barriga, peito e mesa junto.
 - **Privacidade:** no modo apresentação o menu de empresas não abre, a busca não acha outra empresa, o balão e a fila antigos somem e a lista escondida é apagada do DOM.
@@ -89,6 +90,7 @@ Uma vez: `cd testes && npm install && pip install playwright` (se a versão do P
 
 ```
 python3 teste_squad.py                                              # Squad no Início: empresa e setores reais, Report (PDF, prévia, Salvar), Sherlock, menus do Mac, apresentação sem outra empresa
+python3 teste_ferramentas.py                                        # Builder: ferramentas para o setor (IA simulada)
 python3 teste_novos.py ../dist/real-forte-sistema.html             # cano do setor e RF Intelligence por voz
 python3 teste_saude.py / teste_arquivo.py / teste_link.py      # telas do app (anotações, arquivos, biblioteca)
 python3 teste_rf_sinais.py          # formulário do RF Sinais com anexos (Codigo.gs de verdade num Google de mentira: google_falso.js)

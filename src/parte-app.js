@@ -322,7 +322,7 @@ window.addEventListener('hashchange', () => {
   const r = rotaAtual();
   UI.aberto = ''; UI.editandoNota = ''; UI.animar = true;
   // Trocar de aba dentro do mesmo setor não perde a foto ou o áudio que ainda não foi guardado
-  if (r.v !== 'setor' || r.id !== UI.setorAtual) { UI.anexosNovos = []; UI.sugestoes = null; }
+  if (r.v !== 'setor' || r.id !== UI.setorAtual) { UI.anexosNovos = []; UI.sugestoes = null; if (!(UI.ferramentas && r.v === 'setor' && r.id === UI.ferramentas.setorId)) UI.ferramentas = null; }
   UI.setorAtual = r.v === 'setor' ? r.id : '';
   UI.iaRota = '';
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -871,6 +871,8 @@ function abaOportunidades(s) {
   const lista = ops.length ? ops.map(cardG).join('') : `<p class="vazio-mini">Quando alguém do setor disser “poderia ter um painel de…”, “seria bom se…”, anote aqui. Não é problema: é melhoria que dá para entregar.</p>`;
   return `<div class="coluna-unica">
     <div class="indicadores tres">${ind(ops.length - contagem(ops)['Resolvido'], 'oportunidades abertas')}${ind(contagem(ops)['Resolvido'], 'oportunidades entregues')}${ind(h ? fmtHoras(h) : '–', 'h/mês devolvidas', h ? 's-resolvido' : '')}</div>
+    ${ia ? `<div class="ferr-pedir"><div><b>Builder</b><span class="meta">Lê tudo do setor e sugere até 5 ferramentas que você mesmo constrói.</span></div><button class="btn acento" data-acao="sugerirFerramentas" data-id="${esc(s.id)}" ${UI.ferramentas && UI.ferramentas.estado === 'lendo' ? 'disabled' : ''}>${icone('ia')}Sugerir ferramentas</button></div>` : ''}
+    ${ferramentasHTML(s)}
     <form class="novo-g so-editor" data-form="novoGargalo" data-tipo="oportunidade" data-id="${esc(s.id)}">${icone('mais')}<input id="novo-gargalo" autocomplete="off" placeholder="Nova oportunidade: o que o setor disse que poderia ter" aria-label="Nova oportunidade"><button class="btn peq">Criar</button></form>
     <div class="lista-gargalos">${lista}</div></div>`;
 }
@@ -3575,6 +3577,145 @@ async function adicionarSugestao(indice, silencioso) {
   } catch (erro) { toast(erro.message, 'erro'); }
 }
 
+
+/* ---------- Builder: ferramentas que dá para construir para o setor (pedido do Lucas) ----------
+   ENTRA: tudo o que o painel tem do setor: anotações do "o que eu vi", gargalos e oportunidades, respostas do
+          check-up que não foram "sim", RF Sinais daquele setor e, para comparar, a Biblioteca de soluções.
+   SAI:   até 5 ferramentas que o Lucas mesmo constrói (Excel, Google Sheets ou página no navegador). Cada uma cita
+          de onde tirou a ideia (anotação, gargalo, check-up ou sinal); sem evidência, a sugestão é descartada.
+   EM BRANCO: as horas que a ferramenta economiza (quem informa é o responsável pelo setor). Se a ferramenta mexe em
+          regra de outra área (preço, prazo, validade, jornada), o Builder diz de quem é a regra e não escolhe número.
+   SEM DADO: setor sem anotação, gargalo, check-up nem sinal: ele não sugere e diz o que falta.
+   F5: as sugestões somem; só fica o que foi guardado como oportunidade. */
+const FEITA_EM = ['Excel', 'Google Sheets', 'Página no navegador'];
+// Tudo o que o Builder lê do setor, cada item com um código curto para ele citar (A = anotação, G = gargalo/oportunidade, C = check-up, S = sinal, B = biblioteca)
+function leituraDoSetor(s) {
+  const fontes = {}, e = empresaPorId(s.empresaId) || {};
+  const anot = notasDo(s.id).slice().reverse().filter((n) => temTexto(n.texto)).map((n, i) => { const id = 'A' + (i + 1); fontes[id] = { tipo: 'Anotação', data: dataBR(n.data), texto: n.texto }; return { id, data: dataBR(n.data), texto: n.texto }; });
+  const itens = itensDo(s.id).map((g, i) => { const id = 'G' + (i + 1); fontes[id] = { tipo: ehOport(g) ? 'Oportunidade' : 'Gargalo', texto: g.titulo + (g.observacao ? ': ' + g.observacao : '') };
+    return { id, tipo: ehOport(g) ? 'oportunidade' : 'gargalo', titulo: g.titulo, observacao: g.observacao || '', situacao: situacaoDe(g), proposta: String(g.proposta || '') }; });
+  const ck = diagnosticoDe(s).itens.filter((x) => x.r && x.r !== 'sim').map((x, i) => { const id = 'C' + (i + 1); fontes[id] = { tipo: 'Check-up', texto: x.texto + ' — ' + (x.r === 'nao' ? 'Não' : 'Em parte') + (x.ev ? ' (' + x.ev + ')' : '') };
+    return { id, pergunta: x.texto, resposta: x.r === 'nao' ? 'Não' : 'Em parte', o_que_foi_visto: x.ev || '' }; });
+  const nomeSetor = normal(s.nome);
+  const sinais = S.sinais.filter((x) => (!x.empresaId || x.empresaId === s.empresaId) && normal(x.empresa || e.nome) === normal(e.nome) && temTexto(x.setor) && (normal(x.setor).includes(nomeSetor) || nomeSetor.includes(normal(x.setor))))
+    .map((x) => { const id = 'S-' + x.codigo; fontes[id] = { tipo: 'RF Sinal', texto: x.texto + (x.frequencia ? ' (frequência: ' + x.frequencia + ')' : '') }; return { id, o_que_trava: x.texto, frequencia: x.frequencia, quanto_atrapalha: x.atrapalha }; });
+  const texto = [s.nome, ...anot.map((a) => a.texto), ...itens.map((g) => g.titulo + ' ' + g.observacao), ...sinais.map((x) => x.o_que_trava)].join(' ');
+  const bib = parecidos(texto, itensBiblioteca(), ['titulo', 'problema', 'solucao'], null, 8).map((b, i) => { const id = 'B' + (i + 1); fontes[id] = { tipo: 'Biblioteca', texto: b.titulo, item: b };
+    return { id, titulo: b.titulo, problema: String(b.problema || '').slice(0, 300), solucao: String(b.solucao || '').slice(0, 300) }; });
+  return { fontes, dados: { empresa: e.nome, segmento: e.segmento || '', setor: s.nome, responsavel_do_setor: s.responsavel || '', anotacoes: anot, gargalos_e_oportunidades: itens, checkup_sem_sim: ck, rf_sinais: sinais, biblioteca_de_solucoes: bib },
+    temLeitura: anot.length + itens.length + ck.length + sinais.length > 0 };
+}
+function promptFerramentas(L) {
+  return `Você é o Builder, do time da Real Forte Consultoria. O consultor (Lucas) constrói ferramentas simples para os setores dos clientes.
+Leia TUDO o que está em DADOS sobre o setor ${L.dados.setor} e sugira até 5 ferramentas que ele mesmo pode construir.
+
+Regras:
+- Só ferramentas feitas em Excel, Google Sheets ou página no navegador (arquivo único). Nada que dependa do sistema da empresa, de login, de banco de dados ou de comprar software.
+- A ferramenta trabalha sobre o arquivo que a área já exporta ou sobre o que a pessoa anota/cola.
+- Cada sugestão tem de nascer de algo escrito em DADOS. Em "evidencias", liste os códigos (A1, G2, C3, S-..., etc.) de onde tirou. Sem evidência, não sugira.
+- Não invente números (horas, percentuais, valores, prazos), nomes de pessoas, sistemas ou fatos.
+- Se a ferramenta depende de uma regra que não é do Lucas (preço ou desconto = comercial; validade, devolução ou prazo de entrega = logística; jornada, escala ou avaliação de gente = RH; meta ou limite do setor = responsável pelo setor), diga isso em "regra_de_outra_area" e não escolha o número. Senão, deixe "".
+- Se algo parecido já existe em "biblioteca_de_solucoes", ponha o código em "biblioteca" (ex.: "B2"). Senão, "".
+- Não repita o que já está em "gargalos_e_oportunidades" com proposta pronta, a não ser que a ferramenta seja a forma de entregar aquela proposta (aí cite o G).
+- Ordene da sugestão mais forte (mais evidência, resolve mais) para a mais fraca.
+- Português do Brasil, frases curtas, com as palavras que o setor usa.
+
+Responda só com um array JSON, neste formato:
+[{"nome":"até 6 palavras","problema":"o que resolve, 1 a 2 frases","evidencias":["A1","S-RF-0001"],"entra":"o que a pessoa cola ou abre","sai":"o que a ferramenta devolve","quem_usa":"função no setor","feita_em":"Excel | Google Sheets | Página no navegador","regra_de_outra_area":"","biblioteca":""}]
+
+DADOS:
+${JSON.stringify(L.dados, null, 1)}`;
+}
+async function sugerirFerramentas(setorId) {
+  const s = setorPorId(setorId); if (!s) return;
+  if (!ia) { toast('A IA não está ligada nesta visualização. Abra o painel pelo Claude.', 'erro'); return; }
+  const L = leituraDoSetor(s);
+  if (!L.temLeitura) { UI.ferramentas = { setorId: s.id, estado: 'vazio', lista: [] }; render(true); return; }
+  if (controleIA) controleIA.abort();
+  controleIA = new AbortController();
+  UI.ferramentas = { setorId: s.id, estado: 'lendo', lista: [], lidos: L }; render(true);
+  try {
+    const r = await ia.json(promptFerramentas(L), { signal: controleIA.signal });
+    const bruto = Array.isArray(r) ? r : (r && Array.isArray(r.ferramentas) ? r.ferramentas : []);
+    const lista = bruto.filter((x) => x && typeof x === 'object' && temTexto(x.nome)).map((x) => {
+      const ev = (Array.isArray(x.evidencias) ? x.evidencias : []).map((c) => String(c).trim()).filter((c) => L.fontes[c] && L.fontes[c].tipo !== 'Biblioteca');
+      const bib = L.fontes[String(x.biblioteca || '').trim()];
+      const feita = FEITA_EM.find((f) => normal(f) === normal(x.feita_em)) || FEITA_EM.find((f) => normal(String(x.feita_em || '')).includes(normal(f).split(' ')[0])) || '';
+      return { nome: String(x.nome).trim(), problema: String(x.problema || '').trim(), evidencias: [...new Set(ev)], entra: String(x.entra || '').trim(), sai: String(x.sai || '').trim(),
+        quemUsa: String(x.quem_usa || '').trim(), feitaEm: feita, regra: String(x.regra_de_outra_area || '').trim(), biblioteca: bib && bib.tipo === 'Biblioteca' ? bib.item : null };
+    }).filter((x) => x.evidencias.length && x.feitaEm).slice(0, 5);   // sem evidência ou fora de Excel/Sheets/página: descarta
+    UI.ferramentas = { setorId: s.id, estado: 'pronto', lista, lidos: L };
+  } catch (x) {
+    UI.ferramentas = x && x.code === 'cancelled' ? null : { setorId: s.id, estado: 'erro', lista: [], erro: mensagemErroIA(x) };
+  } finally { controleIA = null; render(); }
+}
+function ferramentasHTML(s) {
+  const F = UI.ferramentas;
+  if (!F || F.setorId !== s.id) return '';
+  const cab = (titulo) => `<div class="sugestoes-cab"><b>${titulo}</b><span class="acoes"><button class="btn peq fantasma" data-acao="fecharFerramentas">Fechar</button></span></div>`;
+  if (F.estado === 'vazio') return `<div class="sugestoes ferr">${cab('Builder: ferramentas para o setor')}<p class="meta">Ainda não tenho o que ler sobre ${esc(s.nome)}. Escreva o que você viu, responda o check-up do setor ou cole os RF Sinais dele. Sem isso eu não sugiro: não invento.</p></div>`;
+  if (F.estado === 'lendo') return `<div class="sugestoes ferr">${cab('Builder lendo o setor')}<div class="pensando"><i></i><span>Lendo anotações, gargalos, check-up, RF Sinais e a Biblioteca…</span></div></div>`;
+  if (F.estado === 'erro') return `<div class="sugestoes ferr">${cab('Builder: ferramentas para o setor')}<p class="erro-form">${esc(F.erro)}</p></div>`;
+  const L = F.lidos, d = L.dados;
+  const leu = `Li ${[plural(d.anotacoes.length, 'anotação', 'anotações'), plural(d.gargalos_e_oportunidades.length, 'gargalo ou oportunidade', 'gargalos e oportunidades'), plural(d.checkup_sem_sim.length, 'ponto do check-up', 'pontos do check-up'), plural(d.rf_sinais.length, 'RF Sinal', 'RF Sinais')].join(', ')}.`;
+  if (!F.lista.length) return `<div class="sugestoes ferr">${cab('Builder: ferramentas para o setor')}<p class="meta">${leu} Não achei ferramenta que dê para construir em Excel, Sheets ou página com o que está escrito. Anote mais do que você viu e peça de novo.</p></div>`;
+  const cards = F.lista.map((x, i) => {
+    if (x.descartado) return '';
+    const evid = x.evidencias.map((c) => { const f = L.fontes[c]; return `<li><span class="tag">${esc(f.tipo)}${f.data ? ' · ' + esc(f.data) : ''}</span> ${esc(String(f.texto).slice(0, 220))}${String(f.texto).length > 220 ? '…' : ''}</li>`; }).join('');
+    return `<div class="sugestao ferramenta"><div class="ferr-cab"><span class="tag oport">${esc(x.feitaEm)}</span><h3>${esc(x.nome)}</h3></div>
+      ${x.problema ? `<p><b>O que resolve.</b> ${esc(x.problema)}</p>` : ''}
+      <dl class="ferr-dl"><dt>O que entra</dt><dd>${esc(x.entra || '—')}</dd><dt>O que sai</dt><dd>${esc(x.sai || '—')}</dd><dt>Quem usa</dt><dd>${esc(x.quemUsa || '—')}</dd>
+        <dt>Horas que economiza</dt><dd class="meta">Em branco: quem informa o tempo gasto hoje é o responsável pelo setor${s.responsavel ? ' (' + esc(s.responsavel) + ')' : ''}.</dd></dl>
+      ${x.regra ? `<p class="aviso-regra">${icone('alerta')}${esc(x.regra)}</p>` : ''}
+      ${x.biblioteca ? `<p class="ferr-bib">${icone('documento')}Já fizemos parecido: <a href="#biblioteca">${esc(x.biblioteca.titulo)}</a></p>` : ''}
+      <details class="ferr-evid"><summary>De onde tirei (${x.evidencias.length})</summary><ul>${evid}</ul></details>
+      ${x.espec ? `<div class="ferr-espec"><div class="ferr-espec-cab"><b>Especificação</b>${x.especPronta ? `<button class="btn peq" data-acao="copiarEspec" data-id="${i}">${icone('copiar')}Copiar</button>` : ''}</div><pre id="espec-${i}">${esc(x.espec)}</pre></div>` : ''}
+      <div class="sugestao-rodape"><button class="btn peq fantasma so-editor" data-acao="descartarFerramenta" data-id="${i}">Descartar</button><span class="acoes">
+        ${x.espec ? '' : `<button class="btn peq" data-acao="especFerramenta" data-id="${i}" ${controleIA ? 'disabled' : ''}>${icone('ia')}Pedir a especificação</button>`}
+        ${x.guardado ? `<span class="pill s-resolvido">Guardada nas oportunidades</span>` : `<button class="btn peq primario so-editor" data-acao="guardarFerramenta" data-id="${i}">${icone('mais')}Guardar como oportunidade</button>`}</span></div></div>`;
+  }).join('');
+  return `<div class="sugestoes ferr">${cab(`Builder: ${plural(F.lista.length, 'ferramenta', 'ferramentas')} para ${esc(s.nome)}`)}<p class="meta">${leu} Só o que você mesmo constrói (Excel, Sheets ou página). Nada é guardado sem o seu clique.</p>${cards}</div>`;
+}
+async function guardarFerramenta(i) {
+  const F = UI.ferramentas, x = F && F.lista[Number(i)], s = F && setorPorId(F.setorId); if (!x || !s || x.guardado) return;
+  const agora = agoraISO();
+  const proposta = `Ferramenta (${x.feitaEm}): ${x.nome}. Entra: ${x.entra || '—'}. Sai: ${x.sai || '—'}. Quem usa: ${x.quemUsa || '—'}.` + (x.regra ? ` Atenção: ${x.regra}` : '');
+  try {
+    await gravar('gargalos', novoId('g'), { empresaId: s.empresaId, setorId: s.id, tipo: 'oportunidade', titulo: x.nome, observacao: x.problema, proposta, situacao: 'Aberto', origemIA: true,
+      criadoEm: agora, atualizadoEm: agora, movimentos: [{ em: agora, texto: 'Sugerida pelo Builder (leu ' + x.evidencias.join(', ') + ')' }] });
+    x.guardado = true; toast('Guardada nas oportunidades do setor.', '', { rotulo: 'Ver', fn: () => { location.hash = 'so-' + s.id; } }); render();
+  } catch (erro) { toast(erro.message, 'erro'); }
+}
+// A especificação, no jeito que o Lucas trabalha: o que entra, o que sai, o que nasce em branco e quem declara, sem dado, F5 e perguntas
+async function especFerramenta(i) {
+  const F = UI.ferramentas, x = F && F.lista[Number(i)], s = F && setorPorId(F.setorId); if (!x || !s || !ia || controleIA) return;
+  const e = empresaPorId(s.empresaId) || {};
+  const evid = x.evidencias.map((c) => '- ' + F.lidos.fontes[c].tipo + ': ' + F.lidos.fontes[c].texto).join('\n');
+  const prompt = `Você é o Builder, da Real Forte Consultoria. Escreva a ESPECIFICAÇÃO da ferramenta abaixo, antes de qualquer código, para o Lucas construir.
+Empresa: ${e.nome}. Setor: ${s.nome}${s.responsavel ? ' (responsável: ' + s.responsavel + ')' : ''}.
+Ferramenta: ${x.nome} (${x.feitaEm}). O que resolve: ${x.problema}
+O que entra: ${x.entra}. O que sai: ${x.sai}. Quem usa: ${x.quemUsa}.${x.regra ? ' Regra de outra área: ' + x.regra : ''}
+De onde veio a ideia:
+${evid}
+
+Escreva em texto simples, com estes títulos, nesta ordem:
+O QUE ENTRA (o arquivo ou a colagem, com os nomes das colunas que você imagina; marque "confirmar com o setor" o que for suposição)
+O QUE SAI (as linhas e os números que a ferramenta mostra)
+O QUE NASCE EM BRANCO E QUEM DECLARA (todo percentual, prazo, limite, meta ou valor vira campo vazio, com o nome de quem declara)
+QUANDO FALTA DADO (o que a tela diz)
+NO F5 (o que acontece; o que guarda é o arquivo que a pessoa baixa)
+PERGUNTAS PARA LEVAR (cada uma dizendo para quem é)
+Regras: nada de número inventado, nada de sistema da empresa, login ou banco de dados. Português do Brasil, frases curtas, sem markdown.`;
+  controleIA = new AbortController(); x.espec = 'Escrevendo…'; x.especPronta = false; render(true);
+  try {
+    const { text } = await ia(prompt, { signal: controleIA.signal, onText: ({ text }) => { x.espec = text; const pre = document.getElementById('espec-' + i); if (pre) pre.textContent = text; } });
+    x.espec = text.trim(); x.especPronta = true;
+  } catch (erro) {
+    x.espec = erro && erro.text ? erro.text : ''; x.especPronta = !!x.espec;
+    if (!(erro && erro.code === 'cancelled')) toast(mensagemErroIA(erro), 'erro');
+  } finally { controleIA = null; render(true); }
+}
+
 // Proposta escrita pela IA dentro do próprio campo; ao terminar, fica salva
 async function sugerirPropostaInline(id) {
   const g = gargaloPorId(id); const area = $('#proposta-' + id); const botao = $('#ia-' + id);
@@ -3743,6 +3884,12 @@ const ACOES = {
     } catch (x) { toast(x.message, 'erro'); }
   },
   transformar: (id) => transformarEmGargalos(id),
+  sugerirFerramentas: (id) => sugerirFerramentas(id),
+  fecharFerramentas: () => { if (controleIA) controleIA.abort(); UI.ferramentas = null; render(true); },
+  guardarFerramenta: (i) => guardarFerramenta(i),
+  descartarFerramenta: (i) => { const x = UI.ferramentas && UI.ferramentas.lista[Number(i)]; if (x) { x.descartado = true; render(true); } },
+  especFerramenta: (i) => especFerramenta(i),
+  copiarEspec: (i) => { const x = UI.ferramentas && UI.ferramentas.lista[Number(i)]; if (x && x.espec) copiarTexto(x.espec, 'Especificação copiada.'); },
   adicionarSugestao: (i) => adicionarSugestao(i),
   adicionarTodas: async () => { const sg = UI.sugestoes; if (!sg) return; for (let i = 0; i < sg.lista.length; i++) if (!sg.lista[i].adicionado) await adicionarSugestao(i, true); toast('Gargalos adicionados.'); render(); },
   fecharSugestoes: () => { if (controleIA) controleIA.abort(); UI.sugestoes = null; render(true); },

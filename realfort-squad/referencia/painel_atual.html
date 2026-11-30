@@ -478,7 +478,7 @@ function iniciarSquad(RAIZ, PONTE) {
 var AGENTES = [
   { id: "atlas", nome: "Atlas", funcao: "Coordenação", cx: 805, cy: 380, r: 150, faz: "Recebe todo pedido, entende o que é e passa para o agente certo. Acompanha até a entrega.", palavras: [] },
   { id: "builder", nome: "Builder", funcao: "Construção", x: 358, y: 168, l: 149, a: 50, cx: 560, cy: 270, r: 110, icone: "martelo",
-    faz: "Monta ferramentas, planilhas automáticas e apps para os setores.", palavras: ["constru", "app", "ferramenta", "planilha", "automat", "sistema", "tela"] },
+    faz: "Lê tudo o que o painel tem de um setor e sugere até 5 ferramentas que dá para construir em Excel, Sheets ou página, cada uma com a anotação de onde tirou.", palavras: ["constru", "app", "ferramenta", "planilha", "automat", "sistema", "tela"] },
   { id: "data", nome: "Data", funcao: "Análise de dados", x: 1095, y: 166, l: 165, a: 50, cx: 1045, cy: 275, r: 110, icone: "grafico",
     faz: "Lê as bases que os setores exportam e transforma em número, gráfico e indicador.", palavras: ["dado", "número", "numero", "gráfico", "grafico", "indicador", "venda", "base", "análise", "analise", "horas", "nota", "check-up", "checkup"] },
   { id: "pixel", nome: "Pixel", funcao: "Criação visual", x: 65, y: 334, l: 157, a: 50, cx: 300, cy: 395, r: 115, icone: "paleta",
@@ -586,6 +586,12 @@ function abrirAgente(id) {
     else { rotulo = "Disponível"; classe = ""; agora = ""; }
   }
   var gerar = "";
+  if (PONTE && id === "builder" && PONTE.ferramentas) {
+    var sb = setorEscolhido();
+    gerar = '<div class="bloco"><h3>Ferramentas para o setor</h3>' + (sb
+      ? '<div class="acoes-gaveta"><button class="forte" data-ferramentas="' + esc(sb.id) + '">Sugerir ferramentas para ' + esc(sb.nome) + '</button></div><p class="vazio" style="margin-top:calc(var(--u)*10)">Lê anotações, gargalos, check-up, RF Sinais e a Biblioteca. Outro setor? Escolha em Setores.</p>'
+      : '<p class="vazio">Escolha um setor em Setores.</p>') + '</div>';
+  }
   if (PONTE && id === "report") {   // os dois documentos que o Report entrega de verdade
     var c = PONTE.cliente(), s = setorEscolhido();
     gerar = '<div class="bloco"><h3>Gerar em PDF</h3>' + (c
@@ -606,6 +612,9 @@ function abrirAgente(id) {
     e.preventDefault(); var t = $("#tarefa").value.trim(); if (!t) return;
     if (PONTE) { fecharTudo(); processarPedido(t, id); return; }   // ligado ao painel: o pedido segue o mesmo caminho do "Pergunte ao Atlas"
     (estado.fila[id] = estado.fila[id] || []).push(t); abrirAgente(id);
+  });
+  RAIZ.querySelectorAll("[data-ferramentas]").forEach(function (b) {
+    b.addEventListener("click", function () { var sid = b.dataset.ferramentas; fecharTudo(); atlasPassa("builder"); setTimeout(function () { PONTE.ferramentas(sid); }, 1200); });
   });
   RAIZ.querySelectorAll("[data-gerar]").forEach(function (b) {
     b.addEventListener("click", function () { var c = PONTE.cliente(), s = setorEscolhido(); fecharTudo();
@@ -732,6 +741,12 @@ function naoSei() { falar("atlas", "Não entendi para quem passar. Diga o nome d
 function executarPedido(a, t) {
   if (a.id === "atlas") { falar("atlas", "Estou aqui. Diga o que precisa e eu passo para o agente certo."); return; }
   atlasPassa(a.id); acender(a.id, true); setTimeout(function () { if (estado.aberto !== a.id) acender(a.id, false); }, 4200);
+  if (a.id === "builder" && PONTE.ferramentas) {   // Builder: ferramentas para o setor (abre a aba Oportunidades do setor)
+    var b = PONTE.setorDoPedido(t, estado.setorId);
+    if (b.duvida) { setTimeout(function () { falar("builder", esc(b.duvida)); }, 600); return; }
+    falar("atlas", "Passei para <b>Builder</b>: ferramentas para " + esc(b.nome) + ". Abrindo as oportunidades do setor.");
+    setTimeout(function () { PONTE.ferramentas(b.id); }, 1400); return;
+  }
   if (a.id === "report") {
     var p = PONTE.qualRelatorio(t, estado.setorId);
     if (p.duvida) { setTimeout(function () { falar("report", esc(p.duvida)); }, 600); return; }

@@ -114,6 +114,10 @@ const PONTE_SQUAD = {
   relatorio: (p) => (p.tipo === 'setor' ? pdfDoSetor(p.id) : pdfDaEmpresa(p.id)),
   previa: (G, avatar, fim) => abrirPreviaPDF(G, avatar, fim),
   responder: (id, texto) => respostaDoTime(id, texto),
+  // Builder: qual setor o pedido quer (o citado ou o marcado em Setores); abre as Oportunidades do setor e começa a ler
+  setorDoPedido: (texto, setorId) => { const p = qualRelatorio(texto, setorId); if (p.tipo === 'setor' || p.duvida) return p;
+    const e = empresaDoSquad(); return { duvida: e && setoresDa(e.id).length ? `De qual setor? Setores da ${nomeCurto(e)}: ${setoresDa(e.id).map((s) => s.nome).join(', ')}.` : 'Esta empresa ainda não tem setores.' }; },
+  ferramentas: (setorId) => { location.hash = 'so-' + setorId; setTimeout(() => sugerirFerramentas(setorId), 350); },
   escolherAgente: (texto, agentes) => escolherAgentePelaIA(texto, agentes),
   backup: () => baixarBackup(),
   sairApresentacao: () => { if (SQ.ap) location.hash = 'e-' + SQ.ap; }
