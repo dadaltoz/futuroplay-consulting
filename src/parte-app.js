@@ -1195,6 +1195,19 @@ function ditadoMudou(caixa) {
 }
 function ouvirPergunta() {
   if (UI.iaPensando) return;
+  if (UI.voz && UI.voz.claude) { pararDitado(); return; }   // tocou de novo: termina de ouvir e pergunta
+  // Dentro do Claude o reconhecimento do navegador é bloqueado: usa o ditado do Claude (parte-estudio.js)
+  if (ditadoLigado()) {
+    pararFala(); let final = '';
+    UI.voz = { estado: 'ouvindo', texto: '', claude: true }; mostrarVoz('ouvindo', '');
+    ditarPara({
+      final: (txt) => { final = (final + txt).replace(/^\s+/, ''); mostrarVoz('ouvindo', final); },
+      parcial: (txt) => { if (txt) mostrarVoz('ouvindo', (final + ' ' + txt).trim()); },
+      estado: (st) => { if (st !== 'idle') return; const pergunta = final.trim(); if (!pergunta) { mostrarVoz(null); return; } UI.voz = { estado: 'pensando', texto: pergunta, porVoz: true }; perguntarIA(pergunta); },
+      erro: (k, msg) => { mostrarVoz(null); if (msg) toast(msg, 'erro'); }
+    });
+    return;
+  }
   if (!vozDisponivel() || UI.vozBloqueada) { modoDitado(); return; }
   pararFala();
   try {

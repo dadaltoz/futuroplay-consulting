@@ -1383,7 +1383,23 @@ function enviarSeTiverTexto() {
   if (!$("#pergunta").value.trim()) return;
   var f = $("#formPergunta"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true }));
 }
+var ouvindoClaude = false;   // ligado ao painel: o ditado do Claude (o do navegador é bloqueado dentro do Claude)
 function comecarDitado() {
+  if (PONTE && PONTE.ditado && PONTE.ditado.ligado()) {
+    var base = ""; $("#pergunta").value = ""; ouvindoClaude = true;
+    PONTE.ditado.comecar({
+      final: function (t) { base = (base + t).replace(/^\s+/, ""); $("#pergunta").value = base; },
+      parcial: function (t) { $("#pergunta").value = (base + (t ? " " + t : "")).trim(); },
+      estado: function (st) {
+        if (st !== "idle") return; ouvindoClaude = false; $("#pergunta").value = base.trim();
+        if ($("#atlas").classList.contains("ouvindo")) { $("#atlas").classList.remove("ouvindo"); todosOlham(false); }
+        enviarSeTiverTexto();
+      },
+      erro: function (k, msg) { ouvindoClaude = false; $("#atlas").classList.remove("ouvindo"); todosOlham(false); if (msg) falar("atlas", esc(msg)); }
+    });
+    return;
+  }
+  if (PONTE) { falar("atlas", "O microfone não está disponível aqui. O ditado do Claude funciona no Chrome ou no Edge, pelo claude.ai. Pode escrever que eu entendo."); return; }
   if (!Ditado) return;
   try {
     ditado = new Ditado(); ditado.lang = "pt-BR"; ditado.continuous = true; ditado.interimResults = true;
@@ -1396,7 +1412,9 @@ function comecarDitado() {
 function alternaOuvir() {
   var on = !$("#atlas").classList.contains("ouvindo"); $("#atlas").classList.toggle("ouvindo", on); todosOlham(on);
   if (on) { falar("atlas", "Pode falar. Estou ouvindo…"); comecarDitado(); }
-  else { $("#resposta").classList.remove("on"); if (ditado) { try { ditado.stop(); } catch (x) { ditado = null; enviarSeTiverTexto(); } } else enviarSeTiverTexto(); }
+  else { $("#resposta").classList.remove("on");
+    if (ouvindoClaude) { PONTE.ditado.parar(); return; }   // o ditado do Claude termina e o estado "idle" manda a pergunta
+    if (ditado) { try { ditado.stop(); } catch (x) { ditado = null; enviarSeTiverTexto(); } } else enviarSeTiverTexto(); }
 }
 $("#micAtlas").addEventListener("click", alternaOuvir); $("#micPergunta").addEventListener("click", function () { $("#pergunta").focus(); alternaOuvir(); });
 

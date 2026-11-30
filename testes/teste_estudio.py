@@ -319,6 +319,14 @@ with sync_playwright() as p:
     pg.screenshot(path=str(FOTOS / '21-voz-excluir.png'))
     pg.click('#conf-sim'); pg.wait_for_timeout(600)
     confere(not pg.evaluate("S.reunioes.length") and pg.evaluate("location.hash") == '#reunioes', 'RF Voz: excluir a reunião pela lixeira da lista')
+
+    # ---------- Microfone do Atlas = ditado do Claude (o do navegador é bloqueado dentro do Claude) ----------
+    pg.evaluate("location.hash = 'inicio'"); pg.wait_for_timeout(1500)
+    pg.evaluate("() => { window.__ditado = 'como está a logística'; }")
+    pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelector('#micPergunta').click()"); pg.wait_for_timeout(700)
+    confere(pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelector('#pergunta').value") == 'como está a logística', 'microfone do Atlas: o que você fala vai para a barra (ditado do Claude)')
+    pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelector('#micPergunta').click()"); pg.wait_for_timeout(1200)
+    confere('como está a logística' in pg.evaluate("window.__msgs[window.__msgs.length - 1].content") and not pg.evaluate("S.reunioes.some(r => (r.transcricao || '').includes('como está a logística'))"), 'soltando o microfone a pergunta vai para o Atlas (e não cai na transcrição da reunião)')
     confere(not erros, f'sem erro na página {erros[:3]}')
     nav.close()
 print('\n' + ('TUDO CERTO' if not falhas else f'{len(falhas)} FALHA(S)'))

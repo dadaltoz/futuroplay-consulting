@@ -2346,7 +2346,23 @@ function enviarSeTiverTexto() {
   if (!$("#pergunta").value.trim()) return;
   var f = $("#formPergunta"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true }));
 }
+var ouvindoClaude = false;   // ligado ao painel: o ditado do Claude (o do navegador é bloqueado dentro do Claude)
 function comecarDitado() {
+  if (PONTE && PONTE.ditado && PONTE.ditado.ligado()) {
+    var base = ""; $("#pergunta").value = ""; ouvindoClaude = true;
+    PONTE.ditado.comecar({
+      final: function (t) { base = (base + t).replace(/^\s+/, ""); $("#pergunta").value = base; },
+      parcial: function (t) { $("#pergunta").value = (base + (t ? " " + t : "")).trim(); },
+      estado: function (st) {
+        if (st !== "idle") return; ouvindoClaude = false; $("#pergunta").value = base.trim();
+        if ($("#atlas").classList.contains("ouvindo")) { $("#atlas").classList.remove("ouvindo"); todosOlham(false); }
+        enviarSeTiverTexto();
+      },
+      erro: function (k, msg) { ouvindoClaude = false; $("#atlas").classList.remove("ouvindo"); todosOlham(false); if (msg) falar("atlas", esc(msg)); }
+    });
+    return;
+  }
+  if (PONTE) { falar("atlas", "O microfone não está disponível aqui. O ditado do Claude funciona no Chrome ou no Edge, pelo claude.ai. Pode escrever que eu entendo."); return; }
   if (!Ditado) return;
   try {
     ditado = new Ditado(); ditado.lang = "pt-BR"; ditado.continuous = true; ditado.interimResults = true;
@@ -2359,7 +2375,9 @@ function comecarDitado() {
 function alternaOuvir() {
   var on = !$("#atlas").classList.contains("ouvindo"); $("#atlas").classList.toggle("ouvindo", on); todosOlham(on);
   if (on) { falar("atlas", "Pode falar. Estou ouvindo…"); comecarDitado(); }
-  else { $("#resposta").classList.remove("on"); if (ditado) { try { ditado.stop(); } catch (x) { ditado = null; enviarSeTiverTexto(); } } else enviarSeTiverTexto(); }
+  else { $("#resposta").classList.remove("on");
+    if (ouvindoClaude) { PONTE.ditado.parar(); return; }   // o ditado do Claude termina e o estado "idle" manda a pergunta
+    if (ditado) { try { ditado.stop(); } catch (x) { ditado = null; enviarSeTiverTexto(); } } else enviarSeTiverTexto(); }
 }
 $("#micAtlas").addEventListener("click", alternaOuvir); $("#micPergunta").addEventListener("click", function () { $("#pergunta").focus(); alternaOuvir(); });
 
@@ -3404,6 +3422,8 @@ const PONTE_SQUAD = {
   atalho: (texto) => (SQ.ap ? null : atalhoDoEstudio(texto)),
   // Atlas conversa de verdade (IA com as ferramentas do painel; parte-estudio.js). Sem IA: o caminho antigo
   iaLigada: () => atlasLigado(),
+  // microfone do Atlas: o ditado do Claude (o do navegador é bloqueado dentro do Claude)
+  ditado: { ligado: () => ditadoLigado(), comecar: (alvo) => ditarPara(alvo), parar: () => pararDitado() },
   conversar: (texto, agenteId, cb) => conversarComAtlas(texto, agenteId, cb),
   backup: () => baixarBackup(),
   sairApresentacao: () => { if (SQ.ap) location.hash = 'e-' + SQ.ap; }
@@ -3829,7 +3849,7 @@ function mapaConversa(texto) {
 }
 
 function telaReunioes(id) {
-  if (ES.dit.obj === undefined) { ES.dit.obj = null; usar('dictation').then((d) => { ES.dit.obj = d; if (d) ligarDitado(d); agendarRender(); }); }
+  garantirDitado();
   const lista = reunioesOrdenadas();
   const r = id && id !== 'nova' ? reuniaoPorId(id) : null;
   const itens = lista.map((x) => { const e = empresaPorId(x.empresaId), s = setorPorId(x.setorId);
@@ -3882,14 +3902,37 @@ function formNovaReuniao() {
   </div>`;
 }
 // Ditado do Claude: liga uma vez; o que chega vai para o rascunho e para a caixa, sem redesenhar a tela
+/* Ditado do Claude compartilhado (pedido do Lucas: "por que o microfone não funciona?").
+   O reconhecimento de voz do navegador é bloqueado dentro do Claude; o ditado do Claude funciona (Chrome/Edge no claude.ai;
+   não existe no app do Claude no computador ou no celular, nem no Safari). Pega uma vez, logo que o painel abre. */
+function garantirDitado() {
+  if (ES.dit.obj !== undefined) return;
+  ES.dit.obj = null; usar('dictation').then((d) => { ES.dit.obj = d; if (d) ligarDitado(d); agendarRender(); });
+}
+const ditadoLigado = () => !!ES.dit.obj;
+// Começa a ouvir para outro lugar (Atlas, RF Intelligence). TEM de ser chamado direto do clique (sem esperar nada antes).
+function ditarPara(alvo) {
+  const d = ES.dit.obj; if (!d) return false;
+  ES.dit.alvo = alvo;
+  d.start({ language: 'pt-BR' }).catch((x) => { const k = x && x.code; ES.dit.alvo = null; if (alvo.erro) alvo.erro(k, MOTIVO_DITADO[k] || MOTIVO_DITADO.upstream_error); });
+  return true;
+}
+function pararDitado() { return ES.dit.obj && ES.dit.estado !== 'idle' ? ES.dit.obj.stop().catch(() => {}) : Promise.resolve(); }
+const MOTIVO_DITADO = { not_granted: 'O microfone não foi liberado para o painel. Libere em Permissões do artifact, ou escreva.', unavailable: 'O ditado não está disponível aqui (só no Chrome ou Edge, pelo claude.ai).',
+  rate_limited: 'Muitos ditados ao mesmo tempo. Espere um pouco e tente de novo.', upstream_error: 'O microfone ou o serviço de voz falhou. Tente de novo.', dismissed: '', stopped: '' };
 function ligarDitado(d) {
-  d.onFinal(({ text }) => {
+  // outro lugar pediu o ditado (Atlas, RF Intelligence): o texto vai para ele e a reunião não é tocada
+  d.onFinal(({ text }) => { if (ES.dit.alvo && ES.dit.alvo.final) ES.dit.alvo.final(text); });
+  d.onPartial(({ text }) => { if (ES.dit.alvo && ES.dit.alvo.parcial) ES.dit.alvo.parcial(text); });
+  d.onState(({ state, reason }) => { const a = ES.dit.alvo; if (!a) return; ES.dit.estado = state; if (a.estado) a.estado(state, reason); if (state === 'idle') setTimeout(() => { if (ES.dit.alvo === a) ES.dit.alvo = null; }, 0); });   /* solta depois: a reunião não recebe esse fim */
+  d.onFinal(({ text }) => { if (ES.dit.alvo) return;
     const R = rascunhoReuniao(); R.transcricao = (R.transcricao ? R.transcricao + text : text.replace(/^\s+/, ''));
     const caixa = document.getElementById('rn-transcricao'); if (caixa) { caixa.value = R.transcricao; crescer(caixa); }
     const c = document.getElementById('rn-contagem'); if (c) c.textContent = plural(contarPalavras(R.transcricao), 'palavra', 'palavras');
   });
-  d.onPartial(({ text }) => { ES.dit.parcial = text; const p = document.getElementById('rn-parcial'); if (p) { p.textContent = text; p.hidden = !text; } });
+  d.onPartial(({ text }) => { if (ES.dit.alvo) return; ES.dit.parcial = text; const p = document.getElementById('rn-parcial'); if (p) { p.textContent = text; p.hidden = !text; } });
   d.onState(({ state, reason }) => {
+    if (ES.dit.alvo) return;
     ES.dit.estado = state;
     const g = document.getElementById('rn-gravador'); if (g) g.classList.toggle('gravando', state !== 'idle');
     const rot = document.getElementById('rn-rec-rotulo'); if (rot) rot.textContent = state === 'starting' ? 'Abrindo o microfone…' : state === 'listening' ? 'Gravando…' : state === 'finishing' ? 'Terminando…' : 'Gravar aqui';
@@ -3911,6 +3954,7 @@ function mostrarTempoGravacao() {
 function gravarReuniao() {
   const d = ES.dit.obj; if (!d) return;
   if (ES.dit.estado !== 'idle') { d.stop().catch(() => {}); return; }
+  ES.dit.alvo = null;   // a gravação é da reunião
   // start() tem de sair direto do clique, antes de qualquer espera
   d.start({ language: 'pt-BR' }).catch((x) => {
     const k = x && x.code;
@@ -4661,6 +4705,7 @@ function rodapeEstudio(qual) {
 }
 // Depois de cada desenho da tela: prévia da Fábrica, trecho da reunião, texto da caixa
 function posRenderEstudio() {
+  garantirDitado();   // o microfone do Atlas e da RF Intelligence também usam o ditado do Claude
   const frame = document.getElementById('fb-frame'), V = ES.fb.versoes[ES.fb.atual];
   if (frame && V) frame.srcdoc = V.html;
   const alvo = document.getElementById('rn-alvo');
@@ -6459,6 +6504,19 @@ function ditadoMudou(caixa) {
 }
 function ouvirPergunta() {
   if (UI.iaPensando) return;
+  if (UI.voz && UI.voz.claude) { pararDitado(); return; }   // tocou de novo: termina de ouvir e pergunta
+  // Dentro do Claude o reconhecimento do navegador é bloqueado: usa o ditado do Claude (parte-estudio.js)
+  if (ditadoLigado()) {
+    pararFala(); let final = '';
+    UI.voz = { estado: 'ouvindo', texto: '', claude: true }; mostrarVoz('ouvindo', '');
+    ditarPara({
+      final: (txt) => { final = (final + txt).replace(/^\s+/, ''); mostrarVoz('ouvindo', final); },
+      parcial: (txt) => { if (txt) mostrarVoz('ouvindo', (final + ' ' + txt).trim()); },
+      estado: (st) => { if (st !== 'idle') return; const pergunta = final.trim(); if (!pergunta) { mostrarVoz(null); return; } UI.voz = { estado: 'pensando', texto: pergunta, porVoz: true }; perguntarIA(pergunta); },
+      erro: (k, msg) => { mostrarVoz(null); if (msg) toast(msg, 'erro'); }
+    });
+    return;
+  }
   if (!vozDisponivel() || UI.vozBloqueada) { modoDitado(); return; }
   pararFala();
   try {
