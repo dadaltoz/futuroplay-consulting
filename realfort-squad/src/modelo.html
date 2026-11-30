@@ -268,6 +268,15 @@ kbd { font-family: inherit; font-size: .8em; opacity: .7; border: 1px solid rgba
 .acoes-gaveta button:hover { background: rgba(255,255,255,.22); }
 .acoes-gaveta .forte { background: #ff7a1a; } .acoes-gaveta .forte:hover { background: #ff8c38; }
 .status.espera i { background: #ffb04a; box-shadow: 0 0 calc(var(--u)*6) #ffb04a; }
+/* sugestões prontas na gaveta do agente: um toque e ele faz */
+.sug-lista { display: flex; flex-direction: column; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 10); }
+.sug { display: flex; align-items: center; gap: calc(var(--u) * 10); width: 100%; text-align: left; padding: calc(var(--u) * 11) calc(var(--u) * 12) calc(var(--u) * 11) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 14); background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 calc(var(--u) * 1) rgba(255,255,255,.08); transition: background .2s, transform .2s; }
+.sug:hover { background: rgba(255,122,26,.22); transform: translateX(calc(var(--u) * 2)); }
+.sug span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2); }
+.sug b { font-size: calc(var(--u) * 14.5); font-weight: 600; }
+.sug small { font-size: calc(var(--u) * 12.5); opacity: .62; }
+.sug svg { width: calc(var(--u) * 16); height: calc(var(--u) * 16); flex: none; opacity: .7; }
 /* card do Report: parado (documento), gerando (barra que corre), pronto (check verde) */
 .report.quieto .giro { animation: none; }
 .barra span i.corre { width: 34% !important; animation: corre 1.15s cubic-bezier(.45,.05,.55,.95) infinite; }
@@ -599,9 +608,14 @@ function abrirAgente(id) {
         '<p class="vazio" style="margin-top:calc(var(--u)*10)">Mostra a prévia antes. Só salva se você aprovar.' + (s ? ' Outro setor? Escolha em Setores.' : '') + '</p>'
       : '<p class="vazio">Cadastre uma empresa primeiro.</p>') + '</div>';
   }
+  // Sugestões prontas (ligado ao painel): montadas com os dados da empresa na hora; um toque e o agente faz
+  var sugestoes = PONTE && PONTE.sugestoes ? PONTE.sugestoes(id, estado.setorId) : [];
+  var blocoSug = sugestoes.length ? '<div class="bloco sugestoes"><h3>Sugestões para agora</h3><div class="sug-lista">' + sugestoes.map(function (s, i) {
+    return '<button class="sug" data-sug="' + i + '"><span><b>' + esc(s.texto) + '</b>' + (s.porque ? '<small>' + esc(s.porque) + '</small>' : '') + '</span>' +
+      '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'; }).join("") + '</div></div>' : "";
   abrirGaveta(
     '<div class="cab"><img src="' + AVATAR[id] + '" alt=""><div><h2>' + esc(a.nome) + '</h2><p>' + esc(a.funcao) + '</p>' +
-      '<span class="status' + classe + '"><i></i>' + rotulo + '</span></div></div>' +
+      '<span class="status' + classe + '"><i></i>' + rotulo + '</span></div></div>' + blocoSug +
     '<div class="bloco"><h3>O que faz</h3><p>' + esc(a.faz) + '</p></div>' +
     '<div class="bloco"><h3>Agora</h3>' + (agora ? "<p>" + agora + "</p>" : '<p class="vazio">Nada em andamento. Mande uma tarefa abaixo.</p>') + '</div>' + gerar +
     '<div class="bloco"><h3>' + (PLAYLISTS[id] ? "Ouvindo" : "Música") + '</h3>' + (id === "atlas" || ATIVIDADE[id] ? ouvindoAgora(id) : "") + '</div>' +
@@ -612,6 +626,9 @@ function abrirAgente(id) {
     e.preventDefault(); var t = $("#tarefa").value.trim(); if (!t) return;
     if (PONTE) { fecharTudo(); processarPedido(t, id); return; }   // ligado ao painel: o pedido segue o mesmo caminho do "Pergunte ao Atlas"
     (estado.fila[id] = estado.fila[id] || []).push(t); abrirAgente(id);
+  });
+  RAIZ.querySelectorAll("[data-sug]").forEach(function (b) {
+    b.addEventListener("click", function () { var s = sugestoes[Number(b.dataset.sug)]; if (!s) return; fecharTudo(); fazerSugestao(id, s); });
   });
   RAIZ.querySelectorAll("[data-ferramentas]").forEach(function (b) {
     b.addEventListener("click", function () { var sid = b.dataset.ferramentas; fecharTudo(); atlasPassa("builder"); setTimeout(function () { PONTE.ferramentas(sid); }, 1200); });
@@ -724,7 +741,19 @@ $("#formPergunta").addEventListener("submit", function (e) {
 /* Pedido de verdade (ligado ao painel). idForcado = pedido feito na gaveta de um agente.
    Report: gera o PDF (setor ou empresa) e mostra a prévia. Sherlock e Data: respondem com os números do painel.
    Os outros: o Atlas passa, e avisa que a ferramenta dele ainda não está ligada (o pedido fica anotado na fila). */
+// Sugestão tocada na gaveta: pedido pronto (segue o caminho do "Pergunte ao Atlas") ou uma tela do painel
+function fazerSugestao(id, s) {
+  if (s.pedido) { processarPedido(s.pedido, s.agente || id); return; }
+  var quem = acha(s.agente || id) || acha(id);
+  AGENTES.forEach(function (x) { acender(x.id, false); });
+  if (quem.id !== "atlas") atlasPassa(quem.id);
+  acender(quem.id, true); if (s.fala) falar(quem.id, esc(s.fala));
+  setTimeout(function () { acender(quem.id, false); PONTE.fazerSugestao(s); }, s.ata ? 300 : 1100);
+}
 function processarPedido(t, idForcado) {
+  // reunião, planilha ou construir ferramenta: o agente certo abre o espaço dele no painel
+  var at = !idForcado && PONTE.atalho ? PONTE.atalho(t) : null;
+  if (at) { fazerSugestao(at.agente, { agente: at.agente, abrir: at.abrir, fala: at.fala }); return; }
   var a = idForcado ? acha(idForcado) : quemFaz(t);
   AGENTES.forEach(function (x) { acender(x.id, false); });
   if (!a && PONTE.escolherAgente) {   // nenhuma palavra bateu: o Atlas pergunta à IA quem resolve

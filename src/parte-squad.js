@@ -107,7 +107,8 @@ const PONTE_SQUAD = {
   paginas: () => [
     { nome: 'RF Intelligence', hash: '#ia' }, { nome: 'Biblioteca de soluções', hash: '#biblioteca' },
     { nome: 'RF Sinais', hash: '#sinais', selo: sinaisNovos() ? String(sinaisNovos()) : '' }, { nome: 'Feedback do Lucas', hash: '#feedback' },
-    { nome: 'Ajustes do painel', hash: '#ajustes' }
+    { nome: 'Ajustes do painel', hash: '#ajustes' },
+    { nome: 'RF Voz (reuniões)', hash: '#reunioes' }, { nome: 'Leitor de planilha', hash: '#planilha' }, { nome: 'Fábrica de ferramentas', hash: '#fabrica' }
   ],
   abrir: (hash) => { location.hash = hash; },
   qualRelatorio: (texto, setorId) => qualRelatorio(texto, setorId),
@@ -119,6 +120,11 @@ const PONTE_SQUAD = {
     const e = empresaDoSquad(); return { duvida: e && setoresDa(e.id).length ? `De qual setor? Setores da ${nomeCurto(e)}: ${setoresDa(e.id).map((s) => s.nome).join(', ')}.` : 'Esta empresa ainda não tem setores.' }; },
   ferramentas: (setorId) => { location.hash = 'so-' + setorId; setTimeout(() => sugerirFerramentas(setorId), 350); },
   escolherAgente: (texto, agentes) => escolherAgentePelaIA(texto, agentes),
+  // Sugestões prontas na gaveta de cada agente (parte-estudio.js). Apresentando para o cliente: nenhuma (nada de outra tela)
+  sugestoes: (agenteId, setorId) => (SQ.ap ? [] : sugestoesDoAgente(agenteId, (empresaDoSquad() || {}).id, setorId)),
+  fazerSugestao: (s) => fazerSugestao(s),
+  // Pedido que é de um espaço do Estúdio (reunião, planilha, construir ferramenta)
+  atalho: (texto) => (SQ.ap ? null : atalhoDoEstudio(texto)),
   backup: () => baixarBackup(),
   sairApresentacao: () => { if (SQ.ap) location.hash = 'e-' + SQ.ap; }
 };

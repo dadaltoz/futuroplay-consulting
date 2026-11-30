@@ -29,12 +29,12 @@
 /* ---------- 1. Constantes ---------- */
 const SITUACOES = ['Aberto', 'Proposta pronta', 'Apresentado', 'Em execução', 'Resolvido'];
 const CLASSE = { 'Aberto': 's-aberto', 'Proposta pronta': 's-proposta', 'Apresentado': 's-apresentado', 'Em execução': 's-execucao', 'Resolvido': 's-resolvido' };
-const COLECOES = ['empresas', 'setores', 'diario', 'gargalos', 'conversas', 'materiais', 'biblioteca', 'sinais', 'feedback'];   // feedback: só se o Lucas declarar que as respostas ficam guardadas
+const COLECOES = ['empresas', 'setores', 'diario', 'gargalos', 'conversas', 'materiais', 'biblioteca', 'sinais', 'feedback', 'reunioes'];   // feedback: só se o Lucas declarar que as respostas ficam guardadas; reunioes: RF Voz
 const QUESTIONARIO_URL = 'https://claude.ai/artifact/SkdjbZ5wJURYiG8xGubEdS';
 
 /* ---------- 2. Estado ---------- */
 const S = {
-  empresas: [], setores: [], diario: [], gargalos: [], conversas: [], materiais: [], biblioteca: [], sinais: [], feedback: [], config: {},
+  empresas: [], setores: [], diario: [], gargalos: [], conversas: [], materiais: [], biblioteca: [], sinais: [], feedback: [], reunioes: [], config: {},
   recebidos: new Set(), carregado: false,
   modo: 'conectando',   // 'nuvem' = salvando no armazenamento; 'local' = nada fica salvo
   podeEditar: true, erroBanco: ''
@@ -290,6 +290,11 @@ async function mudarSituacao(id, nova, opcoes) {
 /* ---------- 6. Navegação ---------- */
 function rotaAtual() {
   const h = decodeURIComponent((location.hash || '').slice(1));
+  // Estúdio do Squad (parte-estudio.js): RF Voz (reuniões), Leitor de planilha e Fábrica de ferramentas
+  if (h === 'reunioes') return { v: 'reunioes' };
+  if (h.startsWith('rn-')) return { v: 'reunioes', id: h.slice(3) };
+  if (h === 'planilha') return { v: 'planilha' };
+  if (h === 'fabrica') return { v: 'fabrica' };
   if (h.startsWith('ap-')) return { v: 'apresentar', id: h.slice(3) };
   if (h.startsWith('ck-')) return { v: 'checkup', id: h.slice(3) };
   if (h.startsWith('q-')) return { v: 'questionario', id: h.slice(2) };
@@ -362,6 +367,7 @@ function agendarRender() {
 function digitando() {
   let a = document.activeElement;
   if (a && a.shadowRoot && a.shadowRoot.activeElement) a = a.shadowRoot.activeElement;   // escrevendo no "Pergunte ao Atlas" (o Squad mora numa sombra)
+  if (a && a.tagName === 'IFRAME' && $('#principal').contains(a)) return true;   // usando a prévia da Fábrica: não recarrega a página dela
   return !!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && ($('#principal').contains(a) || (SQ.host && SQ.host.shadowRoot && SQ.host.shadowRoot.contains(a))));
 }
 document.addEventListener('focusout', () => { setTimeout(() => { if (UI.pendente && !digitando() && !UI.ocupado) agendarRender(); }, 0); });
@@ -396,13 +402,18 @@ function render(forcar) {
   else if (rota.v === 'sinais') html = telaSinais();
   else if (rota.v === 'feedback') html = telaFeedback();
   else if (rota.v === 'ajustes') html = telaAjustes();
+  else if (rota.v === 'reunioes') html = telaReunioes(rota.id);
+  else if (rota.v === 'planilha') html = telaPlanilha();
+  else if (rota.v === 'fabrica') html = telaFabrica();
   else html = telaInicio();
   // No Início o Squad já está na tela: se nada mudou (mesmos avisos), não redesenha (senão a animação dele recomeçaria)
-  const conteudo = `<div class="miolo">${avisos()}${html}</div>`;
+  const entra = UI.animar && !html.includes('id="squad-lugar"');   // a tela nova entra com mola leve (no Squad não: a cena não pode recomeçar)
+  const conteudo = `<div class="miolo${entra ? ' entra' : ''}">${avisos()}${html}</div>`;
   const comSquad = html.includes('id="squad-lugar"');
   if (!(comSquad && UI.conteudoSquad === conteudo && document.getElementById('squad-lugar'))) $('#principal').innerHTML = conteudo;
   UI.conteudoSquad = comSquad ? conteudo : '';
   document.querySelectorAll('#principal textarea[data-crescer]').forEach(crescer);
+  posRenderEstudio();   // prévia da Fábrica, trecho da reunião (parte-estudio.js)
   // Início e apresentação: o Realfort Squad ocupa a janela (ver parte-squad.js); nas outras telas ele some
   if (document.getElementById('squad-lugar')) mostrarSquad(rota.v === 'apresentar' ? rota.id : ''); else esconderSquad();
   const lugarGalaxia = document.getElementById('galaxia-lugar');
@@ -444,6 +455,7 @@ function renderLado(rota) {
   const atual = empresaDaRota(rota);
   const item = (e) => { const n = checkupDa(e.id).nota; return `<a class="lado-link ${atual === e.id ? 'ativo' : ''}" href="#e-${esc(e.id)}" ${atual === e.id ? 'aria-current="page"' : ''}>${anel(n == null ? 0 : n, 18, 3)}<span class="nome">${esc(e.nome)}</span>${n != null ? `<span class="lado-nota">${n}</span>` : ''}</a>`; };
   const link = (v, href, ic, nome) => `<a class="lado-link ${rota.v === v ? 'ativo' : ''}" href="${href}" title="${nome}">${icone(ic)}<span class="nome">${nome}</span></a>`;
+  const linkAgente = (v, href, agente, nome) => `<a class="lado-link ${rota.v === v ? 'ativo' : ''}" href="${href}" title="${nome}">${rosto(agente, 'agente-mini')}<span class="nome">${nome}</span></a>`;
   const nome = nomeConsultor();
   $('#lado').innerHTML = `
     <div class="lado-topo"><a class="marca" href="#inicio" aria-label="Real Forte Consultoria, início"><span class="logo" role="img" aria-label="Real Forte Consultoria"></span><span class="marca-sub">${esc(nomeFrente().replace(/^Real Forte\s*/i, '') || nomeFrente())}</span></a>
@@ -453,6 +465,12 @@ function renderLado(rota) {
       <div class="lado-titulo"><span>Empresas</span><button class="so-editor" data-acao="novaEmpresa" aria-label="Nova empresa" title="Nova empresa">${icone('mais')}</button></div>
       ${ativas.map(item).join('') || '<p class="lado-vazio">Nenhuma empresa ainda.</p>'}
       ${arquivadas.length ? `<button class="lado-link" data-acao="verArquivadas">${icone('arquivo')}<span class="nome">Arquivadas (${arquivadas.length})</span></button>${UI.verArquivadas ? arquivadas.map(item).join('') : ''}` : ''}
+    </nav>
+    <nav class="lado-sec" aria-label="Time de IA">
+      <div class="lado-titulo"><span>Time de IA</span></div>
+      ${linkAgente('reunioes', '#reunioes', 'atlas', 'RF Voz')}
+      ${linkAgente('planilha', '#planilha', 'data', 'Leitor de planilha')}
+      ${linkAgente('fabrica', '#fabrica', 'builder', 'Fábrica de ferramentas')}
     </nav>
     <nav class="lado-sec" aria-label="Real Forte">
       <div class="lado-titulo"><span>Real Forte</span></div>
@@ -3672,6 +3690,7 @@ function ferramentasHTML(s) {
       ${x.espec ? `<div class="ferr-espec"><div class="ferr-espec-cab"><b>Especificação</b>${x.especPronta ? `<button class="btn peq" data-acao="copiarEspec" data-id="${i}">${icone('copiar')}Copiar</button>` : ''}</div><pre id="espec-${i}">${esc(x.espec)}</pre></div>` : ''}
       <div class="sugestao-rodape"><button class="btn peq fantasma so-editor" data-acao="descartarFerramenta" data-id="${i}">Descartar</button><span class="acoes">
         ${x.espec ? '' : `<button class="btn peq" data-acao="especFerramenta" data-id="${i}" ${controleIA ? 'disabled' : ''}>${icone('ia')}Pedir a especificação</button>`}
+        ${x.feitaEm === 'Página no navegador' ? `<button class="btn peq acento" data-acao="construirSugestao" data-id="${i}">${icone('ia')}Construir na Fábrica</button>` : ''}
         ${x.guardado ? `<span class="pill s-resolvido">Guardada nas oportunidades</span>` : `<button class="btn peq primario so-editor" data-acao="guardarFerramenta" data-id="${i}">${icone('mais')}Guardar como oportunidade</button>`}</span></div></div>`;
   }).join('');
   return `<div class="sugestoes ferr">${cab(`Builder: ${plural(F.lista.length, 'ferramenta', 'ferramentas')} para ${esc(s.nome)}`)}<p class="meta">${leu} Só o que você mesmo constrói (Excel, Sheets ou página). Nada é guardado sem o seu clique.</p>${cards}</div>`;
@@ -3685,6 +3704,12 @@ async function guardarFerramenta(i) {
       criadoEm: agora, atualizadoEm: agora, movimentos: [{ em: agora, texto: 'Sugerida pelo Builder (leu ' + x.evidencias.join(', ') + ')' }] });
     x.guardado = true; toast('Guardada nas oportunidades do setor.', '', { rotulo: 'Ver', fn: () => { location.hash = 'so-' + s.id; } }); render();
   } catch (erro) { toast(erro.message, 'erro'); }
+}
+// Leva a sugestão do Builder (com a especificação, se já foi pedida) para a Fábrica de ferramentas
+function construirSugestao(i) {
+  const F = UI.ferramentas, x = F && F.lista[Number(i)], s = F && setorPorId(F.setorId); if (!x || !s) return;
+  levarParaFabrica({ nome: x.nome, empresaId: s.empresaId, setorId: s.id, quem: x.quemUsa,
+    descricao: [x.problema, x.entra && 'Entra: ' + x.entra, x.sai && 'Sai: ' + x.sai, x.regra && 'Regra de outra área: ' + x.regra, x.especPronta && x.espec && '\nEspecificação:\n' + x.espec].filter(Boolean).join('\n') });
 }
 // A especificação, no jeito que o Lucas trabalha: o que entra, o que sai, o que nasce em branco e quem declara, sem dado, F5 e perguntas
 async function especFerramenta(i) {
@@ -3956,7 +3981,9 @@ const ACOES = {
   relTirarPessoa: (id, alvo) => { const s = setorPorId(id); if (!s) return; const R = rascunhoPassagem(s), i = Number(alvo.dataset.i), p = R.pessoas[i]; if (p && CAMPOS_PESSOA.some(([k]) => temTexto(p[k])) && !confirm(`Tirar ${p.nome || 'esta pessoa'} do relatório?`)) return; R.pessoas.splice(i, 1); render(true); },
   relGuardar: (id) => guardarPassagem(id),
   relLeitura: (id) => gerarLeituraPassagem(id),
-  relPDF: (id) => gerarPDFPassagem(id)
+  relPDF: (id) => gerarPDFPassagem(id),
+  construirSugestao: (i) => construirSugestao(i),
+  ...ACOES_ESTUDIO   // RF Voz, Leitor de planilha e Fábrica (parte-estudio.js)
 };
 
 /* ---------- 17. Cliques e teclado ---------- */

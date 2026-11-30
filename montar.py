@@ -30,13 +30,19 @@ texto_js = lambda s: json.dumps(s, ensure_ascii=False).replace('</', '<\\/')   #
 squad = ('<script>\n/* Realfort Squad: gerado de realfort-squad/ pelo montar.py. Não edite aqui: edite realfort-squad/src/modelo.html */\n'
          'const SQUAD_CSS = ' + texto_js(sq_css) + ';\nconst SQUAD_HTML = ' + texto_js(sq_html) + ';\n' + sq_js.strip() + '\n</script>')
 ponte = "<script>\n'use strict';\n" + ler('parte-squad.js') + '\n</script>'
-SAIDA.write_text('\n\n'.join([ler('parte-topo.html'), meio, squad, ponte, ler('parte-galaxia.js'), ler('parte-app.js')]) + '\n', encoding='utf-8')
+estudio = "<script>\n'use strict';\n" + ler('parte-estudio.js') + '\n</script>'   # RF Voz, Leitor de planilha e Fábrica (antes do app: o ACOES do app usa ACOES_ESTUDIO)
+# rostos do time (recortados da foto do Squad) para as telas do Estúdio e a barra lateral
+import base64
+rostos = {f.stem[4:]: 'data:image/jpeg;base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted((SQUAD / 'assets' / 'rostos').glob('cab_*.jpg'))}
+squad = squad.replace('</script>', 'const AVATARES = ' + json.dumps(rostos) + ';\n</script>', 1)
+topo = ler('parte-topo.html').replace('</style>', ler('parte-apple.css') + '\n</style>', 1)   # camada Apple no fim do CSS
+SAIDA.write_text('\n\n'.join([topo, meio, squad, ponte, ler('parte-galaxia.js'), estudio, ler('parte-app.js')]) + '\n', encoding='utf-8')
 html = SAIDA.read_text(encoding='utf-8')
 for k, sc in enumerate(re.findall(r'<script(?![^>]*src)[^>]*>(.*?)</script>', html, re.S)):
     with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as t: t.write(sc)
     r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync(process.argv[1],'utf8'))", t.name], capture_output=True, text=True)
     if r.returncode: print(f'ERRO de sintaxe no script {k}:\n{r.stderr[:600]}'); sys.exit(1)
-src = ler('parte-squad.js') + ler('parte-galaxia.js') + ler('parte-app.js')   # o código do Squad fica dentro de iniciarSquad(): não entra na conta
+src = ler('parte-squad.js') + ler('parte-galaxia.js') + ler('parte-estudio.js') + ler('parte-app.js')   # o código do Squad fica dentro de iniciarSquad(): não entra na conta
 c = collections.Counter(a or b for a, b in re.findall(r'^(?:function\s+(\w+)|(?:const|let|var)\s+(\w+)\s*=)', src, re.M))
 dup = [k for k, v in c.items() if v > 1]
 if dup: print('ERRO: nome declarado duas vezes:', dup); sys.exit(1)

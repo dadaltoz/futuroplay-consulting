@@ -395,6 +395,7 @@ Vale para os dois microfones: o da pílula do Atlas e o da barra "Pergunte ao At
 | **Mudança de direção (pedido do Lucas, 30/11)** | ❌ **Mão, caneta, lupa, chave e papel não se mexem mais.** Mexer o recorte para cima e para baixo parecia foto editada (o braço e o corpo não acompanham): amador e repetitivo. Isso substitui o "ELES DIGITAM" da seção 1 e as amplitudes da seção 6 para mãos e objetos. ✅ Jeito **cinemagraph**: o corpo fica como na foto e o trabalho aparece na LUZ: texto nas telas, luz da tela no peito e na mão (sobe com a digitação e cai devagar), traços de pincel lisos no tablet (um por vez, desenha, fica e some) com a luz da cor do traço na Pixel, brilho correndo no metal da chave do Fix, reflexo passeando na lupa, barras do Data, globo girando, vapor. A folha do Report não vira mais e as faíscas saíram. Cabeça: só respiração, olhar e o balanço da música (reduzido a ±0,9°) |
 | Ajuste fino 2 (pedido do Lucas) | ✅ **Sem a barra de menu do Mac** (não é para parecer um MacBook): o palco mostra a foto de y = 35 para baixo (1586 × 957), tudo continua nas coordenadas da foto dentro de `.quadro`. ✅ **Mãos e objetos recortados pelo contorno** (`CONTORNOS` em `pecas.py`), não mais retângulo: antes a barriga, o peito, a borda do laptop e o teclado mexiam junto com a mão (a "barriga mexendo" da Pixel). O fundo embaixo deles é repintado (`cena_fundo.*`, é ele que o montar usa). Braço esquerdo do Atlas cortado na tampa do laptop (`corte`). Catraca do Fix ±8°. ✅ Anéis dos fones ovais e no lugar do LED de cada fone. ✅ Tela do tablet da Pixel, monitor do Builder e teclado do Sherlock remedidos (antes pegavam moldura, braço e tampa). ✅ Nome longo da empresa numa linha só, com reticências |
 | Extra (pedido do Lucas) | ✅ **Playlist:** clicar no fone abre um mini player no jeito do Apple Music (capa, faixa, tempo real, voltar, tocar/pausar, avançar, "A seguir"). Pausar no player faz o robô parar de curtir; tocar faz ele curtir. Builder e Sherlock dizem que estão sem música. A gaveta do agente mostra "Ouvindo" com botão "Playlist" |
+| Sugestões prontas (pedido do Lucas, 30/11) | ✅ Ligado ao painel, a gaveta de cada agente abre com **"Sugestões para agora"**: até 4 pedidos montados com os dados da empresa (setor mais crítico, última reunião, setor com mais anotações). Um toque e o agente faz (`PONTE.sugestoes`, `fazerSugestao`). Pedido de reunião, planilha ou construir ferramenta no "Pergunte ao Atlas" abre o espaço certo do painel (`PONTE.atalho`). Apresentando para o cliente: nenhuma sugestão. |
 
 ## 14. Como conferir se ficou igual (método)
 
@@ -723,6 +724,15 @@ kbd { font-family: inherit; font-size: .8em; opacity: .7; border: 1px solid rgba
 .acoes-gaveta button:hover { background: rgba(255,255,255,.22); }
 .acoes-gaveta .forte { background: #ff7a1a; } .acoes-gaveta .forte:hover { background: #ff8c38; }
 .status.espera i { background: #ffb04a; box-shadow: 0 0 calc(var(--u)*6) #ffb04a; }
+/* sugestões prontas na gaveta do agente: um toque e ele faz */
+.sug-lista { display: flex; flex-direction: column; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 10); }
+.sug { display: flex; align-items: center; gap: calc(var(--u) * 10); width: 100%; text-align: left; padding: calc(var(--u) * 11) calc(var(--u) * 12) calc(var(--u) * 11) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 14); background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 calc(var(--u) * 1) rgba(255,255,255,.08); transition: background .2s, transform .2s; }
+.sug:hover { background: rgba(255,122,26,.22); transform: translateX(calc(var(--u) * 2)); }
+.sug span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2); }
+.sug b { font-size: calc(var(--u) * 14.5); font-weight: 600; }
+.sug small { font-size: calc(var(--u) * 12.5); opacity: .62; }
+.sug svg { width: calc(var(--u) * 16); height: calc(var(--u) * 16); flex: none; opacity: .7; }
 /* card do Report: parado (documento), gerando (barra que corre), pronto (check verde) */
 .report.quieto .giro { animation: none; }
 .barra span i.corre { width: 34% !important; animation: corre 1.15s cubic-bezier(.45,.05,.55,.95) infinite; }
@@ -1054,9 +1064,14 @@ function abrirAgente(id) {
         '<p class="vazio" style="margin-top:calc(var(--u)*10)">Mostra a prévia antes. Só salva se você aprovar.' + (s ? ' Outro setor? Escolha em Setores.' : '') + '</p>'
       : '<p class="vazio">Cadastre uma empresa primeiro.</p>') + '</div>';
   }
+  // Sugestões prontas (ligado ao painel): montadas com os dados da empresa na hora; um toque e o agente faz
+  var sugestoes = PONTE && PONTE.sugestoes ? PONTE.sugestoes(id, estado.setorId) : [];
+  var blocoSug = sugestoes.length ? '<div class="bloco sugestoes"><h3>Sugestões para agora</h3><div class="sug-lista">' + sugestoes.map(function (s, i) {
+    return '<button class="sug" data-sug="' + i + '"><span><b>' + esc(s.texto) + '</b>' + (s.porque ? '<small>' + esc(s.porque) + '</small>' : '') + '</span>' +
+      '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'; }).join("") + '</div></div>' : "";
   abrirGaveta(
     '<div class="cab"><img src="' + AVATAR[id] + '" alt=""><div><h2>' + esc(a.nome) + '</h2><p>' + esc(a.funcao) + '</p>' +
-      '<span class="status' + classe + '"><i></i>' + rotulo + '</span></div></div>' +
+      '<span class="status' + classe + '"><i></i>' + rotulo + '</span></div></div>' + blocoSug +
     '<div class="bloco"><h3>O que faz</h3><p>' + esc(a.faz) + '</p></div>' +
     '<div class="bloco"><h3>Agora</h3>' + (agora ? "<p>" + agora + "</p>" : '<p class="vazio">Nada em andamento. Mande uma tarefa abaixo.</p>') + '</div>' + gerar +
     '<div class="bloco"><h3>' + (PLAYLISTS[id] ? "Ouvindo" : "Música") + '</h3>' + (id === "atlas" || ATIVIDADE[id] ? ouvindoAgora(id) : "") + '</div>' +
@@ -1067,6 +1082,9 @@ function abrirAgente(id) {
     e.preventDefault(); var t = $("#tarefa").value.trim(); if (!t) return;
     if (PONTE) { fecharTudo(); processarPedido(t, id); return; }   // ligado ao painel: o pedido segue o mesmo caminho do "Pergunte ao Atlas"
     (estado.fila[id] = estado.fila[id] || []).push(t); abrirAgente(id);
+  });
+  RAIZ.querySelectorAll("[data-sug]").forEach(function (b) {
+    b.addEventListener("click", function () { var s = sugestoes[Number(b.dataset.sug)]; if (!s) return; fecharTudo(); fazerSugestao(id, s); });
   });
   RAIZ.querySelectorAll("[data-ferramentas]").forEach(function (b) {
     b.addEventListener("click", function () { var sid = b.dataset.ferramentas; fecharTudo(); atlasPassa("builder"); setTimeout(function () { PONTE.ferramentas(sid); }, 1200); });
@@ -1179,7 +1197,19 @@ $("#formPergunta").addEventListener("submit", function (e) {
 /* Pedido de verdade (ligado ao painel). idForcado = pedido feito na gaveta de um agente.
    Report: gera o PDF (setor ou empresa) e mostra a prévia. Sherlock e Data: respondem com os números do painel.
    Os outros: o Atlas passa, e avisa que a ferramenta dele ainda não está ligada (o pedido fica anotado na fila). */
+// Sugestão tocada na gaveta: pedido pronto (segue o caminho do "Pergunte ao Atlas") ou uma tela do painel
+function fazerSugestao(id, s) {
+  if (s.pedido) { processarPedido(s.pedido, s.agente || id); return; }
+  var quem = acha(s.agente || id) || acha(id);
+  AGENTES.forEach(function (x) { acender(x.id, false); });
+  if (quem.id !== "atlas") atlasPassa(quem.id);
+  acender(quem.id, true); if (s.fala) falar(quem.id, esc(s.fala));
+  setTimeout(function () { acender(quem.id, false); PONTE.fazerSugestao(s); }, s.ata ? 300 : 1100);
+}
 function processarPedido(t, idForcado) {
+  // reunião, planilha ou construir ferramenta: o agente certo abre o espaço dele no painel
+  var at = !idForcado && PONTE.atalho ? PONTE.atalho(t) : null;
+  if (at) { fazerSugestao(at.agente, { agente: at.agente, abrir: at.abrir, fala: at.fala }); return; }
   var a = idForcado ? acha(idForcado) : quemFaz(t);
   AGENTES.forEach(function (x) { acender(x.id, false); });
   if (!a && PONTE.escolherAgente) {   // nenhuma palavra bateu: o Atlas pergunta à IA quem resolve

@@ -2,15 +2,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<!-- Fonte: a do sistema (SF Pro no Mac e no iPhone). Inter só para quem abre no Windows ou no Android -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: barra lateral azul-marinho fixa (a torre da Real Forte, o início e as empresas) e a área de
    trabalho clara à direita. Três telas, um lugar para cada coisa: Início (horas devolvidas e empresas),
    Empresa (setores, PDF e questionário) e Setor (o que eu vi e os gargalos, que abrem no próprio cartão).
    Nenhuma janela abre em cima de outra. No celular, a barra lateral vira menu. */
 :root{
-  --bg:#F2F4F7; --surface:#FFFFFF; --surface-2:#F7F8FB; --surface-3:#EEF1F5; --line:#E2E6EC; --line-2:#CBD3DE;
-  --ink:#0E1A2C; --muted:#5B6679; --faint:#8C96A8;
+  --bg:#F5F5F7; --surface:#FFFFFF; --surface-2:#FAFAFC; --surface-3:#F0F0F3; --line:#E5E5EA; --line-2:#D1D1D6;
+  --ink:#111A2A; --muted:#6E6E73; --faint:#A1A1A6;
   --navy:#0F2342; --navy-2:#162D52; --navy-3:#23416F; --navy-ink:#EEF2F8; --navy-muted:#97A8C4; --navy-line:#21395F;
   --accent:#D9681A; --accent-2:#EF8B42; --accent-ink:#A9500E; --accent-soft:#FCEFE4;
   --btn:#0F2342; --btn-ink:#FFFFFF;
@@ -18,21 +19,22 @@
   --st-proposta:#D9681A; --st-proposta-soft:#FCEFE4;
   --st-apresentado:#2F5EA8; --st-apresentado-soft:#E6EDF8;
   --st-execucao:#A86E12; --st-execucao-soft:#FAF0DC;
-  --st-resolvido:#1C7F52; --st-resolvido-soft:#E2F2E9;
-  --bad:#B9362C; --bad-soft:#F9E5E2;
-  --veu:rgba(8,16,32,.48);
-  --sombra-1:0 1px 2px rgba(14,26,44,.06);
-  --sombra-2:0 6px 18px rgba(14,26,44,.09), 0 1px 3px rgba(14,26,44,.06);
-  --sombra-3:0 24px 64px rgba(8,16,32,.28);
-  --f-titulo:"IBM Plex Serif",Georgia,"Times New Roman",serif;
-  --f-texto:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --raio:10px;
+  --st-resolvido:#1F8A4C; --st-resolvido-soft:#E3F5E9;
+  --bad:#D70015; --bad-soft:#FFE8EA;
+  --veu:rgba(10,18,32,.3);
+  --sombra-1:0 0 0 .5px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.03);
+  --sombra-2:0 0 0 .5px rgba(0,0,0,.05), 0 12px 34px -8px rgba(15,35,66,.16);
+  --sombra-3:0 0 0 .5px rgba(0,0,0,.06), 0 40px 100px -20px rgba(8,16,32,.45);
+  /* Fonte do sistema da Apple (SF Pro). Em computador sem ela, Inter, que é parecida */
+  --f-titulo:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
+  --f-texto:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --raio:16px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0A111D; --surface:#101A2B; --surface-2:#132036; --surface-3:#182740; --line:#1F2E47; --line-2:#2E4264;
-    --ink:#E6ECF5; --muted:#97A3B9; --faint:#6F7C93;
+    --bg:#0B1019; --surface:#151B27; --surface-2:#1A2130; --surface-3:#212938; --line:#273042; --line-2:#364056;
+    --ink:#F5F5F7; --muted:#98989F; --faint:#6E6E76;
     --navy:#070D18; --navy-2:#0F1B30; --navy-3:#1A2C4C; --navy-ink:#E6ECF5; --navy-muted:#8395B3; --navy-line:#18263F;
     --accent:#EF8B42; --accent-2:#F5A060; --accent-ink:#F5A060; --accent-soft:#33210F;
     --btn:#E6ECF5; --btn-ink:#0A111D;
@@ -48,8 +50,8 @@
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0A111D; --surface:#101A2B; --surface-2:#132036; --surface-3:#182740; --line:#1F2E47; --line-2:#2E4264;
-  --ink:#E6ECF5; --muted:#97A3B9; --faint:#6F7C93;
+  --bg:#0B1019; --surface:#151B27; --surface-2:#1A2130; --surface-3:#212938; --line:#273042; --line-2:#364056;
+  --ink:#F5F5F7; --muted:#98989F; --faint:#6E6E76;
   --navy:#070D18; --navy-2:#0F1B30; --navy-3:#1A2C4C; --navy-ink:#E6ECF5; --navy-muted:#8395B3; --navy-line:#18263F;
   --accent:#EF8B42; --accent-2:#F5A060; --accent-ink:#F5A060; --accent-soft:#33210F;
   --btn:#E6ECF5; --btn-ink:#0A111D;
