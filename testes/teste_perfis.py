@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.goto((OUT / 'pagina.html').as_uri() + '#e-exemplo'); pg.wait_for_timeout(2500)
     nomes = pg.evaluate("[...document.querySelectorAll('.portaria-perfil b')].map(b => b.textContent)")
-    confere(nomes == ['Lucas', 'Wanderley', 'Felipe'], f'portaria cobre o Lab com os 3 perfis: {nomes}')
+    confere(nomes == ['Lucas', 'Wanderley', 'Filipe'], f'portaria cobre o Lab com os 3 perfis: {nomes}')
     pg.screenshot(path=str(FOTOS / '01-perfis.png'))
     pg.click('[data-perfil="wanderley"]'); pg.wait_for_timeout(400)
     for k in '123': pg.click(f'[data-tecla="{k}"]')

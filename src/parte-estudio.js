@@ -1647,12 +1647,13 @@ document.addEventListener('change', (ev) => { const el = ev.target; if (el && el
 const PERFIS_INICIAIS = [
   { id: 'lucas', nome: 'Lucas', nomeCompleto: '', funcao: '', admin: true, cor: '#E6DBFA', avatar: { tipo: 'iniciais' }, pin: 'cb8f6c94353bc30c16bc42854fe8733544a3985eb0d786a2384e411afb0eda74', pinTam: 3 },
   { id: 'wanderley', nome: 'Wanderley', nomeCompleto: '', funcao: '', cor: '#F9D3CC', avatar: { tipo: 'iniciais' }, pin: '5971492e647a9afbb227a12c5adc0aefbbb1d693abd77015369bad53b07e8c8d', pinTam: 3 },
-  { id: 'felipe', nome: 'Felipe', nomeCompleto: '', funcao: '', cor: '#FCE7B4', avatar: { tipo: 'iniciais' }, pin: '7b71a21e7d919d96f64161e4f2de1d9a1c4dbe59e2f75e5703a3f0d7c85fb44f', pinTam: 3 }
+  { id: 'felipe', nome: 'Filipe', nomeCompleto: '', funcao: '', cor: '#FCE7B4', avatar: { tipo: 'iniciais' }, pin: '7b71a21e7d919d96f64161e4f2de1d9a1c4dbe59e2f75e5703a3f0d7c85fb44f', pinTam: 3 }
 ];
 const CORES_PERFIL = ['#E6DBFA', '#F9D3CC', '#FCE7B4', '#F8D0E3', '#CFE8FB', '#D5F0DA', '#DDE3EC', '#FFD9B8'];
 const EMOJIS_PERFIL = ['😀', '😎', '🤓', '🧐', '😄', '🙂', '🤠', '🥸', '👨🏻‍💼', '👨🏽‍💼', '👨🏿‍💼', '👩🏻‍💼', '👩🏽‍💼', '👩🏿‍💼', '🧑🏻‍💻', '🧑🏽‍💻', '🧑🏿‍💻', '👷🏽', '🦁', '🐯', '🦊', '🐻', '🐼', '🦉', '🚀', '⚡️', '🔥', '⭐️', '🏆', '📊', '🧩', '🛠️'];
 const PERFIL = { atual: '', escolhido: '', digitado: '', erros: 0, esperaAte: 0, editando: null };
-const perfis = () => (Array.isArray(S.config.perfis) && S.config.perfis.length ? S.config.perfis : PERFIS_INICIAIS);
+// o nome certo é Filipe (o id interno continua "felipe" porque a senha guardada depende dele); lista já salva com o nome antigo é corrigida na hora
+const perfis = () => (Array.isArray(S.config.perfis) && S.config.perfis.length ? S.config.perfis.map((x) => (x.id === 'felipe' && x.nome === 'Felipe' ? Object.assign({}, x, { nome: 'Filipe' }) : x)) : PERFIS_INICIAIS);
 const perfilPorId = (id) => perfis().find((p) => p.id === id);
 const perfilAtual = () => perfilPorId(PERFIL.atual) || null;
 try { const s = sessionStorage.getItem('rf-perfil-sessao'); if (s) PERFIL.atual = s; } catch (_) { /* sem memória da aba: pede de novo */ }
