@@ -515,7 +515,7 @@ function textoCombinados(r) {
 }
 /* ---------- Relatório do RF Voz (a ata) — pedido do Lucas: "super inteligente e bonito, é o que a Real Forte vai usar" ----------
    O QUE TEM: capa azul-marinho com a logo da Real Forte e a da empresa, os números da reunião (palavras, falas, quem falou,
-   combinados), o resumo, quem falou quanto (conta das palavras de cada um na transcrição), as pautas na ordem da conversa,
+   pautas, combinados), o resumo, as pautas na ordem da conversa,
    pontos principais, combinados (quem e quando só se foi dito), o que trava (com o trecho), números ditos, ferramentas,
    perguntas em aberto e a nota de conferência. "Feito por (nome)" em todas as páginas, sem foto.
    CUIDADOS (erros que já aconteceram em outros PDFs): nenhum texto é cortado (todo texto passa por quebrarTexto e, se não
@@ -530,12 +530,6 @@ async function ataReuniao(id) {
     const blob = montarAtaPDF(window.jspdf.jsPDF, r, { claro, empresa });
     abrirPreviaPDF({ blob, nome: `Ata - ${nomeArquivo(r.titulo)} - ${r.data || hojeISO()}.pdf`, titulo: 'Ata: ' + r.titulo }, (typeof AVATARES !== 'undefined' && AVATARES.report) || '', { salvo: () => toast('Ata salva.') });
   } catch (x) { toast('Não deu para montar a ata (' + (x && x.message || x) + ').', 'erro'); }
-}
-// Quem falou quanto: palavras de cada pessoa ("Nome: fala"); sem nomes na transcrição, devolve vazio
-function participacaoDa(transcricao) {
-  const conta = new Map(); let total = 0;
-  falasDa(transcricao).forEach((f) => { if (!f.quem) return; const n = contarPalavras(f.texto); conta.set(f.quem, (conta.get(f.quem) || 0) + n); total += n; });
-  return total ? [...conta.entries()].sort((a, b) => b[1] - a[1]).map(([quem, n]) => ({ quem, n, pct: n / total * 100 })) : [];
 }
 function montarAtaPDF(JsPDF, r, logos) {
   logos = logos || {};
@@ -591,9 +585,9 @@ function montarAtaPDF(JsPDF, r, logos) {
   y = 96;
   if (temTexto(r.participantes)) { const q = quebrarTexto('Quem estava: ' + r.participantes, U, 9.5, 'normal', 3, 8.5); escrever(q, M, 'normal', COR.cinza); y += q.alt + 4; }
   // números da reunião (contas do código, da transcrição e da leitura conferida)
-  const falas = falasDa(r.transcricao), part = participacaoDa(r.transcricao);
+  const falas = falasDa(r.transcricao);   /* "Quem falou" saiu a pedido do Lucas: o ditado não separa quem fala */
   const kpis = [[contarPalavras(r.transcricao).toLocaleString('pt-BR'), 'palavras'], [String(falas.length), falas.length === 1 ? 'fala' : 'falas'],
-    [part.length ? String(part.length) : '—', 'pessoas falaram'], [String(A.combinados.length), A.combinados.length === 1 ? 'combinado' : 'combinados']];
+    [String((A.pautas || []).length), (A.pautas || []).length === 1 ? 'pauta' : 'pautas'], [String(A.combinados.length), A.combinados.length === 1 ? 'combinado' : 'combinados']];
   const kw = (U - 3 * 4) / 4;
   kpis.forEach(([n, rot], k) => { const x = M + k * (kw + 4); preencher(COR.fundo); doc.roundedRect(x, y, kw, 22, 3, 3, 'F');
     fonte('bold', 18); cor(COR.navy); doc.text(T(n), x + 5, y + 10.5); fonte('normal', 8.5); cor(COR.cinza); doc.text(T(rot), x + 5, y + 17); });
@@ -603,17 +597,6 @@ function montarAtaPDF(JsPDF, r, logos) {
     const q = quebrarTexto(A.resumo, U - 14, 11.2, 'normal', 14, 9.5), h = q.alt + 14;
     garantir(h); preencher(COR.laranjaSoft); doc.roundedRect(M, y, U, h, 3, 3, 'F'); preencher(COR.laranja); doc.roundedRect(M, y, 2.4, h, 1.2, 1.2, 'F');
     fonte('bold', 8.5); cor(COR.laranja); doc.text('RESUMO', M + 8, y + 7, { charSpace: 0.7 }); y += 10; escrever(q, M + 8, 'normal', COR.tinta); y += q.alt + 8;
-  }
-  // quem falou quanto (só com nomes na transcrição)
-  if (part.length >= 2) {
-    const linhas = part.slice(0, 6), h = 8 + linhas.length * 8.5;
-    secao('Quem falou', h);
-    linhas.forEach((p, k) => { const barra = U - 62, x = M + 40;
-      fonte('bold', 9.5); cor(COR.tinta); doc.text(T(p.quem).slice(0, 24), M, y + 4);
-      preencher(COR.fundo); doc.roundedRect(x, y + 0.8, barra, 4.4, 2.2, 2.2, 'F');
-      preencher(PALETA[k % PALETA.length]); doc.roundedRect(x, y + 0.8, Math.max(4.4, barra * p.pct / 100), 4.4, 2.2, 2.2, 'F');
-      fonte('normal', 9); cor(COR.cinza); doc.text(`${Math.round(p.pct)}%  ·  ${p.n} palavras`, L - M, y + 4.3, { align: 'right' }); y += 8.5; });
-    fonte('italic', 8); cor(COR.cinza); doc.text('Conta das palavras de cada pessoa na transcrição.', M, y + 1); y += 5;
   }
   /* ===== Pautas ===== */
   if (A.pautas.length) {

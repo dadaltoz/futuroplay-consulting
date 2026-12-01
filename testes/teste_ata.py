@@ -59,10 +59,10 @@ with sync_playwright() as p:
     # normal
     arq, txt, pags = gerar(pg, CURTA, 'Conferência da carga com a expedição', 'normal')
     t = plano(txt)
-    for k in ['ATA DE REUNIÃO', 'RESUMO', 'Quem falou', 'Pautas da conversa', 'Pontos principais', 'Combinados', 'O que trava', 'Números ditos', 'Ferramentas que dá para construir', 'Perguntas em aberto', 'não foi dito', 'Feito por Lucas Smarssaro Dadalto', 'Distribuidora Exemplo', 'Logística']:
+    for k in ['ATA DE REUNIÃO', 'RESUMO', 'Pautas da conversa', 'Pontos principais', 'Combinados', 'O que trava', 'Números ditos', 'Ferramentas que dá para construir', 'Perguntas em aberto', 'não foi dito', 'Feito por Lucas Smarssaro Dadalto', 'Distribuidora Exemplo', 'Logística']:
         confere(k in t, f'ata normal tem "{k}"')
     confere(all('Feito por' in pg_ for pg_ in pags), f'"Feito por" em todas as {len(pags)} páginas')
-    confere('Marcos' in t and '%' in t, 'quem falou: nomes e porcentagem da conversa')
+    confere('Quem falou' not in t and 'pessoas falaram' not in t, 'sem "Quem falou" (pedido do Lucas)')
     # longa
     arq, txt, pags = gerar(pg, LONGA, 'Reunião com um título bem comprido para ver se a capa quebra em duas linhas sem cortar FIMTITULOCAPA', 'longa')
     t = plano(txt)
