@@ -1,0 +1,29 @@
+diff --git a/src/parte-app.js b/src/parte-app.js
+index 50a9883..08be8ad 100644
+--- a/src/parte-app.js
++++ b/src/parte-app.js
+@@ -310,7 +310,6 @@ function rotaAtual() {
+   if (h === 'ia') return { v: 'ia' };
+   if (h === 'biblioteca') return { v: 'biblioteca' };
+   if (h === 'sinais') return { v: 'sinais' };
+-  if (h === 'feedback') return { v: 'feedback' };
+   if (h === 'ajustes') return { v: 'ajustes' };
+   return { v: 'inicio' };
+ }
+@@ -477,7 +476,6 @@ function renderLado(rota) {
+       ${link('ia', '#ia', 'ia', 'RF Intelligence')}
+       ${link('biblioteca', '#biblioteca', 'documento', 'Biblioteca de soluções')}
+       ${link('sinais', '#sinais', 'sinal', 'RF Sinais').replace('</span></a>', `</span>${sinaisNovos() ? `<span class="lado-badge" aria-label="${plural(sinaisNovos(), 'sinal novo', 'sinais novos')}">${sinaisNovos()}</span>` : ''}</a>`)}
+-      ${link('feedback', '#feedback', 'pessoa', 'Feedback do Lucas')}
+     </nav>
+     <div class="lado-rodape">
+       ${link('ajustes', '#ajustes', 'ajustes', 'Ajustes')}
+@@ -1410,7 +1408,7 @@ function exemplosDoComando() {
+   return [nome ? `Mostra a ${nome}` : 'Visão geral', 'Quais setores estão críticos?', nome ? `Apresentar a ${nome}` : 'Apresentar', 'Biblioteca', 'Me dá ideias para o pior gargalo'];
+ }
+ function criarComando() {
+-  const botao = document.createElement('button'); botao.className = 'cmd-botao'; botao.type = 'button'; botao.title = 'Comando de voz (Ctrl + K)'; botao.setAttribute('aria-label', 'Comando de voz');
++  const botao = document.createElement('button'); botao.className = 'cmd-botao'; botao.hidden = true; botao.type = 'button'; botao.title = 'Comando de voz (Ctrl + K)'; botao.setAttribute('aria-label', 'Comando de voz');
+   botao.innerHTML = `<span class="orbe mini"><i></i><i></i><i></i></span>`;
+   botao.addEventListener('click', () => (CMD.aberto ? fecharComando() : abrirComando()));
+   const barra = document.createElement('div'); barra.className = 'cmd-barra'; barra.hidden = true;
