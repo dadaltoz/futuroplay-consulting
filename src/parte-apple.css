@@ -522,3 +522,40 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 .rn-item-lixo:hover{background:var(--bad-soft);color:var(--bad)}
 .rn-item.ativo .rn-item-lixo{color:rgba(255,255,255,.7)}
 @media (hover:none){.rn-item-lixo{opacity:1}}
+
+/* ---------- Ilha da reunião (jeito Dynamic Island): gravando no RF Voz e andando pelo Lab ---------- */
+.ilha{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;z-index:6000;transform:translate(-50%,-140%);opacity:0;pointer-events:none;
+  min-width:min(420px,calc(100vw - 24px));max-width:calc(100vw - 24px);padding:7px 8px 7px 16px;border-radius:30px;color:#fff;cursor:pointer;
+  background:rgba(12,14,20,.86);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14),0 18px 44px -12px rgba(0,0,0,.55);
+  transition:transform .55s cubic-bezier(.2,.9,.25,1.12),opacity .3s,border-radius .4s,padding .4s}
+.ilha.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.ilha.saindo{transition-duration:.35s}
+.ilha-linha{display:flex;align-items:center;gap:12px}
+.ilha-ponto{width:11px;height:11px;border-radius:50%;background:#FF9F0A;flex:none}
+.ilha-ponto.vivo{background:#FF3B30;animation:ilhaPulso 1.6s infinite}
+@keyframes ilhaPulso{0%{box-shadow:0 0 0 0 rgba(255,59,48,.55)}70%{box-shadow:0 0 0 9px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+.ilha-tx{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.2}
+.ilha-tx b{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.ilha-tx small{font-size:12px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.ilha-onda{display:flex;align-items:center;gap:2.5px;height:18px}
+.ilha-onda i{width:3px;height:40%;border-radius:2px;background:#FF453A;animation:onda 1s ease-in-out infinite}
+.ilha-onda i:nth-child(2){animation-delay:.15s}.ilha-onda i:nth-child(3){animation-delay:.3s}.ilha-onda i:nth-child(4){animation-delay:.45s}.ilha-onda i:nth-child(5){animation-delay:.6s}
+.ilha-tempo{font-family:var(--f-redondo);font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;color:#FF6961;min-width:46px;text-align:right}
+.ilha-tempo.perto{color:#FF9F0A}
+.ilha-bt{border:0;border-radius:999px;font:inherit;font-size:13px;font-weight:600;height:32px;padding:0 14px;cursor:pointer;flex:none;transition:transform .15s,filter .15s}
+.ilha-bt:active{transform:scale(.94)}
+.ilha-bt.claro{background:rgba(255,255,255,.16);color:#fff}
+.ilha-bt.claro:hover{background:rgba(255,255,255,.26)}
+.ilha-bt.laranja{background:#FF7A1A;color:#fff}
+.ilha-bt.parar{width:32px;padding:0;background:#FF3B30;display:grid;place-items:center}
+.ilha-bt.parar i{width:11px;height:11px;border-radius:3px;background:#fff}
+.ilha-x{border:0;background:transparent;color:#fff;opacity:.55;font-size:18px;width:28px;height:28px;border-radius:50%;cursor:pointer}
+.ilha-x:hover{opacity:1;background:rgba(255,255,255,.12)}
+.ilha-mais{max-height:0;overflow:hidden;opacity:0;transition:max-height .45s cubic-bezier(.2,.9,.25,1),opacity .3s,margin .3s}
+.ilha-mais p{font-size:14px;line-height:1.4;margin:0 0 4px;color:rgba(255,255,255,.9)}
+.ilha-mais small{font-size:12px;opacity:.6}
+.ilha.aberta,.ilha:hover{border-radius:26px;padding:10px 10px 12px 18px}
+.ilha.aberta .ilha-mais,.ilha:hover .ilha-mais{max-height:120px;opacity:1;margin-top:8px}
+@media (max-width:560px){.ilha-tx small{max-width:110px}.ilha-onda{display:none}}
+@media (prefers-reduced-motion: reduce){.ilha,.ilha-mais{transition:none}.ilha-ponto.vivo,.ilha-onda i{animation:none}}

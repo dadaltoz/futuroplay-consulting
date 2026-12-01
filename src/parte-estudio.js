@@ -188,12 +188,15 @@ function ligarDitado(d) {
     const caixa = document.getElementById('rn-transcricao'); if (caixa) { caixa.value = R.transcricao; crescer(caixa); }
     const c = document.getElementById('rn-contagem'); if (c) c.textContent = plural(contarPalavras(R.transcricao), 'palavra', 'palavras');
   });
-  d.onPartial(({ text }) => { if (ES.dit.alvo) return; ES.dit.parcial = text; const p = document.getElementById('rn-parcial'); if (p) { p.textContent = text; p.hidden = !text; } });
+  d.onPartial(({ text }) => { if (ES.dit.alvo) return; ES.dit.parcial = text; const p = document.getElementById('rn-parcial'); if (p) { p.textContent = text; p.hidden = !text; } atualizarIlha(); });
   d.onState(({ state, reason }) => {
     if (ES.dit.alvo) return;
     ES.dit.estado = state;
     const g = document.getElementById('rn-gravador'); if (g) g.classList.toggle('gravando', state !== 'idle');
     const rot = document.getElementById('rn-rec-rotulo'); if (rot) rot.textContent = state === 'starting' ? 'Abrindo o microfone…' : state === 'listening' ? 'Gravando…' : state === 'finishing' ? 'Terminando…' : 'Gravar aqui';
+    if (state !== 'idle') ES.dit.parouPor = '';
+    if (state === 'idle' && (reason === 'time_limit' || reason === 'hidden')) ES.dit.parouPor = reason;   // a ilha oferece Continuar
+    setTimeout(atualizarIlha, 0);
     if (state === 'listening' && !ES.dit.relogio) { ES.dit.inicio = Date.now(); ES.dit.relogio = setInterval(mostrarTempoGravacao, 1000); mostrarTempoGravacao(); }
     if (state === 'idle') {
       clearInterval(ES.dit.relogio); ES.dit.relogio = null; ES.dit.parcial = ''; const p = document.getElementById('rn-parcial'); if (p) p.hidden = true;
@@ -205,12 +208,62 @@ function ligarDitado(d) {
     }
   });
 }
+/* ---------- Ilha da reunião (pedido do Lucas): gravando e andando pelo Lab, uma ilha de vidro no topo, jeito Dynamic Island ----------
+   Mostra: ponto vermelho pulsando, o título, o tempo, a onda e as últimas palavras ouvidas (abre ao passar o mouse ou tocar).
+   Botões: Voltar (para a reunião) e Parar. Aos 55 min avisa que faltam 5 (o Claude para sozinho aos 60).
+   Se parou por tempo ou porque a página saiu da tela: "Pausada" com Continuar (o ditado tem de começar de um clique).
+   Não aparece na própria tela da reunião (lá já tem o gravador). Nada é guardado aqui: o texto está no rascunho da reunião. */
+const LIMITE_DITADO_MIN = 60;   // limite do próprio Claude para um ditado (não é regra de negócio)
+function atualizarIlha() {
+  let el = document.getElementById('ilha');
+  const gravando = ES.dit.obj && ES.dit.estado !== 'idle' && !ES.dit.alvo, pausada = !gravando && !!ES.dit.parouPor && !!(ES.rn.rascunho && temTexto(ES.rn.rascunho.transcricao));
+  const naReuniao = location.hash === '#rn-nova';
+  if ((!gravando && !pausada) || naReuniao) { if (el) { el.classList.remove('on'); el.classList.add('saindo'); } return; }
+  if (!el) {
+    el = document.createElement('div'); el.id = 'ilha'; el.className = 'ilha'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+    el.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-ilha]');
+      if (!b) { el.classList.toggle('aberta'); return; }
+      if (b.dataset.ilha === 'voltar') location.hash = 'rn-nova';
+      else if (b.dataset.ilha === 'parar') { if (ES.dit.obj) ES.dit.obj.stop().catch(() => {}); ES.dit.parouPor = ''; toast('Gravação parada. A transcrição está na reunião, esperando você guardar.', '', { rotulo: 'Ver', fn: () => { location.hash = 'rn-nova'; } }); }
+      else if (b.dataset.ilha === 'continuar') gravarReuniao();   /* direto do clique: o ditado só começa assim */
+      else if (b.dataset.ilha === 'fechar') { ES.dit.parouPor = ''; atualizarIlha(); }
+    });
+    document.body.appendChild(el);
+  }
+  const R = ES.rn.rascunho || {}, seg = gravando && ES.dit.inicio ? Math.floor((Date.now() - ES.dit.inicio) / 1000) : 0;
+  const tempo = `${String(Math.floor(seg / 60)).padStart(2, '0')}:${String(seg % 60).padStart(2, '0')}`, perto = seg >= (LIMITE_DITADO_MIN - 5) * 60;
+  const ultimas = ((R.transcricao || '') + ' ' + (ES.dit.parcial || '')).trim().split(/\s+/).slice(-14).join(' ');
+  const palavras = contarPalavras(R.transcricao);
+  const titulo = (R.titulo || '').trim() || 'Reunião sem título';
+  const chave = [gravando, pausada, titulo, perto, ES.dit.parouPor].join('|');
+  if (el.dataset.chave !== chave) {   // monta de novo só quando muda o tipo (o tempo e as palavras mudam no lugar, sem piscar)
+    el.dataset.chave = chave;
+    el.innerHTML = `<div class="ilha-linha">
+        <span class="ilha-ponto ${gravando ? 'vivo' : ''}"></span>
+        <div class="ilha-tx"><b>${gravando ? 'Gravando' : 'Gravação pausada'}</b><small>${esc(titulo)}</small></div>
+        ${gravando ? `<span class="ilha-onda" aria-hidden="true">${'<i></i>'.repeat(5)}</span><span class="ilha-tempo ${perto ? 'perto' : ''}" data-ilha-tempo></span>` : ''}
+        <button type="button" class="ilha-bt claro" data-ilha="voltar">Voltar</button>
+        ${gravando ? '<button type="button" class="ilha-bt parar" data-ilha="parar" aria-label="Parar a gravação"><i></i></button>' : '<button type="button" class="ilha-bt laranja" data-ilha="continuar">Continuar</button><button type="button" class="ilha-x" data-ilha="fechar" aria-label="Dispensar">×</button>'}
+      </div>
+      <div class="ilha-mais"><p data-ilha-ultimas></p><small data-ilha-info></small></div>`;
+  }
+  const t = el.querySelector('[data-ilha-tempo]'); if (t) t.textContent = tempo;
+  const u = el.querySelector('[data-ilha-ultimas]'); if (u) u.textContent = ultimas ? '“…' + ultimas + '”' : 'Ainda não ouvi nada. Fale perto do microfone.';
+  const i = el.querySelector('[data-ilha-info]'); if (i) i.textContent = gravando
+    ? plural(palavras, 'palavra', 'palavras') + (perto ? ` · faltam ${Math.max(0, LIMITE_DITADO_MIN - Math.floor(seg / 60))} min do limite de ${LIMITE_DITADO_MIN} do Claude: depois toque em Continuar` : ' · pode andar pelo Lab: a gravação continua')
+    : (ES.dit.parouPor === 'time_limit' ? `Parou aos ${LIMITE_DITADO_MIN} minutos (limite do Claude). Continuar segue na mesma transcrição.` : 'Parou porque a página saiu da tela. Continuar segue na mesma transcrição.');
+  el.classList.remove('saindo'); el.classList.add('on'); el.classList.toggle('pausada', pausada);
+}
+window.addEventListener('hashchange', () => setTimeout(atualizarIlha, 0));
 function mostrarTempoGravacao() {
+  atualizarIlha();
   const t = document.getElementById('rn-rec-tempo'); if (!t) return;
   const s = Math.floor((Date.now() - ES.dit.inicio) / 1000); t.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} · a caixa abaixo enche sozinha`;
 }
 function gravarReuniao() {
   const d = ES.dit.obj; if (!d) return;
+  ES.dit.parouPor = '';
   if (ES.dit.estado !== 'idle') { d.stop().catch(() => {}); return; }
   ES.dit.alvo = null;   // a gravação é da reunião
   // start() tem de sair direto do clique, antes de qualquer espera
