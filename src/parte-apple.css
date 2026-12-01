@@ -688,4 +688,5 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 .rn-relogio{font-family:var(--f-redondo);font-variant-numeric:tabular-nums;font-weight:700;font-size:22px;color:var(--muted);flex:none}
 .rn-gravador.gravando .rn-relogio{color:#FF3B30}
 .rn-rec:disabled{opacity:.4;cursor:not-allowed}
-.rn-gravador:has(.rn-rec:disabled) .rn-onda,.rn-gravador:has(.rn-rec:disabled) .rn-relogio{display:none}
+.rn-gravador:has(.rn-rec.sem-mic) .rn-onda,.rn-gravador:has(.rn-rec.sem-mic) .rn-relogio{display:none}
+.rn-rec.sem-mic span{opacity:.4}

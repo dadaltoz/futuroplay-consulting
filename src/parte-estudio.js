@@ -141,7 +141,7 @@ function rotuloGravador() {
 function ajudaGravador() {
   const D = ES.dit;
   if (D.obj) return D.estado !== 'idle' ? 'A caixa abaixo enche sozinha.' : `O Claude escreve o que é falado perto do microfone. Até ${LIMITE_DITADO_MIN} minutos por vez.`;
-  return D.obj === undefined || D.pedindo || D.tentativas < 4 ? 'Só um instante.' : 'Cole o texto da reunião na caixa abaixo, ou suba o arquivo. O time lê do mesmo jeito.';
+  return D.obj === undefined || D.pedindo || D.tentativas < 4 ? 'Só um instante.' : 'Toque no botão para tentar de novo, ou cole o texto da reunião na caixa abaixo.';
 }
 function relogioGravacao() {
   if (!ES.dit.inicio || ES.dit.estado === 'idle' && !ES.dit.relogio) return ES.dit.ultimoTempo || '00:00';
@@ -159,7 +159,7 @@ function formNovaReuniao() {
       <label class="largo"><span>Quem estava <small>(opcional)</small></span><input type="text" id="rn-participantes" value="${esc(R.participantes)}" placeholder="Ex.: Lucas, gerente de logística, conferente"></label>
     </div>
     <div class="rn-gravador ${gravando ? 'gravando' : ''}" id="rn-gravador">
-      <button class="rn-rec" data-acao="gravarReuniao" aria-label="${gravando ? 'Parar a gravação' : 'Gravar'}" ${D.obj ? '' : 'disabled'}><span></span></button>
+      <button class="rn-rec ${D.obj ? '' : 'sem-mic'}" data-acao="${D.obj ? 'gravarReuniao' : 'tentarMicrofoneDeNovo'}" aria-label="${D.obj ? (gravando ? 'Parar a gravação' : 'Gravar') : 'Tentar ligar o microfone de novo'}"><span></span></button>
       <div class="rn-rec-info"><b id="rn-rec-rotulo">${esc(rotuloGravador())}</b><span id="rn-rec-tempo">${esc(ajudaGravador())}</span></div>
       <div class="rn-onda" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
       <span class="rn-relogio" id="rn-relogio">${esc(relogioGravacao())}</span>
@@ -195,17 +195,26 @@ function semDitado() {
    pedir no instante em que o painel abre pode chegar antes de o app estar pronto e voltar "não tem".
    Por isso: o primeiro pedido espera o painel assentar, e um "não tem" é perguntado de novo (no máximo 4 vezes,
    com 3 s entre uma e outra) ao entrar no RF Voz. */
-const PRIMEIRO_PEDIDO_MS = 2500;
+const PRIMEIRO_PEDIDO_MS = 1500;   // igual ao teste que gravou (rf-voz-novo/): espera o Claude terminar de abrir a página
+/* Pedido do microfone IGUAL ao do RF Voz novo (pedido do Lucas: "só o microfone muda, do jeito do teste"):
+   pede direto ao Claude (claude.use), 1,5 s depois de abrir, em qualquer tela; se vier "não tem", pergunta de novo
+   a cada 3 s, até 4 vezes. Não consulta permissões (o teste não consulta). Tocar no botão apagado recomeça as 4 tentativas. */
 function garantirDitado(agora) {
   const D = ES.dit;
   if (D.obj || D.pedindo) return;
-  if (D.obj === null && (D.tentativas >= 4 || Date.now() - D.ultimaTentativa < 3000)) return;
+  if (D.obj === null && (D.tentativas >= 4 || Date.now() - D.ultimaTentativa < 2900)) return;
   if (!agora && !D.tentativas && performance.now() < PRIMEIRO_PEDIDO_MS) { if (!D.agendado) D.agendado = setTimeout(() => { D.agendado = null; garantirDitado(true); }, PRIMEIRO_PEDIDO_MS - performance.now()); return; }
   D.pedindo = true; D.tentativas = (D.tentativas || 0) + 1; D.ultimaTentativa = Date.now();
-  usar('dictation').then((d) => { D.pedindo = false; D.obj = d || null; if (d) ligarDitado(d); else lerSituacaoDitado(); agendarRender();
-    if (!d && D.tentativas < 4 && /^#(reunioes|rn-)/.test(location.hash)) setTimeout(() => garantirDitado(true), 3100);   /* parado no RF Voz: pergunta de novo sozinho */
+  let pedido; try { pedido = window.claude.use('dictation'); } catch (x) { pedido = null; }
+  Promise.resolve(pedido).catch(() => null).then((d) => {
+    D.pedindo = false; D.obj = d || null;
+    if (d) ligarDitado(d);
+    else if (D.tentativas < 4) setTimeout(() => garantirDitado(true), 3000);   /* pergunta de novo sozinho, como no teste */
+    agendarRender();
   });
 }
+// Botão apagado (o Claude ainda não liberou): um toque recomeça as tentativas
+function tentarMicrofoneDeNovo() { const D = ES.dit; if (D.obj || D.pedindo) return; D.tentativas = 0; D.ultimaTentativa = 0; garantirDitado(true); render(true); }
 /* Sem ditado: pergunta ao Claude a situação do microfone deste painel (não abre pergunta nenhuma ao usuário).
    denied = alguém recusou o microfone para este painel (resolve no botão Liberar); unavailable = o Claude não oferece aqui. */
 const SITUACAO_DITADO = { denied: 'o microfone foi recusado para este painel. Toque em Liberar o microfone.', prompt: 'o microfone ainda não foi liberado para este painel.', granted: 'liberado, mas o ditado não carregou. Recarregue a página.', unavailable: 'o ditado não é oferecido nesta janela (janela separada, app antigo, conta fora da organização ou idioma que o ditado não atende).' };
@@ -1311,6 +1320,7 @@ function atalhoDoEstudio(texto) {
 
 /* ---------- 6. Botões (entram no ACOES de parte-app.js) ---------- */
 const ACOES_ESTUDIO = {
+  tentarMicrofoneDeNovo: () => tentarMicrofoneDeNovo(),
   liberarMicrofone: () => liberarMicrofone(),
   gravarReuniao: () => gravarReuniao(),
   guardarReuniao: () => guardarReuniao(false),
