@@ -32,7 +32,7 @@ function cabAgente(id, titulo, extra) {
 // Estado das telas do Estúdio (nada aqui é salvo: o que fica é o que vai para o armazenamento ou é baixado)
 const ES = {
   rn: { aba: 'resumo', rascunho: null, analisando: '', etapa: 0, chat: {}, busca: '', destaque: '', perguntando: false, setorDe: {} },
-  dit: { obj: undefined, perm: '', estado: 'idle', parcial: '', inicio: 0, relogio: null },
+  dit: { obj: undefined, pedindo: false, tentativas: 0, ultimaTentativa: 0, agendado: null, perm: '', estado: 'idle', parcial: '', inicio: 0, relogio: null },
   pl: null, plIA: null, plTexto: '',
   fb: { pedido: null, versoes: [], atual: -1, estado: 'parado', codigo: '', erro: '', ver: 'previa', tela: 'computador', ajuste: '' }
 };
@@ -107,7 +107,7 @@ function mapaConversa(texto) {
 }
 
 function telaReunioes(id) {
-  garantirDitado();
+  garantirDitado(true);   // entrou no RF Voz: pergunta de novo se da outra vez veio "não tem"
   const lista = reunioesOrdenadas();
   const r = id && id !== 'nova' ? reuniaoPorId(id) : null;
   const itens = lista.map((x) => { const e = empresaPorId(x.empresaId), s = setorPorId(x.setorId);
@@ -147,6 +147,7 @@ function formNovaReuniao() {
       ${podeGravar ? `<button class="rn-rec" data-acao="gravarReuniao" aria-label="${gravando ? 'Parar a gravação' : 'Gravar aqui'}"><span></span></button>
         <div class="rn-rec-info"><b id="rn-rec-rotulo">${gravando ? 'Gravando…' : 'Gravar aqui'}</b><span id="rn-rec-tempo">${gravando ? '' : 'O Claude escreve o que é falado perto do microfone. Até 60 minutos por vez.'}</span></div>
         <div class="rn-onda" aria-hidden="true">${'<i></i>'.repeat(28)}</div>`
+      : D.obj === undefined || D.pedindo || D.tentativas < 4 ? `${rosto('atlas')}<div class="rn-rec-info"><b>Ligando o microfone do Claude…</b><span>Só um instante.</span></div>`
       : `${rosto('atlas')}<div class="rn-rec-info"><b>${esc(D.perm === 'denied' ? 'O microfone foi recusado para este painel' : semDitado().titulo)}</b><span>${esc(semDitado().texto)} Do Teams, Meet ou Zoom: suba o arquivo.</span>
         <span class="rn-diag">O que o Claude respondeu: ${esc(SITUACAO_DITADO[D.perm] || 'ainda conferindo…')}</span></div>
         ${D.perm === 'denied' || D.perm === 'prompt' ? `<button class="btn acento" data-acao="liberarMicrofone">Liberar o microfone</button>` : ''}`}
@@ -178,9 +179,20 @@ function semDitado() {
 /* Ditado do Claude compartilhado (pedido do Lucas: "por que o microfone não funciona?").
    O reconhecimento de voz do navegador é bloqueado dentro do Claude; o ditado do Claude funciona (Chrome/Edge no claude.ai;
    e no app do Claude no computador atualizado, na janela principal; não existe no celular nem no Safari). Pega uma vez, logo que o painel abre. */
-function garantirDitado() {
-  if (ES.dit.obj !== undefined) return;
-  ES.dit.obj = null; usar('dictation').then((d) => { ES.dit.obj = d; if (d) ligarDitado(d); else lerSituacaoDitado(); agendarRender(); });
+/* Pede o ditado ao Claude. Até a v111 isso só acontecia ao entrar no RF Voz e funcionava no app do Claude;
+   pedir no instante em que o painel abre pode chegar antes de o app estar pronto e voltar "não tem".
+   Por isso: o primeiro pedido espera o painel assentar, e um "não tem" é perguntado de novo (no máximo 4 vezes,
+   com 3 s entre uma e outra) ao entrar no RF Voz. */
+const PRIMEIRO_PEDIDO_MS = 2500;
+function garantirDitado(agora) {
+  const D = ES.dit;
+  if (D.obj || D.pedindo) return;
+  if (D.obj === null && (D.tentativas >= 4 || Date.now() - D.ultimaTentativa < 3000)) return;
+  if (!agora && !D.tentativas && performance.now() < PRIMEIRO_PEDIDO_MS) { if (!D.agendado) D.agendado = setTimeout(() => { D.agendado = null; garantirDitado(true); }, PRIMEIRO_PEDIDO_MS - performance.now()); return; }
+  D.pedindo = true; D.tentativas = (D.tentativas || 0) + 1; D.ultimaTentativa = Date.now();
+  usar('dictation').then((d) => { D.pedindo = false; D.obj = d || null; if (d) ligarDitado(d); else lerSituacaoDitado(); agendarRender();
+    if (!d && D.tentativas < 4 && /^#(reunioes|rn-)/.test(location.hash)) setTimeout(() => garantirDitado(true), 3100);   /* parado no RF Voz: pergunta de novo sozinho */
+  });
 }
 /* Sem ditado: pergunta ao Claude a situação do microfone deste painel (não abre pergunta nenhuma ao usuário).
    denied = alguém recusou o microfone para este painel (resolve no botão Liberar); unavailable = o Claude não oferece aqui. */
@@ -195,7 +207,7 @@ async function liberarMicrofone() {
   try { if (ES.dit.perm === 'denied') await p.manage(); else await p.request(['dictation']); }
   catch (x) { toast('Abra o menu Permissões do artifact (no topo do painel) e ligue o Ditado.', 'erro'); return; }
   const st = await p.state('dictation').catch(() => 'unavailable'); ES.dit.perm = st;
-  if (st === 'granted') { ES.dit.obj = undefined; garantirDitado(); toast('Microfone liberado. Se o Gravar aqui não aparecer, recarregue a página.'); }
+  if (st === 'granted') { ES.dit.obj = undefined; ES.dit.tentativas = 0; garantirDitado(true); toast('Microfone liberado. Se o Gravar aqui não aparecer, recarregue a página.'); }
   agendarRender();
 }
 const ditadoLigado = () => !!ES.dit.obj;
