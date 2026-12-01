@@ -209,6 +209,10 @@ async function iniciar() {
   aplicarLadoRecolhido();
   render();
   if (!(window.claude && typeof window.claude.use === 'function')) { entrarModoLocal(); return; }
+  /* Xeque-mate do microfone: ao abrir, o Lab pede SÓ o microfone (como o RF Voz novo, que grava) e espera a resposta;
+     IA, arquivos, usuário e banco vêm depois (no máximo 6 s de espera). Os dados aparecem uns 2 s depois de abrir. */
+  garantirDitado();
+  await new Promise((pronto) => { const t0 = Date.now(); const olhar = () => (ES.dit.respondeu || Date.now() - t0 > 6000) ? pronto() : setTimeout(olhar, 100); olhar(); });
   usar('sample').then((s) => { ia = s; agendarRender(); });
   usar('downloads').then((d) => { downloads = d; agendarRender(); });
   usar('assets').then((a) => { assets = a; agendarRender(); });

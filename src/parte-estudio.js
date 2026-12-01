@@ -32,7 +32,7 @@ function cabAgente(id, titulo, extra) {
 // Estado das telas do Estúdio (nada aqui é salvo: o que fica é o que vai para o armazenamento ou é baixado)
 const ES = {
   rn: { aba: 'resumo', rascunho: null, analisando: '', etapa: 0, chat: {}, busca: '', destaque: '', perguntando: false, setorDe: {} },
-  dit: { obj: undefined, pedindo: false, tentativas: 0, ultimaTentativa: 0, agendado: null, perm: '', estado: 'idle', parcial: '', inicio: 0, relogio: null },
+  dit: { log: [], respondeu: false, obj: undefined, pedindo: false, tentativas: 0, ultimaTentativa: 0, agendado: null, perm: '', estado: 'idle', parcial: '', inicio: 0, relogio: null },
   pl: null, plIA: null, plTexto: '',
   fb: { pedido: null, versoes: [], atual: -1, estado: 'parado', codigo: '', erro: '', ver: 'previa', tela: 'computador', ajuste: '' }
 };
@@ -160,7 +160,7 @@ function formNovaReuniao() {
     </div>
     <div class="rn-gravador ${gravando ? 'gravando' : ''}" id="rn-gravador">
       <button class="rn-rec ${D.obj ? '' : 'sem-mic'}" data-acao="${D.obj ? 'gravarReuniao' : 'tentarMicrofoneDeNovo'}" aria-label="${D.obj ? (gravando ? 'Parar a gravação' : 'Gravar') : 'Tentar ligar o microfone de novo'}"><span></span></button>
-      <div class="rn-rec-info"><b id="rn-rec-rotulo">${esc(rotuloGravador())}</b><span id="rn-rec-tempo">${esc(ajudaGravador())}</span></div>
+      <div class="rn-rec-info"><b id="rn-rec-rotulo">${esc(rotuloGravador())}</b><span id="rn-rec-tempo">${esc(ajudaGravador())}</span>${!D.obj && D.tentativas >= 4 && !D.pedindo ? `<span class="rn-diag">Para o Lucas: ${esc(D.log.slice(-4).join(' · '))} · ${esc(navigator.userAgent.match(/(Claude|Electron|Chrome|Safari)\/[\d.]+/g)?.join(' ') || '')}</span>` : ''}</div>
       <div class="rn-onda" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
       <span class="rn-relogio" id="rn-relogio">${esc(relogioGravacao())}</span>
     </div>
@@ -203,10 +203,14 @@ function garantirDitado(agora) {
   const D = ES.dit;
   if (D.obj || D.pedindo) return;
   if (D.obj === null && (D.tentativas >= 4 || Date.now() - D.ultimaTentativa < 2900)) return;
-  if (!agora && !D.tentativas && performance.now() < PRIMEIRO_PEDIDO_MS) { if (!D.agendado) D.agendado = setTimeout(() => { D.agendado = null; garantirDitado(true); }, PRIMEIRO_PEDIDO_MS - performance.now()); return; }
+  if (!D.tentativas && performance.now() < PRIMEIRO_PEDIDO_MS) {   /* o 1º pedido espera SEMPRE 1,5 s (no RF Voz entrava aos 0,2 s) */ if (!D.agendado) D.agendado = setTimeout(() => { D.agendado = null; garantirDitado(true); }, PRIMEIRO_PEDIDO_MS - performance.now()); return; }
   D.pedindo = true; D.tentativas = (D.tentativas || 0) + 1; D.ultimaTentativa = Date.now();
-  let pedido; try { pedido = window.claude.use('dictation'); } catch (x) { pedido = null; }
-  Promise.resolve(pedido).catch(() => null).then((d) => {
+  const pedidoEm = performance.now();
+  let pedido; try { pedido = window.claude.use('dictation'); } catch (x) { pedido = null; D.log.push('erro: ' + (x && x.message)); }
+  Promise.resolve(pedido).catch((x) => { D.log.push('recusou: ' + (x && (x.code || x.message))); return null; }).then((d) => {
+    /* diário curto: em quantos segundos depois de abrir pediu, quanto o Claude demorou e o que respondeu */
+    D.log.push(`${D.tentativas}ª: pediu aos ${(pedidoEm / 1000).toFixed(1)} s, resposta em ${((performance.now() - pedidoEm) / 1000).toFixed(1)} s: ${d ? 'microfone ok' : 'não tem'}`);
+    D.respondeu = true; if (window.liberarSquad) window.liberarSquad();
     D.pedindo = false; D.obj = d || null;
     if (d) ligarDitado(d);
     else if (D.tentativas < 4) setTimeout(() => garantirDitado(true), 3000);   /* pergunta de novo sozinho, como no teste */

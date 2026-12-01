@@ -57,8 +57,14 @@ function escolherEmpresaDoEscritorio(id) {
   try { localStorage.setItem('rf-escritorio-empresa', id); } catch (x) { /* sem guardar: volta para a primeira no F5 */ }
 }
 // O Squad é montado uma vez só e mudado de lugar: entra no #squad-lugar que a tela Início (ou a apresentação) desenha
+/* O Squad é pesado (foto grande + animação). Ele só começa depois que o Claude responder sobre o microfone,
+   para a página estar leve nesse momento, como no RF Voz novo que grava. No máximo 6 s de espera. */
+let squadLiberado = false;
+window.liberarSquad = () => { if (squadLiberado) return; squadLiberado = true; if (document.getElementById('squad-lugar')) mostrarSquad(SQ.ap); };
+setTimeout(() => window.liberarSquad(), 6000);
 function mostrarSquad(apId) {
   SQ.ap = apId || '';
+  if (!squadLiberado) return;   // ainda esperando a resposta do microfone
   const lugar = document.getElementById('squad-lugar'); if (!lugar) return;
   if (!SQ.host) {
     SQ.host = document.createElement('div'); SQ.host.id = 'squad-host'; SQ.host.setAttribute('aria-label', 'Realfort Squad');
