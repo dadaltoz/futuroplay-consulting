@@ -3968,7 +3968,7 @@ function cabAgente(id, titulo, extra) {
 // Estado das telas do Estúdio (nada aqui é salvo: o que fica é o que vai para o armazenamento ou é baixado)
 const ES = {
   rn: { aba: 'resumo', rascunho: null, analisando: '', etapa: 0, chat: {}, busca: '', destaque: '', perguntando: false, setorDe: {} },
-  dit: { obj: undefined, pedindo: false, tentativas: 0, ultimaTentativa: 0, agendado: null, perm: '', estado: 'idle', parcial: '', inicio: 0, relogio: null },
+  dit: { esperandoFoco: false, obj: undefined, pedindo: false, tentativas: 0, ultimaTentativa: 0, agendado: null, perm: '', estado: 'idle', parcial: '', inicio: 0, relogio: null },
   pl: null, plIA: null, plTexto: '',
   fb: { pedido: null, versoes: [], atual: -1, estado: 'parado', codigo: '', erro: '', ver: 'previa', tela: 'computador', ajuste: '' }
 };
@@ -4072,11 +4072,13 @@ function opcoesSetor(empresaId, sel) { return `<option value="">${empresaId ? 'E
 function rotuloGravador() {
   const D = ES.dit;
   if (D.obj) return D.estado === 'starting' ? 'Abrindo o microfone…' : D.estado === 'listening' ? 'Gravando…' : D.estado === 'finishing' ? 'Terminando…' : 'Gravar';
+  if (D.esperandoFoco) return 'Toque para ligar o microfone';
   return D.obj === undefined || D.pedindo || D.tentativas < 4 ? 'Ligando o microfone do Claude…' : 'O Claude não liberou o microfone aqui';
 }
 function ajudaGravador() {
   const D = ES.dit;
   if (D.obj) return D.estado !== 'idle' ? 'A caixa abaixo enche sozinha.' : `O Claude escreve o que é falado perto do microfone. Até ${LIMITE_DITADO_MIN} minutos por vez.`;
+  if (D.esperandoFoco) return 'O Claude libera o microfone depois de um toque no painel. Depois, toque de novo para gravar.';
   return D.obj === undefined || D.pedindo || D.tentativas < 4 ? 'Só um instante.' : 'Cole o texto da reunião na caixa abaixo, ou suba o arquivo. O time lê do mesmo jeito.';
 }
 function relogioGravacao() {
@@ -4095,7 +4097,7 @@ function formNovaReuniao() {
       <label class="largo"><span>Quem estava <small>(opcional)</small></span><input type="text" id="rn-participantes" value="${esc(R.participantes)}" placeholder="Ex.: Lucas, gerente de logística, conferente"></label>
     </div>
     <div class="rn-gravador ${gravando ? 'gravando' : ''}" id="rn-gravador">
-      <button class="rn-rec" data-acao="gravarReuniao" aria-label="${gravando ? 'Parar a gravação' : 'Gravar'}" ${D.obj ? '' : 'disabled'}><span></span></button>
+      <button class="rn-rec" data-acao="${D.obj ? 'gravarReuniao' : 'ligarMicrofone'}" aria-label="${D.obj ? (gravando ? 'Parar a gravação' : 'Gravar') : 'Ligar o microfone'}" ${D.obj || D.esperandoFoco ? '' : 'disabled'}><span></span></button>
       <div class="rn-rec-info"><b id="rn-rec-rotulo">${esc(rotuloGravador())}</b><span id="rn-rec-tempo">${esc(ajudaGravador())}</span></div>
       <div class="rn-onda" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
       <span class="rn-relogio" id="rn-relogio">${esc(relogioGravacao())}</span>
@@ -4136,11 +4138,22 @@ function garantirDitado(agora) {
   const D = ES.dit;
   if (D.obj || D.pedindo) return;
   if (D.obj === null && (D.tentativas >= 4 || Date.now() - D.ultimaTentativa < 3000)) return;
+  /* SÓ COM A PÁGINA EM FOCO (achado de 01/12): pedido com a página "sem foco" volta "não tem" e o Claude guarda essa
+     resposta até recarregar. Com a senha, o toque nela dava o foco antes; sem senha, o Lab espera o 1º toque no painel. */
+  if (!document.hasFocus()) { esperarFoco(); return; }
   if (!agora && !D.tentativas && performance.now() < PRIMEIRO_PEDIDO_MS) { if (!D.agendado) D.agendado = setTimeout(() => { D.agendado = null; garantirDitado(true); }, PRIMEIRO_PEDIDO_MS - performance.now()); return; }
   D.pedindo = true; D.tentativas = (D.tentativas || 0) + 1; D.ultimaTentativa = Date.now();
   usar('dictation').then((d) => { D.pedindo = false; D.obj = d || null; if (d) ligarDitado(d); else lerSituacaoDitado(); agendarRender();
     if (!d && D.tentativas < 4 && /^#(reunioes|rn-)/.test(location.hash)) setTimeout(() => garantirDitado(true), 3100);   /* parado no RF Voz: pergunta de novo sozinho */
   });
+}
+// Espera o 1º toque, clique ou tecla no painel (ou a janela vir para a frente) e só então pede o microfone
+function esperarFoco() {
+  const D = ES.dit; if (D.esperandoFoco) return; D.esperandoFoco = true; agendarRender();
+  const soltar = () => { clearInterval(vigia); window.removeEventListener('focus', pedir); document.removeEventListener('pointerdown', pedir, true); document.removeEventListener('keydown', pedir, true); D.esperandoFoco = false; };
+  function pedir(ev) { if (ev.type === 'focus' && !document.hasFocus()) return; soltar(); setTimeout(() => { garantirDitado(true); agendarRender(); }, 0); }
+  const vigia = setInterval(() => { if (document.hasFocus()) { soltar(); garantirDitado(true); agendarRender(); } }, 400);
+  window.addEventListener('focus', pedir); document.addEventListener('pointerdown', pedir, true); document.addEventListener('keydown', pedir, true);
 }
 /* Sem ditado: pergunta ao Claude a situação do microfone deste painel (não abre pergunta nenhuma ao usuário).
    denied = alguém recusou o microfone para este painel (resolve no botão Liberar); unavailable = o Claude não oferece aqui. */
@@ -5245,6 +5258,7 @@ function atalhoDoEstudio(texto) {
 const ACOES_ESTUDIO = {
   liberarMicrofone: () => liberarMicrofone(),
   gravarReuniao: () => gravarReuniao(),
+  ligarMicrofone: () => { garantirDitado(true); render(true); },   // o toque já deu o foco: pede o microfone agora
   guardarReuniao: () => guardarReuniao(false),
   guardarEAnalisar: () => guardarReuniao(true),
   descartarRascunhoReuniao: () => { ES.rn.rascunho = null; if (ES.dit.obj && ES.dit.estado !== 'idle') ES.dit.obj.stop().catch(() => {}); location.hash = 'reunioes'; },
