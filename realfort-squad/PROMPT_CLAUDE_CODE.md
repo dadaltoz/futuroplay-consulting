@@ -1277,6 +1277,8 @@ var SPIN_APPLE = '<svg class="spin-apple" viewBox="0 0 28 28">' + [0, 1, 2, 3, 4
 var CHECK_APPLE = '<svg class="check-apple" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" fill="#34C759"/><path d="M8.3 14.6l3.9 3.9 7.6-8.2" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var ALERTA_APPLE = '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" fill="#FF9F0A"/><path d="M14 8v7.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="14" cy="19.6" r="1.7" fill="#fff"/></svg>';
 function pintarEntregas() {
+  // conta para o painel (a ilha do topo mostra os agentes trabalhando em qualquer tela)
+  if (PONTE && PONTE.entregas) PONTE.entregas(entregas.map(function (e) { return { id: e.id, agente: e.agente, nome: (acha(e.agente) || {}).nome, titulo: e.titulo, estado: e.estado, erro: e.erro || '' }; }));
   AGENTES.forEach(function (a) {
     var et = $("#et_" + a.id), caixa = $("#ee_" + a.id); if (!et) return;
     var minhas = entregas.filter(function (e) { return e.agente === a.id; }), e = minhas[0], estadoAntes = et.dataset.estado || "";
@@ -1293,6 +1295,12 @@ function pintarEntregas() {
     caixa.innerHTML = mostrar ? '<div class="tx"><small>' + (e.estado === "pronto" ? "Pronto" + (minhas.length > 1 ? " · +" + (minhas.length - 1) : "") : esc(e.erro || "não deu certo")) + '</small><b>' + esc(e.titulo) + '</b></div>' +
       (e.estado === "pronto" ? '<button class="ir" data-ir-entrega="' + e.id + '">Abrir</button>' : '') + '<button class="x" data-tirar-entrega="' + e.id + '" aria-label="Dispensar">×</button>' : "";
   });
+}
+// Abrir (vai até lá) ou dispensar uma entrega; a ilha do painel usa o mesmo caminho (api.entrega)
+function usarEntrega(id, abrir) {
+  var e = entregas.filter(function (x) { return x.id === id; })[0];
+  entregas = entregas.filter(function (x) { return x.id !== id; }); pintarEntregas();
+  if (abrir && e && e.abrir) e.abrir();
 }
 function novaEntrega(agente, titulo) {
   var e = { id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), agente: agente, titulo: titulo, estado: "trabalhando", desde: performance.now() };
@@ -1317,9 +1325,7 @@ RAIZ.addEventListener("click", function (ev) {
   var ir = ev.target.closest("[data-ir-entrega]"), tirar = ev.target.closest("[data-tirar-entrega]");
   if (!ir && !tirar) return;
   ev.stopPropagation();
-  var id = (ir || tirar).getAttribute(ir ? "data-ir-entrega" : "data-tirar-entrega"), e = entregas.filter(function (x) { return x.id === id; })[0];
-  entregas = entregas.filter(function (x) { return x.id !== id; }); pintarEntregas();
-  if (ir && e && e.abrir) e.abrir();
+  usarEntrega((ir || tirar).getAttribute(ir ? "data-ir-entrega" : "data-tirar-entrega"), !!ir);
 }, true);   /* na captura: tocar em Abrir não abre a gaveta do agente */
 // Sugestão tocada na gaveta: pedido pronto (segue o caminho do "Pergunte ao Atlas") ou uma tela do painel
 function fazerSugestao(id, s) {
@@ -2319,7 +2325,7 @@ function comemorarTodos() {
 }
 if (PONTE) atualizarDoPainel();
 $("#btAjuda").addEventListener("click", function () { fecharTudo(); abrirAjuda(); });
-return { atualizar: atualizarDoPainel, abrirAgente: abrirAgente, comemorar: comemorarTodos, fecharTudo: fecharTudo,
+return { entrega: usarEntrega, atualizar: atualizarDoPainel, abrirAgente: abrirAgente, comemorar: comemorarTodos, fecharTudo: fecharTudo,
   // peças de dentro, para as conferências (ferramentas/conferir*.py) e para olhar no console
   interno: { robo: robo, tela: tela, folha: folha, cafe: cafe, novoTraco: novoTraco, estado: estado, desenhar: desenhar, posar: posar, expressao: expressao, olharPara: olharPara,
              relatorio: function () { return relatorio; } } };

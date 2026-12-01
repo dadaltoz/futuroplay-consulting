@@ -128,6 +128,7 @@ const PONTE_SQUAD = {
   atalho: (texto) => (SQ.ap ? null : atalhoDoEstudio(texto)),
   // Atlas conversa de verdade (IA com as ferramentas do painel; parte-estudio.js). Sem IA: o caminho antigo
   iaLigada: () => atlasLigado(),
+  entregas: (lista) => { ILHA.agentes = lista; atualizarIlha(); },   // a ilha do topo mostra os agentes trabalhando em qualquer tela
   // microfone do Atlas: o ditado do Claude (o do navegador é bloqueado dentro do Claude)
   ditado: { ligado: () => ditadoLigado(), comecar: (alvo) => ditarPara(alvo), parar: () => pararDitado() },
   conversar: (texto, agenteId, cb) => conversarComAtlas(texto, agenteId, cb),

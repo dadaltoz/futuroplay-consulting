@@ -559,3 +559,14 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 .ilha.aberta .ilha-mais,.ilha:hover .ilha-mais{max-height:120px;opacity:1;margin-top:8px}
 @media (max-width:560px){.ilha-tx small{max-width:110px}.ilha-onda{display:none}}
 @media (prefers-reduced-motion: reduce){.ilha,.ilha-mais{transition:none}.ilha-ponto.vivo,.ilha-onda i{animation:none}}
+.ilha-div{border:0;height:.5px;background:rgba(255,255,255,.14);margin:8px 0}
+.ilha-agente + .ilha-agente{margin-top:8px}
+.ilha-rosto{position:relative;flex:none;width:30px;height:30px}
+.ilha-rosto .rosto{width:30px;height:30px;box-shadow:0 0 0 1.5px rgba(255,255,255,.18)}
+.ilha-selo{position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:rgba(12,14,20,.95);display:grid;place-items:center}
+.ilha-selo svg{width:16px;height:16px;animation:checkChega .45s cubic-bezier(.2,.9,.25,1.4) both}
+@keyframes checkChega{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.ilha-spin{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;animation:girarIlha .8s linear infinite}
+@keyframes girarIlha{to{transform:rotate(360deg)}}
+.ilha-agente.pronto .ilha-tx b{color:#5CE08A}
+.ilha.so-agentes{min-width:min(360px,calc(100vw - 24px))}

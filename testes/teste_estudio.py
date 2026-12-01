@@ -249,6 +249,18 @@ with sync_playwright() as p:
     pg.evaluate("SQ.api.abrirAgente('atlas')"); pg.wait_for_timeout(400)
     confere(pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelectorAll('.sug').length") == 0, 'modo apresentação: sem sugestões na gaveta')
 
+    # ---------- Ilha também para os agentes trabalhando (em outra tela) ----------
+    pg.evaluate("location.hash = 'inicio'"); pg.wait_for_timeout(1500)
+    pg.evaluate("escolherEmpresaDoEscritorio('exemplo'); SQ.api.atualizar()")
+    pg.fill('#pergunta', 'Pixel, faz o mapa mental da empresa'); pg.press('#pergunta', 'Enter'); pg.wait_for_timeout(200)
+    pg.evaluate("location.hash = 'biblioteca'"); pg.wait_for_timeout(500)
+    confere('Pixel · trabalhando' in pg.inner_text('#ilha'), 'ilha: Pixel trabalhando aparece no topo em outra tela')
+    pg.screenshot(path=str(FOTOS / '22-ilha-trabalhando.png'))
+    pg.wait_for_timeout(1800)
+    confere('Pixel · pronto' in pg.inner_text('#ilha'), 'ilha: vira pronto, com Abrir')
+    pg.screenshot(path=str(FOTOS / '23-ilha-pronto.png'))
+    pg.click('#ilha [data-ilha="abrir"]'); pg.wait_for_timeout(900)
+    confere(pg.evaluate("location.hash") == '#mapa-exemplo' and not pg.evaluate("!!document.querySelector('#ilha.on')"), 'ilha: Abrir leva ao mapa e a ilha some')
     # ---------- Atlas conversa (IA com as ferramentas do painel) ----------
     pg.evaluate("location.hash = 'inicio'"); pg.wait_for_timeout(1500)
     pg.evaluate("escolherEmpresaDoEscritorio('exemplo'); SQ.api.atualizar()")
@@ -325,6 +337,7 @@ with sync_playwright() as p:
     rid = pg.evaluate("S.reunioes[0].id")
     pg.hover('.rn-item'); pg.click(f'.rn-item [data-acao="apagarReuniao"][data-id="{rid}"]'); pg.wait_for_timeout(300)
     pg.screenshot(path=str(FOTOS / '21-voz-excluir.png'))
+    confere('Tem certeza de que quer apagar esta reunião?' in pg.inner_text('#dlg'), 'apagar reunião pergunta: "Tem certeza de que quer apagar esta reunião?"')
     pg.click('#conf-sim'); pg.wait_for_timeout(600)
     confere(not pg.evaluate("S.reunioes.length") and pg.evaluate("location.hash") == '#reunioes', 'RF Voz: excluir a reunião pela lixeira da lista')
 

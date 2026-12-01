@@ -214,32 +214,36 @@ function ligarDitado(d) {
    Se parou por tempo ou porque a página saiu da tela: "Pausada" com Continuar (o ditado tem de começar de um clique).
    Não aparece na própria tela da reunião (lá já tem o gravador). Nada é guardado aqui: o texto está no rascunho da reunião. */
 const LIMITE_DITADO_MIN = 60;   // limite do próprio Claude para um ditado (não é regra de negócio)
+const ILHA = { agentes: [] };   // entregas do Squad (o escritório conta por PONTE.entregas)
 function atualizarIlha() {
   let el = document.getElementById('ilha');
   const gravando = ES.dit.obj && ES.dit.estado !== 'idle' && !ES.dit.alvo, pausada = !gravando && !!ES.dit.parouPor && !!(ES.rn.rascunho && temTexto(ES.rn.rascunho.transcricao));
-  const naReuniao = location.hash === '#rn-nova';
-  if ((!gravando && !pausada) || naReuniao) { if (el) { el.classList.remove('on'); el.classList.add('saindo'); } return; }
+  const reuniao = (gravando || pausada) && location.hash !== '#rn-nova';
+  // agentes: em qualquer tela, menos no Início (lá a etiqueta do próprio agente já mostra, e a ilha cobriria a pílula do Atlas)
+  const noInicio = rotaAtual().v === 'inicio';
+  const agentes = noInicio || SQ.ap ? [] : ILHA.agentes.slice(0, 3);
+  if (!reuniao && !agentes.length) { if (el) { el.classList.remove('on'); el.classList.add('saindo'); } return; }
   if (!el) {
     el = document.createElement('div'); el.id = 'ilha'; el.className = 'ilha'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
     el.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-ilha]');
       if (!b) { el.classList.toggle('aberta'); return; }
-      if (b.dataset.ilha === 'voltar') location.hash = 'rn-nova';
-      else if (b.dataset.ilha === 'parar') { if (ES.dit.obj) ES.dit.obj.stop().catch(() => {}); ES.dit.parouPor = ''; toast('Gravação parada. A transcrição está na reunião, esperando você guardar.', '', { rotulo: 'Ver', fn: () => { location.hash = 'rn-nova'; } }); }
-      else if (b.dataset.ilha === 'continuar') gravarReuniao();   /* direto do clique: o ditado só começa assim */
-      else if (b.dataset.ilha === 'fechar') { ES.dit.parouPor = ''; atualizarIlha(); }
+      const acao = b.dataset.ilha;
+      if (acao === 'voltar') location.hash = 'rn-nova';
+      else if (acao === 'parar') { if (ES.dit.obj) ES.dit.obj.stop().catch(() => {}); ES.dit.parouPor = ''; toast('Gravação parada. A transcrição está na reunião, esperando você guardar.', '', { rotulo: 'Ver', fn: () => { location.hash = 'rn-nova'; } }); }
+      else if (acao === 'continuar') gravarReuniao();   /* direto do clique: o ditado só começa assim */
+      else if (acao === 'fechar') { ES.dit.parouPor = ''; atualizarIlha(); }
+      else if ((acao === 'abrir' || acao === 'tirar') && SQ.api && SQ.api.entrega) SQ.api.entrega(b.dataset.id, acao === 'abrir');
     });
     document.body.appendChild(el);
   }
   const R = ES.rn.rascunho || {}, seg = gravando && ES.dit.inicio ? Math.floor((Date.now() - ES.dit.inicio) / 1000) : 0;
   const tempo = `${String(Math.floor(seg / 60)).padStart(2, '0')}:${String(seg % 60).padStart(2, '0')}`, perto = seg >= (LIMITE_DITADO_MIN - 5) * 60;
-  const ultimas = ((R.transcricao || '') + ' ' + (ES.dit.parcial || '')).trim().split(/\s+/).slice(-14).join(' ');
-  const palavras = contarPalavras(R.transcricao);
   const titulo = (R.titulo || '').trim() || 'Reunião sem título';
-  const chave = [gravando, pausada, titulo, perto, ES.dit.parouPor].join('|');
-  if (el.dataset.chave !== chave) {   // monta de novo só quando muda o tipo (o tempo e as palavras mudam no lugar, sem piscar)
+  const chave = [reuniao && gravando, reuniao && pausada, titulo, perto, ES.dit.parouPor, agentes.map((a) => a.id + a.estado + a.titulo).join(',')].join('|');
+  if (el.dataset.chave !== chave) {   // monta de novo só quando muda o que aparece (o tempo e as palavras mudam no lugar, sem piscar)
     el.dataset.chave = chave;
-    el.innerHTML = `<div class="ilha-linha">
+    const linhaReuniao = !reuniao ? '' : `<div class="ilha-linha">
         <span class="ilha-ponto ${gravando ? 'vivo' : ''}"></span>
         <div class="ilha-tx"><b>${gravando ? 'Gravando' : 'Gravação pausada'}</b><small>${esc(titulo)}</small></div>
         ${gravando ? `<span class="ilha-onda" aria-hidden="true">${'<i></i>'.repeat(5)}</span><span class="ilha-tempo ${perto ? 'perto' : ''}" data-ilha-tempo></span>` : ''}
@@ -247,13 +251,23 @@ function atualizarIlha() {
         ${gravando ? '<button type="button" class="ilha-bt parar" data-ilha="parar" aria-label="Parar a gravação"><i></i></button>' : '<button type="button" class="ilha-bt laranja" data-ilha="continuar">Continuar</button><button type="button" class="ilha-x" data-ilha="fechar" aria-label="Dispensar">×</button>'}
       </div>
       <div class="ilha-mais"><p data-ilha-ultimas></p><small data-ilha-info></small></div>`;
+    const linhasAgentes = agentes.map((a) => `<div class="ilha-linha ilha-agente ${a.estado}">
+        <span class="ilha-rosto">${rosto(a.agente)}<i class="ilha-selo">${a.estado === 'trabalhando' ? '<span class="ilha-spin"></span>' : a.estado === 'pronto' ? '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#34C759"/><path d="M4.6 8.3l2.2 2.2 4.4-4.7" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#FF9F0A"/><path d="M8 4.2v4.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1" fill="#fff"/></svg>'}</i></span>
+        <div class="ilha-tx"><b>${esc(a.nome || TIME[a.agente].nome)} · ${a.estado === 'trabalhando' ? 'trabalhando…' : a.estado === 'pronto' ? 'pronto' : 'não deu certo'}</b><small>${esc(a.estado === 'erro' && a.erro ? a.erro : a.titulo)}</small></div>
+        ${a.estado === 'pronto' ? `<button type="button" class="ilha-bt laranja" data-ilha="abrir" data-id="${esc(a.id)}">Abrir</button>` : ''}
+        ${a.estado !== 'trabalhando' ? `<button type="button" class="ilha-x" data-ilha="tirar" data-id="${esc(a.id)}" aria-label="Dispensar">×</button>` : ''}
+      </div>`).join('');
+    el.innerHTML = linhaReuniao + (linhaReuniao && linhasAgentes ? '<hr class="ilha-div">' : '') + linhasAgentes;
   }
-  const t = el.querySelector('[data-ilha-tempo]'); if (t) t.textContent = tempo;
-  const u = el.querySelector('[data-ilha-ultimas]'); if (u) u.textContent = ultimas ? '“…' + ultimas + '”' : 'Ainda não ouvi nada. Fale perto do microfone.';
-  const i = el.querySelector('[data-ilha-info]'); if (i) i.textContent = gravando
-    ? plural(palavras, 'palavra', 'palavras') + (perto ? ` · faltam ${Math.max(0, LIMITE_DITADO_MIN - Math.floor(seg / 60))} min do limite de ${LIMITE_DITADO_MIN} do Claude: depois toque em Continuar` : ' · pode andar pelo Lab: a gravação continua')
-    : (ES.dit.parouPor === 'time_limit' ? `Parou aos ${LIMITE_DITADO_MIN} minutos (limite do Claude). Continuar segue na mesma transcrição.` : 'Parou porque a página saiu da tela. Continuar segue na mesma transcrição.');
-  el.classList.remove('saindo'); el.classList.add('on'); el.classList.toggle('pausada', pausada);
+  if (reuniao) {
+    const ultimas = ((R.transcricao || '') + ' ' + (ES.dit.parcial || '')).trim().split(/\s+/).slice(-14).join(' ');
+    const t = el.querySelector('[data-ilha-tempo]'); if (t) t.textContent = tempo;
+    const u = el.querySelector('[data-ilha-ultimas]'); if (u) u.textContent = ultimas ? '“…' + ultimas + '”' : 'Ainda não ouvi nada. Fale perto do microfone.';
+    const i = el.querySelector('[data-ilha-info]'); if (i) i.textContent = gravando
+      ? plural(contarPalavras(R.transcricao), 'palavra', 'palavras') + (perto ? ` · faltam ${Math.max(0, LIMITE_DITADO_MIN - Math.floor(seg / 60))} min do limite de ${LIMITE_DITADO_MIN} do Claude: depois toque em Continuar` : ' · pode andar pelo Lab: a gravação continua')
+      : (ES.dit.parouPor === 'time_limit' ? `Parou aos ${LIMITE_DITADO_MIN} minutos (limite do Claude). Continuar segue na mesma transcrição.` : 'Parou porque a página saiu da tela. Continuar segue na mesma transcrição.');
+  }
+  el.classList.remove('saindo'); el.classList.add('on'); el.classList.toggle('pausada', !!(reuniao && pausada)); el.classList.toggle('so-agentes', !reuniao);
 }
 window.addEventListener('hashchange', () => setTimeout(atualizarIlha, 0));
 function mostrarTempoGravacao() {
@@ -1121,7 +1135,7 @@ const ACOES_ESTUDIO = {
   copiarCombinados: (id) => { const r = reuniaoPorId(id); if (r) copiarTexto(textoCombinados(r), 'Combinados copiados. Cole no WhatsApp ou no e-mail.'); },
   copiarResumoReuniao: (id) => { const r = reuniaoPorId(id); if (r && r.analise) copiarTexto(`${r.titulo} (${dataBR(r.data)})\n\n${r.analise.resumo}\n\n` + r.analise.pontos.map((p) => '- ' + p.texto).join('\n'), 'Resumo copiado.'); },
   ataReuniao: (id) => ataReuniao(id),
-  apagarReuniao: async (id) => { const r = reuniaoPorId(id); if (!r || !(await confirmar(`Excluir a reunião “${r.titulo}”?`, 'A transcrição e a leitura do time somem do painel. Os gargalos que você já guardou dela continuam.', 'Excluir'))) return;
+  apagarReuniao: async (id) => { const r = reuniaoPorId(id); if (!r || !(await confirmar('Tem certeza de que quer apagar esta reunião?', `“${r.titulo}” (${dataBR(r.data)}): a transcrição e a leitura do time somem do painel. Os gargalos que você já guardou dela continuam.`, 'Apagar'))) return;
     try { await apagarRegistro('reunioes', id); if (location.hash === '#rn-' + id) location.hash = 'reunioes'; else render(true); toast('Reunião excluída.'); } catch (x) { toast(x.message, 'erro'); } },
   lerColagem: () => { const c = document.getElementById('pl-texto'); const t = c ? c.value : ''; if (!t.trim()) { toast('Cole as linhas primeiro.'); if (c) c.focus(); return; } novaPlanilha(lerTextoTabela(t), 'Linhas coladas'); },
   trocarPlanilha: () => { ES.pl = null; ES.plIA = null; render(true); },
