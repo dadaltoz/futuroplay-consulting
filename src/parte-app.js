@@ -207,10 +207,6 @@ function aplicarLadoRecolhido() { document.getElementById('app').classList.toggl
 try { UI.ladoRecolhido = localStorage.getItem('rf-lado-recolhido') === 'sim'; } catch (_) { UI.ladoRecolhido = false; }
 async function iniciar() {
   aplicarLadoRecolhido();
-  /* Xeque-mate do microfone: o Lab abre numa tela leve com um botão Entrar (como o RF Voz novo, que grava).
-     No toque em Entrar ele pede SÓ o microfone, com a página em foco e nada pesado carregado; depois da resposta
-     carrega o resto (dados, senha, Squad, IA). */
-  if (window.claude && typeof window.claude.use === 'function') await abertura();
   render();
   if (!(window.claude && typeof window.claude.use === 'function')) { entrarModoLocal(); return; }
   usar('sample').then((s) => { ia = s; agendarRender(); });

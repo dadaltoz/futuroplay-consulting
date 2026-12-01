@@ -24,7 +24,6 @@ pagina = f"""<!doctype html><html><head><meta charset=utf-8><meta name=viewport 
 
 falso = """
 (() => {
-  window.__pularAbertura = !window.__comAbertura;   /* testes pulam a tela de entrada (Entrar) */
   try { if (!window.__semPerfil) sessionStorage.setItem('rf-perfil-sessao', 'lucas'); } catch (e) {}   /* testes entram já no perfil do Lucas (a portaria tem teste próprio) */
   const sementes = %s;
   const dados = {};

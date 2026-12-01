@@ -1719,18 +1719,7 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 .rn-relogio{font-family:var(--f-redondo);font-variant-numeric:tabular-nums;font-weight:700;font-size:22px;color:var(--muted);flex:none}
 .rn-gravador.gravando .rn-relogio{color:#FF3B30}
 .rn-rec:disabled{opacity:.4;cursor:not-allowed}
-.rn-gravador:has(.rn-rec.sem-mic) .rn-onda,.rn-gravador:has(.rn-rec.sem-mic) .rn-relogio{display:none}
-.rn-rec.sem-mic span{opacity:.4}
-/* Tela de entrada do Lab (o toque em Entrar liga o microfone do Claude) */
-.abertura{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#1B3A66 0%,#0B1730 62%);color:#fff;transition:opacity .45s ease}
-.abertura.saindo{opacity:0;pointer-events:none}
-.abertura-caixa{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
-.abertura-logo{width:210px;background-image:var(--logo-escuro,var(--logo-claro));background-position:center}
-.abertura h1{margin:0;font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;font-weight:700}
-.abertura-entrar{border:0;border-radius:999px;background:var(--accent,#D9681A);color:#fff;font:inherit;font-size:17px;font-weight:600;padding:14px 46px;cursor:pointer;box-shadow:0 12px 30px -10px rgba(217,104,26,.7);transition:transform .2s}
-.abertura-entrar:active{transform:scale(.96)}.abertura-entrar:disabled{opacity:.7;cursor:default}
-.abertura-entrar:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.abertura p{margin:0;font-size:13.5px;color:rgba(255,255,255,.6)}
+.rn-gravador:has(.rn-rec:disabled) .rn-onda,.rn-gravador:has(.rn-rec:disabled) .rn-relogio{display:none}
 </style>
 
 <div class="app" id="app">
@@ -3552,13 +3541,8 @@ function escolherEmpresaDoEscritorio(id) {
   try { localStorage.setItem('rf-escritorio-empresa', id); } catch (x) { /* sem guardar: volta para a primeira no F5 */ }
 }
 // O Squad é montado uma vez só e mudado de lugar: entra no #squad-lugar que a tela Início (ou a apresentação) desenha
-/* O Squad é pesado (foto grande + animação). Ele só começa depois que o Claude responder sobre o microfone,
-   para a página estar leve nesse momento, como no RF Voz novo que grava. No máximo 6 s de espera. */
-let squadLiberado = false;
-window.liberarSquad = () => { if (squadLiberado) return; squadLiberado = true; if (document.getElementById('squad-lugar')) mostrarSquad(SQ.ap); };
 function mostrarSquad(apId) {
   SQ.ap = apId || '';
-  if (!squadLiberado) return;   // ainda esperando a resposta do microfone
   const lugar = document.getElementById('squad-lugar'); if (!lugar) return;
   if (!SQ.host) {
     SQ.host = document.createElement('div'); SQ.host.id = 'squad-host'; SQ.host.setAttribute('aria-label', 'Realfort Squad');
@@ -3981,7 +3965,7 @@ function cabAgente(id, titulo, extra) {
 // Estado das telas do Estúdio (nada aqui é salvo: o que fica é o que vai para o armazenamento ou é baixado)
 const ES = {
   rn: { aba: 'resumo', rascunho: null, analisando: '', etapa: 0, chat: {}, busca: '', destaque: '', perguntando: false, setorDe: {} },
-  dit: { esperandoFoco: false, log: [], respondeu: false, obj: undefined, pedindo: false, tentativas: 0, ultimaTentativa: 0, agendado: null, perm: '', estado: 'idle', parcial: '', inicio: 0, relogio: null },
+  dit: { obj: undefined, pedindo: false, tentativas: 0, ultimaTentativa: 0, agendado: null, perm: '', estado: 'idle', parcial: '', inicio: 0, relogio: null },
   pl: null, plIA: null, plTexto: '',
   fb: { pedido: null, versoes: [], atual: -1, estado: 'parado', codigo: '', erro: '', ver: 'previa', tela: 'computador', ajuste: '' }
 };
@@ -4085,14 +4069,12 @@ function opcoesSetor(empresaId, sel) { return `<option value="">${empresaId ? 'E
 function rotuloGravador() {
   const D = ES.dit;
   if (D.obj) return D.estado === 'starting' ? 'Abrindo o microfone…' : D.estado === 'listening' ? 'Gravando…' : D.estado === 'finishing' ? 'Terminando…' : 'Gravar';
-  if (D.esperandoFoco) return 'Toque aqui para ligar o microfone';
   return D.obj === undefined || D.pedindo || D.tentativas < 4 ? 'Ligando o microfone do Claude…' : 'O Claude não liberou o microfone aqui';
 }
 function ajudaGravador() {
   const D = ES.dit;
   if (D.obj) return D.estado !== 'idle' ? 'A caixa abaixo enche sozinha.' : `O Claude escreve o que é falado perto do microfone. Até ${LIMITE_DITADO_MIN} minutos por vez.`;
-  if (D.esperandoFoco) return 'O Claude só libera o microfone depois de um toque no painel.';
-  return D.obj === undefined || D.pedindo || D.tentativas < 4 ? 'Só um instante.' : 'Toque no botão para tentar de novo, ou cole o texto da reunião na caixa abaixo.';
+  return D.obj === undefined || D.pedindo || D.tentativas < 4 ? 'Só um instante.' : 'Cole o texto da reunião na caixa abaixo, ou suba o arquivo. O time lê do mesmo jeito.';
 }
 function relogioGravacao() {
   if (!ES.dit.inicio || ES.dit.estado === 'idle' && !ES.dit.relogio) return ES.dit.ultimoTempo || '00:00';
@@ -4110,8 +4092,8 @@ function formNovaReuniao() {
       <label class="largo"><span>Quem estava <small>(opcional)</small></span><input type="text" id="rn-participantes" value="${esc(R.participantes)}" placeholder="Ex.: Lucas, gerente de logística, conferente"></label>
     </div>
     <div class="rn-gravador ${gravando ? 'gravando' : ''}" id="rn-gravador">
-      <button class="rn-rec ${D.obj ? '' : 'sem-mic'}" data-acao="${D.obj ? 'gravarReuniao' : 'tentarMicrofoneDeNovo'}" aria-label="${D.obj ? (gravando ? 'Parar a gravação' : 'Gravar') : 'Tentar ligar o microfone de novo'}"><span></span></button>
-      <div class="rn-rec-info"><b id="rn-rec-rotulo">${esc(rotuloGravador())}</b><span id="rn-rec-tempo">${esc(ajudaGravador())}</span>${!D.obj && D.tentativas >= 4 && !D.pedindo ? `<span class="rn-diag">Para o Lucas: ${esc((D.log.length > 3 ? [D.log[0], '…', ...D.log.slice(-2)] : D.log).join(' · '))} · ${esc(navigator.userAgent.match(/(Claude|Electron|Chrome|Safari)\/[\d.]+/g)?.join(' ') || '')}</span>` : ''}</div>
+      <button class="rn-rec" data-acao="gravarReuniao" aria-label="${gravando ? 'Parar a gravação' : 'Gravar'}" ${D.obj ? '' : 'disabled'}><span></span></button>
+      <div class="rn-rec-info"><b id="rn-rec-rotulo">${esc(rotuloGravador())}</b><span id="rn-rec-tempo">${esc(ajudaGravador())}</span></div>
       <div class="rn-onda" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
       <span class="rn-relogio" id="rn-relogio">${esc(relogioGravacao())}</span>
     </div>
@@ -4146,60 +4128,17 @@ function semDitado() {
    pedir no instante em que o painel abre pode chegar antes de o app estar pronto e voltar "não tem".
    Por isso: o primeiro pedido espera o painel assentar, e um "não tem" é perguntado de novo (no máximo 4 vezes,
    com 3 s entre uma e outra) ao entrar no RF Voz. */
-const PRIMEIRO_PEDIDO_MS = 1500;   // igual ao teste que gravou (rf-voz-novo/): espera o Claude terminar de abrir a página
-/* Pedido do microfone IGUAL ao do RF Voz novo (pedido do Lucas: "só o microfone muda, do jeito do teste"):
-   pede direto ao Claude (claude.use), 1,5 s depois de abrir, em qualquer tela; se vier "não tem", pergunta de novo
-   a cada 3 s, até 4 vezes. Não consulta permissões (o teste não consulta). Tocar no botão apagado recomeça as 4 tentativas. */
+const PRIMEIRO_PEDIDO_MS = 2500;
 function garantirDitado(agora) {
   const D = ES.dit;
   if (D.obj || D.pedindo) return;
-  if (D.obj === null && (D.tentativas >= 4 || Date.now() - D.ultimaTentativa < 2900)) return;
-  /* DESCOBERTA (diário do Lucas, 01/12): pedido com a página "sem foco" volta "não tem" e o Claude GUARDA essa resposta
-     para a página inteira (as tentativas seguintes voltam "não tem" em 0,0 s). Então: só pede com a página COM FOCO,
-     ou seja, depois do primeiro toque, clique ou tecla dentro do painel. */
-  if (!document.hasFocus()) { esperarFoco(); return; }
-  if (!D.tentativas && performance.now() < PRIMEIRO_PEDIDO_MS) {   /* o 1º pedido espera SEMPRE 1,5 s (no RF Voz entrava aos 0,2 s) */ if (!D.agendado) D.agendado = setTimeout(() => { D.agendado = null; garantirDitado(true); }, PRIMEIRO_PEDIDO_MS - performance.now()); return; }
+  if (D.obj === null && (D.tentativas >= 4 || Date.now() - D.ultimaTentativa < 3000)) return;
+  if (!agora && !D.tentativas && performance.now() < PRIMEIRO_PEDIDO_MS) { if (!D.agendado) D.agendado = setTimeout(() => { D.agendado = null; garantirDitado(true); }, PRIMEIRO_PEDIDO_MS - performance.now()); return; }
   D.pedindo = true; D.tentativas = (D.tentativas || 0) + 1; D.ultimaTentativa = Date.now();
-  const pedidoEm = performance.now();
-  const vistaNaHora = `${document.visibilityState === 'visible' ? 'visível' : 'escondida'}, ${document.hasFocus() ? 'com foco' : 'sem foco'}`;   // a página estava na frente quando pediu?
-  let pedido; try { pedido = window.claude.use('dictation'); } catch (x) { pedido = null; D.log.push('erro: ' + (x && x.message)); }
-  Promise.resolve(pedido).catch((x) => { D.log.push('recusou: ' + (x && (x.code || x.message))); return null; }).then((d) => {
-    /* diário curto: em quantos segundos depois de abrir pediu, quanto o Claude demorou e o que respondeu */
-    D.log.push(`${D.log.length + 1}º pedido aos ${(pedidoEm / 1000).toFixed(1)} s (${vistaNaHora}), resposta em ${((performance.now() - pedidoEm) / 1000).toFixed(1)} s: ${d ? 'microfone ok' : 'não tem'}`);
-    D.respondeu = true; if (window.liberarSquad) window.liberarSquad();
-    D.pedindo = false; D.obj = d || null;
-    if (d) ligarDitado(d);
-    else if (D.tentativas < 4) setTimeout(() => garantirDitado(true), 3000);   /* pergunta de novo sozinho, como no teste */
-    agendarRender();
+  usar('dictation').then((d) => { D.pedindo = false; D.obj = d || null; if (d) ligarDitado(d); else lerSituacaoDitado(); agendarRender();
+    if (!d && D.tentativas < 4 && /^#(reunioes|rn-)/.test(location.hash)) setTimeout(() => garantirDitado(true), 3100);   /* parado no RF Voz: pergunta de novo sozinho */
   });
 }
-// Tela de entrada: logo + Entrar. O toque em Entrar pede o microfone; o Lab só carrega depois da resposta (máx. 6 s).
-function abertura() {
-  return new Promise((pronto) => {
-    if (window.__pularAbertura) { if (window.liberarSquad) window.liberarSquad(); pronto(); return; }   // testes automáticos
-    const el = document.createElement('div'); el.id = 'abertura'; el.className = 'abertura';
-    el.innerHTML = `<div class="abertura-caixa"><span class="logo abertura-logo" role="img" aria-label="Real Forte Consultoria"></span>
-      <h1>Real Forte Lab</h1><button class="abertura-entrar" type="button">Entrar</button><p>O microfone do Claude liga neste toque.</p></div>`;
-    document.body.appendChild(el);
-    const botao = el.querySelector('.abertura-entrar'); let foi = false;
-    botao.addEventListener('click', () => {
-      if (foi) return; foi = true; botao.disabled = true; botao.textContent = 'Abrindo…';
-      garantirDitado(true);
-      const t0 = Date.now(); const olhar = () => (ES.dit.respondeu || Date.now() - t0 > 6000) ? fim() : setTimeout(olhar, 100); olhar();
-    });
-    function fim() { el.classList.add('saindo'); setTimeout(() => el.remove(), 450); if (window.liberarSquad) window.liberarSquad(); pronto(); }
-  });
-}
-// Espera o painel ganhar o foco (toque, clique, tecla ou a janela voltar para a frente) e só então pede o microfone
-function esperarFoco() {
-  const D = ES.dit; if (D.esperandoFoco) return; D.esperandoFoco = true; agendarRender();
-  const pedir = (ev) => { if (ev.type === 'focus' && !document.hasFocus()) return; soltar(); setTimeout(() => garantirDitado(true), 0); };
-  const vigia = setInterval(() => { if (document.hasFocus()) { soltar(); garantirDitado(true); } }, 400);
-  function soltar() { clearInterval(vigia); window.removeEventListener('focus', pedir); document.removeEventListener('pointerdown', pedir, true); document.removeEventListener('keydown', pedir, true); D.esperandoFoco = false; }
-  window.addEventListener('focus', pedir); document.addEventListener('pointerdown', pedir, true); document.addEventListener('keydown', pedir, true);
-}
-// Botão apagado (o Claude ainda não liberou): um toque recomeça as tentativas
-function tentarMicrofoneDeNovo() { const D = ES.dit; if (D.obj || D.pedindo) return; D.tentativas = 0; D.ultimaTentativa = 0; garantirDitado(true); render(true); }
 /* Sem ditado: pergunta ao Claude a situação do microfone deste painel (não abre pergunta nenhuma ao usuário).
    denied = alguém recusou o microfone para este painel (resolve no botão Liberar); unavailable = o Claude não oferece aqui. */
 const SITUACAO_DITADO = { denied: 'o microfone foi recusado para este painel. Toque em Liberar o microfone.', prompt: 'o microfone ainda não foi liberado para este painel.', granted: 'liberado, mas o ditado não carregou. Recarregue a página.', unavailable: 'o ditado não é oferecido nesta janela (janela separada, app antigo, conta fora da organização ou idioma que o ditado não atende).' };
@@ -5305,7 +5244,6 @@ function atalhoDoEstudio(texto) {
 
 /* ---------- 6. Botões (entram no ACOES de parte-app.js) ---------- */
 const ACOES_ESTUDIO = {
-  tentarMicrofoneDeNovo: () => tentarMicrofoneDeNovo(),
   liberarMicrofone: () => liberarMicrofone(),
   gravarReuniao: () => gravarReuniao(),
   guardarReuniao: () => guardarReuniao(false),
@@ -6268,10 +6206,6 @@ function aplicarLadoRecolhido() { document.getElementById('app').classList.toggl
 try { UI.ladoRecolhido = localStorage.getItem('rf-lado-recolhido') === 'sim'; } catch (_) { UI.ladoRecolhido = false; }
 async function iniciar() {
   aplicarLadoRecolhido();
-  /* Xeque-mate do microfone: o Lab abre numa tela leve com um botão Entrar (como o RF Voz novo, que grava).
-     No toque em Entrar ele pede SÓ o microfone, com a página em foco e nada pesado carregado; depois da resposta
-     carrega o resto (dados, senha, Squad, IA). */
-  if (window.claude && typeof window.claude.use === 'function') await abertura();
   render();
   if (!(window.claude && typeof window.claude.use === 'function')) { entrarModoLocal(); return; }
   usar('sample').then((s) => { ia = s; agendarRender(); });
