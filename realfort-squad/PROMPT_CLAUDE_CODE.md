@@ -1389,7 +1389,23 @@ function enviarSeTiverTexto() {
   if (!$("#pergunta").value.trim()) return;
   var f = $("#formPergunta"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true }));
 }
-var ouvindoClaude = false;   // ligado ao painel: o ditado do Claude (o do navegador é bloqueado dentro do Claude)
+var ouvindoClaude = false, ouvindoApple = false, vigiaApple = null, ultimaTecla = 0;
+/* Sem o ditado do Claude (Safari, app do Claude no Mac ou no celular): o ditado da Apple escreve na barra.
+   O Atlas mostra como ligar; quando o texto chega sem ninguém digitar e a fala para, a pergunta vai sozinha. */
+function ditadoDaApple() {
+  var toque = "ontouchend" in document, campo = $("#pergunta");
+  ouvindoApple = true; campo.value = ""; campo.focus();
+  falar("atlas", toque ? "Toque no <b>microfone do teclado</b> e fale. Quando você parar, eu mando a pergunta."
+    : "No Safari, use o ditado do Mac: toque na tecla <b>🎤</b> (ou <b>Fn</b> duas vezes) e fale. Quando você parar, eu mando a pergunta.", 15000);
+}
+function pararDitadoApple(enviar) { ouvindoApple = false; clearTimeout(vigiaApple); if ($("#atlas").classList.contains("ouvindo")) { $("#atlas").classList.remove("ouvindo"); todosOlham(false); } if (enviar) enviarSeTiverTexto(); }
+$("#pergunta").addEventListener("keydown", function () { ultimaTecla = performance.now(); });
+$("#pergunta").addEventListener("input", function () {
+  if (!ouvindoApple) return;
+  clearTimeout(vigiaApple);
+  if (performance.now() - ultimaTecla < 600 || !$("#pergunta").value.trim()) return;   // está digitando: não manda sozinho
+  vigiaApple = setTimeout(function () { if (ouvindoApple) pararDitadoApple(true); }, 2000);
+});   // ligado ao painel: o ditado do Claude (o do navegador é bloqueado dentro do Claude)
 function comecarDitado() {
   if (PONTE && PONTE.ditado && PONTE.ditado.ligado()) {
     var base = ""; $("#pergunta").value = ""; ouvindoClaude = true;
@@ -1405,7 +1421,7 @@ function comecarDitado() {
     });
     return;
   }
-  if (PONTE) { falar("atlas", "O microfone não está disponível aqui. O ditado do Claude funciona no Chrome ou no Edge, pelo claude.ai. Pode escrever que eu entendo."); return; }
+  if (PONTE) { ditadoDaApple(); return; }   // Safari e app do Claude: o ditado do próprio aparelho escreve na barra
   if (!Ditado) return;
   try {
     ditado = new Ditado(); ditado.lang = "pt-BR"; ditado.continuous = true; ditado.interimResults = true;
@@ -1420,6 +1436,7 @@ function alternaOuvir() {
   if (on) { falar("atlas", "Pode falar. Estou ouvindo…"); comecarDitado(); }
   else { $("#resposta").classList.remove("on");
     if (ouvindoClaude) { PONTE.ditado.parar(); return; }   // o ditado do Claude termina e o estado "idle" manda a pergunta
+    if (ouvindoApple) { pararDitadoApple(true); return; }
     if (ditado) { try { ditado.stop(); } catch (x) { ditado = null; enviarSeTiverTexto(); } } else enviarSeTiverTexto(); }
 }
 $("#micAtlas").addEventListener("click", alternaOuvir); $("#micPergunta").addEventListener("click", function () { $("#pergunta").focus(); alternaOuvir(); });

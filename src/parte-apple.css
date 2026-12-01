@@ -570,3 +570,102 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 @keyframes girarIlha{to{transform:rotate(360deg)}}
 .ilha-agente.pronto .ilha-tx b{color:#5CE08A}
 .ilha.so-agentes{min-width:min(360px,calc(100vw - 24px))}
+
+/* ---------- Perfis: portaria jeito tela de bloqueio do iPhone, perfis jeito "Família" da Apple ---------- */
+.avatar-perfil{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;flex:none;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06)}
+.avatar-perfil img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-perfil .av-emoji{line-height:1;transform:translateY(3%)}
+.avatar-perfil .av-ini{font-family:var(--f-redondo);font-weight:700;color:rgba(17,26,42,.72);letter-spacing:-.02em}
+.portaria{position:fixed;inset:0;z-index:7000;display:grid;place-items:center;overflow:auto;padding:24px;color:#fff;background:#0B1730;animation:portariaEntra .5s ease both}
+.portaria.saindo{animation:portariaSai .45s ease forwards;pointer-events:none}
+@keyframes portariaEntra{from{opacity:0}to{opacity:1}}
+@keyframes portariaSai{to{opacity:0;transform:scale(1.04);filter:blur(6px)}}
+.portaria-fundo{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#1E3A6B 0%,#0F2342 45%,#08111F 100%)}
+.portaria-fundo i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:flutuar 14s ease-in-out infinite alternate}
+.portaria-fundo i:nth-child(1){width:520px;height:520px;left:-120px;top:-140px;background:#D9681A;opacity:.32}
+.portaria-fundo i:nth-child(2){width:460px;height:460px;right:-120px;bottom:-160px;background:#3E6FC4;animation-delay:-5s}
+.portaria-fundo i:nth-child(3){width:360px;height:360px;left:40%;top:55%;background:#8E5BD6;opacity:.25;animation-delay:-9s}
+@keyframes flutuar{to{transform:translate(40px,-30px) scale(1.08)}}
+.portaria-caixa{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;max-width:880px;width:100%}
+.portaria-logo{width:200px;opacity:.95}
+.portaria h1{font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.03em;margin:6px 0 10px;color:#fff}
+.portaria-perfis{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 30px}
+.portaria-perfil{border:0;background:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px;border-radius:24px;animation:perfilChega .6s cubic-bezier(.2,.9,.25,1.15) both;transition:transform .25s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes perfilChega{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+.portaria-perfil .avatar-perfil{box-shadow:0 0 0 4px rgba(255,255,255,.14),0 18px 40px -14px rgba(0,0,0,.6);transition:box-shadow .25s}
+.portaria-perfil:hover{transform:translateY(-4px) scale(1.03)}
+.portaria-perfil:hover .avatar-perfil,.portaria-perfil:focus-visible .avatar-perfil{box-shadow:0 0 0 4px #fff,0 22px 46px -14px rgba(0,0,0,.65)}
+.portaria-perfil.ultimo .avatar-perfil{box-shadow:0 0 0 4px rgba(239,139,66,.9),0 18px 40px -14px rgba(0,0,0,.6)}
+.portaria-perfil b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.portaria-perfil small{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:-6px}
+.portaria-nota{font-size:13px;color:rgba(255,255,255,.5);margin-top:10px}
+.portaria-caixa.senha{max-width:360px;gap:14px}
+.portaria-voltar{position:absolute;left:-6px;top:-6px;border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 14px 7px 8px;font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.portaria-voltar:hover{background:rgba(255,255,255,.18)}
+.portaria-eu{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:34px}
+.portaria-eu .avatar-perfil{box-shadow:0 0 0 4px rgba(255,255,255,.18),0 20px 44px -14px rgba(0,0,0,.6);animation:perfilChega .5s cubic-bezier(.2,.9,.25,1.2) both}
+.portaria-eu h2{font-size:24px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.portaria-eu p{font-size:14.5px;color:rgba(255,255,255,.72);min-height:20px}
+.pin-pontos{display:flex;gap:18px;margin:6px 0 10px}
+.pin-pontos i{width:14px;height:14px;border-radius:50%;border:1.6px solid rgba(255,255,255,.85);transition:background .15s,transform .15s}
+.pin-pontos i.cheio{background:#fff;transform:scale(1.05)}
+.pin-pontos.errado{animation:sacudir .45s cubic-bezier(.36,.07,.19,.97)}
+.pin-pontos.errado i{border-color:#FF6961}.pin-pontos.errado i.cheio{background:#FF6961}
+.pin-pontos.certo i{background:#34C759;border-color:#34C759}
+@keyframes sacudir{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+.pin-teclado{display:grid;grid-template-columns:repeat(3,76px);gap:16px 26px}
+.pin-tecla{width:76px;height:76px;border-radius:50%;border:0;color:#fff;font-family:var(--f-texto);font-size:32px;font-weight:400;cursor:pointer;
+  background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12);transition:background .12s,transform .12s}
+.pin-tecla:hover{background:rgba(255,255,255,.22)}
+.pin-tecla:active{background:rgba(255,255,255,.45);transform:scale(.95)}
+.pin-tecla.apagar{background:transparent;box-shadow:none;font-size:15px}
+.pin-tecla.apagar .ic svg{width:24px;height:24px}
+.portaria-esqueci{border:0;background:none;color:rgba(255,255,255,.7);font:inherit;font-size:14px;cursor:pointer;margin-top:6px}
+.portaria-esqueci:hover{color:#fff}
+@media (max-width:420px){.pin-teclado{grid-template-columns:repeat(3,68px);gap:14px 22px}.pin-tecla{width:68px;height:68px;font-size:28px}}
+@media (prefers-reduced-motion: reduce){.portaria-fundo i,.portaria-perfil,.portaria-eu .avatar-perfil{animation:none}}
+/* fotinha + nome no alto da barra lateral */
+.perfil-chip{display:flex;align-items:center;gap:11px;width:100%;padding:8px 10px 8px 8px;border:0;border-radius:16px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;text-align:left;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1);transition:background .18s}
+.perfil-chip:hover{background:rgba(255,255,255,.14)}
+.perfil-chip .avatar-perfil{box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.perfil-chip .nome{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.perfil-chip .nome b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.perfil-chip .nome small{font-size:12px;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.perfil-chip > .ic{opacity:.5;transform:rotate(90deg)}
+.app.lado-recolhido .perfil-chip{justify-content:center;padding:6px;background:none;box-shadow:none}
+.app.lado-recolhido .perfil-chip .nome,.app.lado-recolhido .perfil-chip > .ic{display:none}
+.perfil-menu{position:fixed;z-index:6500;border-radius:18px;padding:6px;background:rgba(250,250,252,.86);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+  box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 24px 60px -16px rgba(8,16,32,.45);animation:surgirMola .3s var(--mola);color:var(--ink)}
+.perfil-menu .pm-topo{display:flex;align-items:center;gap:12px;padding:10px 10px 12px;border-bottom:.5px solid var(--line);margin-bottom:4px}
+.perfil-menu .pm-topo div{display:flex;flex-direction:column;min-width:0}.perfil-menu .pm-topo small{color:var(--muted);font-size:12.5px}
+.perfil-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 10px;border-radius:10px;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;text-align:left}
+.perfil-menu button:hover{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .perfil-menu{background:rgba(36,40,52,.86)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .perfil-menu{background:rgba(36,40,52,.86)}}
+/* editar perfil (jeito Ajustes do iPhone) */
+.perfil-dlg{width:min(520px,calc(100vw - 24px))}
+.pf-topo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 24px 8px;text-align:center}
+.pf-topo .avatar-perfil{box-shadow:0 0 0 4px var(--surface),0 14px 34px -12px rgba(15,35,66,.4)}
+.pf-topo h2{font-size:24px;margin-top:6px}.pf-topo p{color:var(--muted)}
+.pf-corpo{display:flex;flex-direction:column;gap:14px}
+.pf-grupo{background:var(--preenche);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.pf-abas{align-self:center}
+.pf-foto{align-self:center;cursor:pointer}
+.pf-emojis{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.pf-emojis button{border:0;background:var(--surface);border-radius:12px;font-size:24px;padding:6px 0;cursor:pointer;transition:transform .15s}
+.pf-emojis button:hover{transform:scale(1.08)}
+.pf-emojis button.on{box-shadow:0 0 0 2.5px var(--accent)}
+.pf-cores{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pf-cores button{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.1);transition:transform .15s}
+.pf-cores button.on{box-shadow:0 0 0 2.5px var(--surface),0 0 0 4.5px var(--accent);transform:scale(1.06)}
+.pf-lista{padding:0 14px;gap:0;background:var(--surface);box-shadow:0 0 0 .5px var(--line)}
+.pf-lista label{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:10px;padding:11px 0;border-bottom:.5px solid var(--line);font-size:14.5px;font-weight:500}
+.pf-lista label:last-of-type{border-bottom:0}
+.pf-lista input{border:0;background:transparent;font:inherit;font-weight:400;color:var(--ink);text-align:right;outline:none;padding:2px 0;min-width:0}
+.pf-lista .pf-sec{font-size:12.5px;font-weight:600;color:var(--muted);padding:12px 0 2px}
+.pf-lista > .btn{margin:12px 0;align-self:flex-start}
+.pf-pessoas{background:var(--surface);box-shadow:0 0 0 .5px var(--line);gap:0;padding:4px 12px}
+.pf-pessoa{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:.5px solid var(--line)}
+.pf-pessoa:last-child{border-bottom:0}
+.pf-pessoa > div{flex:1;min-width:0;display:flex;flex-direction:column}.pf-pessoa small{color:var(--muted);font-size:12.5px}
+@media (max-width:480px){.pf-lista label{grid-template-columns:1fr}.pf-lista input{text-align:left}}

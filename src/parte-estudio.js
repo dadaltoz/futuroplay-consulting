@@ -147,7 +147,7 @@ function formNovaReuniao() {
       ${podeGravar ? `<button class="rn-rec" data-acao="gravarReuniao" aria-label="${gravando ? 'Parar a gravação' : 'Gravar aqui'}"><span></span></button>
         <div class="rn-rec-info"><b id="rn-rec-rotulo">${gravando ? 'Gravando…' : 'Gravar aqui'}</b><span id="rn-rec-tempo">${gravando ? '' : 'O Claude escreve o que é falado perto do microfone. Até 60 minutos por vez.'}</span></div>
         <div class="rn-onda" aria-hidden="true">${'<i></i>'.repeat(28)}</div>`
-      : `${rosto('atlas')}<div class="rn-rec-info"><b>Grave no iPhone e cole aqui</b><span>No app Notas ou no Gravador (iOS 18 ou mais novo) a gravação já sai com a transcrição: copie e cole abaixo. Do Teams, Meet ou Zoom: suba o arquivo da transcrição.</span></div>`}
+      : `${rosto('atlas')}<div class="rn-rec-info"><b>Gravar aqui não está disponível neste navegador</b><span>No Safari: clique na caixa da transcrição e use o ditado do Mac (tecla 🎤 ou Fn duas vezes): ele escreve a conversa. Ou grave no iPhone (app Notas ou Gravador, iOS 18 ou mais novo) e cole a transcrição. Do Teams, Meet ou Zoom: suba o arquivo.</span></div>`}
     </div>
     <div class="rn-texto">
       <div class="rn-texto-barra"><b>Transcrição</b><span class="meta" id="rn-contagem">${n ? plural(n, 'palavra', 'palavras') : 'vazia'}</span>
@@ -534,6 +534,7 @@ function montarAtaPDF(JsPDF, r) {
   fonte('normal', 9); cor('claro'); doc.text(T(dataBR(r.data)), L - M, 15, { align: 'right' });
   fonte('bold', 20); cor('branco'); doc.splitTextToSize(T(r.titulo), L - 2 * M).slice(0, 2).forEach((l, i) => doc.text(l, M, 30 + i * 8));
   fonte('normal', 10); cor('claro'); doc.text(T([e && e.nome, s && s.nome].filter(Boolean).join(' · ') || 'Real Forte Consultoria'), M, 46);
+  if (nomeConsultor()) { fonte('normal', 9); doc.text(T('Feito por ' + nomeConsultor()), L - M, 46, { align: 'right' }); }   // só o nome (pedido do Lucas: sem foto)
   y = 66;
   if (r.participantes) { paragrafo('Quem estava: ' + r.participantes, 9.5, 'normal', 'cinza'); y += 2; }
   secao('Resumo'); paragrafo(A.resumo || '—', 10.5);
@@ -1630,3 +1631,234 @@ async function baixarMapaPNG() {
   finally { URL.revokeObjectURL(url); }
 }
 document.addEventListener('change', (ev) => { const el = ev.target; if (el && el.dataset && el.dataset.mapaEmpresa != null) location.hash = 'mapa-' + el.value; });
+
+/* =====================================================================
+   10. PERFIS (pedido do Lucas: "mais pessoas vão usar; cada uma com senha e o perfil dela, jeito Apple")
+   ENTRA: quem abre o Lab escolhe o perfil e digita a senha (só números, 3 a 6).
+   SAI:   o Lab no perfil da pessoa: a fotinha e o nome no alto da barra lateral, o nome completo nos relatórios
+          (nomeConsultor) e no "Oi, …" do Atlas. Cada um monta o próprio perfil (foto, emoji ou iniciais sobre uma cor),
+          nome, nome completo, função e troca a própria senha. Quem cuida dos perfis (admin) cria, tira e redefine senha.
+   SENHA: não fica escrita no código nem guardada aberta: só o resumo (SHA-256 de "realforte:<perfil>:<senha>").
+          ATENÇÃO: é uma trava de uso, não um cofre. Todos os perfis veem os mesmos dados do painel, e quem tem o
+          link e sabe mexer no navegador consegue passar. Para dado sigiloso, o lugar é outro.
+   F5: na mesma aba não pede a senha de novo (sessionStorage); fechou a aba, pede. O último perfil fica lembrado neste
+          navegador só para aparecer primeiro.
+   ===================================================================== */
+const PERFIS_INICIAIS = [
+  { id: 'lucas', nome: 'Lucas', nomeCompleto: '', funcao: '', admin: true, cor: '#E6DBFA', avatar: { tipo: 'iniciais' }, pin: 'cb8f6c94353bc30c16bc42854fe8733544a3985eb0d786a2384e411afb0eda74', pinTam: 3 },
+  { id: 'wanderley', nome: 'Wanderley', nomeCompleto: '', funcao: '', cor: '#F9D3CC', avatar: { tipo: 'iniciais' }, pin: '5971492e647a9afbb227a12c5adc0aefbbb1d693abd77015369bad53b07e8c8d', pinTam: 3 },
+  { id: 'felipe', nome: 'Felipe', nomeCompleto: '', funcao: '', cor: '#FCE7B4', avatar: { tipo: 'iniciais' }, pin: '7b71a21e7d919d96f64161e4f2de1d9a1c4dbe59e2f75e5703a3f0d7c85fb44f', pinTam: 3 }
+];
+const CORES_PERFIL = ['#E6DBFA', '#F9D3CC', '#FCE7B4', '#F8D0E3', '#CFE8FB', '#D5F0DA', '#DDE3EC', '#FFD9B8'];
+const EMOJIS_PERFIL = ['😀', '😎', '🤓', '🧐', '😄', '🙂', '🤠', '🥸', '👨🏻‍💼', '👨🏽‍💼', '👨🏿‍💼', '👩🏻‍💼', '👩🏽‍💼', '👩🏿‍💼', '🧑🏻‍💻', '🧑🏽‍💻', '🧑🏿‍💻', '👷🏽', '🦁', '🐯', '🦊', '🐻', '🐼', '🦉', '🚀', '⚡️', '🔥', '⭐️', '🏆', '📊', '🧩', '🛠️'];
+const PERFIL = { atual: '', escolhido: '', digitado: '', erros: 0, esperaAte: 0, editando: null };
+const perfis = () => (Array.isArray(S.config.perfis) && S.config.perfis.length ? S.config.perfis : PERFIS_INICIAIS);
+const perfilPorId = (id) => perfis().find((p) => p.id === id);
+const perfilAtual = () => perfilPorId(PERFIL.atual) || null;
+try { const s = sessionStorage.getItem('rf-perfil-sessao'); if (s) PERFIL.atual = s; } catch (_) { /* sem memória da aba: pede de novo */ }
+async function resumoSenha(id, pin) {
+  const dados = new TextEncoder().encode(`realforte:${id}:${pin}`);
+  const h = await crypto.subtle.digest('SHA-256', dados);
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+const iniciaisDe = (p) => String(p.nome || '?').trim().split(/\s+/).slice(0, 2).map((x) => x[0] || '').join('').toUpperCase();
+// A fotinha: foto, emoji ou iniciais, sempre num círculo com a cor de fundo escolhida
+function avatarPerfil(p, tam, classe) {
+  const a = p.avatar || {}, t = tam || 40;
+  const dentro = a.tipo === 'foto' && a.valor ? `<img src="${esc(a.valor)}" alt="">`
+    : a.tipo === 'emoji' && a.valor ? `<span class="av-emoji" style="font-size:${Math.round(t * 0.56)}px">${esc(a.valor)}</span>`
+    : `<span class="av-ini" style="font-size:${Math.round(t * 0.38)}px">${esc(iniciaisDe(p))}</span>`;
+  return `<span class="avatar-perfil ${classe || ''}" style="width:${t}px;height:${t}px;background:${esc(p.cor || '#DDE3EC')}">${dentro}</span>`;
+}
+
+/* ---------- Portaria: escolher o perfil e digitar a senha ---------- */
+function portariaAberta() { return !perfilAtual(); }
+function mostrarPortaria() {
+  let el = document.getElementById('portaria');
+  if (!portariaAberta()) { if (el) { el.classList.add('saindo'); setTimeout(() => el.remove(), 450); } return; }
+  if (!el) { el = document.createElement('div'); el.id = 'portaria'; el.className = 'portaria'; document.body.appendChild(el); ligarPortaria(el); }
+  let ultimo = ''; try { ultimo = localStorage.getItem('rf-perfil-ultimo') || ''; } catch (_) { /* sem memória */ }
+  const lista = perfis(), p = perfilPorId(PERFIL.escolhido);
+  const fundo = `<div class="portaria-fundo"><i></i><i></i><i></i></div>`;
+  if (!p) {
+    el.innerHTML = fundo + `<div class="portaria-caixa">
+      <span class="logo portaria-logo" role="img" aria-label="Real Forte Consultoria"></span>
+      <h1>${saudacao()}! Quem está usando o Lab?</h1>
+      <div class="portaria-perfis">${lista.map((x, i) => `<button class="portaria-perfil ${x.id === ultimo ? 'ultimo' : ''}" data-perfil="${esc(x.id)}" style="animation-delay:${i * 70}ms">
+        ${avatarPerfil(x, 96)}<b>${esc(x.nome)}</b>${x.id === ultimo ? '<small>Último acesso</small>' : x.funcao ? `<small>${esc(x.funcao)}</small>` : '<small>&nbsp;</small>'}</button>`).join('')}</div>
+      <p class="portaria-nota">Cada pessoa tem o seu perfil e a sua senha.</p></div>`;
+    return;
+  }
+  const espera = Math.max(0, Math.ceil((PERFIL.esperaAte - Date.now()) / 1000));
+  el.innerHTML = fundo + `<div class="portaria-caixa senha">
+    <button class="portaria-voltar" data-portaria="voltar">${icone('voltar')}Perfis</button>
+    <div class="portaria-eu">${avatarPerfil(p, 112)}<h2>${esc(p.nome)}</h2><p id="portaria-msg">${espera ? `Muitas tentativas. Espere ${espera} s.` : 'Digite a sua senha'}</p></div>
+    <div class="pin-pontos" id="pin-pontos">${Array.from({ length: p.pinTam || 3 }, (_, i) => `<i class="${i < PERFIL.digitado.length ? 'cheio' : ''}"></i>`).join('')}</div>
+    <div class="pin-teclado">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'apagar'].map((k) => k === '' ? '<span></span>'
+      : k === 'apagar' ? `<button class="pin-tecla apagar" data-tecla="apagar" aria-label="Apagar">${icone('voltar')}</button>`
+      : `<button class="pin-tecla" data-tecla="${k}">${k}</button>`).join('')}</div>
+    <button class="portaria-esqueci" data-portaria="esqueci">Esqueci a senha</button>
+  </div>`;
+}
+function ligarPortaria(el) {
+  el.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-perfil]'); if (b) { PERFIL.escolhido = b.dataset.perfil; PERFIL.digitado = ''; mostrarPortaria(); return; }
+    const t = ev.target.closest('[data-tecla]'); if (t) { teclaPin(t.dataset.tecla); return; }
+    const a = ev.target.closest('[data-portaria]'); if (!a) return;
+    if (a.dataset.portaria === 'voltar') { PERFIL.escolhido = ''; PERFIL.digitado = ''; mostrarPortaria(); }
+    if (a.dataset.portaria === 'esqueci') { const adm = perfis().find((x) => x.admin); const m = document.getElementById('portaria-msg'); if (m) m.textContent = `Peça para ${adm && adm.id !== PERFIL.escolhido ? adm.nome : 'quem cuida do Lab'} redefinir em Perfis.`; }
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (!document.getElementById('portaria') || !PERFIL.escolhido) return;
+    if (/^[0-9]$/.test(ev.key)) { ev.preventDefault(); teclaPin(ev.key); }
+    else if (ev.key === 'Backspace') { ev.preventDefault(); teclaPin('apagar'); }
+    else if (ev.key === 'Escape') { PERFIL.escolhido = ''; PERFIL.digitado = ''; mostrarPortaria(); }
+  });
+}
+function pintarPontos(estado) {
+  const caixa = document.getElementById('pin-pontos'); const p = perfilPorId(PERFIL.escolhido); if (!caixa || !p) return;
+  caixa.className = 'pin-pontos ' + (estado || '');
+  caixa.innerHTML = Array.from({ length: p.pinTam || 3 }, (_, i) => `<i class="${i < PERFIL.digitado.length ? 'cheio' : ''}"></i>`).join('');
+}
+async function teclaPin(k) {
+  const p = perfilPorId(PERFIL.escolhido); if (!p) return;
+  if (Date.now() < PERFIL.esperaAte) return;
+  if (k === 'apagar') { PERFIL.digitado = PERFIL.digitado.slice(0, -1); pintarPontos(); return; }
+  if (PERFIL.digitado.length >= (p.pinTam || 3)) return;
+  PERFIL.digitado += k; pintarPontos();
+  if (PERFIL.digitado.length < (p.pinTam || 3)) return;
+  const certo = (await resumoSenha(p.id, PERFIL.digitado)) === p.pin;
+  if (!certo) {
+    PERFIL.erros++; pintarPontos('errado'); const m = document.getElementById('portaria-msg');
+    if (PERFIL.erros >= 5) { PERFIL.esperaAte = Date.now() + 30000; PERFIL.erros = 0; if (m) m.textContent = 'Muitas tentativas. Espere 30 s.'; setTimeout(mostrarPortaria, 30200); }
+    else if (m) m.textContent = 'Senha incorreta. Tente de novo.';
+    setTimeout(() => { PERFIL.digitado = ''; pintarPontos(); }, 650); return;
+  }
+  pintarPontos('certo');
+  PERFIL.atual = p.id; PERFIL.erros = 0; PERFIL.escolhido = ''; PERFIL.digitado = '';
+  try { sessionStorage.setItem('rf-perfil-sessao', p.id); localStorage.setItem('rf-perfil-ultimo', p.id); } catch (_) { /* sem memória: pede de novo no F5 */ }
+  setTimeout(() => { mostrarPortaria(); render(true); toast(`${saudacao()}, ${p.nome}!`); }, 380);
+}
+// Abre a portaria quando precisa; refaz só se a lista de perfis mudou (senão o que foi digitado piscaria a cada redesenho)
+function vigiarPortaria() {
+  const aberta = portariaAberta(), el = document.getElementById('portaria'), ass = perfis().map((x) => x.id + x.nome + x.cor + JSON.stringify(x.avatar || {}) + x.pinTam).join('|');
+  if (aberta && (!el || PERFIL.assin !== ass)) { PERFIL.assin = ass; mostrarPortaria(); }
+  else if (!aberta && el) mostrarPortaria();
+}
+function trocarDePerfil() {
+  PERFIL.atual = ''; PERFIL.escolhido = ''; PERFIL.digitado = '';
+  try { sessionStorage.removeItem('rf-perfil-sessao'); } catch (_) { /* nada */ }
+  mostrarPortaria();
+}
+
+/* ---------- Perfil no alto da barra lateral + menu ---------- */
+function chipPerfil() {
+  const p = perfilAtual(); if (!p) return '';
+  return `<button class="perfil-chip" data-acao="menuPerfil" aria-haspopup="menu">${avatarPerfil(p, 38)}<span class="nome"><b>${esc(p.nome)}</b><small>${esc(p.funcao || (p.admin ? 'Cuida dos perfis' : 'Real Forte Lab'))}</small></span>${icone('seta')}</button>`;
+}
+function abrirMenuPerfil(alvo) {
+  fecharMenuPerfil();
+  const p = perfilAtual(); if (!p) return;
+  const m = document.createElement('div'); m.className = 'perfil-menu'; m.id = 'perfil-menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = `<div class="pm-topo">${avatarPerfil(p, 52)}<div><b>${esc(p.nomeCompleto || p.nome)}</b><small>${esc(p.funcao || 'Real Forte Lab')}</small></div></div>
+    <button role="menuitem" data-pm="editar">${icone('pessoa')}Editar perfil</button>
+    ${p.admin ? `<button role="menuitem" data-pm="gerenciar">${icone('ajustes')}Perfis do Lab</button>` : ''}
+    <button role="menuitem" data-pm="trocar">${icone('voltar')}Trocar de perfil</button>`;
+  document.body.appendChild(m);
+  const r = alvo.getBoundingClientRect(); m.style.left = Math.round(r.left) + 'px'; m.style.top = Math.round(r.bottom + 8) + 'px'; m.style.width = Math.max(240, Math.round(r.width)) + 'px';
+  m.addEventListener('click', (ev) => { const b = ev.target.closest('[data-pm]'); if (!b) return; fecharMenuPerfil();
+    if (b.dataset.pm === 'editar') editarPerfil(p.id); else if (b.dataset.pm === 'gerenciar') gerenciarPerfis(); else trocarDePerfil(); });
+  setTimeout(() => document.addEventListener('click', fecharMenuForaClique, true), 0);
+}
+function fecharMenuForaClique(ev) { if (!ev.target.closest('#perfil-menu') && !ev.target.closest('[data-acao="menuPerfil"]')) fecharMenuPerfil(); }
+function fecharMenuPerfil() { const m = document.getElementById('perfil-menu'); if (m) m.remove(); document.removeEventListener('click', fecharMenuForaClique, true); }
+
+/* ---------- Editar perfil (jeito Ajustes do iPhone) ---------- */
+async function salvarPerfis(lista) { await gravar('config', 'geral', Object.assign({}, S.config, { perfis: lista })); }
+function fotoDoPerfil(arq) {   // foto vira um quadrado de 256 px (JPEG), pequeno o bastante para ficar junto do perfil
+  return new Promise((ok, falha) => { const img = new Image(), url = URL.createObjectURL(arq);
+    img.onload = () => { const lado = Math.min(img.width, img.height), c = document.createElement('canvas'); c.width = c.height = 256;
+      c.getContext('2d').drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, 256, 256); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.86)); };
+    img.onerror = () => { URL.revokeObjectURL(url); falha(new Error('foto')); }; img.src = url; });
+}
+function editarPerfil(id) {
+  const base = perfilPorId(id); if (!base) return;
+  const E = PERFIL.editando = JSON.parse(JSON.stringify(base)); E.aba = E.avatar && E.avatar.tipo || 'iniciais';
+  const d = document.getElementById('dlg'); d.className = 'dlg perfil-dlg';
+  const pintar = () => {
+    d.innerHTML = `<div class="dlg-form"><div class="pf-topo">${avatarPerfil(E, 104, 'pf-av')}<h2 id="dlg-titulo">${esc(E.nome || 'Perfil')}</h2><p>${esc(E.funcao || 'Real Forte Lab')}</p></div>
+      <div class="dlg-corpo pf-corpo">
+        <div class="pf-grupo"><div class="vistas pf-abas" role="group">${[['foto', 'Foto'], ['emoji', 'Emoji'], ['iniciais', 'Iniciais']].map(([k, n]) => `<button type="button" aria-pressed="${E.aba === k}" data-pf-aba="${k}">${n}</button>`).join('')}</div>
+          ${E.aba === 'foto' ? `<label class="btn pf-foto">${icone('camera')}${E.avatar.tipo === 'foto' ? 'Trocar foto' : 'Escolher foto'}<input type="file" accept="image/*" id="pf-foto" hidden></label>`
+          : E.aba === 'emoji' ? `<div class="pf-emojis">${EMOJIS_PERFIL.map((x) => `<button type="button" data-pf-emoji="${x}" class="${E.avatar.tipo === 'emoji' && E.avatar.valor === x ? 'on' : ''}">${x}</button>`).join('')}</div>`
+          : `<p class="meta">As iniciais saem do nome: ${esc(iniciaisDe(E))}.</p>`}
+          <div class="pf-cores">${CORES_PERFIL.map((c) => `<button type="button" data-pf-cor="${c}" style="background:${c}" class="${E.cor === c ? 'on' : ''}" aria-label="Cor"></button>`).join('')}</div></div>
+        <div class="pf-grupo pf-lista">
+          <label><span>Nome</span><input type="text" id="pf-nome" value="${esc(E.nome)}" placeholder="Como aparece no Lab"></label>
+          <label><span>Nome completo</span><input type="text" id="pf-completo" value="${esc(E.nomeCompleto || '')}" placeholder="Vai nos relatórios"></label>
+          <label><span>Função</span><input type="text" id="pf-funcao" value="${esc(E.funcao || '')}" placeholder="Ex.: Consultor"></label></div>
+        <div class="pf-grupo pf-lista"><div class="pf-sec">Senha</div>
+          ${id === PERFIL.atual ? `<label><span>Senha atual</span><input type="password" inputmode="numeric" id="pf-atual" placeholder="•••" autocomplete="off"></label>` : ''}
+          <label><span>Nova senha</span><input type="password" inputmode="numeric" id="pf-nova" placeholder="3 a 6 números" autocomplete="off"></label>
+          <label><span>Repita</span><input type="password" inputmode="numeric" id="pf-repete" placeholder="em branco = não troca" autocomplete="off"></label></div>
+        <p class="erro-form" id="pf-erro" hidden></p></div>
+      <div class="dlg-rodape"><div class="dir"><button type="button" class="btn" data-fechar>Cancelar</button><button type="button" class="btn acento" id="pf-salvar">Salvar</button></div></div></div>`;
+    d.querySelectorAll('input[type=text]').forEach((i) => i.addEventListener('input', () => { E.nome = d.querySelector('#pf-nome').value; E.nomeCompleto = d.querySelector('#pf-completo').value; E.funcao = d.querySelector('#pf-funcao').value;
+      const t = d.querySelector('.pf-topo'); if (t) { t.querySelector('h2').textContent = E.nome || 'Perfil'; t.querySelector('p').textContent = E.funcao || 'Real Forte Lab'; if (E.avatar.tipo === 'iniciais') t.querySelector('.av-ini').textContent = iniciaisDe(E); } }));
+  };
+  const guardarCampos = () => { const v = (s) => (d.querySelector(s) || {}).value; if (v('#pf-nome') != null) { E.nome = v('#pf-nome'); E.nomeCompleto = v('#pf-completo'); E.funcao = v('#pf-funcao'); } };
+  d.onclick = async (ev) => {
+    const ab = ev.target.closest('[data-pf-aba]'); if (ab) { guardarCampos(); E.aba = ab.dataset.pfAba; if (E.aba === 'iniciais') E.avatar = { tipo: 'iniciais' }; pintar(); return; }
+    const em = ev.target.closest('[data-pf-emoji]'); if (em) { guardarCampos(); E.avatar = { tipo: 'emoji', valor: em.dataset.pfEmoji }; pintar(); return; }
+    const co = ev.target.closest('[data-pf-cor]'); if (co) { guardarCampos(); E.cor = co.dataset.pfCor; pintar(); return; }
+    if (ev.target.closest('#pf-salvar')) {
+      guardarCampos(); const erro = d.querySelector('#pf-erro'), falha = (t) => { erro.textContent = t; erro.hidden = false; };
+      if (!temTexto(E.nome)) { falha('O perfil precisa de um nome.'); return; }
+      const nova = (d.querySelector('#pf-nova') || {}).value || '', rep = (d.querySelector('#pf-repete') || {}).value || '';
+      const lista = perfis().map((x) => JSON.parse(JSON.stringify(x)));
+      const alvo = lista.find((x) => x.id === id);
+      if (nova || rep) {
+        if (!/^\d{3,6}$/.test(nova)) { falha('A senha nova tem de ter de 3 a 6 números.'); return; }
+        if (nova !== rep) { falha('As duas senhas novas não batem.'); return; }
+        if (id === PERFIL.atual && (await resumoSenha(id, (d.querySelector('#pf-atual') || {}).value || '')) !== base.pin) { falha('A senha atual não confere.'); return; }
+        alvo.pin = await resumoSenha(id, nova); alvo.pinTam = nova.length;
+      }
+      Object.assign(alvo, { nome: E.nome.trim(), nomeCompleto: (E.nomeCompleto || '').trim(), funcao: (E.funcao || '').trim(), cor: E.cor, avatar: E.avatar });
+      try { await salvarPerfis(lista); d.close(); toast('Perfil salvo.'); render(true); } catch (x) { falha(x.message); }
+    }
+  };
+  d.onchange = async (ev) => {
+    if (ev.target.id !== 'pf-foto') return; const arq = ev.target.files && ev.target.files[0]; if (!arq) return;
+    guardarCampos(); try { E.avatar = { tipo: 'foto', valor: await fotoDoPerfil(arq) }; pintar(); } catch (_) { toast('Não deu para ler essa foto.', 'erro'); }
+  };
+  pintar(); d.showModal();
+}
+/* ---------- Perfis do Lab (quem cuida: o perfil marcado como admin) ---------- */
+function gerenciarPerfis() {
+  const d = document.getElementById('dlg'); d.className = 'dlg perfil-dlg';
+  const pintar = () => {
+    d.innerHTML = `<div class="dlg-form"><div class="dlg-cab"><div><h2 id="dlg-titulo">Perfis do Lab</h2><p>Quem usa o Real Forte Lab. Todos veem os mesmos dados; a senha só separa quem está usando.</p></div></div>
+      <div class="dlg-corpo pf-corpo"><div class="pf-grupo pf-pessoas">${perfis().map((x) => `<div class="pf-pessoa">${avatarPerfil(x, 44)}<div><b>${esc(x.nome)}${x.admin ? ' <span class="tag">cuida dos perfis</span>' : ''}</b><small>${esc(x.funcao || x.nomeCompleto || '')}</small></div>
+          <button type="button" class="btn peq" data-gp="editar" data-id="${esc(x.id)}">Editar</button>${x.id !== PERFIL.atual ? `<button type="button" class="btn peq perigo" data-gp="tirar" data-id="${esc(x.id)}">Tirar</button>` : ''}</div>`).join('')}</div>
+        <div class="pf-grupo pf-lista"><div class="pf-sec">Novo perfil</div><label><span>Nome</span><input type="text" id="gp-nome" placeholder="Ex.: Ana"></label><label><span>Senha inicial</span><input type="password" inputmode="numeric" id="gp-pin" placeholder="3 a 6 números" autocomplete="off"></label>
+          <button type="button" class="btn acento" data-gp="criar">${icone('mais')}Criar perfil</button></div><p class="erro-form" id="gp-erro" hidden></p></div>
+      <div class="dlg-rodape"><div class="dir"><button type="button" class="btn" data-fechar>Fechar</button></div></div></div>`;
+  };
+  d.onchange = null;
+  d.onclick = async (ev) => {
+    const b = ev.target.closest('[data-gp]'); if (!b) return; const erro = d.querySelector('#gp-erro'), falha = (t) => { erro.textContent = t; erro.hidden = false; };
+    const lista = perfis().map((x) => JSON.parse(JSON.stringify(x)));
+    if (b.dataset.gp === 'editar') { editarPerfil(b.dataset.id); return; }
+    if (b.dataset.gp === 'tirar') { const x = lista.find((y) => y.id === b.dataset.id); d.close();
+      if (!(await confirmar(`Tirar o perfil de ${x.nome}?`, 'A pessoa não entra mais no Lab com ele. Os dados do painel não mudam.', 'Tirar'))) { gerenciarPerfis(); return; }
+      try { await salvarPerfis(lista.filter((y) => y.id !== x.id)); toast('Perfil tirado.'); } catch (f) { toast(f.message, 'erro'); } gerenciarPerfis(); return; }
+    if (b.dataset.gp === 'criar') {
+      const nome = d.querySelector('#gp-nome').value.trim(), pin = d.querySelector('#gp-pin').value.trim();
+      if (!nome) { falha('Escreva o nome.'); return; } if (!/^\d{3,6}$/.test(pin)) { falha('A senha inicial tem de ter de 3 a 6 números.'); return; }
+      let id = normal(nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'perfil'; while (lista.some((y) => y.id === id)) id += '1';
+      lista.push({ id, nome, nomeCompleto: '', funcao: '', cor: CORES_PERFIL[lista.length % CORES_PERFIL.length], avatar: { tipo: 'iniciais' }, pin: await resumoSenha(id, pin), pinTam: pin.length });
+      try { await salvarPerfis(lista); toast(`Perfil de ${nome} criado.`); pintar(); } catch (f) { falha(f.message); }
+    }
+  };
+  pintar(); if (!d.open) d.showModal();
+}

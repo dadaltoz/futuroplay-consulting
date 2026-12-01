@@ -186,8 +186,9 @@ const situacaoDe = (g) => SITUACOES.includes(g.situacao) ? g.situacao : 'Aberto'
 const temTexto = (v) => !!String(v || '').trim();
 const temProposta = (g) => temTexto(g.proposta);
 const nomeFrente = () => S.config.frente || 'Real Forte Lab';
-const nomeConsultor = () => S.config.consultor || '';
-const primeiroNome = () => String(S.config.consultor || '').trim().split(/\s+/)[0] || '';
+// Quem está usando (perfil escolhido na entrada, parte-estudio.js): o nome completo dele vai nos relatórios
+const nomeConsultor = () => { const p = perfilAtual(); return (p && (p.nomeCompleto || (p.admin && S.config.consultor) || p.nome)) || S.config.consultor || ''; };
+const primeiroNome = () => (perfilAtual() && perfilAtual().nome) || String(S.config.consultor || '').trim().split(/\s+/)[0] || '';
 function saudacao() { const h = new Date().getHours(); return h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; }
 function contagem(lista) { const c = {}; SITUACOES.forEach((s) => { c[s] = 0; }); lista.forEach((g) => { c[situacaoDe(g)]++; }); return c; }
 const pctResolvido = (lista) => lista.length ? Math.round(contagem(lista)['Resolvido'] / lista.length * 100) : 0;
@@ -388,6 +389,7 @@ function render(forcar) {
   const rota = rotaAtual();
   contextoDaRota(rota);
   document.body.classList.toggle('so-leitura', !S.podeEditar);
+  vigiarPortaria();   // sem perfil escolhido nesta aba: a tela de perfis com senha cobre o Lab
   renderLado(rota);
   if (!forcar && S.carregado && (UI.ocupado || digitando())) { UI.pendente = true; return; }
   UI.pendente = false;
@@ -460,6 +462,7 @@ function renderLado(rota) {
   $('#lado').innerHTML = `
     <div class="lado-topo"><a class="marca" href="#inicio" aria-label="Real Forte Consultoria, início"><span class="logo" role="img" aria-label="Real Forte Consultoria"></span><span class="marca-sub">${esc(nomeFrente().replace(/^Real Forte\s*/i, '') || nomeFrente())}</span></a>
       <button class="lado-recolher" data-acao="recolherLado" aria-label="${UI.ladoRecolhido ? 'Abrir a barra lateral' : 'Recolher a barra lateral'}" title="${UI.ladoRecolhido ? 'Abrir a barra' : 'Recolher a barra'}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${UI.ladoRecolhido ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6'}"/></svg></span></button></div>
+    ${chipPerfil()}
     <nav class="lado-sec">${link('inicio', '#inicio', 'casa', 'Início')}</nav>
     <nav class="lado-sec" aria-label="Empresas">
       <div class="lado-titulo"><span>Empresas</span><button class="so-editor" data-acao="novaEmpresa" aria-label="Nova empresa" title="Nova empresa">${icone('mais')}</button></div>
@@ -481,7 +484,6 @@ function renderLado(rota) {
     </nav>
     <div class="lado-rodape">
       ${link('ajustes', '#ajustes', 'ajustes', 'Ajustes')}
-      ${nome ? `<div class="lado-usuario"><span class="avatar">${esc(nome.split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase())}</span><span>${esc(nome)}</span></div>` : ''}
     </div>`;
 }
 function avisos() {
@@ -1177,7 +1179,7 @@ function modoDitado(suaVez) {
   UI.conversaVoz = true;
   UI.voz = { estado: 'ouvindo', texto: '', ditado: true };
   const noMac = /Mac/i.test(navigator.platform || navigator.userAgent) && !('ontouchend' in document);
-  mostrarVoz('ouvindo', suaVez ? (noMac ? 'Sua vez. Se o ditado desligou, aperte Control duas vezes.' : 'Sua vez. Toque no microfone do teclado para responder.') : (noMac ? 'Aperte Control duas vezes (o ditado do Mac) e fale. Quando você parar, eu respondo.' : 'Toque no microfone do teclado e fale. Quando você parar, eu respondo.'));
+  mostrarVoz('ouvindo', suaVez ? (noMac ? 'Sua vez. Se o ditado desligou, toque na tecla 🎤 (ou Fn duas vezes).' : 'Sua vez. Toque no microfone do teclado para responder.') : (noMac ? 'Toque na tecla 🎤 do Mac (ou Fn duas vezes) (o ditado do Mac) e fale. Quando você parar, eu respondo.' : 'Toque no microfone do teclado e fale. Quando você parar, eu respondo.'));
   const caixa = $('#ia-pergunta'); if (caixa) { caixa.value = ''; caixa.focus(); }
 }
 function ditadoMudou(caixa) {
@@ -1430,7 +1432,7 @@ function criarComando() {
   const barra = document.createElement('div'); barra.className = 'cmd-barra'; barra.hidden = true;
   const noMac = /Mac/i.test(navigator.platform || navigator.userAgent) && !('ontouchend' in document);
   barra.innerHTML = `<div class="cmd-caixa"><span class="orbe" id="cmd-orbe"><i></i><i></i><i></i></span>
-      <div class="cmd-meio"><span class="cmd-estado" id="cmd-estado">${noMac ? 'Aperte Control duas vezes e fale, ou escreva' : 'Toque no microfone do teclado e fale, ou escreva'}</span>
+      <div class="cmd-meio"><span class="cmd-estado" id="cmd-estado">${noMac ? 'Toque na tecla 🎤 (ou Fn duas vezes) e fale, ou escreva' : 'Toque no microfone do teclado e fale, ou escreva'}</span>
         <input id="cmd-texto" autocomplete="off" placeholder="Ex.: mostra a Elson's · setor logística · quais setores estão críticos?" aria-label="Comando"></div>
       <button type="button" class="cmd-fechar" aria-label="Fechar">${icone('x')}</button></div>
     <div class="cmd-exemplos"></div>`;
@@ -1468,7 +1470,7 @@ function fecharComando() {
   if (!CMD.barra) return;
   clearTimeout(CMD.vigia); CMD.aberto = false; CMD.barra.hidden = true; CMD.botao.classList.remove('ligado');
   const noMac = /Mac/i.test(navigator.platform || navigator.userAgent) && !('ontouchend' in document);
-  estadoComando('', noMac ? 'Aperte Control duas vezes e fale, ou escreva' : 'Toque no microfone do teclado e fale, ou escreva');
+  estadoComando('', noMac ? 'Toque na tecla 🎤 (ou Fn duas vezes) e fale, ou escreva' : 'Toque no microfone do teclado e fale, ou escreva');
 }
 function executarComando(texto) {
   clearTimeout(CMD.vigia);
@@ -2412,7 +2414,7 @@ function montarPDFPassagem(JsPDF, D, logos) {
   { const c = caber(D.setor, U, 30, 16, 1, 'bold', 'times'); cor(COR.branco); doc.text(c.ls.length > 1 ? c.ls.join(' ') : c.ls[0], M, 67, { maxWidth: U }); }   /* setor de nome longo: letra menor, sem sair da página */
   fonte('helvetica', 'normal', 10.5); cor(COR.claro);
   doc.text(T([D.empresa, D.periodo].filter(Boolean).join('  ·  ')), M, 76);   /* sem período, a capa mostra só a empresa */
-  fonte('helvetica', 'normal', 8.5); doc.text(T([D.autor, D.data].filter(Boolean).join('  ·  ')), M, 83);
+  fonte('helvetica', 'normal', 8.5); doc.text(T([D.autor ? 'Feito por ' + D.autor : '', D.data].filter(Boolean).join('  ·  ')), M, 83);   // só o nome de quem fez (pedido do Lucas: sem foto)
 
   /* ===== Introdução (abre o relatório, logo abaixo da capa) ===== */
   y = 103;
@@ -3747,6 +3749,7 @@ const ACOES = {
   relLeitura: (id) => gerarLeituraPassagem(id),
   relPDF: (id) => gerarPDFPassagem(id),
   construirSugestao: (i) => construirSugestao(i),
+  menuPerfil: (_, alvo) => abrirMenuPerfil(alvo),
   ...ACOES_ESTUDIO   // RF Voz, Leitor de planilha e Fábrica (parte-estudio.js)
 };
 

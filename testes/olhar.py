@@ -24,6 +24,7 @@ pagina = f"""<!doctype html><html><head><meta charset=utf-8><meta name=viewport 
 
 falso = """
 (() => {
+  try { if (!window.__semPerfil) sessionStorage.setItem('rf-perfil-sessao', 'lucas'); } catch (e) {}   /* testes entram já no perfil do Lucas (a portaria tem teste próprio) */
   const sementes = %s;
   const dados = {};
   for (const [caminho, corpo] of Object.entries(sementes)) dados[caminho] = JSON.parse(JSON.stringify(corpo));
