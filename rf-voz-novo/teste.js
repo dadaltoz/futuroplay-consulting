@@ -9,10 +9,11 @@ const falso = (comMic) => `(() => {
     stop: () => { h.s.forEach(f => f({ state: 'idle', reason: 'stopped' })); return Promise.resolve(); },
     onFinal: (f) => h.f.push(f), onPartial: (f) => h.p.push(f), onState: (f) => h.s.push(f) };
   const sample = async () => ({ text: '' });
-  sample.json = async () => ({ resumo: 'A conferência da carga é feita no papel.', pautas: ['Conferência da carga'],
+  sample.json = async () => { await new Promise(r => setTimeout(r, 3500)); return { resumo: 'A conferência da carga é feita no papel.', pautas: ['Conferência da carga'],
     combinados: [{ texto: 'Ana manda a lista de pedidos', responsavel: 'Ana', prazo: 'sexta', trecho: 'a Ana manda a lista de pedidos até sexta' }],
     trava: [{ texto: 'Conferência no papel', trecho: 'a conferência da carga é toda no papel' }, { texto: 'Inventado', trecho: 'o caminhão quebrou na estrada ontem' }],
-    numeros: [{ valor: 'duas horas', sobre: 'por dia na conferência', trecho: 'leva duas horas por dia' }, { valor: '500', sobre: 'inventado', trecho: 'leva duas horas por dia' }] });
+    numeros: [{ valor: 'duas horas', sobre: 'por dia na conferência', trecho: 'leva duas horas por dia' }, { valor: '500', sobre: 'inventado', trecho: 'leva duas horas por dia' }],
+    ferramentas: [{ ideia: 'Planilha de conferência da carga', trecho: 'a conferência da carga é toda no papel' }] }; };
   const mapa = { dictation: ${comMic} ? D : null, sample };
   window.claude = { use: (n) => Promise.resolve(mapa[n] || null) };
 })();`;
@@ -30,9 +31,16 @@ const falso = (comMic) => `(() => {
     confere(await pg.$eval('#gravador', e => e.classList.contains('gravando')), nome + ': mostra gravando');
     await pg.click('#btGravar'); await pg.waitForTimeout(300);
     confere(!(await pg.$eval('#gravador', e => e.classList.contains('gravando'))), nome + ': parar funciona');
-    await pg.click('#btAnalisar'); await pg.waitForTimeout(800);
+    confere(!(await pg.$$('img.rosto')).length, nome + ': nenhum agente aparece antes de analisar');
+    await pg.click('#btAnalisar'); await pg.waitForTimeout(1200);
+    confere((await pg.$$('.sala li img.rosto')).length === 6, nome + ': ao analisar, a sala do time abre com a foto de cada um');
+    confere((await pg.$$('.sala li.agora')).length === 1, nome + ': um agente na vez');
+    await pg.locator('.sala').screenshot({ path: SAI + 'rfvoz-sala-' + nome + '.png' });
+    await pg.waitForTimeout(4000);
+    confere((await pg.$$('.cartao .cab img.rosto')).length === 6, nome + ': cada cartão traz a foto de quem fez');
     const l = await pg.$eval('#leitura', e => e.innerText);
     confere(l.includes('Ana manda a lista') && l.includes('sexta'), nome + ': combinado com responsável e prazo');
+    confere(l.includes('Planilha de conferência'), nome + ': ferramenta do Builder');
     confere(!l.includes('caminhão quebrou') && !l.includes('500'), nome + ': trecho inventado e número fora do trecho caem');
     confere(l.includes('2 itens foram descartados'), nome + ': avisa quantos caíram');
     confere(await pg.evaluate(() => document.documentElement.scrollWidth) <= w, nome + ': sem rolar para o lado');
