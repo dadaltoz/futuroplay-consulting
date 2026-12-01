@@ -2517,7 +2517,7 @@ function ditadoDaApple() {
   var toque = "ontouchend" in document, campo = $("#pergunta");
   ouvindoApple = true; campo.value = ""; campo.focus();
   falar("atlas", toque ? "Toque no <b>microfone do teclado</b> e fale. Quando você parar, eu mando a pergunta."
-    : "No Safari, use o ditado do Mac: toque na tecla <b>🎤</b> (ou <b>Fn</b> duas vezes) e fale. Quando você parar, eu mando a pergunta.", 15000);
+    : "Use o ditado do Mac: toque na tecla <b>🎤</b> (ou <b>Fn</b> duas vezes) e fale. Quando você parar, eu mando a pergunta.", 15000);
 }
 function pararDitadoApple(enviar) { ouvindoApple = false; clearTimeout(vigiaApple); if ($("#atlas").classList.contains("ouvindo")) { $("#atlas").classList.remove("ouvindo"); todosOlham(false); } if (enviar) enviarSeTiverTexto(); }
 $("#pergunta").addEventListener("keydown", function () { ultimaTecla = performance.now(); });
@@ -4071,7 +4071,7 @@ function formNovaReuniao() {
       ${podeGravar ? `<button class="rn-rec" data-acao="gravarReuniao" aria-label="${gravando ? 'Parar a gravação' : 'Gravar aqui'}"><span></span></button>
         <div class="rn-rec-info"><b id="rn-rec-rotulo">${gravando ? 'Gravando…' : 'Gravar aqui'}</b><span id="rn-rec-tempo">${gravando ? '' : 'O Claude escreve o que é falado perto do microfone. Até 60 minutos por vez.'}</span></div>
         <div class="rn-onda" aria-hidden="true">${'<i></i>'.repeat(28)}</div>`
-      : `${rosto('atlas')}<div class="rn-rec-info"><b>Gravar aqui não está disponível neste navegador</b><span>No Safari: clique na caixa da transcrição e use o ditado do Mac (tecla 🎤 ou Fn duas vezes): ele escreve a conversa. Ou grave no iPhone (app Notas ou Gravador, iOS 18 ou mais novo) e cole a transcrição. Do Teams, Meet ou Zoom: suba o arquivo.</span></div>`}
+      : `${rosto('atlas')}<div class="rn-rec-info"><b>${esc(semDitado().titulo)}</b><span>${esc(semDitado().texto)} Do Teams, Meet ou Zoom: suba o arquivo.</span></div>`}
     </div>
     <div class="rn-texto">
       <div class="rn-texto-barra"><b>Transcrição</b><span class="meta" id="rn-contagem">${n ? plural(n, 'palavra', 'palavras') : 'vazia'}</span>
@@ -4083,10 +4083,23 @@ function formNovaReuniao() {
       <span class="acoes"><a class="btn fantasma" href="#reunioes" data-acao="descartarRascunhoReuniao">Descartar</a><button class="btn so-editor" data-acao="guardarReuniao">Guardar</button><button class="btn acento so-editor" data-acao="guardarEAnalisar">${icone('ia')}Guardar e analisar com o time</button></span></div>
   </div>`;
 }
+/* Quando o ditado do Claude não aparece, o aviso diz o caminho certo para o aparelho de quem está usando.
+   O ditado do Claude existe no Chrome/Edge pelo claude.ai e no app do Claude no computador (atualizado),
+   só na janela principal, ao lado da conversa. Não existe no celular nem no Safari. */
+function semDitado() {
+  const ua = navigator.userAgent || '';
+  const celular = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const appClaude = /Claude|Electron/i.test(ua);
+  const safari = /Safari/.test(ua) && !/Chrome|Chromium|Edg|CriOS|FxiOS/.test(ua);
+  if (celular) return { titulo: 'Gravar aqui não existe no celular', texto: 'Toque na caixa da transcrição e use o microfone do teclado: ele escreve a conversa. Ou grave no app Notas ou Gravador (iPhone com iOS 18 ou mais novo) e cole a transcrição.' };
+  if (appClaude) return { titulo: 'Gravar aqui não apareceu no app do Claude', texto: 'Atualize o app do Claude e abra o painel na janela principal, ao lado da conversa (em janela separada ele não aparece). Ou abra o link no Chrome pelo claude.ai. Enquanto isso, clique na caixa da transcrição e use o ditado do Mac (Fn duas vezes).' };
+  if (safari) return { titulo: 'Gravar aqui não existe no Safari', texto: 'Abra o link no Chrome pelo claude.ai, ou clique na caixa da transcrição e use o ditado do Mac (tecla 🎤 ou Fn duas vezes): ele escreve a conversa.' };
+  return { titulo: 'Gravar aqui não está disponível neste navegador', texto: 'Abra o link no Chrome ou no Edge pelo claude.ai, ou no app do Claude atualizado (janela principal). Ou cole a transcrição na caixa.' };
+}
 // Ditado do Claude: liga uma vez; o que chega vai para o rascunho e para a caixa, sem redesenhar a tela
 /* Ditado do Claude compartilhado (pedido do Lucas: "por que o microfone não funciona?").
    O reconhecimento de voz do navegador é bloqueado dentro do Claude; o ditado do Claude funciona (Chrome/Edge no claude.ai;
-   não existe no app do Claude no computador ou no celular, nem no Safari). Pega uma vez, logo que o painel abre. */
+   e no app do Claude no computador atualizado, na janela principal; não existe no celular nem no Safari). Pega uma vez, logo que o painel abre. */
 function garantirDitado() {
   if (ES.dit.obj !== undefined) return;
   ES.dit.obj = null; usar('dictation').then((d) => { ES.dit.obj = d; if (d) ligarDitado(d); agendarRender(); });
@@ -4100,7 +4113,7 @@ function ditarPara(alvo) {
   return true;
 }
 function pararDitado() { return ES.dit.obj && ES.dit.estado !== 'idle' ? ES.dit.obj.stop().catch(() => {}) : Promise.resolve(); }
-const MOTIVO_DITADO = { not_granted: 'O microfone não foi liberado para o painel. Libere em Permissões do artifact, ou escreva.', unavailable: 'O ditado não está disponível aqui (só no Chrome ou Edge, pelo claude.ai).',
+const MOTIVO_DITADO = { not_granted: 'O microfone não foi liberado para o painel. Libere em Permissões do artifact, ou escreva.', unavailable: 'O ditado não está disponível aqui (Chrome ou Edge pelo claude.ai, ou o app do Claude atualizado, na janela principal).',
   rate_limited: 'Muitos ditados ao mesmo tempo. Espere um pouco e tente de novo.', upstream_error: 'O microfone ou o serviço de voz falhou. Tente de novo.', dismissed: '', stopped: '' };
 function ligarDitado(d) {
   // outro lugar pediu o ditado (Atlas, RF Intelligence): o texto vai para ele e a reunião não é tocada

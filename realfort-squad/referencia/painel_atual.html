@@ -940,7 +940,7 @@ function ditadoDaApple() {
   var toque = "ontouchend" in document, campo = $("#pergunta");
   ouvindoApple = true; campo.value = ""; campo.focus();
   falar("atlas", toque ? "Toque no <b>microfone do teclado</b> e fale. Quando você parar, eu mando a pergunta."
-    : "No Safari, use o ditado do Mac: toque na tecla <b>🎤</b> (ou <b>Fn</b> duas vezes) e fale. Quando você parar, eu mando a pergunta.", 15000);
+    : "Use o ditado do Mac: toque na tecla <b>🎤</b> (ou <b>Fn</b> duas vezes) e fale. Quando você parar, eu mando a pergunta.", 15000);
 }
 function pararDitadoApple(enviar) { ouvindoApple = false; clearTimeout(vigiaApple); if ($("#atlas").classList.contains("ouvindo")) { $("#atlas").classList.remove("ouvindo"); todosOlham(false); } if (enviar) enviarSeTiverTexto(); }
 $("#pergunta").addEventListener("keydown", function () { ultimaTecla = performance.now(); });
