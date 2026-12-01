@@ -1700,6 +1700,12 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 .pf-pessoa:last-child{border-bottom:0}
 .pf-pessoa > div{flex:1;min-width:0;display:flex;flex-direction:column}.pf-pessoa small{color:var(--muted);font-size:12.5px}
 @media (max-width:480px){.pf-lista label{grid-template-columns:1fr}.pf-lista input{text-align:left}}
+.pf-av-botao{position:relative;cursor:pointer;border-radius:50%;display:inline-block}
+.pf-av-camera{position:absolute;right:2px;bottom:2px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--surface)}
+.pf-av-botao:hover .avatar-perfil{filter:brightness(.92)}
+.pf-dica{text-align:center;margin-top:-4px}
+.perfil-dlg.soltando .pf-topo .avatar-perfil{box-shadow:0 0 0 4px var(--accent),0 14px 34px -12px rgba(15,35,66,.4)}
+.pf-av-camera .ic svg{width:17px;height:17px}
 </style>
 
 <div class="app" id="app">
@@ -5698,11 +5704,11 @@ function editarPerfil(id) {
   const base = perfilPorId(id); if (!base) return;
   const E = PERFIL.editando = JSON.parse(JSON.stringify(base)); E.aba = E.avatar && E.avatar.tipo || 'iniciais';
   const d = document.getElementById('dlg'); d.className = 'dlg perfil-dlg';
-  const pintar = () => {
-    d.innerHTML = `<div class="dlg-form"><div class="pf-topo">${avatarPerfil(E, 104, 'pf-av')}<h2 id="dlg-titulo">${esc(E.nome || 'Perfil')}</h2><p>${esc(E.funcao || 'Real Forte Lab')}</p></div>
+  let pintar = () => {
+    d.innerHTML = `<div class="dlg-form"><div class="pf-topo"><label class="pf-av-botao" title="Escolher foto do computador">${avatarPerfil(E, 104, 'pf-av')}<span class="pf-av-camera">${icone('camera')}</span><input type="file" accept="image/*" id="pf-foto-topo" hidden></label><h2 id="dlg-titulo">${esc(E.nome || 'Perfil')}</h2><p>${esc(E.funcao || 'Real Forte Lab')}</p></div>
       <div class="dlg-corpo pf-corpo">
         <div class="pf-grupo"><div class="vistas pf-abas" role="group">${[['foto', 'Foto'], ['emoji', 'Emoji'], ['iniciais', 'Iniciais']].map(([k, n]) => `<button type="button" aria-pressed="${E.aba === k}" data-pf-aba="${k}">${n}</button>`).join('')}</div>
-          ${E.aba === 'foto' ? `<label class="btn pf-foto">${icone('camera')}${E.avatar.tipo === 'foto' ? 'Trocar foto' : 'Escolher foto'}<input type="file" accept="image/*" id="pf-foto" hidden></label>`
+          ${E.aba === 'foto' ? `<label class="btn pf-foto">${icone('camera')}${E.avatar.tipo === 'foto' ? 'Trocar a foto' : 'Escolher foto do computador'}<input type="file" accept="image/*" id="pf-foto" hidden></label><p class="meta pf-dica">Ou arraste a foto para cima do círculo.</p>`
           : E.aba === 'emoji' ? `<div class="pf-emojis">${EMOJIS_PERFIL.map((x) => `<button type="button" data-pf-emoji="${x}" class="${E.avatar.tipo === 'emoji' && E.avatar.valor === x ? 'on' : ''}">${x}</button>`).join('')}</div>`
           : `<p class="meta">As iniciais saem do nome: ${esc(iniciaisDe(E))}.</p>`}
           <div class="pf-cores">${CORES_PERFIL.map((c) => `<button type="button" data-pf-cor="${c}" style="background:${c}" class="${E.cor === c ? 'on' : ''}" aria-label="Cor"></button>`).join('')}</div></div>
@@ -5741,9 +5747,18 @@ function editarPerfil(id) {
     }
   };
   d.onchange = async (ev) => {
-    if (ev.target.id !== 'pf-foto') return; const arq = ev.target.files && ev.target.files[0]; if (!arq) return;
-    guardarCampos(); try { E.avatar = { tipo: 'foto', valor: await fotoDoPerfil(arq) }; pintar(); } catch (_) { toast('Não deu para ler essa foto.', 'erro'); }
+    if (ev.target.id !== 'pf-foto' && ev.target.id !== 'pf-foto-topo') return; const arq = ev.target.files && ev.target.files[0]; if (!arq) return;
+    usarFoto(arq);
   };
+  // foto do computador: pelo botão, tocando na fotinha grande ou arrastando o arquivo para a janela
+  const usarFoto = async (arq) => { if (!arq || !/^image\//.test(arq.type)) { toast('Escolha um arquivo de imagem (JPG, PNG, HEIC…).', 'erro'); return; }
+    guardarCampos(); try { E.avatar = { tipo: 'foto', valor: await fotoDoPerfil(arq) }; E.aba = 'foto'; pintar(); } catch (_) { toast('Não deu para ler essa foto.', 'erro'); } };
+  // arrastar fica preso à caixa deste editor (a janela #dlg é usada por outras telas também)
+  const ligarArrastar = () => { const f = d.querySelector('.dlg-form'); if (!f) return;
+    f.ondragover = (ev) => { ev.preventDefault(); d.classList.add('soltando'); };
+    f.ondragleave = (ev) => { if (!f.contains(ev.relatedTarget)) d.classList.remove('soltando'); };
+    f.ondrop = (ev) => { ev.preventDefault(); d.classList.remove('soltando'); usarFoto(ev.dataTransfer.files && ev.dataTransfer.files[0]); }; };
+  const pintarAntes = pintar; pintar = () => { pintarAntes(); ligarArrastar(); };
   pintar(); d.showModal();
 }
 /* ---------- Perfis do Lab (quem cuida: o perfil marcado como admin) ---------- */

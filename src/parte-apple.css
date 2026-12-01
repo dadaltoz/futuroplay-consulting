@@ -669,3 +669,9 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 .pf-pessoa:last-child{border-bottom:0}
 .pf-pessoa > div{flex:1;min-width:0;display:flex;flex-direction:column}.pf-pessoa small{color:var(--muted);font-size:12.5px}
 @media (max-width:480px){.pf-lista label{grid-template-columns:1fr}.pf-lista input{text-align:left}}
+.pf-av-botao{position:relative;cursor:pointer;border-radius:50%;display:inline-block}
+.pf-av-camera{position:absolute;right:2px;bottom:2px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--surface)}
+.pf-av-botao:hover .avatar-perfil{filter:brightness(.92)}
+.pf-dica{text-align:center;margin-top:-4px}
+.perfil-dlg.soltando .pf-topo .avatar-perfil{box-shadow:0 0 0 4px var(--accent),0 14px 34px -12px rgba(15,35,66,.4)}
+.pf-av-camera .ic svg{width:17px;height:17px}

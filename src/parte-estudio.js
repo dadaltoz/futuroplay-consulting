@@ -1785,11 +1785,11 @@ function editarPerfil(id) {
   const base = perfilPorId(id); if (!base) return;
   const E = PERFIL.editando = JSON.parse(JSON.stringify(base)); E.aba = E.avatar && E.avatar.tipo || 'iniciais';
   const d = document.getElementById('dlg'); d.className = 'dlg perfil-dlg';
-  const pintar = () => {
-    d.innerHTML = `<div class="dlg-form"><div class="pf-topo">${avatarPerfil(E, 104, 'pf-av')}<h2 id="dlg-titulo">${esc(E.nome || 'Perfil')}</h2><p>${esc(E.funcao || 'Real Forte Lab')}</p></div>
+  let pintar = () => {
+    d.innerHTML = `<div class="dlg-form"><div class="pf-topo"><label class="pf-av-botao" title="Escolher foto do computador">${avatarPerfil(E, 104, 'pf-av')}<span class="pf-av-camera">${icone('camera')}</span><input type="file" accept="image/*" id="pf-foto-topo" hidden></label><h2 id="dlg-titulo">${esc(E.nome || 'Perfil')}</h2><p>${esc(E.funcao || 'Real Forte Lab')}</p></div>
       <div class="dlg-corpo pf-corpo">
         <div class="pf-grupo"><div class="vistas pf-abas" role="group">${[['foto', 'Foto'], ['emoji', 'Emoji'], ['iniciais', 'Iniciais']].map(([k, n]) => `<button type="button" aria-pressed="${E.aba === k}" data-pf-aba="${k}">${n}</button>`).join('')}</div>
-          ${E.aba === 'foto' ? `<label class="btn pf-foto">${icone('camera')}${E.avatar.tipo === 'foto' ? 'Trocar foto' : 'Escolher foto'}<input type="file" accept="image/*" id="pf-foto" hidden></label>`
+          ${E.aba === 'foto' ? `<label class="btn pf-foto">${icone('camera')}${E.avatar.tipo === 'foto' ? 'Trocar a foto' : 'Escolher foto do computador'}<input type="file" accept="image/*" id="pf-foto" hidden></label><p class="meta pf-dica">Ou arraste a foto para cima do círculo.</p>`
           : E.aba === 'emoji' ? `<div class="pf-emojis">${EMOJIS_PERFIL.map((x) => `<button type="button" data-pf-emoji="${x}" class="${E.avatar.tipo === 'emoji' && E.avatar.valor === x ? 'on' : ''}">${x}</button>`).join('')}</div>`
           : `<p class="meta">As iniciais saem do nome: ${esc(iniciaisDe(E))}.</p>`}
           <div class="pf-cores">${CORES_PERFIL.map((c) => `<button type="button" data-pf-cor="${c}" style="background:${c}" class="${E.cor === c ? 'on' : ''}" aria-label="Cor"></button>`).join('')}</div></div>
@@ -1828,9 +1828,18 @@ function editarPerfil(id) {
     }
   };
   d.onchange = async (ev) => {
-    if (ev.target.id !== 'pf-foto') return; const arq = ev.target.files && ev.target.files[0]; if (!arq) return;
-    guardarCampos(); try { E.avatar = { tipo: 'foto', valor: await fotoDoPerfil(arq) }; pintar(); } catch (_) { toast('Não deu para ler essa foto.', 'erro'); }
+    if (ev.target.id !== 'pf-foto' && ev.target.id !== 'pf-foto-topo') return; const arq = ev.target.files && ev.target.files[0]; if (!arq) return;
+    usarFoto(arq);
   };
+  // foto do computador: pelo botão, tocando na fotinha grande ou arrastando o arquivo para a janela
+  const usarFoto = async (arq) => { if (!arq || !/^image\//.test(arq.type)) { toast('Escolha um arquivo de imagem (JPG, PNG, HEIC…).', 'erro'); return; }
+    guardarCampos(); try { E.avatar = { tipo: 'foto', valor: await fotoDoPerfil(arq) }; E.aba = 'foto'; pintar(); } catch (_) { toast('Não deu para ler essa foto.', 'erro'); } };
+  // arrastar fica preso à caixa deste editor (a janela #dlg é usada por outras telas também)
+  const ligarArrastar = () => { const f = d.querySelector('.dlg-form'); if (!f) return;
+    f.ondragover = (ev) => { ev.preventDefault(); d.classList.add('soltando'); };
+    f.ondragleave = (ev) => { if (!f.contains(ev.relatedTarget)) d.classList.remove('soltando'); };
+    f.ondrop = (ev) => { ev.preventDefault(); d.classList.remove('soltando'); usarFoto(ev.dataTransfer.files && ev.dataTransfer.files[0]); }; };
+  const pintarAntes = pintar; pintar = () => { pintarAntes(); ligarArrastar(); };
   pintar(); d.showModal();
 }
 /* ---------- Perfis do Lab (quem cuida: o perfil marcado como admin) ---------- */

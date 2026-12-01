@@ -41,6 +41,11 @@ with sync_playwright() as p:
     confere(pg.evaluate("!document.querySelector('[data-pm=\"gerenciar\"]')"), 'Wanderley não vê "Perfis do Lab" (só quem cuida)')
     pg.screenshot(path=str(FOTOS / '04-menu.png'))
     pg.click('[data-pm="editar"]'); pg.wait_for_timeout(400)
+    # foto do computador pelo círculo grande
+    from PIL import Image; im = Image.new('RGB', (600, 400), (217, 104, 26)); im.save(FOTOS / 'foto.jpg')
+    pg.set_input_files('#pf-foto-topo', str(FOTOS / 'foto.jpg')); pg.wait_for_timeout(600)
+    confere(pg.evaluate("PERFIL.editando.avatar.tipo") == 'foto' and pg.evaluate("PERFIL.editando.avatar.valor").startswith('data:image/jpeg'), 'foto do computador: tocar na fotinha abre o arquivo e ela entra recortada')
+    pg.screenshot(path=str(FOTOS / '05a-foto.png'))
     pg.click('[data-pf-aba="emoji"]'); pg.wait_for_timeout(200)
     pg.click('[data-pf-emoji="😎"]'); pg.click('[data-pf-cor="#CFE8FB"]'); pg.wait_for_timeout(200)
     pg.fill('#pf-completo', 'Wanderley Dadalto'); pg.fill('#pf-funcao', 'Sócio')
