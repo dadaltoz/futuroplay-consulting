@@ -32,7 +32,7 @@ function cabAgente(id, titulo, extra) {
 // Estado das telas do Estúdio (nada aqui é salvo: o que fica é o que vai para o armazenamento ou é baixado)
 const ES = {
   rn: { aba: 'resumo', rascunho: null, analisando: '', etapa: 0, chat: {}, busca: '', destaque: '', perguntando: false, setorDe: {} },
-  dit: { obj: undefined, estado: 'idle', parcial: '', inicio: 0, relogio: null },
+  dit: { obj: undefined, perm: '', estado: 'idle', parcial: '', inicio: 0, relogio: null },
   pl: null, plIA: null, plTexto: '',
   fb: { pedido: null, versoes: [], atual: -1, estado: 'parado', codigo: '', erro: '', ver: 'previa', tela: 'computador', ajuste: '' }
 };
@@ -147,7 +147,9 @@ function formNovaReuniao() {
       ${podeGravar ? `<button class="rn-rec" data-acao="gravarReuniao" aria-label="${gravando ? 'Parar a gravação' : 'Gravar aqui'}"><span></span></button>
         <div class="rn-rec-info"><b id="rn-rec-rotulo">${gravando ? 'Gravando…' : 'Gravar aqui'}</b><span id="rn-rec-tempo">${gravando ? '' : 'O Claude escreve o que é falado perto do microfone. Até 60 minutos por vez.'}</span></div>
         <div class="rn-onda" aria-hidden="true">${'<i></i>'.repeat(28)}</div>`
-      : `${rosto('atlas')}<div class="rn-rec-info"><b>${esc(semDitado().titulo)}</b><span>${esc(semDitado().texto)} Do Teams, Meet ou Zoom: suba o arquivo.</span></div>`}
+      : `${rosto('atlas')}<div class="rn-rec-info"><b>${esc(D.perm === 'denied' ? 'O microfone foi recusado para este painel' : semDitado().titulo)}</b><span>${esc(semDitado().texto)} Do Teams, Meet ou Zoom: suba o arquivo.</span>
+        <span class="rn-diag">O que o Claude respondeu: ${esc(SITUACAO_DITADO[D.perm] || 'ainda conferindo…')}</span></div>
+        ${D.perm === 'denied' || D.perm === 'prompt' ? `<button class="btn acento" data-acao="liberarMicrofone">Liberar o microfone</button>` : ''}`}
     </div>
     <div class="rn-texto">
       <div class="rn-texto-barra"><b>Transcrição</b><span class="meta" id="rn-contagem">${n ? plural(n, 'palavra', 'palavras') : 'vazia'}</span>
@@ -178,7 +180,23 @@ function semDitado() {
    e no app do Claude no computador atualizado, na janela principal; não existe no celular nem no Safari). Pega uma vez, logo que o painel abre. */
 function garantirDitado() {
   if (ES.dit.obj !== undefined) return;
-  ES.dit.obj = null; usar('dictation').then((d) => { ES.dit.obj = d; if (d) ligarDitado(d); agendarRender(); });
+  ES.dit.obj = null; usar('dictation').then((d) => { ES.dit.obj = d; if (d) ligarDitado(d); else lerSituacaoDitado(); agendarRender(); });
+}
+/* Sem ditado: pergunta ao Claude a situação do microfone deste painel (não abre pergunta nenhuma ao usuário).
+   denied = alguém recusou o microfone para este painel (resolve no botão Liberar); unavailable = o Claude não oferece aqui. */
+const SITUACAO_DITADO = { denied: 'o microfone foi recusado para este painel. Toque em Liberar o microfone.', prompt: 'o microfone ainda não foi liberado para este painel.', granted: 'liberado, mas o ditado não carregou. Recarregue a página.', unavailable: 'o ditado não é oferecido nesta janela (janela separada, app antigo, conta fora da organização ou idioma que o ditado não atende).' };
+function lerSituacaoDitado() {
+  usar('permissions').then((p) => p ? p.state('dictation') : 'unavailable').catch(() => 'unavailable')
+    .then((st) => { ES.dit.perm = st || 'unavailable'; agendarRender(); });
+}
+// Botão "Liberar o microfone": recusado → abre o painel de permissões do Claude; ainda não perguntado → pergunta
+async function liberarMicrofone() {
+  const p = await usar('permissions'); if (!p) { toast('Abra o menu Permissões do artifact (no topo do painel) e ligue o Ditado.', 'erro'); return; }
+  try { if (ES.dit.perm === 'denied') await p.manage(); else await p.request(['dictation']); }
+  catch (x) { toast('Abra o menu Permissões do artifact (no topo do painel) e ligue o Ditado.', 'erro'); return; }
+  const st = await p.state('dictation').catch(() => 'unavailable'); ES.dit.perm = st;
+  if (st === 'granted') { ES.dit.obj = undefined; garantirDitado(); toast('Microfone liberado. Se o Gravar aqui não aparecer, recarregue a página.'); }
+  agendarRender();
 }
 const ditadoLigado = () => !!ES.dit.obj;
 // Começa a ouvir para outro lugar (Atlas, RF Intelligence). TEM de ser chamado direto do clique (sem esperar nada antes).
@@ -1268,6 +1286,7 @@ function atalhoDoEstudio(texto) {
 
 /* ---------- 6. Botões (entram no ACOES de parte-app.js) ---------- */
 const ACOES_ESTUDIO = {
+  liberarMicrofone: () => liberarMicrofone(),
   gravarReuniao: () => gravarReuniao(),
   guardarReuniao: () => guardarReuniao(false),
   guardarEAnalisar: () => guardarReuniao(true),
