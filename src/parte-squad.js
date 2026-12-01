@@ -61,7 +61,6 @@ function escolherEmpresaDoEscritorio(id) {
    para a página estar leve nesse momento, como no RF Voz novo que grava. No máximo 6 s de espera. */
 let squadLiberado = false;
 window.liberarSquad = () => { if (squadLiberado) return; squadLiberado = true; if (document.getElementById('squad-lugar')) mostrarSquad(SQ.ap); };
-setTimeout(() => window.liberarSquad(), 6000);
 function mostrarSquad(apId) {
   SQ.ap = apId || '';
   if (!squadLiberado) return;   // ainda esperando a resposta do microfone

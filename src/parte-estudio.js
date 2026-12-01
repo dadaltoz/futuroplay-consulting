@@ -224,6 +224,23 @@ function garantirDitado(agora) {
     agendarRender();
   });
 }
+// Tela de entrada: logo + Entrar. O toque em Entrar pede o microfone; o Lab só carrega depois da resposta (máx. 6 s).
+function abertura() {
+  return new Promise((pronto) => {
+    if (window.__pularAbertura) { if (window.liberarSquad) window.liberarSquad(); pronto(); return; }   // testes automáticos
+    const el = document.createElement('div'); el.id = 'abertura'; el.className = 'abertura';
+    el.innerHTML = `<div class="abertura-caixa"><span class="logo abertura-logo" role="img" aria-label="Real Forte Consultoria"></span>
+      <h1>Real Forte Lab</h1><button class="abertura-entrar" type="button">Entrar</button><p>O microfone do Claude liga neste toque.</p></div>`;
+    document.body.appendChild(el);
+    const botao = el.querySelector('.abertura-entrar'); let foi = false;
+    botao.addEventListener('click', () => {
+      if (foi) return; foi = true; botao.disabled = true; botao.textContent = 'Abrindo…';
+      garantirDitado(true);
+      const t0 = Date.now(); const olhar = () => (ES.dit.respondeu || Date.now() - t0 > 6000) ? fim() : setTimeout(olhar, 100); olhar();
+    });
+    function fim() { el.classList.add('saindo'); setTimeout(() => el.remove(), 450); if (window.liberarSquad) window.liberarSquad(); pronto(); }
+  });
+}
 // Espera o painel ganhar o foco (toque, clique, tecla ou a janela voltar para a frente) e só então pede o microfone
 function esperarFoco() {
   const D = ES.dit; if (D.esperandoFoco) return; D.esperandoFoco = true; agendarRender();

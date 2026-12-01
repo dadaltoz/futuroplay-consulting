@@ -207,13 +207,12 @@ function aplicarLadoRecolhido() { document.getElementById('app').classList.toggl
 try { UI.ladoRecolhido = localStorage.getItem('rf-lado-recolhido') === 'sim'; } catch (_) { UI.ladoRecolhido = false; }
 async function iniciar() {
   aplicarLadoRecolhido();
+  /* Xeque-mate do microfone: o Lab abre numa tela leve com um botão Entrar (como o RF Voz novo, que grava).
+     No toque em Entrar ele pede SÓ o microfone, com a página em foco e nada pesado carregado; depois da resposta
+     carrega o resto (dados, senha, Squad, IA). */
+  if (window.claude && typeof window.claude.use === 'function') await abertura();
   render();
   if (!(window.claude && typeof window.claude.use === 'function')) { entrarModoLocal(); return; }
-  /* Xeque-mate do microfone: ao abrir, o Lab pede SÓ o microfone (como o RF Voz novo, que grava) e espera a resposta;
-     IA, arquivos, usuário e banco vêm depois (no máximo 6 s de espera). Os dados aparecem uns 2 s depois de abrir. */
-  garantirDitado();
-  await new Promise((pronto) => { const t0 = Date.now(); const olhar = () => (ES.dit.respondeu || ES.dit.esperandoFoco || Date.now() - t0 > 6000) ? pronto() : setTimeout(olhar, 100); olhar(); });
-  if (!ES.dit.respondeu && window.liberarSquad) window.liberarSquad();   // abriu sem foco: o microfone vem no 1º toque; o resto não espera
   usar('sample').then((s) => { ia = s; agendarRender(); });
   usar('downloads').then((d) => { downloads = d; agendarRender(); });
   usar('assets').then((a) => { assets = a; agendarRender(); });

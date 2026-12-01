@@ -1721,6 +1721,16 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 .rn-rec:disabled{opacity:.4;cursor:not-allowed}
 .rn-gravador:has(.rn-rec.sem-mic) .rn-onda,.rn-gravador:has(.rn-rec.sem-mic) .rn-relogio{display:none}
 .rn-rec.sem-mic span{opacity:.4}
+/* Tela de entrada do Lab (o toque em Entrar liga o microfone do Claude) */
+.abertura{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#1B3A66 0%,#0B1730 62%);color:#fff;transition:opacity .45s ease}
+.abertura.saindo{opacity:0;pointer-events:none}
+.abertura-caixa{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.abertura-logo{width:210px;background-image:var(--logo-escuro,var(--logo-claro));background-position:center}
+.abertura h1{margin:0;font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;font-weight:700}
+.abertura-entrar{border:0;border-radius:999px;background:var(--accent,#D9681A);color:#fff;font:inherit;font-size:17px;font-weight:600;padding:14px 46px;cursor:pointer;box-shadow:0 12px 30px -10px rgba(217,104,26,.7);transition:transform .2s}
+.abertura-entrar:active{transform:scale(.96)}.abertura-entrar:disabled{opacity:.7;cursor:default}
+.abertura-entrar:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.abertura p{margin:0;font-size:13.5px;color:rgba(255,255,255,.6)}
 </style>
 
 <div class="app" id="app">
@@ -3546,7 +3556,6 @@ function escolherEmpresaDoEscritorio(id) {
    para a página estar leve nesse momento, como no RF Voz novo que grava. No máximo 6 s de espera. */
 let squadLiberado = false;
 window.liberarSquad = () => { if (squadLiberado) return; squadLiberado = true; if (document.getElementById('squad-lugar')) mostrarSquad(SQ.ap); };
-setTimeout(() => window.liberarSquad(), 6000);
 function mostrarSquad(apId) {
   SQ.ap = apId || '';
   if (!squadLiberado) return;   // ainda esperando a resposta do microfone
@@ -4162,6 +4171,23 @@ function garantirDitado(agora) {
     if (d) ligarDitado(d);
     else if (D.tentativas < 4) setTimeout(() => garantirDitado(true), 3000);   /* pergunta de novo sozinho, como no teste */
     agendarRender();
+  });
+}
+// Tela de entrada: logo + Entrar. O toque em Entrar pede o microfone; o Lab só carrega depois da resposta (máx. 6 s).
+function abertura() {
+  return new Promise((pronto) => {
+    if (window.__pularAbertura) { if (window.liberarSquad) window.liberarSquad(); pronto(); return; }   // testes automáticos
+    const el = document.createElement('div'); el.id = 'abertura'; el.className = 'abertura';
+    el.innerHTML = `<div class="abertura-caixa"><span class="logo abertura-logo" role="img" aria-label="Real Forte Consultoria"></span>
+      <h1>Real Forte Lab</h1><button class="abertura-entrar" type="button">Entrar</button><p>O microfone do Claude liga neste toque.</p></div>`;
+    document.body.appendChild(el);
+    const botao = el.querySelector('.abertura-entrar'); let foi = false;
+    botao.addEventListener('click', () => {
+      if (foi) return; foi = true; botao.disabled = true; botao.textContent = 'Abrindo…';
+      garantirDitado(true);
+      const t0 = Date.now(); const olhar = () => (ES.dit.respondeu || Date.now() - t0 > 6000) ? fim() : setTimeout(olhar, 100); olhar();
+    });
+    function fim() { el.classList.add('saindo'); setTimeout(() => el.remove(), 450); if (window.liberarSquad) window.liberarSquad(); pronto(); }
   });
 }
 // Espera o painel ganhar o foco (toque, clique, tecla ou a janela voltar para a frente) e só então pede o microfone
@@ -6242,13 +6268,12 @@ function aplicarLadoRecolhido() { document.getElementById('app').classList.toggl
 try { UI.ladoRecolhido = localStorage.getItem('rf-lado-recolhido') === 'sim'; } catch (_) { UI.ladoRecolhido = false; }
 async function iniciar() {
   aplicarLadoRecolhido();
+  /* Xeque-mate do microfone: o Lab abre numa tela leve com um botão Entrar (como o RF Voz novo, que grava).
+     No toque em Entrar ele pede SÓ o microfone, com a página em foco e nada pesado carregado; depois da resposta
+     carrega o resto (dados, senha, Squad, IA). */
+  if (window.claude && typeof window.claude.use === 'function') await abertura();
   render();
   if (!(window.claude && typeof window.claude.use === 'function')) { entrarModoLocal(); return; }
-  /* Xeque-mate do microfone: ao abrir, o Lab pede SÓ o microfone (como o RF Voz novo, que grava) e espera a resposta;
-     IA, arquivos, usuário e banco vêm depois (no máximo 6 s de espera). Os dados aparecem uns 2 s depois de abrir. */
-  garantirDitado();
-  await new Promise((pronto) => { const t0 = Date.now(); const olhar = () => (ES.dit.respondeu || ES.dit.esperandoFoco || Date.now() - t0 > 6000) ? pronto() : setTimeout(olhar, 100); olhar(); });
-  if (!ES.dit.respondeu && window.liberarSquad) window.liberarSquad();   // abriu sem foco: o microfone vem no 1º toque; o resto não espera
   usar('sample').then((s) => { ia = s; agendarRender(); });
   usar('downloads').then((d) => { downloads = d; agendarRender(); });
   usar('assets').then((a) => { assets = a; agendarRender(); });

@@ -690,3 +690,13 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 .rn-rec:disabled{opacity:.4;cursor:not-allowed}
 .rn-gravador:has(.rn-rec.sem-mic) .rn-onda,.rn-gravador:has(.rn-rec.sem-mic) .rn-relogio{display:none}
 .rn-rec.sem-mic span{opacity:.4}
+/* Tela de entrada do Lab (o toque em Entrar liga o microfone do Claude) */
+.abertura{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#1B3A66 0%,#0B1730 62%);color:#fff;transition:opacity .45s ease}
+.abertura.saindo{opacity:0;pointer-events:none}
+.abertura-caixa{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.abertura-logo{width:210px;background-image:var(--logo-escuro,var(--logo-claro));background-position:center}
+.abertura h1{margin:0;font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;font-weight:700}
+.abertura-entrar{border:0;border-radius:999px;background:var(--accent,#D9681A);color:#fff;font:inherit;font-size:17px;font-weight:600;padding:14px 46px;cursor:pointer;box-shadow:0 12px 30px -10px rgba(217,104,26,.7);transition:transform .2s}
+.abertura-entrar:active{transform:scale(.96)}.abertura-entrar:disabled{opacity:.7;cursor:default}
+.abertura-entrar:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.abertura p{margin:0;font-size:13.5px;color:rgba(255,255,255,.6)}
