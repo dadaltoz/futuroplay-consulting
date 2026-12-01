@@ -109,13 +109,16 @@ with sync_playwright() as p:
     pg.screenshot(path=str(FOTOS / '02-voz-gravando.png'))
     # andando pelo Lab com a reunião gravando: a ilha aparece no topo
     pg.evaluate("location.hash = 'e-exemplo'"); pg.wait_for_timeout(900)
-    confere(pg.evaluate("!!document.querySelector('#ilha.on')") and 'Conferência da carga' in pg.inner_text('#ilha'), 'ilha da reunião: aparece no topo em outra tela, com o título')
+    ilha = pg.inner_text('#ilha') if pg.evaluate("!!document.querySelector('#ilha.on')") else ''
+    confere('Gravando' in ilha and 'Voltar' in ilha and pg.evaluate("/\\d\\d:\\d\\d/.test(document.querySelector('#ilha [data-ilha-tempo]').textContent)"), 'ilha da reunião: em outra tela mostra Gravando, os segundos e Voltar')
     pg.hover('#ilha'); pg.wait_for_timeout(600)
-    confere('Marcos' in pg.inner_text('#ilha') or 'logística' in pg.inner_text('#ilha'), 'ilha aberta mostra as últimas palavras ouvidas')
+    ilha = pg.inner_text('#ilha')
+    confere('Marcos' not in ilha and 'logística' not in ilha and 'Conferência da carga' not in ilha and not pg.evaluate("!!document.querySelector('#ilha [data-ilha=\"parar\"]')"), 'ilha: sem a transcrição, sem título e sem Parar (pedido do Lucas)')
     pg.screenshot(path=str(FOTOS / '02b-ilha.png'))
     pg.click('#ilha [data-ilha="voltar"]'); pg.wait_for_timeout(800)
     confere(pg.evaluate("location.hash") == '#rn-nova' and not pg.evaluate("!!document.querySelector('#ilha.on')") and 'Conferência da carga' in pg.evaluate("document.getElementById('rn-titulo').value"), 'Voltar: volta para a reunião (a ilha some lá) e nada se perdeu')
     pg.click('[data-acao="gravarReuniao"]'); pg.wait_for_timeout(300)
+    confere(pg.evaluate("document.getElementById('rn-relogio').textContent") == '00:00', 'acabou a gravação: o relógio volta para 00:00')
     pg.click('[data-acao="guardarEAnalisar"]'); pg.wait_for_timeout(900)
     confere(pg.evaluate("!!document.querySelector('.sala-time')"), 'enquanto analisa: a sala do time com os agentes trabalhando')
     pg.screenshot(path=str(FOTOS / '03-voz-time-lendo.png'))
