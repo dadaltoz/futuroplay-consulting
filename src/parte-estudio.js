@@ -160,7 +160,7 @@ function formNovaReuniao() {
     </div>
     <div class="rn-gravador ${gravando ? 'gravando' : ''}" id="rn-gravador">
       <button class="rn-rec ${D.obj ? '' : 'sem-mic'}" data-acao="${D.obj ? 'gravarReuniao' : 'tentarMicrofoneDeNovo'}" aria-label="${D.obj ? (gravando ? 'Parar a gravação' : 'Gravar') : 'Tentar ligar o microfone de novo'}"><span></span></button>
-      <div class="rn-rec-info"><b id="rn-rec-rotulo">${esc(rotuloGravador())}</b><span id="rn-rec-tempo">${esc(ajudaGravador())}</span>${!D.obj && D.tentativas >= 4 && !D.pedindo ? `<span class="rn-diag">Para o Lucas: ${esc(D.log.slice(-4).join(' · '))} · ${esc(navigator.userAgent.match(/(Claude|Electron|Chrome|Safari)\/[\d.]+/g)?.join(' ') || '')}</span>` : ''}</div>
+      <div class="rn-rec-info"><b id="rn-rec-rotulo">${esc(rotuloGravador())}</b><span id="rn-rec-tempo">${esc(ajudaGravador())}</span>${!D.obj && D.tentativas >= 4 && !D.pedindo ? `<span class="rn-diag">Para o Lucas: ${esc((D.log.length > 3 ? [D.log[0], '…', ...D.log.slice(-2)] : D.log).join(' · '))} · ${esc(navigator.userAgent.match(/(Claude|Electron|Chrome|Safari)\/[\d.]+/g)?.join(' ') || '')}</span>` : ''}</div>
       <div class="rn-onda" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
       <span class="rn-relogio" id="rn-relogio">${esc(relogioGravacao())}</span>
     </div>
@@ -206,10 +206,11 @@ function garantirDitado(agora) {
   if (!D.tentativas && performance.now() < PRIMEIRO_PEDIDO_MS) {   /* o 1º pedido espera SEMPRE 1,5 s (no RF Voz entrava aos 0,2 s) */ if (!D.agendado) D.agendado = setTimeout(() => { D.agendado = null; garantirDitado(true); }, PRIMEIRO_PEDIDO_MS - performance.now()); return; }
   D.pedindo = true; D.tentativas = (D.tentativas || 0) + 1; D.ultimaTentativa = Date.now();
   const pedidoEm = performance.now();
+  const vistaNaHora = `${document.visibilityState === 'visible' ? 'visível' : 'escondida'}, ${document.hasFocus() ? 'com foco' : 'sem foco'}`;   // a página estava na frente quando pediu?
   let pedido; try { pedido = window.claude.use('dictation'); } catch (x) { pedido = null; D.log.push('erro: ' + (x && x.message)); }
   Promise.resolve(pedido).catch((x) => { D.log.push('recusou: ' + (x && (x.code || x.message))); return null; }).then((d) => {
     /* diário curto: em quantos segundos depois de abrir pediu, quanto o Claude demorou e o que respondeu */
-    D.log.push(`${D.tentativas}ª: pediu aos ${(pedidoEm / 1000).toFixed(1)} s, resposta em ${((performance.now() - pedidoEm) / 1000).toFixed(1)} s: ${d ? 'microfone ok' : 'não tem'}`);
+    D.log.push(`${D.log.length + 1}º pedido aos ${(pedidoEm / 1000).toFixed(1)} s (${vistaNaHora}), resposta em ${((performance.now() - pedidoEm) / 1000).toFixed(1)} s: ${d ? 'microfone ok' : 'não tem'}`);
     D.respondeu = true; if (window.liberarSquad) window.liberarSquad();
     D.pedindo = false; D.obj = d || null;
     if (d) ligarDitado(d);
