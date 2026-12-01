@@ -1842,7 +1842,9 @@ const PERFIL = { atual: '', escolhido: '', digitado: '', erros: 0, esperaAte: 0,
 const perfis = () => (Array.isArray(S.config.perfis) && S.config.perfis.length ? S.config.perfis.map((x) => (x.id === 'felipe' && x.nome === 'Felipe' ? Object.assign({}, x, { nome: 'Filipe' }) : x)) : PERFIS_INICIAIS);
 const perfilPorId = (id) => perfis().find((p) => p.id === id);
 const perfilAtual = () => perfilPorId(PERFIL.atual) || null;
-try { const s = sessionStorage.getItem('rf-perfil-sessao'); if (s) PERFIL.atual = s; } catch (_) { /* sem memória da aba: pede de novo */ }
+/* SEM SENHA (pedido do Lucas, 01/12): o Lab abre direto no perfil dele; a fotinha e o "Editar perfil" continuam.
+   As senhas guardadas ficam no banco, sem uso (nada do banco foi mexido). */
+PERFIL.atual = 'lucas';
 async function resumoSenha(id, pin) {
   const dados = new TextEncoder().encode(`realforte:${id}:${pin}`);
   const h = await crypto.subtle.digest('SHA-256', dados);
@@ -1858,8 +1860,8 @@ function avatarPerfil(p, tam, classe) {
   return `<span class="avatar-perfil ${classe || ''}" style="width:${t}px;height:${t}px;background:${esc(p.cor || '#DDE3EC')}">${dentro}</span>`;
 }
 
-/* ---------- Portaria: escolher o perfil e digitar a senha ---------- */
-function portariaAberta() { return !perfilAtual(); }
+/* ---------- Portaria: desligada (sem senha desde 01/12, pedido do Lucas). O código fica para voltar, se ele pedir. ---------- */
+function portariaAberta() { return false; }
 function mostrarPortaria() {
   let el = document.getElementById('portaria');
   if (!portariaAberta()) { if (el) { el.classList.add('saindo'); setTimeout(() => el.remove(), 450); } return; }
@@ -1941,16 +1943,14 @@ function trocarDePerfil() {
 /* ---------- Perfil no alto da barra lateral + menu ---------- */
 function chipPerfil() {
   const p = perfilAtual(); if (!p) return '';
-  return `<button class="perfil-chip" data-acao="menuPerfil" aria-haspopup="menu">${avatarPerfil(p, 38)}<span class="nome"><b>${esc(p.nome)}</b><small>${esc(p.funcao || (p.admin ? 'Cuida dos perfis' : 'Real Forte Lab'))}</small></span>${icone('seta')}</button>`;
+  return `<button class="perfil-chip" data-acao="menuPerfil" aria-haspopup="menu">${avatarPerfil(p, 38)}<span class="nome"><b>${esc(p.nome)}</b><small>${esc(p.funcao || 'Real Forte Lab')}</small></span>${icone('seta')}</button>`;
 }
 function abrirMenuPerfil(alvo) {
   fecharMenuPerfil();
   const p = perfilAtual(); if (!p) return;
   const m = document.createElement('div'); m.className = 'perfil-menu'; m.id = 'perfil-menu'; m.setAttribute('role', 'menu');
   m.innerHTML = `<div class="pm-topo">${avatarPerfil(p, 52)}<div><b>${esc(p.nomeCompleto || p.nome)}</b><small>${esc(p.funcao || 'Real Forte Lab')}</small></div></div>
-    <button role="menuitem" data-pm="editar">${icone('pessoa')}Editar perfil</button>
-    ${p.admin ? `<button role="menuitem" data-pm="gerenciar">${icone('ajustes')}Perfis do Lab</button>` : ''}
-    <button role="menuitem" data-pm="trocar">${icone('voltar')}Trocar de perfil</button>`;
+    <button role="menuitem" data-pm="editar">${icone('pessoa')}Editar perfil</button>`;
   document.body.appendChild(m);
   const r = alvo.getBoundingClientRect(); m.style.left = Math.round(r.left) + 'px'; m.style.top = Math.round(r.bottom + 8) + 'px'; m.style.width = Math.max(240, Math.round(r.width)) + 'px';
   m.addEventListener('click', (ev) => { const b = ev.target.closest('[data-pm]'); if (!b) return; fecharMenuPerfil();
@@ -1984,10 +1984,6 @@ function editarPerfil(id) {
           <label><span>Nome</span><input type="text" id="pf-nome" value="${esc(E.nome)}" placeholder="Como aparece no Lab"></label>
           <label><span>Nome completo</span><input type="text" id="pf-completo" value="${esc(E.nomeCompleto || '')}" placeholder="Vai nos relatórios"></label>
           <label><span>Função</span><input type="text" id="pf-funcao" value="${esc(E.funcao || '')}" placeholder="Ex.: Consultor"></label></div>
-        <div class="pf-grupo pf-lista"><div class="pf-sec">Senha</div>
-          ${id === PERFIL.atual ? `<label><span>Senha atual</span><input type="password" inputmode="numeric" id="pf-atual" placeholder="•••" autocomplete="off"></label>` : ''}
-          <label><span>Nova senha</span><input type="password" inputmode="numeric" id="pf-nova" placeholder="3 a 6 números" autocomplete="off"></label>
-          <label><span>Repita</span><input type="password" inputmode="numeric" id="pf-repete" placeholder="em branco = não troca" autocomplete="off"></label></div>
         <p class="erro-form" id="pf-erro" hidden></p></div>
       <div class="dlg-rodape"><div class="dir"><button type="button" class="btn" data-fechar>Cancelar</button><button type="button" class="btn acento" id="pf-salvar">Salvar</button></div></div></div>`;
     d.querySelectorAll('input[type=text]').forEach((i) => i.addEventListener('input', () => { E.nome = d.querySelector('#pf-nome').value; E.nomeCompleto = d.querySelector('#pf-completo').value; E.funcao = d.querySelector('#pf-funcao').value;
@@ -2001,15 +1997,8 @@ function editarPerfil(id) {
     if (ev.target.closest('#pf-salvar')) {
       guardarCampos(); const erro = d.querySelector('#pf-erro'), falha = (t) => { erro.textContent = t; erro.hidden = false; };
       if (!temTexto(E.nome)) { falha('O perfil precisa de um nome.'); return; }
-      const nova = (d.querySelector('#pf-nova') || {}).value || '', rep = (d.querySelector('#pf-repete') || {}).value || '';
       const lista = perfis().map((x) => JSON.parse(JSON.stringify(x)));
       const alvo = lista.find((x) => x.id === id);
-      if (nova || rep) {
-        if (!/^\d{3,6}$/.test(nova)) { falha('A senha nova tem de ter de 3 a 6 números.'); return; }
-        if (nova !== rep) { falha('As duas senhas novas não batem.'); return; }
-        if (id === PERFIL.atual && (await resumoSenha(id, (d.querySelector('#pf-atual') || {}).value || '')) !== base.pin) { falha('A senha atual não confere.'); return; }
-        alvo.pin = await resumoSenha(id, nova); alvo.pinTam = nova.length;
-      }
       Object.assign(alvo, { nome: E.nome.trim(), nomeCompleto: (E.nomeCompleto || '').trim(), funcao: (E.funcao || '').trim(), cor: E.cor, avatar: E.avatar });
       try { await salvarPerfis(lista); d.close(); toast('Perfil salvo.'); render(true); } catch (x) { falha(x.message); }
     }

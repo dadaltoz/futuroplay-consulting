@@ -524,12 +524,12 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 @media (hover:none){.rn-item-lixo{opacity:1}}
 
 /* ---------- Ilha da reunião (jeito Dynamic Island): gravando no RF Voz e andando pelo Lab ---------- */
-.ilha{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;z-index:6000;transform:translate(-50%,-140%);opacity:0;pointer-events:none;
+.ilha{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));left:auto;z-index:6000;transform:translate(0,-140%);opacity:0;pointer-events:none;
   min-width:min(420px,calc(100vw - 24px));max-width:calc(100vw - 24px);padding:7px 8px 7px 16px;border-radius:30px;color:#fff;cursor:pointer;
   background:rgba(12,14,20,.86);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
   box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14),0 18px 44px -12px rgba(0,0,0,.55);
   transition:transform .55s cubic-bezier(.2,.9,.25,1.12),opacity .3s,border-radius .4s,padding .4s}
-.ilha.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.ilha.on{transform:translate(0,0);opacity:1;pointer-events:auto}
 .ilha.saindo{transition-duration:.35s}
 .ilha-linha{display:flex;align-items:center;gap:12px}
 .ilha-ponto{width:11px;height:11px;border-radius:50%;background:#FF9F0A;flex:none}
