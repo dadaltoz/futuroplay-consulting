@@ -316,7 +316,7 @@ function promptReuniao(r) {
   const e = empresaPorId(r.empresaId), s = setorPorId(r.setorId);
   return `Você é o Atlas, coordenador do time de IA da Real Forte Consultoria (consultoria de processos). O consultor (Lucas) gravou uma reunião.
 Distribua a leitura para o time e devolva um JSON. Cada agente faz uma parte:
-- Atlas: resumo (3 a 5 frases), pontos principais e combinados (decisões e tarefas que foram acertadas).
+- Atlas: resumo (3 a 5 frases), as PAUTAS da conversa na ordem em que apareceram (cada assunto tratado, até 8), pontos principais e combinados (decisões e tarefas que foram acertadas).
 - Sherlock: o que trava o trabalho (gargalos: retrabalho, espera, erro, controle no papel, informação que não chega).
 - Data: números que foram DITOS na conversa (quantidades, valores, prazos, percentuais), com o que eles medem.
 - Builder: ferramentas simples que o Lucas mesmo constrói (Excel, Google Sheets ou página no navegador) para o que apareceu.
@@ -330,7 +330,7 @@ REGRAS (obrigatórias):
 - Português do Brasil, frases curtas, com as palavras que as pessoas usaram. Listas vazias quando não houver.
 
 Formato (só o JSON):
-{"resumo":"","pontos":[{"texto":"","trecho":""}],"combinados":[{"texto":"","responsavel":"","prazo":"","trecho":""}],
+{"resumo":"","pautas":[{"tema":"até 6 palavras","texto":"o que foi dito sobre isso, 1 frase","trecho":""}],"pontos":[{"texto":"","trecho":""}],"combinados":[{"texto":"","responsavel":"","prazo":"","trecho":""}],
 "gargalos":[{"titulo":"até 10 palavras","observacao":"1 a 2 frases","trecho":""}],
 "numeros":[{"valor":"","sobre":"","trecho":""}],
 "ferramentas":[{"nome":"até 6 palavras","problema":"","feita_em":"Excel | Google Sheets | Página no navegador","trecho":""}],
@@ -351,6 +351,7 @@ function conferirAnalise(bruto, transcricao) {
   const numeroNoTrecho = (x) => { const v = comparavel(x.valor).replace(/\s+/g, ''); return v && /\d/.test(v) && comparavel(x.trecho).replace(/\s+/g, '').includes(v); };
   const a = {
     resumo: str(bruto && bruto.resumo),
+    pautas: filtra('pautas', ['tema', 'texto']).slice(0, 8),
     pontos: filtra('pontos', ['texto']).slice(0, 8),
     combinados: filtra('combinados', ['texto', 'responsavel', 'prazo']).slice(0, 12),
     gargalos: filtra('gargalos', ['titulo', 'observacao']).slice(0, 8),
@@ -413,6 +414,8 @@ function leituraHTML(r) {
   const cards = [];
   cards.push(`<section class="ag-card largo">${cabAgente('atlas', 'Resumo e pontos principais')}<p class="rn-resumo">${esc(A.resumo || 'Sem resumo.')}</p>
     ${A.pontos.length ? `<ul class="rn-itens">${A.pontos.map((p) => `<li><span>${esc(p.texto)}</span>${botaoTrecho(p.trecho)}</li>`).join('')}</ul>` : ''}</section>`);
+  if ((A.pautas || []).length) cards.push(`<section class="ag-card largo">${cabAgente('atlas', 'Pautas da conversa', `<span class="ag-conta">${A.pautas.length}</span>`)}
+    <ol class="rn-pautas">${A.pautas.map((p) => `<li><b>${esc(p.tema)}</b><span>${esc(p.texto)}</span>${botaoTrecho(p.trecho)}</li>`).join('')}</ol></section>`);
   cards.push(`<section class="ag-card largo">${cabAgente('atlas', 'Combinados', A.combinados.length ? `<button class="btn peq" data-acao="copiarCombinados" data-id="${esc(r.id)}">${icone('copiar')}Copiar</button>` : '')}
     ${A.combinados.length ? `<div class="rn-tabela"><div class="rn-linha cab"><span>O que ficou combinado</span><span>Quem</span><span>Quando</span></div>${A.combinados.map((c) =>
       `<div class="rn-linha"><span>${esc(c.texto)}${botaoTrecho(c.trecho)}</span><span class="${c.responsavel ? '' : 'nao-dito'}">${esc(c.responsavel || 'não foi dito')}</span><span class="${c.prazo ? '' : 'nao-dito'}">${esc(c.prazo || 'não foi dito')}</span></div>`).join('')}</div>`
@@ -510,48 +513,195 @@ function textoCombinados(r) {
   return `${r.titulo} (${dataBR(r.data)})\n\nCombinados:\n` + A.combinados.map((c) => `- ${c.texto}${c.responsavel ? ' — ' + c.responsavel : ''}${c.prazo ? ' (' + c.prazo + ')' : ''}`).join('\n') +
     (A.perguntas.length ? `\n\nEm aberto:\n` + A.perguntas.map((p) => `- ${p.pergunta} (para ${p.para_quem})`).join('\n') : '');
 }
-// Ata em PDF (Report): mesma marca dos outros PDFs; prévia jeito Quick Look; só salva com aprovação
+/* ---------- Relatório do RF Voz (a ata) — pedido do Lucas: "super inteligente e bonito, é o que a Real Forte vai usar" ----------
+   O QUE TEM: capa azul-marinho com a logo da Real Forte e a da empresa, os números da reunião (palavras, falas, quem falou,
+   combinados), o resumo, quem falou quanto (conta das palavras de cada um na transcrição), as pautas na ordem da conversa,
+   pontos principais, combinados (quem e quando só se foi dito), o que trava (com o trecho), números ditos, ferramentas,
+   perguntas em aberto e a nota de conferência. "Feito por (nome)" em todas as páginas, sem foto.
+   CUIDADOS (erros que já aconteceram em outros PDFs): nenhum texto é cortado (todo texto passa por quebrarTexto e, se não
+   couber, a letra diminui até um mínimo e o bloco cresce); um cartão nunca começa sem caber inteiro na página (vai para a
+   próxima); título de seção nunca fica sozinho no pé da página. Seção vazia não aparece. */
 async function ataReuniao(id) {
   const r = reuniaoPorId(id); if (!r || !r.analise) return;
   if (!window.jspdf) { toast('O gerador de PDF não carregou. Confira a internet e recarregue.', 'erro'); return; }
   try {
-    const blob = montarAtaPDF(window.jspdf.jsPDF, r);
+    const e = empresaPorId(r.empresaId);
+    const [claro, empresa] = await Promise.all([imagemParaPDF(LOGO.claro), imagemParaPDF(logoDe(e))]);
+    const blob = montarAtaPDF(window.jspdf.jsPDF, r, { claro, empresa });
     abrirPreviaPDF({ blob, nome: `Ata - ${nomeArquivo(r.titulo)} - ${r.data || hojeISO()}.pdf`, titulo: 'Ata: ' + r.titulo }, (typeof AVATARES !== 'undefined' && AVATARES.report) || '', { salvo: () => toast('Ata salva.') });
   } catch (x) { toast('Não deu para montar a ata (' + (x && x.message || x) + ').', 'erro'); }
 }
-function montarAtaPDF(JsPDF, r) {
-  const A = r.analise, e = empresaPorId(r.empresaId), s = setorPorId(r.setorId), T = limparTextoPDF;
-  const doc = new JsPDF({ unit: 'mm', format: 'a4' }), L = 210, ALT = 297, M = 18, BAIXO = ALT - M - 6;
-  const COR = { navy: [15, 35, 66], laranja: [217, 104, 26], tinta: [17, 26, 42], cinza: [110, 110, 115], claro: [169, 183, 206], linha: [229, 229, 234], branco: [255, 255, 255] };
-  const cor = (k) => doc.setTextColor(...COR[k]); const fonte = (f, t) => { doc.setFont('helvetica', f); doc.setFontSize(t); };
+// Quem falou quanto: palavras de cada pessoa ("Nome: fala"); sem nomes na transcrição, devolve vazio
+function participacaoDa(transcricao) {
+  const conta = new Map(); let total = 0;
+  falasDa(transcricao).forEach((f) => { if (!f.quem) return; const n = contarPalavras(f.texto); conta.set(f.quem, (conta.get(f.quem) || 0) + n); total += n; });
+  return total ? [...conta.entries()].sort((a, b) => b[1] - a[1]).map(([quem, n]) => ({ quem, n, pct: n / total * 100 })) : [];
+}
+function montarAtaPDF(JsPDF, r, logos) {
+  logos = logos || {};
+  const A = Object.assign({ pautas: [], pontos: [], combinados: [], gargalos: [], numeros: [], ferramentas: [], perguntas: [] }, r.analise || {});
+  const e = empresaPorId(r.empresaId), s = setorPorId(r.setorId), T = limparTextoPDF, autor = nomeConsultor();
+  const doc = new JsPDF({ unit: 'mm', format: 'a4' });
+  const L = 210, ALT = 297, M = 16, U = L - 2 * M, TOPO = 24, BAIXO = ALT - 18;
+  const COR = { navy: [15, 35, 66], navy2: [30, 58, 104], laranja: [217, 104, 26], laranjaSoft: [252, 239, 228], tinta: [20, 28, 44], cinza: [108, 114, 128], claro: [178, 193, 216],
+    linha: [229, 231, 236], fundo: [246, 247, 250], branco: [255, 255, 255], vermelho: [210, 64, 52], verde: [31, 138, 76], azul: [47, 94, 168], roxo: [142, 91, 214] };
+  const PALETA = [COR.laranja, COR.navy2, COR.verde, COR.azul, COR.roxo, [168, 110, 18]];
+  const fonte = (est, tam) => { doc.setFont('helvetica', est || 'normal'); doc.setFontSize(tam); };
+  const cor = (c) => doc.setTextColor(...c), preencher = (c) => doc.setFillColor(...c), tracar = (c) => doc.setDrawColor(...c);
+  const alturaLinha = (tam) => tam * 0.42;   // mm por linha (entrelinha confortável)
+  // quebra o texto na largura; se passar de maxLinhas, diminui a letra até o mínimo (nunca corta)
+  const quebrarTexto = (texto, larg, tam, est, maxLinhas, minimo) => {
+    let t = tam, ls;
+    for (;;) { fonte(est, t); ls = doc.splitTextToSize(T(texto), larg); if (!maxLinhas || ls.length <= maxLinhas || t <= (minimo || tam)) break; t = Math.max(minimo || tam, t - 0.5); }
+    return { ls, tam: t, alt: ls.length * alturaLinha(t) };
+  };
   let y = 0;
-  const garantir = (h) => { if (y + h > BAIXO) { doc.addPage(); y = M + 4; } };
-  const paragrafo = (texto, tam, estilo, corNome, recuo) => { fonte(estilo || 'normal', tam || 10); cor(corNome || 'tinta'); doc.splitTextToSize(T(texto), L - 2 * M - (recuo || 0)).forEach((l) => { garantir(5.2); doc.text(l, M + (recuo || 0), y); y += tam ? tam * 0.48 : 4.9; }); };
-  const secao = (nome) => { garantir(20); y += 5; fonte('bold', 13); cor('navy'); doc.text(T(nome), M, y); y += 2.5; doc.setDrawColor(...COR.laranja); doc.setLineWidth(0.6); doc.line(M, y, M + 14, y); y += 6.5; };
-  // Capa
-  doc.setFillColor(...COR.navy); doc.rect(0, 0, L, 52, 'F'); doc.setFillColor(...COR.laranja); doc.rect(0, 52, L, 1.2, 'F');
-  fonte('bold', 9); cor('branco'); doc.text('REAL FORTE · ATA DE REUNIÃO', M, 15, { charSpace: 0.8 });
-  fonte('normal', 9); cor('claro'); doc.text(T(dataBR(r.data)), L - M, 15, { align: 'right' });
-  fonte('bold', 20); cor('branco'); doc.splitTextToSize(T(r.titulo), L - 2 * M).slice(0, 2).forEach((l, i) => doc.text(l, M, 30 + i * 8));
-  fonte('normal', 10); cor('claro'); doc.text(T([e && e.nome, s && s.nome].filter(Boolean).join(' · ') || 'Real Forte Consultoria'), M, 46);
-  if (nomeConsultor()) { fonte('normal', 9); doc.text(T('Feito por ' + nomeConsultor()), L - M, 46, { align: 'right' }); }   // só o nome (pedido do Lucas: sem foto)
-  y = 66;
-  if (r.participantes) { paragrafo('Quem estava: ' + r.participantes, 9.5, 'normal', 'cinza'); y += 2; }
-  secao('Resumo'); paragrafo(A.resumo || '—', 10.5);
-  if (A.pontos.length) { secao('Pontos principais'); A.pontos.forEach((p) => { paragrafo('•  ' + p.texto, 10, 'normal', 'tinta', 0); y += 1; }); }
-  secao('Combinados');
+  const novaPagina = () => { doc.addPage(); y = TOPO + 4; };
+  const garantir = (h) => { if (y + h > BAIXO) novaPagina(); };
+  const escrever = (q, x, est, c) => { fonte(est, q.tam); cor(c || COR.tinta); q.ls.forEach((l, k) => doc.text(l, x, y + alturaLinha(q.tam) * (k + 0.78))); };
+  // título de seção: só começa se couber junto com o primeiro bloco dela (nada de título órfão no pé da página)
+  const secao = (titulo, primeiroBloco, conta) => {
+    garantir(16 + Math.min(primeiroBloco || 20, 80)); y += 4;
+    preencher(COR.laranja); doc.roundedRect(M, y + 0.6, 3.2, 6.2, 1.2, 1.2, 'F');
+    fonte('bold', 13.5); cor(COR.navy); doc.text(T(titulo), M + 6, y + 5.6);
+    if (conta != null) { const w = doc.getTextWidth(T(titulo)); fonte('bold', 9); const tw = doc.getTextWidth(String(conta)) + 5; preencher(COR.fundo); doc.roundedRect(M + 8 + w, y + 1.4, tw, 5.2, 2.6, 2.6, 'F'); cor(COR.cinza); doc.text(String(conta), M + 8 + w + tw / 2, y + 5, { align: 'center' }); }
+    y += 11;
+  };
+  // trecho da conversa (citação) com régua laranja
+  const trechoQ = (t, larg) => quebrarTexto('"' + t + '"', larg - 5, 8.6, 'italic', 4, 7.4);
+  const desenharTrecho = (q, x) => { preencher(COR.laranja); doc.rect(x, y + 0.5, 0.8, q.alt - 0.6, 'F'); escrever(q, x + 4, 'italic', COR.cinza); y += q.alt; };
+
+  /* ===== Capa ===== */
+  const temLogoEmpresa = !!(logos.empresa && logos.empresa.data);
+  preencher(COR.navy); doc.rect(0, 0, L, 86, 'F');
+  preencher(COR.navy2); doc.circle(L - 8, -6, 60, 'F');
+  preencher(COR.navy); doc.circle(L - 8, -6, 44, 'F');
+  preencher(COR.laranja); doc.rect(0, 86, L, 1.4, 'F');
+  if (logos.claro && logos.claro.data) { const h = 9; doc.addImage(logos.claro.data, 'PNG', M, 13, h * logos.claro.proporcao, h); }
+  if (temLogoEmpresa) {   // logo da empresa num cartão (claro ou escuro, conforme a logo)
+    const ce = logos.empresa, cw = 46, ch = 24, cx = L - M - cw, cy = 11; preencher(ce.fundo || COR.branco); doc.roundedRect(cx, cy, cw, ch, 3, 3, 'F');
+    let w = cw - 8, h = w / ce.proporcao; if (h > ch - 6) { h = ch - 6; w = h * ce.proporcao; } doc.addImage(ce.data, 'PNG', cx + (cw - w) / 2, cy + (ch - h) / 2, w, h);
+  }
+  fonte('bold', 8.5); cor(COR.laranja); doc.text('ATA DE REUNIÃO  ·  RF VOZ', M, 37, { charSpace: 0.9 });
+  y = 41; const tit = quebrarTexto(r.titulo || 'Reunião', temLogoEmpresa ? U - 10 : U, 24, 'bold', 2, 15);
+  escrever(tit, M, 'bold', COR.branco); y += tit.alt + 2;
+  fonte('normal', 10.5); cor(COR.claro);
+  const onde = [dataBR(r.data), e && e.nome, s && s.nome].filter(Boolean).join('   ·   ');
+  doc.text(T(onde), M, Math.min(y + 4, 80));
+  y = 96;
+  if (temTexto(r.participantes)) { const q = quebrarTexto('Quem estava: ' + r.participantes, U, 9.5, 'normal', 3, 8.5); escrever(q, M, 'normal', COR.cinza); y += q.alt + 4; }
+  // números da reunião (contas do código, da transcrição e da leitura conferida)
+  const falas = falasDa(r.transcricao), part = participacaoDa(r.transcricao);
+  const kpis = [[contarPalavras(r.transcricao).toLocaleString('pt-BR'), 'palavras'], [String(falas.length), falas.length === 1 ? 'fala' : 'falas'],
+    [part.length ? String(part.length) : '—', 'pessoas falaram'], [String(A.combinados.length), A.combinados.length === 1 ? 'combinado' : 'combinados']];
+  const kw = (U - 3 * 4) / 4;
+  kpis.forEach(([n, rot], k) => { const x = M + k * (kw + 4); preencher(COR.fundo); doc.roundedRect(x, y, kw, 22, 3, 3, 'F');
+    fonte('bold', 18); cor(COR.navy); doc.text(T(n), x + 5, y + 10.5); fonte('normal', 8.5); cor(COR.cinza); doc.text(T(rot), x + 5, y + 17); });
+  y += 30;
+  // resumo em destaque
+  if (temTexto(A.resumo)) {
+    const q = quebrarTexto(A.resumo, U - 14, 11.2, 'normal', 14, 9.5), h = q.alt + 14;
+    garantir(h); preencher(COR.laranjaSoft); doc.roundedRect(M, y, U, h, 3, 3, 'F'); preencher(COR.laranja); doc.roundedRect(M, y, 2.4, h, 1.2, 1.2, 'F');
+    fonte('bold', 8.5); cor(COR.laranja); doc.text('RESUMO', M + 8, y + 7, { charSpace: 0.7 }); y += 10; escrever(q, M + 8, 'normal', COR.tinta); y += q.alt + 8;
+  }
+  // quem falou quanto (só com nomes na transcrição)
+  if (part.length >= 2) {
+    const linhas = part.slice(0, 6), h = 8 + linhas.length * 8.5;
+    secao('Quem falou', h);
+    linhas.forEach((p, k) => { const barra = U - 62, x = M + 40;
+      fonte('bold', 9.5); cor(COR.tinta); doc.text(T(p.quem).slice(0, 24), M, y + 4);
+      preencher(COR.fundo); doc.roundedRect(x, y + 0.8, barra, 4.4, 2.2, 2.2, 'F');
+      preencher(PALETA[k % PALETA.length]); doc.roundedRect(x, y + 0.8, Math.max(4.4, barra * p.pct / 100), 4.4, 2.2, 2.2, 'F');
+      fonte('normal', 9); cor(COR.cinza); doc.text(`${Math.round(p.pct)}%  ·  ${p.n} palavras`, L - M, y + 4.3, { align: 'right' }); y += 8.5; });
+    fonte('italic', 8); cor(COR.cinza); doc.text('Conta das palavras de cada pessoa na transcrição.', M, y + 1); y += 5;
+  }
+  /* ===== Pautas ===== */
+  if (A.pautas.length) {
+    const blocos = A.pautas.map((p) => ({ t: quebrarTexto(p.tema, U - 14, 11, 'bold', 2, 9.5), x: quebrarTexto(p.texto, U - 14, 9.8, 'normal', 6, 8.6) }));
+    secao('Pautas da conversa', blocos[0].t.alt + blocos[0].x.alt + 6, A.pautas.length);
+    blocos.forEach((b, k) => { const h = b.t.alt + b.x.alt + 5; garantir(h);
+      preencher(COR.navy); doc.circle(M + 3.6, y + 3.4, 3.6, 'F'); fonte('bold', 9); cor(COR.branco); doc.text(String(k + 1), M + 3.6, y + 4.6, { align: 'center' });
+      if (k < blocos.length - 1) { tracar(COR.linha); doc.setLineWidth(0.4); doc.line(M + 3.6, y + 7.6, M + 3.6, y + h + 0.5); }
+      escrever(b.t, M + 12, 'bold', COR.navy); y += b.t.alt + 0.5; escrever(b.x, M + 12, 'normal', COR.tinta); y += b.x.alt + 4.5; });
+  }
+  /* ===== Pontos principais ===== */
+  if (A.pontos.length) {
+    const qs = A.pontos.map((p) => quebrarTexto(p.texto, U - 8, 10.2, 'normal', 6, 8.8));
+    secao('Pontos principais', qs[0].alt + 3);
+    qs.forEach((q) => { garantir(q.alt + 3); preencher(COR.laranja); doc.circle(M + 1.6, y + 2.6, 1.1, 'F'); escrever(q, M + 6, 'normal', COR.tinta); y += q.alt + 2.6; });
+  }
+  /* ===== Combinados ===== */
+  secao('Combinados', 22, A.combinados.length);
   if (A.combinados.length) {
-    doc.autoTable({ startY: y, margin: { left: M, right: M }, theme: 'plain', head: [['O que ficou combinado', 'Quem', 'Quando']],
+    doc.autoTable({ startY: y, margin: { left: M, right: M, top: TOPO + 4, bottom: ALT - BAIXO + 2 }, theme: 'plain', head: [['O que ficou combinado', 'Quem', 'Quando']],
       body: A.combinados.map((c) => [T(c.texto), T(c.responsavel || 'não foi dito'), T(c.prazo || 'não foi dito')]),
-      styles: { font: 'helvetica', fontSize: 9.5, cellPadding: 2.6, textColor: COR.tinta, lineColor: COR.linha, lineWidth: { bottom: 0.2 } },
-      headStyles: { textColor: COR.cinza, fontStyle: 'bold', fontSize: 8.5 }, columnStyles: { 0: { cellWidth: 104 } } });
-    y = doc.lastAutoTable.finalY + 4;
-  } else paragrafo('Nenhum combinado claro nesta conversa.', 10, 'italic', 'cinza');
-  if (A.gargalos.length) { secao('O que trava'); A.gargalos.forEach((g) => { paragrafo(g.titulo, 10.5, 'bold'); paragrafo(g.observacao, 10); paragrafo('“' + g.trecho + '”', 9, 'italic', 'cinza', 4); y += 2; }); }
-  if (A.numeros.length) { secao('Números ditos'); A.numeros.forEach((x) => paragrafo(`${x.valor} — ${x.sobre}`, 10)); }
-  if (A.perguntas.length) { secao('Perguntas em aberto'); A.perguntas.forEach((p) => paragrafo(`•  ${p.pergunta} (para ${p.para_quem})`, 10)); }
+      styles: { font: 'helvetica', fontSize: 9.6, cellPadding: { top: 3, bottom: 3, left: 2.5, right: 2.5 }, textColor: COR.tinta, lineColor: COR.linha, lineWidth: { bottom: 0.25 }, overflow: 'linebreak', valign: 'top' },
+      headStyles: { textColor: COR.cinza, fontStyle: 'bold', fontSize: 8.4, fillColor: COR.fundo }, columnStyles: { 0: { cellWidth: U - 76 }, 1: { cellWidth: 40 }, 2: { cellWidth: 36 } },
+      didParseCell: (d) => { if (d.section === 'body' && d.column.index > 0 && /não foi dito/.test(String(d.cell.raw))) { d.cell.styles.textColor = COR.cinza; d.cell.styles.fontStyle = 'italic'; } } });
+    y = doc.lastAutoTable.finalY + 6;
+  } else { const q = quebrarTexto('Nenhum combinado claro nesta conversa.', U, 9.8, 'italic'); escrever(q, M, 'italic', COR.cinza); y += q.alt + 4; }
+  /* ===== O que trava ===== */
+  if (A.gargalos.length) {
+    const cards = A.gargalos.map((g) => ({ t: quebrarTexto(g.titulo, U - 14, 11, 'bold', 3, 9.5), o: quebrarTexto(g.observacao, U - 14, 9.8, 'normal', 8, 8.6), q: trechoQ(g.trecho, U - 14) }));
+    const alt = (c) => c.t.alt + c.o.alt + c.q.alt + 13;
+    secao('O que trava', alt(cards[0]), A.gargalos.length);
+    cards.forEach((c) => { const h = alt(c); garantir(h + 3);
+      preencher(COR.branco); tracar(COR.linha); doc.setLineWidth(0.3); doc.roundedRect(M, y, U, h, 3, 3, 'FD'); preencher(COR.vermelho); doc.roundedRect(M, y, 2.2, h, 1.1, 1.1, 'F');
+      const y0 = y; y += 5; escrever(c.t, M + 8, 'bold', COR.navy); y += c.t.alt + 1; escrever(c.o, M + 8, 'normal', COR.tinta); y += c.o.alt + 2.5; desenharTrecho(c.q, M + 8); y = y0 + h + 4; });
+  }
+  /* ===== Números ditos ===== */
+  if (A.numeros.length) {
+    const cw = (U - 5) / 2, cards = A.numeros.map((n) => ({ v: quebrarTexto(n.valor, cw - 10, 15, 'bold', 2, 11), s: quebrarTexto(n.sobre, cw - 10, 9.4, 'normal', 5, 8.4) }));
+    const alt = (c) => c.v.alt + c.s.alt + 10;
+    secao('Números ditos na reunião', alt(cards[0]), A.numeros.length);
+    for (let k = 0; k < cards.length; k += 2) {
+      const par = cards.slice(k, k + 2), h = Math.max(...par.map(alt)); garantir(h + 4);
+      par.forEach((c, j) => { const x = M + j * (cw + 5), y0 = y; preencher(COR.fundo); doc.roundedRect(x, y, cw, h, 3, 3, 'F');
+        y = y0 + 4; escrever(c.v, x + 5, 'bold', COR.laranja); y += c.v.alt + 1; escrever(c.s, x + 5, 'normal', COR.tinta); y = y0; });
+      y += h + 4;
+    }
+    fonte('italic', 8); cor(COR.cinza); garantir(6); doc.text('Só o que foi falado. Nenhuma conta foi feita.', M, y + 1); y += 6;
+  }
+  /* ===== Ferramentas ===== */
+  if (A.ferramentas.length) {
+    const cards = A.ferramentas.map((f) => ({ t: quebrarTexto(f.nome, U - 50, 11, 'bold', 2, 9.5), p: quebrarTexto(f.problema, U - 14, 9.8, 'normal', 6, 8.6), f: f.feita_em }));
+    const alt = (c) => c.t.alt + c.p.alt + 11;
+    secao('Ferramentas que dá para construir', alt(cards[0]), A.ferramentas.length);
+    cards.forEach((c) => { const h = alt(c); garantir(h + 3); const y0 = y;
+      preencher(COR.fundo); doc.roundedRect(M, y, U, h, 3, 3, 'F');
+      fonte('bold', 7.8); const tw = doc.getTextWidth(T(c.f)) + 6; preencher(COR.laranjaSoft); doc.roundedRect(L - M - tw - 5, y + 4, tw, 5.4, 2.7, 2.7, 'F'); cor(COR.laranja); doc.text(T(c.f), L - M - 5 - tw / 2, y + 7.7, { align: 'center' });
+      y += 5; escrever(c.t, M + 6, 'bold', COR.navy); y += c.t.alt + 1.5; escrever(c.p, M + 6, 'normal', COR.tinta); y = y0 + h + 3; });
+  }
+  /* ===== Perguntas em aberto ===== */
+  if (A.perguntas.length) {
+    const qs = A.perguntas.map((p) => ({ q: quebrarTexto(p.pergunta, U - 12, 10.2, 'normal', 6, 8.8), para: p.para_quem }));
+    secao('Perguntas em aberto', qs[0].q.alt + 9, A.perguntas.length);
+    qs.forEach((p) => { const h = p.q.alt + 8; garantir(h + 2);
+      fonte('bold', 12); cor(COR.laranja); doc.text('?', M + 1, y + 4.6); escrever(p.q, M + 7, 'normal', COR.tinta); y += p.q.alt + 1;
+      fonte('bold', 8.2); cor(COR.navy); doc.text(T('Para: ' + p.para), M + 7, y + 3.6); y += 7; });
+  }
+  /* ===== Conferência ===== */
+  { const q = quebrarTexto(`Cada item desta ata traz um trecho da conversa e foi conferido na transcrição.${A.descartados ? ` ${A.descartados} ${A.descartados === 1 ? 'item ficou' : 'itens ficaram'} de fora por não aparecer no que foi dito.` : ''} Responsável e prazo só aparecem quando foram falados.`, U - 12, 8.6, 'normal', 4, 8);
+    garantir(q.alt + 10); y += 3; preencher(COR.fundo); doc.roundedRect(M, y, U, q.alt + 7, 3, 3, 'F'); y += 3.5; escrever(q, M + 6, 'normal', COR.cinza); y += q.alt + 4; }
+
+  /* ===== Cabeçalho (páginas de dentro) e rodapé (todas) ===== */
   const total = doc.getNumberOfPages();
-  for (let p = 1; p <= total; p++) { doc.setPage(p); fonte('normal', 8); cor('cinza'); doc.text(T(`Real Forte Consultoria · ${r.titulo}`), M, ALT - 10); doc.text(`${p}/${total}`, L - M, ALT - 10, { align: 'right' }); }
+  for (let p = 1; p <= total; p++) {
+    doc.setPage(p);
+    if (p > 1) {
+      preencher(COR.navy); doc.rect(0, 0, L, 14, 'F'); preencher(COR.laranja); doc.rect(0, 14, L, 0.7, 'F');
+      // o título do cabeçalho nunca encosta na logo: mede a largura livre e, se passar, termina em "..."
+      const hLogo = 6.5, wLogo = logos.claro && logos.claro.data ? hLogo * logos.claro.proporcao : 0, livre = U - wLogo - 10;
+      fonte('bold', 8.2); cor(COR.branco); let cab = T('ATA  ·  ' + (r.titulo || ''));
+      if (doc.getTextWidth(cab) > livre) { while (cab.length > 4 && doc.getTextWidth(cab + '...') > livre) cab = cab.slice(0, -1); cab = cab.trim() + '...'; }
+      doc.text(cab, M, 8.8);
+      if (wLogo) doc.addImage(logos.claro.data, 'PNG', L - M - wLogo, 3.8, wLogo, hLogo);
+    }
+    tracar(COR.linha); doc.setLineWidth(0.3); doc.line(M, ALT - 12, L - M, ALT - 12);
+    fonte('normal', 8); cor(COR.cinza);
+    doc.text(T([autor ? 'Feito por ' + autor : '', 'Real Forte Consultoria', dataBR(r.data)].filter(Boolean).join('   ·   ')), M, ALT - 7.5);
+    doc.text(`${p} / ${total}`, L - M, ALT - 7.5, { align: 'right' });
+  }
   return doc.output('blob');
 }
 

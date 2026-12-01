@@ -36,6 +36,7 @@ Marcos: Isso é com a logística, eu não sei dizer."""
 
 ANALISE = {
   "resumo": "A conferência da carga é feita no papel e digitada no fim do dia. A falta de volume só aparece pela reclamação do cliente.",
+  "pautas": [{"tema": "Conferência da carga", "texto": "Hoje é toda no papel.", "trecho": "Hoje a conferência é toda no papel"}],
   "pontos": [{"texto": "Conferência no papel, digitada depois", "trecho": "Hoje a conferência é toda no papel. O conferente marca na folha"},
              {"texto": "Ponto inventado", "trecho": "isto nunca foi dito por ninguém na reunião"}],
   "combinados": [{"texto": "Ana manda a lista de pedidos exportada", "responsavel": "Ana", "prazo": "até sexta", "trecho": "a Ana me manda a lista de pedidos exportada até sexta"},
@@ -125,6 +126,7 @@ with sync_playwright() as p:
     confere(len(A.get('pontos', [])) == 1 and len(A.get('numeros', [])) == 1 and A.get('descartados') == 2, f"descartou o ponto sem trecho e o número fora do trecho (descartados={A.get('descartados')})")
     comb = A.get('combinados', [])
     confere(len(comb) == 2 and comb[0]['responsavel'] == 'Ana' and comb[0]['prazo'] == 'até sexta' and comb[1]['responsavel'] == '' and comb[1]['prazo'] == '', 'responsável e prazo só ficam se foram ditos (Pedro / dia 10 inventados = em branco)')
+    confere(pg.evaluate("document.querySelectorAll('.rn-pautas li').length") == 1, 'pautas da conversa aparecem na leitura do time')
     confere(pg.evaluate("document.querySelectorAll('.ag-card').length") >= 6 and 'não foi dito' in pg.evaluate("document.querySelector('.rn-tabela').innerText"), 'leitura do time: cartões dos agentes e combinado sem dono mostra "não foi dito"')
     pg.screenshot(path=str(FOTOS / '04-voz-leitura.png'), full_page=True)
     pg.click('.ag-card .trecho >> nth=0'); pg.wait_for_timeout(700)

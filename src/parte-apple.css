@@ -675,3 +675,8 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 .pf-dica{text-align:center;margin-top:-4px}
 .perfil-dlg.soltando .pf-topo .avatar-perfil{box-shadow:0 0 0 4px var(--accent),0 14px 34px -12px rgba(15,35,66,.4)}
 .pf-av-camera .ic svg{width:17px;height:17px}
+.rn-pautas{list-style:none;margin:0;padding:0;counter-reset:pauta;display:flex;flex-direction:column}
+.rn-pautas li{counter-increment:pauta;position:relative;display:flex;flex-direction:column;gap:3px;padding:10px 0 10px 40px;border-top:.5px solid var(--line)}
+.rn-pautas li:first-child{border-top:0}
+.rn-pautas li::before{content:counter(pauta);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--f-redondo);font-weight:700;font-size:13px;display:grid;place-items:center}
+.rn-pautas b{font-size:15px}.rn-pautas span{color:var(--muted);font-size:14px}
