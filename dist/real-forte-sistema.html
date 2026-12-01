@@ -5569,7 +5569,7 @@ const PERFIS_INICIAIS = [
   { id: 'felipe', nome: 'Filipe', nomeCompleto: '', funcao: '', cor: '#FCE7B4', avatar: { tipo: 'iniciais' }, pin: '7b71a21e7d919d96f64161e4f2de1d9a1c4dbe59e2f75e5703a3f0d7c85fb44f', pinTam: 3 }
 ];
 const CORES_PERFIL = ['#E6DBFA', '#F9D3CC', '#FCE7B4', '#F8D0E3', '#CFE8FB', '#D5F0DA', '#DDE3EC', '#FFD9B8'];
-const EMOJIS_PERFIL = ['😀', '😎', '🤓', '🧐', '😄', '🙂', '🤠', '🥸', '👨🏻‍💼', '👨🏽‍💼', '👨🏿‍💼', '👩🏻‍💼', '👩🏽‍💼', '👩🏿‍💼', '🧑🏻‍💻', '🧑🏽‍💻', '🧑🏿‍💻', '👷🏽', '🦁', '🐯', '🦊', '🐻', '🐼', '🦉', '🚀', '⚡️', '🔥', '⭐️', '🏆', '📊', '🧩', '🛠️'];
+const EMOJIS_PERFIL = ['😀', '😎', '🤓', '🧐', '😄', '🙂', '🤠', '🥸', '👨🏻‍💼', '👨🏽‍💼', '👨🏿‍💼', '👩🏻‍💼', '👩🏽‍💼', '👩🏿‍💼', '🧑🏻‍💻', '🧑🏽‍💻', '🧑🏿‍💻', '👨🏼‍💻', '👨🏻‍💻', '👩🏻‍💻', '👷🏽', '🦁', '🐯', '🦊', '🐻', '🐼', '🦉', '🚀', '⚡️', '🔥', '⭐️', '🏆', '📊', '🧩', '🛠️'];
 const PERFIL = { atual: '', escolhido: '', digitado: '', erros: 0, esperaAte: 0, editando: null };
 // o nome certo é Filipe (o id interno continua "felipe" porque a senha guardada depende dele); lista já salva com o nome antigo é corrigida na hora
 const perfis = () => (Array.isArray(S.config.perfis) && S.config.perfis.length ? S.config.perfis.map((x) => (x.id === 'felipe' && x.nome === 'Felipe' ? Object.assign({}, x, { nome: 'Filipe' }) : x)) : PERFIS_INICIAIS);
