@@ -32,7 +32,7 @@ function cabAgente(id, titulo, extra) {
 // Estado das telas do Estúdio (nada aqui é salvo: o que fica é o que vai para o armazenamento ou é baixado)
 const ES = {
   rn: { aba: 'resumo', rascunho: null, analisando: '', etapa: 0, chat: {}, busca: '', destaque: '', perguntando: false, setorDe: {} },
-  dit: { log: [], respondeu: false, obj: undefined, pedindo: false, tentativas: 0, ultimaTentativa: 0, agendado: null, perm: '', estado: 'idle', parcial: '', inicio: 0, relogio: null },
+  dit: { esperandoFoco: false, log: [], respondeu: false, obj: undefined, pedindo: false, tentativas: 0, ultimaTentativa: 0, agendado: null, perm: '', estado: 'idle', parcial: '', inicio: 0, relogio: null },
   pl: null, plIA: null, plTexto: '',
   fb: { pedido: null, versoes: [], atual: -1, estado: 'parado', codigo: '', erro: '', ver: 'previa', tela: 'computador', ajuste: '' }
 };
@@ -136,11 +136,13 @@ function opcoesSetor(empresaId, sel) { return `<option value="">${empresaId ? 'E
 function rotuloGravador() {
   const D = ES.dit;
   if (D.obj) return D.estado === 'starting' ? 'Abrindo o microfone…' : D.estado === 'listening' ? 'Gravando…' : D.estado === 'finishing' ? 'Terminando…' : 'Gravar';
+  if (D.esperandoFoco) return 'Toque aqui para ligar o microfone';
   return D.obj === undefined || D.pedindo || D.tentativas < 4 ? 'Ligando o microfone do Claude…' : 'O Claude não liberou o microfone aqui';
 }
 function ajudaGravador() {
   const D = ES.dit;
   if (D.obj) return D.estado !== 'idle' ? 'A caixa abaixo enche sozinha.' : `O Claude escreve o que é falado perto do microfone. Até ${LIMITE_DITADO_MIN} minutos por vez.`;
+  if (D.esperandoFoco) return 'O Claude só libera o microfone depois de um toque no painel.';
   return D.obj === undefined || D.pedindo || D.tentativas < 4 ? 'Só um instante.' : 'Toque no botão para tentar de novo, ou cole o texto da reunião na caixa abaixo.';
 }
 function relogioGravacao() {
@@ -203,6 +205,10 @@ function garantirDitado(agora) {
   const D = ES.dit;
   if (D.obj || D.pedindo) return;
   if (D.obj === null && (D.tentativas >= 4 || Date.now() - D.ultimaTentativa < 2900)) return;
+  /* DESCOBERTA (diário do Lucas, 01/12): pedido com a página "sem foco" volta "não tem" e o Claude GUARDA essa resposta
+     para a página inteira (as tentativas seguintes voltam "não tem" em 0,0 s). Então: só pede com a página COM FOCO,
+     ou seja, depois do primeiro toque, clique ou tecla dentro do painel. */
+  if (!document.hasFocus()) { esperarFoco(); return; }
   if (!D.tentativas && performance.now() < PRIMEIRO_PEDIDO_MS) {   /* o 1º pedido espera SEMPRE 1,5 s (no RF Voz entrava aos 0,2 s) */ if (!D.agendado) D.agendado = setTimeout(() => { D.agendado = null; garantirDitado(true); }, PRIMEIRO_PEDIDO_MS - performance.now()); return; }
   D.pedindo = true; D.tentativas = (D.tentativas || 0) + 1; D.ultimaTentativa = Date.now();
   const pedidoEm = performance.now();
@@ -217,6 +223,14 @@ function garantirDitado(agora) {
     else if (D.tentativas < 4) setTimeout(() => garantirDitado(true), 3000);   /* pergunta de novo sozinho, como no teste */
     agendarRender();
   });
+}
+// Espera o painel ganhar o foco (toque, clique, tecla ou a janela voltar para a frente) e só então pede o microfone
+function esperarFoco() {
+  const D = ES.dit; if (D.esperandoFoco) return; D.esperandoFoco = true; agendarRender();
+  const pedir = (ev) => { if (ev.type === 'focus' && !document.hasFocus()) return; soltar(); setTimeout(() => garantirDitado(true), 0); };
+  const vigia = setInterval(() => { if (document.hasFocus()) { soltar(); garantirDitado(true); } }, 400);
+  function soltar() { clearInterval(vigia); window.removeEventListener('focus', pedir); document.removeEventListener('pointerdown', pedir, true); document.removeEventListener('keydown', pedir, true); D.esperandoFoco = false; }
+  window.addEventListener('focus', pedir); document.addEventListener('pointerdown', pedir, true); document.addEventListener('keydown', pedir, true);
 }
 // Botão apagado (o Claude ainda não liberou): um toque recomeça as tentativas
 function tentarMicrofoneDeNovo() { const D = ES.dit; if (D.obj || D.pedindo) return; D.tentativas = 0; D.ultimaTentativa = 0; garantirDitado(true); render(true); }

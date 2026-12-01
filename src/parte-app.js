@@ -212,7 +212,8 @@ async function iniciar() {
   /* Xeque-mate do microfone: ao abrir, o Lab pede SÓ o microfone (como o RF Voz novo, que grava) e espera a resposta;
      IA, arquivos, usuário e banco vêm depois (no máximo 6 s de espera). Os dados aparecem uns 2 s depois de abrir. */
   garantirDitado();
-  await new Promise((pronto) => { const t0 = Date.now(); const olhar = () => (ES.dit.respondeu || Date.now() - t0 > 6000) ? pronto() : setTimeout(olhar, 100); olhar(); });
+  await new Promise((pronto) => { const t0 = Date.now(); const olhar = () => (ES.dit.respondeu || ES.dit.esperandoFoco || Date.now() - t0 > 6000) ? pronto() : setTimeout(olhar, 100); olhar(); });
+  if (!ES.dit.respondeu && window.liberarSquad) window.liberarSquad();   // abriu sem foco: o microfone vem no 1º toque; o resto não espera
   usar('sample').then((s) => { ia = s; agendarRender(); });
   usar('downloads').then((d) => { downloads = d; agendarRender(); });
   usar('assets').then((a) => { assets = a; agendarRender(); });
