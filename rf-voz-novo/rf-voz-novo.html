@@ -1,0 +1,211 @@
+<title>RF Voz novo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE gravador de reunião da Real Forte, feito do zero para testar o microfone do Claude
+   IDEA o app Gravador do iPhone: um botão vermelho, o tempo, e o texto enchendo embaixo
+   PICTURE grava, a caixa enche; depois o time lê e devolve resumo, combinados e o que trava, cada um com o trecho
+   COLOUR fundo branco, tinta azul-marinho #0F2342, laranja Real Forte #D9681A, vermelho de gravação #FF3B30
+   TYPE fonte do sistema da Apple (Inter fora da Apple)
+   LAYOUT uma coluna de até 820px: gravador, transcrição, botão do time, leitura, rodapé com o "como usar" */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b111c);--card:light-dark(#f5f5f7,#151c29);--campo:light-dark(#ffffff,#0f1622);--ink:light-dark(#0f2342,#f2f4f8);--muted:light-dark(#6e6e73,#98a0ae);--line:light-dark(#e5e5ea,#263042);--laranja:#D9681A;--rec:#FF3B30;--ok:light-dark(#1f8a4c,#3ecf7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+.band{max-width:860px;margin:0 auto;padding:clamp(22px,3vw,40px) max(4vw,16px)}
+h1{font-size:clamp(30px,4vw,40px);line-height:1.05;letter-spacing:-.03em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.gravador{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:22px;padding:16px 18px;flex-wrap:wrap}
+.rec{width:62px;height:62px;border-radius:50%;border:3px solid var(--line);background:var(--campo);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s}
+.rec:active{transform:scale(.92)}.rec:disabled{opacity:.4;cursor:not-allowed}
+.rec span{width:42px;height:42px;border-radius:50%;background:var(--rec);transition:all .25s}
+.gravando .rec span{width:22px;height:22px;border-radius:6px}
+.rec:focus-visible,.bt:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+.info{flex:1;display:flex;flex-direction:column;gap:2px;min-width:200px}
+.info b{font-size:17px}.gravando .info b{color:var(--rec)}
+.info span{font-size:13.5px;color:var(--muted)}
+.tempo{font-variant-numeric:tabular-nums;font-weight:600;font-size:22px;color:var(--muted)}
+.gravando .tempo{color:var(--rec)}
+.aviso{margin-top:10px;border-radius:14px;padding:10px 14px;font-size:14px;background:light-dark(#fff4e5,#2a1f10);color:light-dark(#7a4100,#ffcf99)}
+.caixa{margin-top:18px;background:var(--card);border-radius:22px;padding:16px 18px}
+.barra{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.barra b{font-size:17px;margin-right:auto}
+.meta{font-size:13px;color:var(--muted)}
+textarea{width:100%;min-height:220px;resize:vertical;border:0;border-radius:14px;background:var(--campo);color:var(--ink);font:inherit;font-size:15.5px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line)}
+textarea:focus{outline:2px solid var(--laranja)}
+.parcial{color:var(--muted);font-style:italic;font-size:14.5px;margin:8px 2px 0}
+.bt{border:0;border-radius:999px;font:inherit;font-size:14.5px;font-weight:600;padding:10px 18px;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.bt.laranja{background:var(--laranja);color:#fff;box-shadow:none}
+.bt:disabled{opacity:.45;cursor:not-allowed}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.time{display:flex;gap:8px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.ag{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:5px 12px 5px 5px;font-size:13.5px}
+.ag i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:12px}
+.ag.trabalhando i{animation:pulso 1.2s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.45}}
+.leitura{margin-top:18px;display:grid;gap:12px}
+.cartao{background:var(--card);border-radius:20px;padding:16px 18px}
+.cartao h3{margin:0 0 8px;font-size:16px}
+.cartao ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.trecho{display:block;font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:8px;margin-top:3px}
+.nao{color:var(--muted)}
+.rodape{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;color:var(--muted);display:grid;gap:3px}
+.rodape b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.ag.trabalhando i{animation:none}}
+</style>
+
+<main class="band">
+  <h1>RF Voz</h1>
+  <p class="sub">Grave a reunião, a conversa aparece embaixo e o time lê: resumo, combinados e o que trava, com o trecho de onde saiu.</p>
+
+  <section class="gravador" id="gravador">
+    <button class="rec" id="btGravar" type="button" aria-label="Gravar" disabled><span></span></button>
+    <div class="info"><b id="rotulo">Ligando o microfone do Claude…</b><span id="ajuda">Só um instante.</span></div>
+    <span class="tempo" id="tempo">00:00</span>
+  </section>
+  <div class="aviso" id="aviso" hidden></div>
+
+  <section class="caixa">
+    <div class="barra"><b>Transcrição</b><span class="meta" id="contagem">vazia</span></div>
+    <textarea id="transcricao" placeholder="A gravação escreve aqui. Você também pode colar o texto de uma reunião."></textarea>
+    <p class="parcial" id="parcial" hidden></p>
+    <div class="acoes">
+      <button class="bt laranja" id="btAnalisar" type="button">Analisar com o time</button>
+      <button class="bt" id="btBaixar" type="button">Baixar a transcrição</button>
+      <button class="bt" id="btLimpar" type="button">Limpar</button>
+    </div>
+  </section>
+
+  <div class="time" id="time" aria-label="Time de IA"></div>
+  <div class="leitura" id="leitura" aria-live="polite"></div>
+
+  <footer class="rodape">
+    <span><b>O que faz:</b> grava a reunião com o microfone do Claude, escreve a conversa e o time de IA lê.</span>
+    <span><b>O que colar:</b> nada, se gravar aqui; ou o texto de uma reunião (Teams, Meet, Zoom, iPhone).</span>
+    <span><b>De onde sai:</b> do microfone do Claude, ou da transcrição que a ferramenta da reunião exporta.</span>
+    <span><b>O que devolve:</b> resumo, pautas, combinados, o que trava e números ditos, cada um com o trecho conferido na conversa.</span>
+    <span><b>Quem responde:</b> o Lucas pela ferramenta; o que foi combinado é de quem estava na reunião.</span>
+    <span><b>Deu erro:</b> sem botão de gravar, o Claude não liberou o microfone neste aparelho; cole o texto. Recarregar a página apaga tudo: baixe a transcrição antes.</span>
+  </footer>
+</main>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LIMITE_MIN = 60;       // limite do ditado do Claude por gravação (da plataforma, não da Real Forte)
+  const AVISO_MIN = 55;        // avisa antes de chegar no limite
+  const TIME = [
+    { id: 'atlas', nome: 'Atlas', faz: 'resumo e pautas', cor: '#0F2342' },
+    { id: 'sherlock', nome: 'Sherlock', faz: 'o que trava', cor: '#8E5BD6' },
+    { id: 'data', nome: 'Data', faz: 'números ditos', cor: '#2F5EA8' },
+    { id: 'report', nome: 'Report', faz: 'combinados', cor: '#D9681A' }
+  ];
+  let ditado = null, estado = 'idle', inicio = 0, relogio = null, ia = null;
+
+  /* ---------- 1. Microfone do Claude ---------- */
+  // Pede o ditado ao Claude. Se vier "não tem", pergunta de novo até 4 vezes (o app pode ainda estar carregando).
+  async function pedirDitado(tentativa) {
+    ditado = await claude.use('dictation').catch(() => null);
+    if (ditado) { ligarDitado(); return; }
+    if (tentativa < 4) { setTimeout(() => pedirDitado(tentativa + 1), 3000); return; }
+    $('#rotulo').textContent = 'O Claude não liberou o microfone aqui';
+    $('#ajuda').textContent = 'Cole o texto da reunião na caixa abaixo. O time lê do mesmo jeito.';
+  }
+  function ligarDitado() {
+    $('#btGravar').disabled = false;
+    $('#rotulo').textContent = 'Gravar';
+    $('#ajuda').textContent = `O Claude escreve o que é falado perto do microfone. Até ${LIMITE_MIN} minutos por vez.`;
+    ditado.onPartial(({ text }) => { $('#parcial').textContent = text; $('#parcial').hidden = !text; });
+    ditado.onFinal(({ text }) => { const c = $('#transcricao'); c.value = c.value ? c.value.replace(/\s*$/, ' ') + text.trim() : text.trim(); c.scrollTop = c.scrollHeight; $('#parcial').hidden = true; contar(); });
+    ditado.onState(({ state, reason }) => {
+      estado = state;
+      $('#gravador').classList.toggle('gravando', state !== 'idle');
+      $('#btGravar').setAttribute('aria-label', state === 'idle' ? 'Gravar' : 'Parar');
+      $('#rotulo').textContent = { starting: 'Abrindo o microfone…', listening: 'Gravando…', finishing: 'Terminando…' }[state] || 'Gravar';
+      if (state === 'listening' && !relogio) { inicio = Date.now(); relogio = setInterval(tique, 1000); tique(); }
+      if (state === 'idle') {
+        clearInterval(relogio); relogio = null; $('#parcial').hidden = true;
+        if (reason === 'time_limit') avisar(`Chegou no limite de ${LIMITE_MIN} minutos do Claude. Toque em Gravar para continuar: o texto continua na mesma caixa.`);
+        else if (reason === 'hidden') avisar('A gravação parou porque a página saiu da tela. Toque em Gravar para continuar.');
+      }
+    });
+  }
+  function tique() {
+    const s = Math.floor((Date.now() - inicio) / 1000);
+    $('#tempo').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    if (s === AVISO_MIN * 60) avisar(`Faltam ${LIMITE_MIN - AVISO_MIN} minutos para o limite de ${LIMITE_MIN} do Claude.`);
+  }
+  function avisar(t) { const a = $('#aviso'); a.textContent = t; a.hidden = !t; }
+  // start() tem de sair direto do clique, sem esperar nada antes (regra do Claude)
+  $('#btGravar').addEventListener('click', () => {
+    if (!ditado) return;
+    if (estado !== 'idle') { ditado.stop().catch(() => {}); return; }
+    avisar('');
+    ditado.start({ language: 'pt-BR' }).catch((x) => {
+      const k = x && x.code;
+      if (k === 'not_granted') avisar('O microfone foi recusado. Libere no menu Permissões do artifact, ou cole o texto.');
+      else if (k !== 'dismissed') avisar('Não deu para abrir o microfone agora. Tente de novo.');
+    });
+  });
+
+  /* ---------- 2. Transcrição ---------- */
+  function contar() { const n = ($('#transcricao').value.trim().match(/\S+/g) || []).length; $('#contagem').textContent = n ? n + (n === 1 ? ' palavra' : ' palavras') : 'vazia'; }
+  $('#transcricao').addEventListener('input', contar);
+  $('#btLimpar').addEventListener('click', () => { if (estado !== 'idle') return; $('#transcricao').value = ''; contar(); $('#leitura').innerHTML = ''; $('#tempo').textContent = '00:00'; avisar(''); });
+  $('#btBaixar').addEventListener('click', async () => {
+    const texto = $('#transcricao').value.trim(); if (!texto) { avisar('A transcrição está vazia.'); return; }
+    const nome = 'reuniao-' + new Date().toISOString().slice(0, 10) + '.txt';
+    const d = await claude.use('downloads').catch(() => null);
+    if (d) { d.save({ filename: nome, data: texto }).catch(() => {}); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: 'text/plain' })); a.download = nome; a.click();
+  });
+
+  /* ---------- 3. O time lê (IA propõe, o código confere) ---------- */
+  function pintarTime(trabalhando) { $('#time').innerHTML = TIME.map((a) => `<span class="ag ${trabalhando ? 'trabalhando' : ''}"><i style="background:${a.cor}">${a.nome[0]}</i>${a.nome} · ${a.faz}</span>`).join(''); }
+  // compara sem acento, caixa ou pontuação: o trecho citado tem de existir na conversa
+  const comparavel = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  function trechoExiste(trecho, conversa) { const t = comparavel(trecho); return t.length >= 8 && comparavel(conversa).includes(t); }
+  function numeroNoTrecho(valor, trecho) { const n = comparavel(valor).replace(/\s/g, ''); return !!n && comparavel(trecho).replace(/\s/g, '').includes(n); }
+
+  $('#btAnalisar').addEventListener('click', async () => {
+    const conversa = $('#transcricao').value.trim();
+    if (!conversa) { avisar('Grave ou cole a conversa primeiro.'); return; }
+    ia = ia || await claude.use('sample').catch(() => null);
+    if (!ia) { avisar('A IA do Claude não está disponível aqui.'); return; }
+    avisar(''); $('#btAnalisar').disabled = true; pintarTime(true);
+    $('#leitura').innerHTML = '<div class="cartao"><span class="meta">O time está lendo a conversa…</span></div>';
+    const pedido = `Você lê a transcrição de uma reunião de consultoria da Real Forte, em português do Brasil.
+Responda SÓ com JSON neste formato:
+{"resumo":"3 a 5 frases","pautas":["assunto tratado"],"combinados":[{"texto":"o que foi combinado","responsavel":"nome dito ou vazio","prazo":"prazo dito ou vazio","trecho":"frase copiada da conversa"}],"trava":[{"texto":"problema que trava o trabalho","trecho":"frase copiada"}],"numeros":[{"valor":"número como foi dito","sobre":"do que é","trecho":"frase copiada"}]}
+Regras: "trecho" é cópia exata de uma frase da conversa. Responsável e prazo só se foram ditos; senão, vazio. Não invente número. Nada fora do JSON.
+
+TRANSCRIÇÃO:
+${conversa.slice(0, 120000)}`;
+    try {
+      const r = await ia.json(pedido);
+      mostrarLeitura(r || {}, conversa);
+    } catch (x) {
+      $('#leitura').innerHTML = `<div class="cartao"><h3>O time não conseguiu ler agora</h3><span class="meta">${esc((x && x.message) || 'Tente de novo em instantes.')}</span></div>`;
+    } finally { $('#btAnalisar').disabled = false; pintarTime(false); }
+  });
+  function mostrarLeitura(r, conversa) {
+    let caiu = 0;
+    const conferir = (lista, extra) => (Array.isArray(lista) ? lista : []).filter((i) => { const ok = i && trechoExiste(i.trecho, conversa) && (!extra || extra(i)); if (!ok) caiu++; return ok; });
+    const combinados = conferir(r.combinados), trava = conferir(r.trava), numeros = conferir(r.numeros, (i) => numeroNoTrecho(i.valor, i.trecho));
+    const pautas = (Array.isArray(r.pautas) ? r.pautas : []).filter(Boolean);
+    const lista = (itens, linha) => itens.length ? `<ul>${itens.map(linha).join('')}</ul>` : '<span class="nao">Nada encontrado na conversa.</span>';
+    const tr = (i) => `<span class="trecho">“${esc(i.trecho)}”</span>`;
+    $('#leitura').innerHTML = `
+      <div class="cartao"><h3>Resumo · Atlas</h3><p style="margin:0">${esc(r.resumo || '—')}</p></div>
+      <div class="cartao"><h3>Pautas · Atlas</h3>${lista(pautas, (p) => `<li>${esc(p)}</li>`)}</div>
+      <div class="cartao"><h3>Combinados · Report</h3>${lista(combinados, (i) => `<li>${esc(i.texto)} <span class="meta">· ${i.responsavel ? esc(i.responsavel) : '<span class="nao">responsável não foi dito</span>'} · ${i.prazo ? esc(i.prazo) : '<span class="nao">prazo não foi dito</span>'}</span>${tr(i)}</li>`)}</div>
+      <div class="cartao"><h3>O que trava · Sherlock</h3>${lista(trava, (i) => `<li>${esc(i.texto)}${tr(i)}</li>`)}</div>
+      <div class="cartao"><h3>Números ditos · Data</h3>${lista(numeros, (i) => `<li><b>${esc(i.valor)}</b> ${esc(i.sobre || '')}${tr(i)}</li>`)}</div>
+      ${caiu ? `<p class="meta">${caiu} ${caiu === 1 ? 'item foi descartado' : 'itens foram descartados'}: o trecho citado não estava na conversa.</p>` : ''}`;
+  }
+
+  pintarTime(false); contar();
+  setTimeout(() => pedirDitado(1), 1500);   // espera o Claude terminar de abrir a página antes de pedir o microfone
+}
+</script>
