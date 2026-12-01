@@ -131,9 +131,24 @@ function rascunhoReuniao() {
 }
 function opcoesEmpresa(sel) { return `<option value="">Nenhuma</option>${empresasAtivas().map((e) => `<option value="${esc(e.id)}" ${e.id === sel ? 'selected' : ''}>${esc(e.nome)}</option>`).join('')}`; }
 function opcoesSetor(empresaId, sel) { return `<option value="">${empresaId ? 'Empresa toda' : 'Escolha a empresa'}</option>${empresaId ? setoresDa(empresaId).map((s) => `<option value="${esc(s.id)}" ${s.id === sel ? 'selected' : ''}>${esc(s.nome)}</option>`).join('') : ''}`; }
+/* Gravador do RF Voz (o mesmo do RF Voz novo, pedido do Lucas): o botão vermelho fica sempre na tela;
+   apagado enquanto o microfone do Claude liga, ou se o Claude não liberar (aí é colar o texto). */
+function rotuloGravador() {
+  const D = ES.dit;
+  if (D.obj) return D.estado === 'starting' ? 'Abrindo o microfone…' : D.estado === 'listening' ? 'Gravando…' : D.estado === 'finishing' ? 'Terminando…' : 'Gravar';
+  return D.obj === undefined || D.pedindo || D.tentativas < 4 ? 'Ligando o microfone do Claude…' : 'O Claude não liberou o microfone aqui';
+}
+function ajudaGravador() {
+  const D = ES.dit;
+  if (D.obj) return D.estado !== 'idle' ? 'A caixa abaixo enche sozinha.' : `O Claude escreve o que é falado perto do microfone. Até ${LIMITE_DITADO_MIN} minutos por vez.`;
+  return D.obj === undefined || D.pedindo || D.tentativas < 4 ? 'Só um instante.' : 'Cole o texto da reunião na caixa abaixo, ou suba o arquivo. O time lê do mesmo jeito.';
+}
+function relogioGravacao() {
+  if (!ES.dit.inicio || ES.dit.estado === 'idle' && !ES.dit.relogio) return ES.dit.ultimoTempo || '00:00';
+  const seg = Math.floor((Date.now() - ES.dit.inicio) / 1000); return `${String(Math.floor(seg / 60)).padStart(2, '0')}:${String(seg % 60).padStart(2, '0')}`;
+}
 function formNovaReuniao() {
   const R = rascunhoReuniao(), D = ES.dit, gravando = D.estado !== 'idle';
-  const podeGravar = !!D.obj;
   const n = contarPalavras(R.transcricao);
   return `<div class="painel rn-form" data-form-reuniao>
     <div class="rn-form-topo"><input type="text" id="rn-titulo" class="rn-titulo-campo" placeholder="Título da reunião" value="${esc(R.titulo)}" aria-label="Título da reunião"></div>
@@ -144,13 +159,10 @@ function formNovaReuniao() {
       <label class="largo"><span>Quem estava <small>(opcional)</small></span><input type="text" id="rn-participantes" value="${esc(R.participantes)}" placeholder="Ex.: Lucas, gerente de logística, conferente"></label>
     </div>
     <div class="rn-gravador ${gravando ? 'gravando' : ''}" id="rn-gravador">
-      ${podeGravar ? `<button class="rn-rec" data-acao="gravarReuniao" aria-label="${gravando ? 'Parar a gravação' : 'Gravar aqui'}"><span></span></button>
-        <div class="rn-rec-info"><b id="rn-rec-rotulo">${gravando ? 'Gravando…' : 'Gravar aqui'}</b><span id="rn-rec-tempo">${gravando ? '' : 'O Claude escreve o que é falado perto do microfone. Até 60 minutos por vez.'}</span></div>
-        <div class="rn-onda" aria-hidden="true">${'<i></i>'.repeat(28)}</div>`
-      : D.obj === undefined || D.pedindo || D.tentativas < 4 ? `${rosto('atlas')}<div class="rn-rec-info"><b>Ligando o microfone do Claude…</b><span>Só um instante.</span></div>`
-      : `${rosto('atlas')}<div class="rn-rec-info"><b>${esc(D.perm === 'denied' ? 'O microfone foi recusado para este painel' : semDitado().titulo)}</b><span>${esc(semDitado().texto)} Do Teams, Meet ou Zoom: suba o arquivo.</span>
-        <span class="rn-diag">O que o Claude respondeu: ${esc(SITUACAO_DITADO[D.perm] || 'ainda conferindo…')}</span></div>
-        ${D.perm === 'denied' || D.perm === 'prompt' ? `<button class="btn acento" data-acao="liberarMicrofone">Liberar o microfone</button>` : ''}`}
+      <button class="rn-rec" data-acao="gravarReuniao" aria-label="${gravando ? 'Parar a gravação' : 'Gravar'}" ${D.obj ? '' : 'disabled'}><span></span></button>
+      <div class="rn-rec-info"><b id="rn-rec-rotulo">${esc(rotuloGravador())}</b><span id="rn-rec-tempo">${esc(ajudaGravador())}</span></div>
+      <div class="rn-onda" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
+      <span class="rn-relogio" id="rn-relogio">${esc(relogioGravacao())}</span>
     </div>
     <div class="rn-texto">
       <div class="rn-texto-barra"><b>Transcrição</b><span class="meta" id="rn-contagem">${n ? plural(n, 'palavra', 'palavras') : 'vazia'}</span>
@@ -236,14 +248,14 @@ function ligarDitado(d) {
     if (ES.dit.alvo) return;
     ES.dit.estado = state;
     const g = document.getElementById('rn-gravador'); if (g) g.classList.toggle('gravando', state !== 'idle');
-    const rot = document.getElementById('rn-rec-rotulo'); if (rot) rot.textContent = state === 'starting' ? 'Abrindo o microfone…' : state === 'listening' ? 'Gravando…' : state === 'finishing' ? 'Terminando…' : 'Gravar aqui';
+    const rot = document.getElementById('rn-rec-rotulo'); if (rot) rot.textContent = rotuloGravador();
     if (state !== 'idle') ES.dit.parouPor = '';
     if (state === 'idle' && (reason === 'time_limit' || reason === 'hidden')) ES.dit.parouPor = reason;   // a ilha oferece Continuar
     setTimeout(atualizarIlha, 0);
     if (state === 'listening' && !ES.dit.relogio) { ES.dit.inicio = Date.now(); ES.dit.relogio = setInterval(mostrarTempoGravacao, 1000); mostrarTempoGravacao(); }
     if (state === 'idle') {
       clearInterval(ES.dit.relogio); ES.dit.relogio = null; ES.dit.parcial = ''; const p = document.getElementById('rn-parcial'); if (p) p.hidden = true;
-      const t = document.getElementById('rn-rec-tempo'); if (t) t.textContent = 'O Claude escreve o que é falado perto do microfone. Até 60 minutos por vez.';
+      const t = document.getElementById('rn-rec-tempo'); if (t) t.textContent = ajudaGravador();
       const MOTIVO = { hidden: 'A gravação parou porque a página saiu da tela. Toque em Gravar para continuar.', time_limit: 'Chegou aos 60 minutos. Toque em Gravar para continuar na mesma transcrição.',
         not_granted: 'O microfone não foi liberado para o painel. Dá para colar a transcrição do iPhone.', unavailable: 'Gravar aqui não está disponível para a sua conta. Cole a transcrição do iPhone.',
         rate_limited: 'Muitos ditados ao mesmo tempo. Espere um pouco e grave de novo.', upstream_error: 'O microfone ou o serviço de voz falhou. O que já foi escrito ficou na caixa.' };
@@ -315,8 +327,9 @@ function atualizarIlha() {
 window.addEventListener('hashchange', () => setTimeout(atualizarIlha, 0));
 function mostrarTempoGravacao() {
   atualizarIlha();
-  const t = document.getElementById('rn-rec-tempo'); if (!t) return;
-  const s = Math.floor((Date.now() - ES.dit.inicio) / 1000); t.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} · a caixa abaixo enche sozinha`;
+  ES.dit.ultimoTempo = relogioGravacao();
+  const r = document.getElementById('rn-relogio'); if (r) r.textContent = ES.dit.ultimoTempo;
+  const t = document.getElementById('rn-rec-tempo'); if (t) t.textContent = ajudaGravador();
 }
 function gravarReuniao() {
   const d = ES.dit.obj; if (!d) return;
