@@ -198,6 +198,8 @@ button { background: none; border: 0; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .spin-apple, .check-apple, .check-apple path, .etq-entrega.on { animation: none; stroke-dashoffset: 0; } }
 /* ligado ao painel: o card fixo do Report sai (pedido do Lucas); o relatório aparece na bandeja de entregas */
 #palco.ligado #report { display: none; }
+/* ligado ao painel: a pílula do Atlas no topo sai (pedido do Lucas); o microfone fica na barra "Pergunte ao Atlas" */
+#palco.ligado #atlas { display: none; }
 /* o balão fica preso pela BORDA DE BAIXO (logo acima da barra): resposta longa cresce para cima, nunca some atrás da barra */
 .resposta { left: calc(var(--u) * 523); top: calc(var(--u) * 876); width: calc(var(--u) * 540); min-height: calc(var(--u) * 84);
   border-radius: calc(var(--u) * 22); padding: calc(var(--u) * 14) calc(var(--u) * 18); display: flex; gap: calc(var(--u) * 14); align-items: flex-start;
