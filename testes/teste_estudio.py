@@ -273,11 +273,11 @@ with sync_playwright() as p:
         window.__msgs = msgs; const t = o.tools || [];
         const vs = await t.find(x => x.name === 'ver_setor').execute({ setor: 'logística' }); window.__usou.push('ver_setor');
         await t.find(x => x.name === 'abrir_tela').execute({ tela: 'setor', setor: 'Logística', aba: 'gargalos' }); window.__usou.push('abrir_tela');
-        const txt = 'Na ' + vs.setor + ' a nota é ' + vs.nota + ' e tem ' + vs.itens.length + ' itens. Abrindo os gargalos.';
+        const txt = 'Na ' + vs.setor + ' o diagnóstico está ' + (typeof vs.diagnostico === 'string' ? vs.diagnostico : 'feito') + ' e tem ' + vs.itens.length + ' itens. Abrindo os gargalos.';
         if (o.onText) o.onText({ text: txt.slice(0, 20) }); return { text: txt }; }, { json: ia.json }); }""")
     pg.fill('#pergunta', 'como tá a logística? me mostra'); pg.press('#pergunta', 'Enter'); pg.wait_for_timeout(900)
     fala = pg.evaluate("document.getElementById('squad-host').shadowRoot.querySelector('#respTxt').textContent")
-    confere('Na Logística a nota é 60' in fala, f'Atlas conversa: responde com o que a ferramenta leu do painel ({fala[:70]})')
+    confere('Na Logística o diagnóstico está ainda não feito' in fala, f'Atlas conversa: responde com o que a ferramenta leu do painel ({fala[:70]})')
     confere('CONTEXTO DO PAINEL' in pg.evaluate("window.__msgs[window.__msgs.length - 1].content") and 'Distribuidora Exemplo' in pg.evaluate("window.__msgs[window.__msgs.length - 1].content"), 'o Atlas recebe o contexto do painel (empresa do escritório)')
     pg.screenshot(path=str(FOTOS / '15-atlas-conversa.png'))
     pg.wait_for_timeout(1800)

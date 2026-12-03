@@ -396,7 +396,7 @@ function render(forcar) {
   let html;
   if (!S.carregado) html = telaCarregando();
   else if (rota.v === 'empresa') html = telaEmpresa(rota.id);
-  else if (rota.v === 'checkup') html = telaCheckup(rota.id);
+  else if (rota.v === 'checkup') html = telaEmpresa(rota.id);   // o check-up de marcar saiu (03/12)
   else if (rota.v === 'questionario') html = telaQuestionario(rota.id);
   else if (rota.v === 'setor') html = telaSetor(rota.id, rota.aba);
   else if (rota.v === 'ia') html = telaIA(rota);
@@ -654,9 +654,9 @@ const TIPOS_SETOR = Object.keys(DIAGNOSTICOS);
 const SAUDE = {
   critico: { nome: 'Crítico', classe: 's-critico' }, atencao: { nome: 'Atenção', classe: 's-execucao' },
   saudavel: { nome: 'Saudável', classe: 's-resolvido' }, andamento: { nome: 'Em diagnóstico', classe: 's-aberto' },
-  sem: { nome: 'Sem diagnóstico', classe: 's-aberto' }
+  sem: { nome: 'Sem diagnóstico', classe: 's-aberto' }, diagnosticado: { nome: 'Diagnóstico feito', classe: 's-resolvido' }
 };
-const ORDEM_SAUDE = { critico: 0, atencao: 1, andamento: 2, sem: 3, saudavel: 4 };
+const ORDEM_SAUDE = { critico: 0, atencao: 1, andamento: 2, sem: 3, saudavel: 4, diagnosticado: 5 };
 // Tipo do setor: o que você escolheu no diagnóstico, ou um palpite pelo nome
 function tipoDoSetor(s) {
   if (s.tipo && DIAGNOSTICOS[s.tipo]) return s.tipo;
@@ -677,11 +677,14 @@ function tipoDoSetor(s) {
 const media = (lista) => lista.length ? Math.round(lista.reduce((a, b) => a + b, 0) / lista.length) : null;
 function diagnosticoDe(s) {
   const tipo = tipoDoSetor(s);
-  const resp = (s.diagnostico && s.diagnostico.respostas) || {};
+  /* As perguntas de marcar SAÍRAM (decisão do Lucas, 03/12): as respostas antigas ficam guardadas, mas não contam mais.
+     Sem nota. O estado do setor vem do RF Voz: "Diagnóstico feito" quando há conversa de diagnóstico. */
+  const resp = {};
   const itens = DIAGNOSTICOS[tipo].criterios.map(([eixo, texto], i) => { const id = `${tipo}${i + 1}`; const r = resp[id] || {}; return { id, eixo, texto, r: r.r || '', ev: r.ev || '' }; });
   const respondidos = itens.filter((x) => x.r);
   const criticos = itens.filter((x) => x.r === 'nao'), atencao = itens.filter((x) => x.r === 'parte');
-  const saude = !respondidos.length ? 'sem' : criticos.length ? 'critico' : atencao.length ? 'atencao' : respondidos.length === itens.length ? 'saudavel' : 'andamento';
+  const voz = typeof diagnosticosDoSetor === 'function' ? diagnosticosDoSetor(s.id) : [];
+  const saude = voz.length ? 'diagnosticado' : 'sem';
   const eixos = {};
   Object.keys(EIXOS).forEach((k) => { eixos[k] = media(respondidos.filter((x) => x.eixo === k).map((x) => VALOR_RESPOSTA[x.r])); });
   return { tipo, nomeTipo: DIAGNOSTICOS[tipo].nome, itens, respondidas: respondidos.length, total: itens.length, criticos, atencao, saude, nota: media(respondidos.map((x) => VALOR_RESPOSTA[x.r])), eixos };
@@ -759,33 +762,34 @@ function cabEmpresa(e, aba) {
   return `<a class="voltar" href="#inicio">${icone('voltar')}Início</a>
     <header class="cab"><div><p class="olho">Empresa${e.exemplo ? ' <span class="tag exemplo">Exemplo</span>' : ''}${e.arquivada === 'sim' ? ' <span class="tag">Arquivada</span>' : ''}</p><h1 class="${logoDe(e) ? 'com-logo' : ''}">${logoDe(e) ? `<img class="logo-empresa" src="${esc(logoDe(e))}" alt="">` : ''}${esc(e.nome)}</h1><p class="sub">${esc([e.segmento, e.cidade, e.contato].filter(Boolean).join(' · '))}</p></div>
       <div class="acoes">${squadDisponivel() ? `<a class="btn acento" href="#ap-${esc(e.id)}" title="Tour em tela cheia para mostrar ao dono da empresa">${icone('slides')}Apresentar</a>` : ''}<a class="btn" href="#mapa-${esc(e.id)}" title="Mapa mental da empresa, feito pela Pixel">${rosto('pixel', 'mini')}Mapa mental</a><button class="btn" data-acao="gerarPDF" data-id="${esc(e.id)}" id="botao-pdf" ${downloads ? '' : 'disabled'} title="${downloads ? 'Diagnóstico interno em PDF, para o sócio' : 'Funciona com o sistema aberto no Claude'}">${icone('pdf')}PDF do diagnóstico</button><button class="btn primario so-editor" data-acao="editarEmpresa" data-id="${esc(e.id)}">${icone('lapis')}Editar</button></div></header>
-    ${abas([['geral', 'Visão geral', `#e-${e.id}`], ['checkup', 'Check-up', `#ck-${e.id}`, ck.nota != null ? ck.nota : ''], ['questionario', 'Questionário', `#q-${e.id}`]], aba)}`;
+    ${abas([['geral', 'Visão geral', `#e-${e.id}`], ['questionario', 'Questionário', `#q-${e.id}`]], aba)}`;
 }
 function telaEmpresa(id) {
   const e = empresaPorId(id);
   if (!e) return naoAchou('Empresa');
   const garg = gargalosDa(e.id); const c = contagem(garg); const h = somaHoras(itensDa(e.id)); const ck = checkupDa(e.id);
   const resumo = `<section class="resumo-tres">
-    <a class="kpi kpi-link" href="#ck-${esc(e.id)}"><span class="rotulo">Nota do check-up</span><div class="kpi-linha">${anelNota(ck.nota, 58, ck.nota == null ? '' : 'neutro')}<span class="kpi-nota">${ck.nota == null ? 'Faça o diagnóstico dos setores para ter a nota' : `${plural(ck.avaliados.length, 'setor avaliado', 'setores avaliados')} de ${ck.setores.length}`}</span></div></a>
+    <div class="kpi"><span class="rotulo">Setores com diagnóstico</span><div class="kpi-linha"><span class="kpi-num">${ck.setores.filter((x) => x.d.saude === 'diagnosticado').length}<small>de ${ck.setores.length}</small></span>${rosto('scout')}</div><span class="kpi-nota">${ck.setores.length ? 'Primeiro contato gravado no RF Voz' : 'Cadastre os setores e grave o primeiro contato'}</span></div>
     <div class="kpi horas-destaque"><span class="rotulo">Horas devolvidas</span><span class="kpi-num"><span data-contar="${h}">${fmtHoras(h)}</span><small>h/mês</small></span><span class="kpi-nota">${h ? `${fmtHoras(h * 12)} horas em um ano` : 'Aparece quando você resolver um gargalo e anotar as horas'}</span></div>
     <div class="kpi"><span class="rotulo">Gargalos resolvidos</span><div class="kpi-linha"><span class="kpi-num">${c['Resolvido']}<small>de ${garg.length}</small></span>${anelRotulo(pctResolvido(garg), 46, pctResolvido(garg) + '% resolvido')}</div>${barraEtapas(c, garg.length, 'fina')}</div>
   </section>`;
   const diags = ck.setores.slice().sort((a, b) => ORDEM_SAUDE[a.d.saude] - ORDEM_SAUDE[b.d.saude] || (a.d.nota == null ? 101 : a.d.nota) - (b.d.nota == null ? 101 : b.d.nota) || String(a.s.nome).localeCompare(String(b.s.nome)));
   const cartoes = diags.map(({ s, d }) => {
     const gs = gargalosDo(s.id); const ops = oportunidadesDo(s.id); const hs = somaHoras(itensDo(s.id));
-    const leitura = d.saude === 'sem' ? 'Diagnóstico ainda não feito' : d.saude === 'saudavel' ? 'Todos os critérios atendidos'
+    const prim = d.saude === 'diagnosticado' ? diagnosticosDoSetor(s.id)[0] : null;
+    const leitura = d.saude === 'sem' ? 'Diagnóstico ainda não feito' : prim ? `Primeiro contato em ${dataBR(prim.data)}` : d.saude === 'saudavel' ? 'Todos os critérios atendidos'
       : [d.criticos.length ? plural(d.criticos.length, 'ponto crítico', 'pontos críticos') : '', d.atencao.length ? plural(d.atencao.length, 'ponto de atenção', 'pontos de atenção') : '', d.saude === 'andamento' ? `${d.respondidas} de ${d.total} respondidos` : ''].filter(Boolean).join(' · ');
     return `<a class="cartao-setor com-saude ${SAUDE[d.saude].classe}" href="#s-${esc(s.id)}">
-      <div class="cs-topo"><div><h3>${esc(s.nome)}</h3><p class="meta">${esc(d.nomeTipo)}</p></div>${anelNota(d.nota, 50, classeNota(d))}</div>
+      <div class="cs-topo"><div><h3>${esc(s.nome)}</h3><p class="meta">${esc(s.responsavel ? 'Responsável: ' + s.responsavel : d.nomeTipo)}</p></div>${d.saude === 'diagnosticado' ? rosto('scout') : anelNota(null, 50, '')}</div>
       <p class="cs-diag"><span class="pill">${SAUDE[d.saude].nome}</span> ${esc(leitura)}</p>
       <div class="cs-numeros"><span><b>${gs.length}</b> ${gs.length === 1 ? 'gargalo' : 'gargalos'}</span><span><b>${ops.length}</b> ${ops.length === 1 ? 'oportunidade' : 'oportunidades'}</span><span><b>${emAndamento(gs.concat(ops))}</b> em andamento</span>${hs ? `<span class="cs-horas"><b>${fmtHoras(hs)}</b> h/mês devolvidas</span>` : ''}</div>
     </a>`;
   }).join('');
   const conta = (k) => diags.filter((x) => x.d.saude === k).length;
-  const resumoSaude = [['critico', 'crítico', 'críticos'], ['atencao', 'em atenção', 'em atenção'], ['saudavel', 'saudável', 'saudáveis'], ['andamento', 'em diagnóstico', 'em diagnóstico'], ['sem', 'sem diagnóstico', 'sem diagnóstico']]
+  const resumoSaude = [['critico', 'crítico', 'críticos'], ['atencao', 'em atenção', 'em atenção'], ['saudavel', 'saudável', 'saudáveis'], ['andamento', 'em diagnóstico', 'em diagnóstico'], ['diagnosticado', 'com diagnóstico', 'com diagnóstico'], ['sem', 'sem diagnóstico', 'sem diagnóstico']]
     .filter(([k]) => conta(k)).map(([k, um, varios]) => `<span class="item ${SAUDE[k].classe}"><i></i>${plural(conta(k), um, varios)}</span>`).join('');
   const exemplo = e.exemplo ? `<div class="aviso info">${icone('info')}<div>Esta é uma empresa de exemplo, só para mostrar o painel funcionando. <button class="btn peq perigo so-editor" data-acao="apagarEmpresa" data-id="${esc(e.id)}" style="margin-left:6px">${icone('lixo')}Apagar o exemplo</button></div></div>` : '';
-  return cabEmpresa(e, 'geral') + resumo + `<section class="bloco"><div class="bloco-cab"><h2>Saúde dos setores</h2><div class="legenda-etapas">${resumoSaude}</div></div>
+  return cabEmpresa(e, 'geral') + resumo + `<section class="bloco"><div class="bloco-cab"><h2>Setores</h2><div class="legenda-etapas">${resumoSaude}</div></div>
     <div class="grade-setores">${cartoes}<button class="novo-setor so-editor" data-acao="novoSetor" data-id="${esc(e.id)}">${icone('mais')}Novo setor</button></div></section>` + exemplo;
 }
 // Check-up Empresarial: o mapa que o cliente recebe
@@ -826,7 +830,7 @@ const naoAchou = (o) => `<a class="voltar" href="#inicio">${icone('voltar')}Iní
 function cabSetor(s, e, aba) {
   const d = diagnosticoDe(s); const garg = gargalosDo(s.id); const ops = oportunidadesDo(s.id);
   return `<a class="voltar" href="#e-${esc(e.id)}">${icone('voltar')}${esc(e.nome)}</a>
-    <header class="cab"><div class="cab-setor">${anelNota(d.nota, 64, classeNota(d))}<div><p class="olho">Setor · ${esc(e.nome)}</p><h1>${esc(s.nome)}</h1><p class="sub"><span class="pill ${SAUDE[d.saude].classe}">${SAUDE[d.saude].nome}</span> ${esc(s.responsavel ? 'Responsável: ' + s.responsavel : 'Sem responsável cadastrado')}</p></div></div>
+    <header class="cab"><div class="cab-setor">${d.saude === 'diagnosticado' ? rosto('scout', 'grande') : anelNota(null, 64, '')}<div><p class="olho">Setor · ${esc(e.nome)}</p><h1>${esc(s.nome)}</h1><p class="sub"><span class="pill ${SAUDE[d.saude].classe}">${SAUDE[d.saude].nome}</span> ${esc(s.responsavel ? 'Responsável: ' + s.responsavel : 'Sem responsável cadastrado')}</p></div></div>
       <div class="acoes so-editor"><button class="btn" data-acao="editarSetor" data-id="${esc(s.id)}">${icone('lapis')}Editar setor</button></div></header>
     ${abas([['diag', 'Diagnóstico', `#s-${s.id}`, d.nota != null ? d.nota : ''], ['vi', 'O que eu vi', `#sv-${s.id}`, notasDo(s.id).length], ['gargalos', 'Gargalos', `#sg-${s.id}`, garg.length], ['oport', 'Oportunidades', `#so-${s.id}`, ops.length], ['relatorio', 'Relatório', `#sr-${s.id}`, '']], aba)}`;
 }
@@ -839,7 +843,9 @@ function telaSetor(id, aba) {
   if (aba === 'relatorio') return cabSetor(s, e, 'relatorio') + abaRelatorio(s);
   return cabSetor(s, e, 'diag') + abaDiagnostico(s);
 }
-function abaDiagnostico(s) {
+function abaDiagnostico(s) { return diagnosticoPorVozHTML(s); }
+// (as perguntas de marcar antigas; não aparecem mais desde 03/12)
+function abaDiagnosticoAntigo(s) {
   const d = diagnosticoDe(s);
   const trava = S.podeEditar ? '' : 'disabled';
   const problemas = d.criticos.concat(d.atencao);
@@ -2159,8 +2165,8 @@ async function guardarEnderecoSinais() {
    (s.passagem), então dá para fechar e voltar depois. */
 const SIT_COR = { 'Aberto': [140, 152, 173], 'Proposta pronta': [232, 120, 40], 'Apresentado': [104, 145, 222], 'Em execução': [214, 158, 46], 'Resolvido': [47, 158, 100] };
 const CAMPOS_PESSOA = [['nome', 'Nome'], ['funcao', 'Função ou cargo'], ['atividades', 'Atribuições']];   // quem está no setor e o que cabe a cada um (texto formal, escrito pelo Lucas)
-const CAMPOS_LEITURA = [['introducao', 'Introdução', 'Abre o relatório: resume o período e o que foi feito. Três ou quatro frases.'], ['panorama', 'O que está acontecendo no setor', 'Duas ou três frases.'], ['ruim', 'O que está ruim', 'Um item por linha.'], ['melhorar', 'O que pode melhorar', 'Um item por linha.'], ['melhorou', 'O que já melhorou', 'Um item por linha.'], ['conclusao', 'Conclusão', 'Fecha o relatório: o que mudou e o que ainda pesa. Três ou quatro frases.']];
-const CAMPOS_LARGOS = ['introducao', 'panorama', 'conclusao'];   // ocupam a linha inteira na tela
+const CAMPOS_LEITURA = [['introducao', 'Introdução', 'Abre o relatório: resume o período e o que foi feito. Três ou quatro frases.'], ['panorama', 'O que está acontecendo no setor', 'Duas ou três frases.'], ['funcionamento', 'Como o setor funciona', 'Do diagnóstico gravado: o que é o setor, o passo a passo e com o que trabalham.'], ['ruim', 'O que está ruim', 'Um item por linha.'], ['melhorar', 'O que pode melhorar', 'Um item por linha.'], ['melhorou', 'O que já melhorou', 'Um item por linha.'], ['aprendi', 'O que eu aprendi', 'Do diagnóstico gravado. Um item por linha.'], ['conclusao', 'Conclusão', 'Fecha o relatório: o que mudou e o que ainda pesa. Três ou quatro frases.']];
+const CAMPOS_LARGOS = ['introducao', 'panorama', 'funcionamento', 'conclusao'];   // ocupam a linha inteira na tela
 const passagemVazia = () => ({ inicio: '', fim: '', pessoas: [], papeis: '', leitura: null });   // papeis: o posicionamento do Lucas sobre os papéis da equipe
 /* Tira dos textos qualquer "período não informado" (textos gerados antes da correção ainda tinham isso).
    Some a expressão e o que ficou solto em volta dela (parênteses, vírgula, "no", "durante o"). */
@@ -2210,7 +2216,7 @@ function abaRelatorio(s) {
     <div class="rel-periodo"><div class="campo"><label for="rel-inicio">Início</label><input type="date" id="rel-inicio" data-pass="inicio" data-id="${esc(s.id)}" value="${esc(P.inicio)}" ${trava}></div>
     <div class="campo"><label for="rel-fim">Fim</label><input type="date" id="rel-fim" data-pass="fim" data-id="${esc(s.id)}" value="${esc(P.fim)}" ${trava}></div></div></div></section>`;
   const pessoas = `<section class="painel"><div class="painel-corpo"><div class="rel-cab"><h2>Equipe do setor</h2><button class="btn peq so-editor" data-acao="relPessoa" data-id="${esc(s.id)}">${icone('mais')}Adicionar pessoa</button></div>
-    <p class="meta">Quem trabalha no setor: nome, função e atribuições. Você escreve; nada aqui é preenchido sozinho.</p>
+    <p class="meta">Quem trabalha no setor: nome, função e atribuições. Você escreve, ou o Report traz da conversa de diagnóstico (aba Diagnóstico → Levar para o Relatório). Revise antes de gerar.</p>
     ${P.pessoas.length ? P.pessoas.map((p, i) => `<div class="rel-pessoa"><div class="rel-pessoa-cab"><span class="avatar">${esc(iniciais(p.nome) || String(i + 1))}</span><b>${esc(p.nome || 'Pessoa ' + (i + 1))}</b><button class="icone-btn so-editor" data-acao="relTirarPessoa" data-id="${esc(s.id)}" data-i="${i}" aria-label="Tirar ${esc(p.nome || 'pessoa')}" title="Tirar">${icone('lixo')}</button></div>
       <div class="rel-campos">${CAMPOS_PESSOA.map(([k, rot]) => k === 'atividades'
         ? `<div class="campo largo"><label for="rel-p${i}-${k}">${rot} <span class="meta">em texto formal; sai no relatório</span></label><textarea id="rel-p${i}-${k}" rows="2" data-pass="pessoa.${i}.${k}" data-id="${esc(s.id)}" ${trava}>${esc(p[k] || '')}</textarea></div>`
@@ -2286,6 +2292,14 @@ function dadosPassagem(s, P) {
 }
 
 /* ---------- Leitura do setor (IA) ---------- */
+// O diagnóstico do primeiro contato (RF Voz) para a leitura do relatório: só textos, sem nomes de pessoas
+function diagnosticoParaLeitura(s) {
+  if (typeof diagnosticoJuntado !== 'function') return {};
+  const J = diagnosticoJuntado(s.id); if (!J.lido) return {};
+  const t = (l) => l.map((x) => x.texto).filter(Boolean);
+  return { diagnostico: { o_que_e_o_setor: t(J.sobre), passo_a_passo: t(J.passo_a_passo), com_o_que_trabalham: t(J.ferramentas_usadas), o_que_queriam_ter: t(J.queriam_ter), o_que_o_consultor_aprendeu: t(J.aprendi), outros_pontos: t(J.outros),
+    funcoes_no_setor: J.pessoas.map((p) => [p.funcao, p.faz].filter(Boolean).join(': ')).filter(Boolean) } };
+}
 function promptPassagem(s) {
   const e = empresaPorId(s.empresaId) || {}, d = diagnosticoDe(s);
   const item = (g) => ({ titulo: g.titulo, o_que_foi_visto: g.observacao || '', proposta: g.proposta || '', situacao: situacaoDe(g), horas_por_mes_antes: g.horasAntes || '', horas_por_mes_depois: g.horasDepois || '' });
@@ -2293,13 +2307,13 @@ function promptPassagem(s) {
   const dados = {
     empresa: e.nome, segmento: e.segmento || '', setor: s.nome,
     ...(D.periodo ? { periodo: D.periodo } : {}),   /* sem período preenchido, nem manda: a introdução não fala de período */
-    numeros: { gargalos_identificados: D.kpi.identificados, resolvidos: D.kpi.resolvidos, em_andamento: D.kpi.andamento, oportunidades: D.kpi.oportunidades, horas_por_mes_devolvidas: D.kpi.horas || 0, nota_do_checkup_de_0_a_100: D.nota },
+    numeros: { gargalos_identificados: D.kpi.identificados, resolvidos: D.kpi.resolvidos, em_andamento: D.kpi.andamento, oportunidades: D.kpi.oportunidades, horas_por_mes_devolvidas: D.kpi.horas || 0 },
     gargalos: gargalosDo(s.id).map(item), oportunidades: oportunidadesDo(s.id).map(item),
     anotacoes: notasDo(s.id).map((n) => ({ data: n.data, texto: n.texto })).filter((n) => temTexto(n.texto)).slice(0, 40),
-    pontos_fracos_do_checkup: d.itens.filter((x) => x.r && x.r !== 'sim').map((x) => ({ pergunta: x.texto, resposta: x.r === 'nao' ? 'Não' : 'Em parte', o_que_foi_visto: x.ev || '' }))
+    ...diagnosticoParaLeitura(s)   /* o diagnóstico do primeiro contato (RF Voz), sem nomes de pessoas */
   };
   return `Você escreve a "leitura do setor" de um relatório de passagem por um setor de empresa, feito por quem passou pelo setor mapeando processos.
-Use SÓ os dados abaixo (gargalos, oportunidades, anotações de campo e pontos fracos do check-up).
+Use SÓ os dados abaixo (gargalos, oportunidades, anotações de campo e o diagnóstico do primeiro contato com o setor, quando houver).
 
 Regras:
 - Nada inventado: nenhum número, nome, sistema, prazo ou fato que não esteja nos dados.
@@ -2307,6 +2321,8 @@ Regras:
 - Não escreva próximos passos, prazos nem recomendações de quem deve fazer o quê.
 - "introducao": 3 ou 4 frases que abrem o relatório. Se existir "periodo" nos dados, diga o período; se não existir, não fale de período nem de datas (nunca escreva "período não informado"). Diga que foi feito o mapeamento dos processos do setor, o tema principal que apareceu e os números de "numeros" (gargalos, resolvidos, em andamento, horas devolvidas só se for maior que zero). Tom profissional, direto, sem exagero.
 - "panorama": 2 ou 3 frases sobre o que está acontecendo no setor.
+- "funcionamento": 3 a 5 frases sobre como o setor funciona (o que é, o passo a passo do trabalho e com o que trabalham), SÓ a partir de "diagnostico". Sem diagnóstico nos dados, "".
+- "aprendi": até 6 itens do que o consultor aprendeu sobre o setor, SÓ a partir de "diagnostico". Sem diagnóstico, lista vazia.
 - "ruim": até 4 itens, o que está travando ou gerando erro (o que se repete primeiro).
 - "melhorar": até 4 itens, o que pode melhorar, tirado das propostas e oportunidades.
 - "melhorou": até 4 itens, só do que tem situação "Resolvido" ou "Em execução", dizendo como era e como ficou. Use as horas só se estiverem nos dados. Se não houver nada, lista vazia.
@@ -2314,7 +2330,7 @@ Regras:
 - Cada item das listas: uma frase curta, até 20 palavras, direto ao ponto.
 - Português do Brasil, sem jargão e sem inglês.
 
-Responda só com um objeto JSON: {"introducao": "...", "panorama": "...", "ruim": ["..."], "melhorar": ["..."], "melhorou": ["..."], "conclusao": "..."}
+Responda só com um objeto JSON: {"introducao": "...", "panorama": "...", "funcionamento": "...", "ruim": ["..."], "melhorar": ["..."], "melhorou": ["..."], "aprendi": ["..."], "conclusao": "..."}
 
 Dados:
 ${JSON.stringify(dados)}`;
@@ -2330,7 +2346,7 @@ async function gerarLeituraPassagem(id) {
     const lista = (v) => (Array.isArray(v) ? v : []).map((x) => String(x || '').trim()).filter(Boolean).slice(0, 4).join('\n');
     if (!r || typeof r !== 'object' || !temTexto(r.panorama)) throw new Error('resposta vazia');
     const texto = (v) => String(v || '').trim();
-    rascunhoPassagem(s).leitura = { introducao: texto(r.introducao), panorama: texto(r.panorama), ruim: lista(r.ruim), melhorar: lista(r.melhorar), melhorou: lista(r.melhorou), conclusao: texto(r.conclusao) };
+    rascunhoPassagem(s).leitura = { introducao: texto(r.introducao), panorama: texto(r.panorama), funcionamento: texto(r.funcionamento), ruim: lista(r.ruim), melhorar: lista(r.melhorar), melhorou: lista(r.melhorou), aprendi: lista(r.aprendi), conclusao: texto(r.conclusao) };
     UI.relLendo = '';
     await guardarPassagem(id, true); toast('Leitura pronta. Revise o texto antes de gerar o PDF.');
   } catch (x) {
@@ -2501,6 +2517,12 @@ function montarPDFPassagem(JsPDF, D, logos) {
       garantir(h + 4); preencher(COR.fundo); doc.roundedRect(M, y, U, h, 2.5, 2.5, 'F'); preencher(COR.laranja); doc.rect(M, y, 1.4, h, 'F');
       fonte('helvetica', 'normal', 10); cor(COR.tinta); ls.forEach((l, i) => doc.text(l, M + 7, y + 7.5 + i * 5)); y += h + 6;
     }
+    if (temTexto(Le.funcionamento)) {   /* do diagnóstico do primeiro contato (RF Voz) */
+      fonte('helvetica', 'normal', 10); const ls = linhas(Le.funcionamento, U - 14); const h = ls.length * 5 + 17;
+      garantir(h + 4); preencher(COR.fundo); doc.roundedRect(M, y, U, h, 2.5, 2.5, 'F'); preencher(COR.navy2); doc.rect(M, y, 1.4, h, 'F');
+      fonte('helvetica', 'bold', 8.5); cor(COR.navy2); doc.text(T('Como o setor funciona'), M + 7, y + 7.5);
+      fonte('helvetica', 'normal', 10); cor(COR.tinta); ls.forEach((l, i) => doc.text(l, M + 7, y + 14.5 + i * 5)); y += h + 6;
+    }
     const grupos = [['ruim', 'O que está ruim', COR.ruim], ['melhorar', 'O que pode melhorar', COR.melhorar], ['melhorou', 'O que já melhorou', COR.melhorou]]
       .map(([k, rot, c]) => [rot, c, String(Le[k] || '').split('\n').map((x) => x.replace(/^[-•*\s]+/, '').trim()).filter(Boolean)]).filter((g) => g[2].length);
     if (grupos.length) {
@@ -2517,6 +2539,12 @@ function montarPDFPassagem(JsPDF, D, logos) {
         conteudo[i].forEach((ls) => { preencher(c); doc.circle(x + 6, yy - 1.1, 0.8, 'F'); ls.forEach((l, k) => doc.text(l, x + 9, yy + k * 4.2)); yy += ls.length * 4.2 + 2.4; });
       });
       y += h + 8;
+    }
+    const aprendi = String(Le.aprendi || '').split('\n').map((x) => x.replace(/^[-•*\s]+/, '').trim()).filter(Boolean);
+    if (aprendi.length) {   /* do diagnóstico do primeiro contato: um item por vez, cada um cabe inteiro na página */
+      garantir(16); fonte('helvetica', 'bold', 8.5); cor(COR.navy2); doc.text(T('O que eu aprendi'), M, y + 4); y += 9;
+      aprendi.forEach((t) => { fonte('helvetica', 'normal', 9.5); const ls = linhas(t, U - 9); garantir(ls.length * 4.8 + 3); preencher(COR.laranja); doc.circle(M + 2, y - 1.2, 0.9, 'F'); cor(COR.tinta); ls.forEach((l, k) => doc.text(l, M + 6, y + k * 4.8)); y += ls.length * 4.8 + 2.6; });
+      y += 5;
     }
   }
 

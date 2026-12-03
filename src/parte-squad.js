@@ -90,7 +90,7 @@ function esconderSquad() {
 function comemorarNoSquad() { if (SQ.api && SQ.host && !SQ.host.hidden) SQ.api.comemorar(); }
 
 /* ---------- A PONTE: o que o Squad pergunta ao painel ---------- */
-const COR_SAUDE_CSS = { saudavel: '#2fbf71', atencao: '#f0b429', critico: '#f0523f', andamento: '#4d8ff0', sem: '#8796ad' };
+const COR_SAUDE_CSS = { saudavel: '#2fbf71', atencao: '#f0b429', critico: '#f0523f', andamento: '#4d8ff0', sem: '#8796ad', diagnosticado: '#2fbf71' };
 const PONTE_SQUAD = {
   apresentando: () => !!SQ.ap,
   cliente: () => { const e = empresaDoSquad(); return e ? { id: e.id, nome: e.nome } : null; },

@@ -126,7 +126,7 @@ function telaReunioes(id) {
     <div class="estudio rn">${lado}<section class="rn-miolo">${miolo}</section></div>${rodapeEstudio('reunioes')}`;
 }
 function rascunhoReuniao() {
-  if (!ES.rn.rascunho) { const ctx = UI.iaCtx || {}; ES.rn.rascunho = { titulo: '', data: hojeISO(), empresaId: ctx.empresaId || '', setorId: ctx.setorId || '', participantes: '', transcricao: '' }; }
+  if (!ES.rn.rascunho) { const ctx = UI.iaCtx || {}; ES.rn.rascunho = { titulo: '', data: hojeISO(), empresaId: ctx.empresaId || '', setorId: ctx.setorId || '', participantes: '', transcricao: '', tipo: 'acompanhamento', documentos: [] }; }
   return ES.rn.rascunho;
 }
 function opcoesEmpresa(sel) { return `<option value="">Nenhuma</option>${empresasAtivas().map((e) => `<option value="${esc(e.id)}" ${e.id === sel ? 'selected' : ''}>${esc(e.nome)}</option>`).join('')}`; }
@@ -149,6 +149,13 @@ function relogioGravacao() {
   if (!ES.dit.inicio || ES.dit.estado === 'idle' || !ES.dit.relogio) return '00:00';   // parado: zerado (pedido do Lucas)
   const seg = Math.floor((Date.now() - ES.dit.inicio) / 1000); return `${String(Math.floor(seg / 60)).padStart(2, '0')}:${String(seg % 60).padStart(2, '0')}`;
 }
+function tipoReuniaoHTML(R) {
+  const diag = R.tipo === 'diagnostico', ja = diag && R.setorId ? diagnosticosDoSetor(R.setorId).length : 0;
+  return `<div class="rn-tipo"><div class="vistas" role="group" aria-label="Tipo da reunião">
+      <button type="button" data-acao="tipoReuniao" data-id="diagnostico" aria-pressed="${diag}">Diagnóstico do setor</button><button type="button" data-acao="tipoReuniao" data-id="acompanhamento" aria-pressed="${!diag}">Acompanhamento</button></div>
+    <span class="meta">${diag ? (ja ? `Este setor já tem diagnóstico: esta conversa junta com ${ja === 1 ? 'ele' : 'eles'}.` : 'Primeiro contato com o setor: o Scout monta o diagnóstico.') : 'O time procura combinados, o que trava, números e ferramentas.'}</span></div>
+    ${diag ? `<details class="rn-guia" open><summary>${rosto('scout', 'mini')}Guia da conversa</summary><ol>${GUIA_DIAGNOSTICO.map(([, t, dica]) => `<li><b>${esc(t)}</b> <span>${esc(dica)}</span></li>`).join('')}</ol></details>` : ''}`;
+}
 function formNovaReuniao() {
   const R = rascunhoReuniao(), D = ES.dit, gravando = D.estado !== 'idle';
   const n = contarPalavras(R.transcricao);
@@ -160,6 +167,7 @@ function formNovaReuniao() {
       <label>Setor<select id="rn-setor" ${R.empresaId ? '' : 'disabled'}>${opcoesSetor(R.empresaId, R.setorId)}</select></label>
       <label class="largo"><span>Quem estava <small>(opcional)</small></span><input type="text" id="rn-participantes" value="${esc(R.participantes)}" placeholder="Ex.: Lucas, gerente de logística, conferente"></label>
     </div>
+    ${tipoReuniaoHTML(R)}
     <div class="rn-gravador ${gravando ? 'gravando' : ''}" id="rn-gravador">
       <button class="rn-rec" data-acao="${D.obj ? 'gravarReuniao' : 'ligarMicrofone'}" aria-label="${D.obj ? (gravando ? 'Parar a gravação' : 'Gravar') : 'Ligar o microfone'}" ${D.obj || D.esperandoFoco ? '' : 'disabled'}><span></span></button>
       <div class="rn-rec-info"><b id="rn-rec-rotulo">${esc(rotuloGravador())}</b><span id="rn-rec-tempo">${esc(ajudaGravador())}</span></div>
@@ -172,7 +180,8 @@ function formNovaReuniao() {
       <textarea id="rn-transcricao" data-crescer placeholder="Cole aqui o texto da conversa. Se tiver o nome de quem fala no começo da linha (Ana: …), o time separa as falas.">${esc(R.transcricao)}</textarea>
       <p class="rn-parcial" id="rn-parcial" ${D.parcial ? '' : 'hidden'}>${esc(D.parcial)}</p>
     </div>
-    <div class="rn-form-rodape"><span class="meta">Nada é guardado até você tocar em Guardar. Recarregar a página apaga o rascunho.</span>
+    ${documentosHTML(R.documentos || [], '')}
+    <div class="rn-form-rodape"><span class="meta">Nada é guardado até você tocar em Guardar. Recarregar a página apaga o rascunho e os documentos juntados.</span>
       <span class="acoes"><a class="btn fantasma" href="#reunioes" data-acao="descartarRascunhoReuniao">Descartar</a><button class="btn so-editor" data-acao="guardarReuniao">Guardar</button><button class="btn acento so-editor" data-acao="guardarEAnalisar">${icone('ia')}Guardar e analisar com o time</button></span></div>
   </div>`;
 }
@@ -368,7 +377,9 @@ async function guardarReuniao(analisar) {
   const id = novoId('rn'), agora = agoraISO();
   const titulo = R.titulo.trim() || `Reunião de ${dataBR(R.data || hojeISO())}`;
   try {
-    await gravar('reunioes', id, { titulo, data: R.data || hojeISO(), empresaId: R.empresaId || '', setorId: R.setorId || '', participantes: R.participantes.trim(), transcricao: texto, criadoEm: agora, atualizadoEm: agora });
+    const documentos = (R.documentos || []).length ? await guardarDocumentos(R.documentos) : [];
+    const extra = { tipo: R.tipo === 'diagnostico' ? 'diagnostico' : 'acompanhamento' }; if (documentos.length) extra.documentos = documentos;
+    await gravar('reunioes', id, Object.assign({ titulo, data: R.data || hojeISO(), empresaId: R.empresaId || '', setorId: R.setorId || '', participantes: R.participantes.trim(), transcricao: texto, criadoEm: agora, atualizadoEm: agora }, extra));
     ES.rn.rascunho = null; ES.rn.aba = 'resumo';
     location.hash = 'rn-' + id;
     if (analisar) setTimeout(() => analisarReuniao(id), 80);
@@ -385,10 +396,10 @@ Distribua a leitura para o time e devolva um JSON. Cada agente faz uma parte:
 - Sherlock: o que trava o trabalho (gargalos: retrabalho, espera, erro, controle no papel, informação que não chega).
 - Data: números que foram DITOS na conversa (quantidades, valores, prazos, percentuais), com o que eles medem.
 - Builder: ferramentas simples que o Lucas mesmo constrói (Excel, Google Sheets ou página no navegador) para o que apareceu.
-- Perguntas em aberto: o que ficou sem resposta e para qual área perguntar.
+- Perguntas em aberto: o que ficou sem resposta e para qual área perguntar.${ehDiagnostico(r) ? promptDiagnostico() : ''}
 
 REGRAS (obrigatórias):
-- Todo item tem "trecho": um pedaço COPIADO LITERALMENTE da transcrição (de 6 a 30 palavras), de onde ele saiu. Sem trecho literal, não inclua o item.
+- Todo item tem "trecho": um pedaço COPIADO LITERALMENTE da transcrição${(r.documentos || []).length ? ' ou de um dos DOCUMENTOS' : ''} (de 6 a 30 palavras), de onde ele saiu. Sem trecho literal, não inclua o item.
 - Não invente nada: nem número, nem nome, nem prazo, nem responsável. "responsavel" e "prazo" só se foram ditos; senão "".
 - Em "numeros", "valor" tem de aparecer igual dentro do "trecho". Nenhuma conta sua.
 - Regra de negócio (preço, desconto, prazo de entrega, validade, jornada, meta) é de outra área: não decida, vire pergunta com "para_quem".
@@ -399,20 +410,27 @@ Formato (só o JSON):
 "gargalos":[{"titulo":"até 10 palavras","observacao":"1 a 2 frases","trecho":""}],
 "numeros":[{"valor":"","sobre":"","trecho":""}],
 "ferramentas":[{"nome":"até 6 palavras","problema":"","feita_em":"Excel | Google Sheets | Página no navegador","trecho":""}],
-"perguntas":[{"pergunta":"","para_quem":"área ou função","trecho":""}]}
+"perguntas":[{"pergunta":"","para_quem":"área ou função","trecho":""}]${ehDiagnostico(r) ? FORMATO_DIAGNOSTICO : ''}}
 
 CONTEXTO: ${JSON.stringify({ titulo: r.titulo, data: dataBR(r.data), empresa: e ? e.nome : '', segmento: e ? e.segmento || '' : '', setor: s ? s.nome : '', quem_estava: r.participantes || '' })}
 
 TRANSCRIÇÃO:
-${r.transcricao}`;
+${r.transcricao}${(r.documentos || []).length ? `
+
+DOCUMENTOS (mostrados na reunião; use para entender e citar, com o trecho literal):
+${documentosParaPrompt(r.documentos)}` : ''}`;
 }
 // Confere cada item: trecho tem de estar na transcrição; número tem de estar no trecho. Devolve a análise limpa e quantos caíram.
-function conferirAnalise(bruto, transcricao) {
+function conferirAnalise(bruto, transcricao, documentos) {
+  const docs = (documentos || []).filter((d) => d.texto);
+  const ondeExiste = (t) => citacaoExiste(t, transcricao) || docs.some((d) => citacaoExiste(t, d.texto));
+  const fonteDe = (t) => citacaoExiste(t, transcricao) ? '' : ((docs.find((d) => citacaoExiste(t, d.texto)) || {}).nome || '');
+  const todoTexto = transcricao + '\n' + docs.map((d) => d.texto).join('\n');
   const lista = (k) => (bruto && Array.isArray(bruto[k]) ? bruto[k] : []).filter((x) => x && typeof x === 'object');
   const str = (v) => String(v == null ? '' : v).trim();
   let descartados = 0;
   const filtra = (k, campos, extra) => lista(k).map((x) => { const o = { trecho: str(x.trecho) }; campos.forEach((c) => { o[c] = str(x[c]); }); return o; })
-    .filter((x) => { const ok = campos.some((c) => x[c]) && citacaoExiste(x.trecho, transcricao) && (!extra || extra(x)); if (!ok) descartados++; return ok; });
+    .filter((x) => { const ok = campos.some((c) => x[c]) && ondeExiste(x.trecho) && (!extra || extra(x)); if (!ok) descartados++; else if (fonteDe(x.trecho)) x.fonte = fonteDe(x.trecho); return ok; });
   const numeroNoTrecho = (x) => { const v = comparavel(x.valor).replace(/\s+/g, ''); return v && /\d/.test(v) && comparavel(x.trecho).replace(/\s+/g, '').includes(v); };
   const a = {
     resumo: str(bruto && bruto.resumo),
@@ -425,21 +443,28 @@ function conferirAnalise(bruto, transcricao) {
     perguntas: filtra('perguntas', ['pergunta', 'para_quem']).slice(0, 8)
   };
   // responsável e prazo só valem se aparecem na própria transcrição (senão ficam em branco)
-  a.combinados.forEach((c) => { if (c.responsavel && !comparavel(transcricao).includes(comparavel(c.responsavel))) c.responsavel = ''; if (c.prazo && !comparavel(transcricao).includes(comparavel(c.prazo))) c.prazo = ''; });
+  a.combinados.forEach((c) => { if (c.responsavel && !comparavel(todoTexto).includes(comparavel(c.responsavel))) c.responsavel = ''; if (c.prazo && !comparavel(todoTexto).includes(comparavel(c.prazo))) c.prazo = ''; });
+  if (bruto && bruto.diagnostico) { a.diagnostico = conferirDiagnostico(bruto.diagnostico, ondeExiste, fonteDe, todoTexto); descartados += a.diagnostico.descartados; }
   a.descartados = descartados;
   return a;
 }
 const ETAPAS_REUNIAO = [['atlas', 'Lendo a conversa inteira e separando para o time…'], ['sherlock', 'Procurando o que trava o trabalho…'], ['data', 'Anotando os números que foram ditos…'],
   ['builder', 'Pensando no que dá para construir…'], ['atlas', 'Juntando os combinados e as perguntas…'], ['report', 'Conferindo cada trecho na transcrição…']];
+const etapasDaReuniao = (r) => ehDiagnostico(r) ? [ETAPAS_REUNIAO[0], ['scout', 'Montando o diagnóstico do setor: quem é quem, o passo a passo…']].concat(ETAPAS_REUNIAO.slice(1)) : ETAPAS_REUNIAO;
 async function analisarReuniao(id) {
   const r = reuniaoPorId(id); if (!r || ES.rn.analisando) return;
   if (!ia) { toast('A IA não está ligada nesta visualização. Abra o painel pelo Claude.', 'erro'); return; }
   ES.rn.analisando = id; ES.rn.etapa = 0; ES.rn.aba = 'resumo'; render(true);
-  const t = andarEtapas(ES.rn, 'analisando', ETAPAS_REUNIAO.length, 2600);
+  const etapas = etapasDaReuniao(r);
+  const t = andarEtapas(ES.rn, 'analisando', etapas.length, 2600);
   try {
-    const bruto = await ia.json(promptReuniao(r));
-    const analise = conferirAnalise(bruto, r.transcricao);
-    ES.rn.etapa = ETAPAS_REUNIAO.length; render(true); await esperar(500);
+    // fotos juntadas vão como imagem (se o Claude aceitar imagens aqui)
+    let opcoes;
+    const fotos = (r.documentos || []).filter((d) => d.imagem);
+    if (fotos.length) { try { const lim = ia.limits ? await ia.limits() : null; if (lim && lim.images) { const blobs = (await Promise.all(fotos.slice(0, 5).map((d) => blobDoDocumento(d).catch(() => null)))).filter(Boolean); if (blobs.length) opcoes = { images: blobs }; } } catch (_) { /* sem fotos, segue com o texto */ } }
+    const bruto = await (opcoes ? ia.json(promptReuniao(r), opcoes) : ia.json(promptReuniao(r)));
+    const analise = conferirAnalise(bruto, r.transcricao, r.documentos);
+    ES.rn.etapa = etapas.length; render(true); await esperar(500);
     await gravar('reunioes', r.id, Object.assign({}, reuniaoPorId(r.id) || r, { analise, analisadaEm: agoraISO(), atualizadoEm: agoraISO() }));
     toast(analise.descartados ? `Leitura pronta. ${plural(analise.descartados, 'item foi descartado', 'itens foram descartados')}: o trecho não estava na transcrição.` : 'Leitura pronta. Todos os trechos conferidos.');
   } catch (x) { if (!(x && x.code === 'cancelled')) toast(mensagemErroIA(x), 'erro'); }
@@ -451,24 +476,25 @@ function detalheReuniao(r) {
   const lendo = ES.rn.analisando === r.id;
   const abas = [['resumo', 'Leitura do time'], ['transcricao', 'Transcrição'], ['pergunte', 'Pergunte à reunião']];
   let corpo;
-  if (lendo) corpo = salaDoTime(ETAPAS_REUNIAO, ES.rn.etapa, 'O time está lendo a reunião');
+  if (lendo) corpo = salaDoTime(etapasDaReuniao(r), ES.rn.etapa, ehDiagnostico(r) ? 'O time está lendo o diagnóstico' : 'O time está lendo a reunião');
   else if (ES.rn.aba === 'transcricao') corpo = transcricaoHTML(r);
   else if (ES.rn.aba === 'pergunte') corpo = pergunteHTML(r);
   else corpo = A ? leituraHTML(r) : `<div class="rn-chamar">${['atlas', 'sherlock', 'data', 'builder', 'report'].map((k) => rosto(k)).join('')}<h3>O time ainda não leu esta reunião</h3>
       <p class="sub">Resumo, combinados, o que trava, números ditos, ferramentas e a ata em PDF. Cada item vem com o trecho da conversa.</p>
       <button class="btn acento" data-acao="analisarReuniao" data-id="${esc(r.id)}" ${ia ? '' : 'disabled'}>${icone('ia')}Analisar com o time</button>${ia ? '' : '<p class="meta">A IA liga com o painel aberto pelo Claude.</p>'}</div>`;
   return `<article class="rn-detalhe">
-    <div class="rn-det-cab"><div><p class="olho">${esc(dataBR(r.data))}${e ? ' · ' + esc(e.nome) : ''}${s ? ' · ' + esc(s.nome) : ''}</p><h2 class="rn-det-titulo">${esc(r.titulo)}</h2>
+    <div class="rn-det-cab"><div><p class="olho">${ehDiagnostico(r) ? '<span class="tag diag">Diagnóstico do setor</span> ' : ''}${esc(dataBR(r.data))}${e ? ' · ' + esc(e.nome) : ''}${s ? ' · ' + esc(s.nome) : ''}</p><h2 class="rn-det-titulo">${esc(r.titulo)}</h2>
       <p class="meta">${plural(n, 'palavra', 'palavras')}${r.participantes ? ' · ' + esc(r.participantes) : ''}${A ? ' · lida ' + esc(relativo(r.analisadaEm)) : ''}</p></div>
       <div class="acoes">${A && !lendo ? `<button class="btn" data-acao="ataReuniao" data-id="${esc(r.id)}">${rosto('report', 'mini')}Ata em PDF</button><button class="btn fantasma so-editor" data-acao="analisarReuniao" data-id="${esc(r.id)}" ${ia ? '' : 'disabled'}>Ler de novo</button>` : ''}
-        <button class="btn perigo so-editor" data-acao="apagarReuniao" data-id="${esc(r.id)}">${icone('lixo')}Excluir</button></div></div>
+        <button class="btn so-editor" data-acao="editarReuniao" data-id="${esc(r.id)}">${icone('lapis')}Editar</button><button class="btn perigo so-editor" data-acao="apagarReuniao" data-id="${esc(r.id)}">${icone('lixo')}Excluir</button></div></div>
+    ${lendo ? '' : documentosHTML(r.documentos || [], r.id)}
     ${mapaConversa(r.transcricao)}
     ${lendo ? '' : `<div class="abas" role="tablist">${abas.map(([k, nome]) => `<button class="aba ${ES.rn.aba === k ? 'ativa' : ''}" data-acao="abaReuniao" data-id="${k}" role="tab" aria-selected="${ES.rn.aba === k}">${nome}</button>`).join('')}</div>`}
     ${corpo}
   </article>`;
 }
 // Trecho que abre a transcrição no ponto certo
-const botaoTrecho = (trecho) => trecho ? `<button class="trecho" data-acao="verTrecho" data-trecho="${esc(trecho)}" title="Ver na transcrição">“${esc(trecho)}”</button>` : '';
+const botaoTrecho = (trecho, fonte) => !trecho ? '' : fonte ? `<span class="trecho doc" title="Do documento ${esc(fonte)}">${icone('clipe')}${esc(fonte)}: “${esc(trecho)}”</span>` : `<button class="trecho" data-acao="verTrecho" data-trecho="${esc(trecho)}" title="Ver na transcrição">“${esc(trecho)}”</button>`;
 function leituraHTML(r) {
   const A = r.analise, s = setorPorId(r.setorId), e = empresaPorId(r.empresaId);
   const setorAlvo = ES.rn.setorDe[r.id] || r.setorId || '';
@@ -478,22 +504,27 @@ function leituraHTML(r) {
   const vazio = (t) => `<p class="vazio-mini">${t}</p>`;
   const cards = [];
   cards.push(`<section class="ag-card largo">${cabAgente('atlas', 'Resumo e pontos principais')}<p class="rn-resumo">${esc(A.resumo || 'Sem resumo.')}</p>
-    ${A.pontos.length ? `<ul class="rn-itens">${A.pontos.map((p) => `<li><span>${esc(p.texto)}</span>${botaoTrecho(p.trecho)}</li>`).join('')}</ul>` : ''}</section>`);
+    ${A.pontos.length ? `<ul class="rn-itens">${A.pontos.map((p) => `<li><span>${esc(p.texto)}</span>${botaoTrecho(p.trecho, p.fonte)}</li>`).join('')}</ul>` : ''}</section>`);
   if ((A.pautas || []).length) cards.push(`<section class="ag-card largo">${cabAgente('atlas', 'Pautas da conversa', `<span class="ag-conta">${A.pautas.length}</span>`)}
-    <ol class="rn-pautas">${A.pautas.map((p) => `<li><b>${esc(p.tema)}</b><span>${esc(p.texto)}</span>${botaoTrecho(p.trecho)}</li>`).join('')}</ol></section>`);
+    <ol class="rn-pautas">${A.pautas.map((p) => `<li><b>${esc(p.tema)}</b><span>${esc(p.texto)}</span>${botaoTrecho(p.trecho, p.fonte)}</li>`).join('')}</ol></section>`);
   cards.push(`<section class="ag-card largo">${cabAgente('atlas', 'Combinados', A.combinados.length ? `<button class="btn peq" data-acao="copiarCombinados" data-id="${esc(r.id)}">${icone('copiar')}Copiar</button>` : '')}
     ${A.combinados.length ? `<div class="rn-tabela"><div class="rn-linha cab"><span>O que ficou combinado</span><span>Quem</span><span>Quando</span></div>${A.combinados.map((c) =>
-      `<div class="rn-linha"><span>${esc(c.texto)}${botaoTrecho(c.trecho)}</span><span class="${c.responsavel ? '' : 'nao-dito'}">${esc(c.responsavel || 'não foi dito')}</span><span class="${c.prazo ? '' : 'nao-dito'}">${esc(c.prazo || 'não foi dito')}</span></div>`).join('')}</div>`
+      `<div class="rn-linha"><span>${esc(c.texto)}${botaoTrecho(c.trecho, c.fonte)}</span><span class="${c.responsavel ? '' : 'nao-dito'}">${esc(c.responsavel || 'não foi dito')}</span><span class="${c.prazo ? '' : 'nao-dito'}">${esc(c.prazo || 'não foi dito')}</span></div>`).join('')}</div>`
       : vazio('Nenhum combinado claro nesta conversa.')}</section>`);
   cards.push(`<section class="ag-card">${cabAgente('sherlock', 'O que trava', `<span class="ag-conta">${A.gargalos.length}</span>`)}${escolherSetor}
-    ${A.gargalos.length ? A.gargalos.map((g, i) => `<div class="rn-achado"><b>${esc(g.titulo)}</b><p>${esc(g.observacao)}</p>${botaoTrecho(g.trecho)}<div class="rn-achado-pe">${guardar('gargalo', i, (r.guardados || []).includes('g' + i))}</div></div>`).join('') : vazio('O Sherlock não achou trava dita com clareza.')}</section>`);
+    ${A.gargalos.length ? A.gargalos.map((g, i) => `<div class="rn-achado"><b>${esc(g.titulo)}</b><p>${esc(g.observacao)}</p>${botaoTrecho(g.trecho, g.fonte)}<div class="rn-achado-pe">${guardar('gargalo', i, (r.guardados || []).includes('g' + i))}</div></div>`).join('') : vazio('O Sherlock não achou trava dita com clareza.')}</section>`);
   cards.push(`<section class="ag-card">${cabAgente('data', 'Números ditos', `<span class="ag-conta">${A.numeros.length}</span>`)}
-    ${A.numeros.length ? `<ul class="rn-numeros">${A.numeros.map((x) => `<li><b>${esc(x.valor)}</b><span>${esc(x.sobre)}</span>${botaoTrecho(x.trecho)}</li>`).join('')}</ul><p class="meta">Só o que foi falado. Nenhuma conta foi feita.</p>` : vazio('Ninguém citou número nesta conversa.')}</section>`);
+    ${A.numeros.length ? `<ul class="rn-numeros">${A.numeros.map((x) => `<li><b>${esc(x.valor)}</b><span>${esc(x.sobre)}</span>${botaoTrecho(x.trecho, x.fonte)}</li>`).join('')}</ul><p class="meta">Só o que foi falado. Nenhuma conta foi feita.</p>` : vazio('Ninguém citou número nesta conversa.')}</section>`);
   cards.push(`<section class="ag-card">${cabAgente('builder', 'Ferramentas que dá para construir', `<span class="ag-conta">${A.ferramentas.length}</span>`)}
-    ${A.ferramentas.length ? A.ferramentas.map((f, i) => `<div class="rn-achado"><span class="tag oport">${esc(f.feita_em)}</span><b>${esc(f.nome)}</b><p>${esc(f.problema)}</p>${botaoTrecho(f.trecho)}
+    ${A.ferramentas.length ? A.ferramentas.map((f, i) => `<div class="rn-achado"><span class="tag oport">${esc(f.feita_em)}</span><b>${esc(f.nome)}</b><p>${esc(f.problema)}</p>${botaoTrecho(f.trecho, f.fonte)}
       <div class="rn-achado-pe">${guardar('oportunidade', i, (r.guardados || []).includes('f' + i))}<button class="btn peq acento" data-acao="construirDaReuniao" data-id="${esc(r.id)}" data-i="${i}">${icone('ia')}Construir</button></div></div>`).join('') : vazio('Nada que peça ferramenta nesta conversa.')}</section>`);
   cards.push(`<section class="ag-card">${cabAgente('atlas', 'Perguntas em aberto', `<span class="ag-conta">${A.perguntas.length}</span>`)}
-    ${A.perguntas.length ? `<ul class="rn-itens">${A.perguntas.map((p) => `<li><span>${esc(p.pergunta)} <em class="para-quem">para ${esc(p.para_quem)}</em></span>${botaoTrecho(p.trecho)}</li>`).join('')}</ul>` : vazio('Nada ficou em aberto.')}</section>`);
+    ${A.perguntas.length ? `<ul class="rn-itens">${A.perguntas.map((p) => `<li><span>${esc(p.pergunta)} <em class="para-quem">para ${esc(p.para_quem)}</em></span>${botaoTrecho(p.trecho, p.fonte)}</li>`).join('')}</ul>` : vazio('Nada ficou em aberto.')}</section>`);
+  if (A.diagnostico) { const D = A.diagnostico, cob = new Set((D.guia || []).map((g) => g.topico));
+    cards.unshift(`<section class="ag-card largo diag-na-reuniao">${cabAgente('scout', 'Diagnóstico do setor', `<span class="ag-conta">${cob.size}/${GUIA_DIAGNOSTICO.length}</span>`)}
+      <p>${esc((D.sobre[0] || {}).texto || 'O Scout montou o diagnóstico desta conversa.')}</p>
+      <p class="meta">${[[D.passo_a_passo.length, 'etapa', 'etapas'], [D.pessoas.length, 'pessoa', 'pessoas'], [D.ferramentas_usadas.length, 'ferramenta', 'ferramentas'], [D.queriam_ter.length, 'desejo', 'desejos'], [D.aprendi.length, 'aprendizado', 'aprendizados']].filter(([n]) => n).map(([n, um, v]) => plural(n, um, v)).join(' · ')}${GUIA_DIAGNOSTICO.length - cob.size ? ` · faltou perguntar ${plural(GUIA_DIAGNOSTICO.length - cob.size, 'tópico', 'tópicos')} do guia` : ''}</p>
+      ${s ? `<div class="acoes"><a class="btn acento" href="#s-${esc(s.id)}">${rosto('scout', 'mini')}Ver o diagnóstico completo do setor</a></div>` : '<p class="meta">Ligue a reunião a um setor (Editar) para o diagnóstico aparecer na aba do setor.</p>'}</section>`); }
   cards.push(`<section class="ag-card report">${cabAgente('report', 'Ata da reunião')}<p>Resumo, combinados, o que trava e as perguntas, num PDF com a marca da Real Forte. Você vê antes e só salva se aprovar.</p>
     <div class="acoes"><button class="btn primario" data-acao="ataReuniao" data-id="${esc(r.id)}">${icone('pdf')}Gerar a ata</button><button class="btn" data-acao="copiarResumoReuniao" data-id="${esc(r.id)}">${icone('copiar')}Copiar o resumo</button></div></section>`);
   return `${A.descartados ? `<p class="rn-conferencia">${icone('ok')}<span><b>Conferido.</b> ${plural(A.descartados, 'item foi descartado', 'itens foram descartados')} porque o trecho citado não estava na transcrição.</span></p>` : `<p class="rn-conferencia">${icone('ok')}<span><b>Conferido.</b> Cada item abaixo tem o trecho da conversa de onde saiu. Toque no trecho para ver.</span></p>`}
@@ -1448,7 +1479,9 @@ function ferramentasDoAtlas(depois) {
     { agente: 'sherlock', name: 'ver_setor', description: 'Detalhes de um setor: nota e saúde do check-up, pontos do check-up que não são "sim", gargalos e oportunidades (situação, horas), últimas anotações do "o que eu vi".',
       inputSchema: { type: 'object', properties: { setor: { type: 'string' }, empresa: { type: 'string', description: 'vazio = a empresa do escritório' } }, required: ['setor'] },
       execute: ({ setor, empresa }) => { const s = setorDe(setor, empresa); if (!s) nega('Setor não encontrado no painel.'); const d = diagnosticoDe(s);
-        return { setor: s.nome, responsavel: s.responsavel || '', saude: (SAUDE[d.saude] || SAUDE.sem).nome, nota: d.nota, checkup_sem_sim: d.itens.filter((x) => x.r && x.r !== 'sim').map((x) => ({ pergunta: x.texto, resposta: x.r === 'nao' ? 'Não' : 'Em parte', visto: x.ev })),
+        const J = diagnosticoJuntado(s.id), tx = (l) => l.map((x) => x.texto);   /* o diagnóstico agora é o do RF Voz (sem nota desde 03/12) */
+        return { setor: s.nome, responsavel: s.responsavel || '', saude: (SAUDE[d.saude] || SAUDE.sem).nome,
+          diagnostico: J.lido ? { primeiro_contato: dataBR(J.conversas[0].data), o_que_e: tx(J.sobre), passo_a_passo: tx(J.passo_a_passo), quem_e_quem: J.pessoas.map((p) => [p.nome, p.funcao, p.faz].filter(Boolean).join(' — ')), com_o_que_trabalham: tx(J.ferramentas_usadas), o_que_queriam_ter: tx(J.queriam_ter), aprendi: tx(J.aprendi), faltou_perguntar: GUIA_DIAGNOSTICO.filter(([id]) => !J.cobertos[id]).map(([, t]) => t) } : 'ainda não feito',
           itens: itensDo(s.id).map((g) => ({ titulo: g.titulo, tipo: ehOport(g) ? 'oportunidade' : 'gargalo', situacao: situacaoDe(g), horas_antes: g.horasAntes || '', horas_depois: g.horasDepois || '', proposta: String(g.proposta || '').slice(0, 300) })),
           anotacoes: notasDo(s.id).slice(0, 6).map((n) => ({ data: dataBR(n.data), texto: String(n.texto || '').slice(0, 500) })) }; } },
     { agente: 'data', name: 'ver_empresa', description: 'Números e setores de uma empresa do painel (nota do check-up, horas devolvidas, gargalos por situação, saúde de cada setor).',
@@ -1548,7 +1581,7 @@ function corCSS(nome, reserva) { try { const v = getComputedStyle(document.docum
 function dadosDoMapa(e) {
   const nos = [], ligas = [], C = { navy: '#0F2342', laranja: '#D9681A' };
   const corSit = { 'Aberto': corCSS('--st-aberto', '#7D889B'), 'Proposta pronta': corCSS('--st-proposta', '#D9681A'), 'Apresentado': corCSS('--st-apresentado', '#2F5EA8'), 'Em execução': corCSS('--st-execucao', '#A86E12'), 'Resolvido': corCSS('--st-resolvido', '#1F8A4C') };
-  const corSaude = { critico: '#E5484D', atencao: '#F0A020', saudavel: '#30A46C', andamento: '#4D8FF0', sem: '#98A2B3' };
+  const corSaude = { critico: '#E5484D', atencao: '#F0A020', saudavel: '#30A46C', andamento: '#4D8FF0', sem: '#98A2B3', diagnosticado: '#30A46C' };
   nos.push({ id: 'e', tipo: 'empresa', rot: e.nome, logo: logoDe(e), cor: C.navy, r: logoDe(e) ? 70 : 58, nivel: 0, det: resumoEmpresa(e), hash: 'e-' + e.id });
   setoresDa(e.id).forEach((s) => {
     const d = diagnosticoDe(s), sid = 's:' + s.id;
@@ -2061,3 +2094,269 @@ function gerenciarPerfis() {
   };
   pintar(); if (!d.open) d.showModal();
 }
+
+/* =====================================================================
+   11. DIAGNÓSTICO PELO RF VOZ (pedido do Lucas, 03/12)
+   O diagnóstico do setor deixa de ser o check-up de marcar: é a conversa do PRIMEIRO CONTATO com o setor,
+   gravada no RF Voz, mais os documentos que o setor mostrou. O Scout lê e escreve o diagnóstico.
+   ENTRA: reunião do tipo "diagnostico" (tipo novo; sem tipo = acompanhamento, a de sempre) + documentos
+          (PDF, planilha .xlsx/.csv, texto, foto) juntados antes da análise.
+   SAI:   na reunião, a leitura de sempre + o diagnóstico do Scout; na aba Diagnóstico do setor, tudo das
+          conversas de diagnóstico JUNTADO (decisão do Lucas: segundo diagnóstico junta, não substitui).
+   CONFERÊNCIA: todo item traz um trecho literal da conversa OU de um documento; sem isso, cai.
+          Nome de pessoa só se foi dito (o Lucas liberou nomes no diagnóstico, 03/12; ele revisa no Relatório).
+   SEM DADO: sem transcrição não analisa; sem documento, lê só a conversa.
+   F5: o rascunho e o documento ainda não guardados somem (a tela avisa). O que foi guardado fica.
+   ===================================================================== */
+// Guia da conversa: para o Lucas ler e perguntar (não é formulário). "id" liga o tópico ao que o Scout achou.
+const GUIA_DIAGNOSTICO = [
+  ['sobre', 'Me explica o setor', 'Para que ele existe, quem ele atende e o que entrega.'],
+  ['passo', 'O passo a passo', 'Um dia, ou um pedido, do começo ao fim: o que chega, o que fazem, para onde vai.'],
+  ['pessoas', 'Quem é quem', 'O nome de cada um e o que cada um faz. Quem cobre quando alguém falta.'],
+  ['ferramentas', 'Com o que trabalham', 'Sistema, planilha, papel, WhatsApp, e-mail. Onde a informação fica.'],
+  ['trava', 'O que trava', 'Onde atrasa, onde erra, o que fazem duas vezes, o que depende de uma pessoa só.'],
+  ['queriam', 'O que queriam ter', 'O que facilitaria a vida do setor, se pudesse pedir.'],
+  ['dependencias', 'De quem dependem', 'O que esperam de outros setores e quem espera por eles.'],
+  ['medida', 'Como sabem que foi bem', 'O número, o relatório ou o sinal de que o mês foi bom.'],
+  ['tentativas', 'O que já tentaram', 'O que já mudaram, o que deu certo e o que não pegou.'],
+  ['documentos', 'O que dá para me mostrar', 'Planilha, relatório, modelo de documento: peça e junte na reunião.']
+];
+const LIMITE_DOC = 25000, LIMITE_DOCS = 60000;   // caracteres de texto por documento e no total (o resto do texto não vai para a IA)
+const ehDiagnostico = (r) => r && r.tipo === 'diagnostico';
+const diagnosticosDoSetor = (setorId) => (S.reunioes || []).filter((r) => r.setorId === setorId && ehDiagnostico(r)).sort((a, b) => String(a.data || a.criadoEm).localeCompare(String(b.data || b.criadoEm)));
+
+/* ---------- Documentos da reunião ---------- */
+// Lê o documento no navegador e devolve { nome, tipo, tamanho, texto, imagem?, blob }
+async function lerDocumento(arq) {
+  const nome = arq.name || 'documento', ext = (nome.split('.').pop() || '').toLowerCase();
+  const doc = { nome, tipo: arq.type || '', tamanho: arq.size || 0, texto: '', blob: arq };
+  if (/^image\//.test(arq.type)) { doc.imagem = true; return doc; }
+  if (ext === 'pdf' || arq.type === 'application/pdf') {
+    const lib = window.pdfjsLib; if (!lib) throw new Error('A leitura de PDF não carregou (confira a internet).');
+    if (!lib.GlobalWorkerOptions.workerSrc) lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+    const pdf = await lib.getDocument({ data: new Uint8Array(await arq.arrayBuffer()) }).promise; const partes = [];
+    for (let p = 1; p <= Math.min(pdf.numPages, 40) && partes.join('\n').length < LIMITE_DOC; p++) {
+      const c = await (await pdf.getPage(p)).getTextContent(); partes.push(c.items.map((i) => i.str).join(' '));
+    }
+    doc.texto = partes.join('\n').replace(/[ \t]+/g, ' ').trim();
+  } else if (ext === 'xlsx') {
+    const linhas = await lerXlsx(await arq.arrayBuffer());
+    doc.texto = linhas.slice(0, 400).map((l) => l.map((c) => String(c == null ? '' : c)).join('\t')).join('\n');
+  } else if (['csv', 'tsv'].includes(ext)) {
+    doc.texto = lerTextoTabela(await arq.text()).slice(0, 400).map((l) => l.join('\t')).join('\n');
+  } else doc.texto = (await arq.text()).trim();
+  doc.texto = doc.texto.slice(0, LIMITE_DOC);
+  if (!doc.texto) throw new Error(`Não achei texto em "${nome}". Se for PDF escaneado, mande a foto da página.`);
+  return doc;
+}
+const descricaoDoc = (d) => d.imagem ? 'foto' : `${plural(contarPalavras(d.texto), 'palavra', 'palavras')}${d.texto.length >= LIMITE_DOC ? ' (o começo)' : ''}`;
+function documentosHTML(lista, alvo) {
+  return `<div class="rn-docs" data-docs="${esc(alvo)}">
+    <div class="rn-docs-cab"><b>${icone('clipe')}Documentos da reunião</b><span class="meta">PDF, planilha, foto ou texto que o setor mostrou. Vai junto para o time.</span>
+      <label class="btn peq so-editor">${icone('mais')}Juntar documento<input type="file" data-doc-reuniao="${esc(alvo)}" accept=".pdf,.xlsx,.csv,.tsv,.txt,.md,image/*,application/pdf,text/plain" multiple hidden></label></div>
+    ${lista.length ? `<ul class="rn-docs-lista">${lista.map((d, i) => `<li><span class="rn-doc-ic">${icone(d.imagem ? 'camera' : 'documento')}</span><span class="rn-doc-nome"><b>${esc(d.nome)}</b><small>${esc(descricaoDoc(d))}</small></span>
+      <button type="button" class="icone-btn so-editor" data-acao="tirarDocReuniao" data-id="${esc(alvo)}" data-i="${i}" aria-label="Tirar ${esc(d.nome)}">${icone('x')}</button></li>`).join('')}</ul>` : ''}
+  </div>`;
+}
+// Guarda os documentos do rascunho no cofre do Lab (envelope, como os arquivos das anotações) e devolve o registro sem o arquivo
+async function guardarDocumentos(lista) {
+  const saida = [];
+  for (const d of lista) {
+    const reg = { nome: d.nome, tipo: d.tipo, tamanho: d.tamanho, texto: d.texto || '', imagem: !!d.imagem };
+    if (d.blob && assets) { try { const a = await guardarArquivo({ blob: d.blob, nome: d.nome, tamanho: d.tamanho, tipoOriginal: d.tipo }); reg.anexo = { id: a.id, partes: a.partes }; } catch (_) { /* sem o arquivo, o texto já basta para o time */ } }
+    saida.push(reg);
+  }
+  return saida;
+}
+// Foto guardada → Blob de novo (para mandar à IA)
+async function blobDoDocumento(d) {
+  if (d.blob) return d.blob;
+  if (!d.anexo) return null;
+  const pedacos = [];
+  for (const pid of (d.anexo.partes || [d.anexo.id])) { const env = await (await fetch(srcAnexo(pid))).json(); pedacos.push(Uint8Array.from(atob(env.base64), (c) => c.charCodeAt(0))); }
+  return new Blob(pedacos, { type: d.tipo || 'image/jpeg' });
+}
+async function juntarDocumentos(alvo, arquivos) {
+  const lista = alvo ? (reuniaoPorId(alvo) || {}).documentos || [] : (rascunhoReuniao().documentos = rascunhoReuniao().documentos || []);
+  const novos = [];
+  for (const arq of arquivos) {
+    try { novos.push(await lerDocumento(arq)); } catch (x) { toast(x.message || `Não deu para ler "${arq.name}".`, 'erro'); }
+  }
+  if (!novos.length) return;
+  const total = lista.concat(novos).reduce((t, d) => t + (d.texto || '').length, 0);
+  if (total > LIMITE_DOCS) toast('Os documentos passaram do tamanho que o time lê de uma vez: vai o começo de cada um.', '');
+  if (!alvo) { lerFormReuniao(); lista.push(...novos); render(true); toast(`${plural(novos.length, 'documento juntado', 'documentos juntados')}. Ele vai junto quando você guardar.`); return; }
+  // reunião já guardada: guarda o arquivo agora e oferece ler de novo
+  const r = reuniaoPorId(alvo); if (!r) return;
+  try {
+    const guardados = await guardarDocumentos(novos);
+    await gravar('reunioes', r.id, Object.assign({}, r, { documentos: (r.documentos || []).concat(guardados), atualizadoEm: agoraISO() }));
+    toast(`${plural(novos.length, 'documento juntado', 'documentos juntados')}. Toque em “Ler de novo” para o time ler junto.`);
+  } catch (x) { toast(x.message, 'erro'); }
+}
+async function tirarDocReuniao(alvo, i) {
+  if (!alvo) { const R = lerFormReuniao(); (R.documentos || []).splice(Number(i), 1); render(true); return; }
+  const r = reuniaoPorId(alvo); if (!r) return; const docs = (r.documentos || []).slice(); const d = docs[Number(i)]; if (!d) return;
+  if (!(await confirmar('Tirar este documento da reunião?', `“${d.nome}” deixa de ir para o time. O que já foi lido continua na leitura até você ler de novo.`, 'Tirar', true))) return;
+  docs.splice(Number(i), 1);
+  try { await gravar('reunioes', r.id, Object.assign({}, r, { documentos: docs, atualizadoEm: agoraISO() })); } catch (x) { toast(x.message, 'erro'); }
+}
+// Texto dos documentos para o prompt, com o limite total
+function documentosParaPrompt(docs) {
+  let sobra = LIMITE_DOCS;
+  return (docs || []).map((d, i) => { if (d.imagem) return `[D${i + 1}] ${d.nome} (foto, vai anexada)`; const t = (d.texto || '').slice(0, Math.max(0, sobra)); sobra -= t.length; return `[D${i + 1}] ${d.nome}\n${t}`; }).join('\n\n');
+}
+
+/* ---------- O Scout: o diagnóstico do primeiro contato ---------- */
+function promptDiagnostico() {
+  return `
+- Scout (é o PRIMEIRO CONTATO do consultor com este setor): monte o DIAGNÓSTICO do setor em "diagnostico":
+  "sobre" (o que é o setor, para que existe e quem atende), "passo_a_passo" (as etapas do trabalho, na ordem), "pessoas" (cada pessoa CITADA:
+  "nome" só se o nome foi dito, "funcao" se foi dita, "faz" o que ela faz), "ferramentas_usadas" (sistema, planilha, papel, WhatsApp…),
+  "queriam_ter" (o que o setor disse que gostaria de ter), "aprendi" (o que o consultor aprendeu sobre o setor, em frases de quem aprendeu),
+  "outros" (o que mais for importante para o relatório do setor) e "guia" (quais tópicos do guia apareceram na conversa, com o trecho).
+  Tópicos do guia: ${GUIA_DIAGNOSTICO.map(([id, t]) => `${id} = ${t}`).join('; ')}.`;
+}
+const FORMATO_DIAGNOSTICO = `,
+"diagnostico":{"sobre":[{"texto":"","trecho":""}],"passo_a_passo":[{"texto":"","trecho":""}],"pessoas":[{"nome":"","funcao":"","faz":"","trecho":""}],
+"ferramentas_usadas":[{"texto":"","trecho":""}],"queriam_ter":[{"texto":"","trecho":""}],"aprendi":[{"texto":"","trecho":""}],"outros":[{"texto":"","trecho":""}],
+"guia":[{"topico":"id do tópico","trecho":""}]}`;
+// Confere o diagnóstico do Scout com a mesma regra: trecho literal na conversa ou num documento; nome só se foi dito
+function conferirDiagnostico(bruto, ondeExiste, fonteDe, todoTexto) {
+  const d = bruto && typeof bruto === 'object' ? bruto : {};
+  const str = (v) => String(v == null ? '' : v).trim();
+  let caiu = 0;
+  const lista = (k, campos, limite) => (Array.isArray(d[k]) ? d[k] : []).filter((x) => x && typeof x === 'object').map((x) => {
+    const o = { trecho: str(x.trecho) }; campos.forEach((c) => { o[c] = str(x[c]); }); return o;
+  }).filter((x) => { const ok = campos.some((c) => x[c]) && ondeExiste(x.trecho); if (!ok) caiu++; else x.fonte = fonteDe(x.trecho); return ok; }).slice(0, limite);
+  const pessoas = lista('pessoas', ['nome', 'funcao', 'faz'], 30);
+  pessoas.forEach((p) => { if (p.nome && !comparavel(todoTexto).includes(comparavel(p.nome))) p.nome = ''; });   // nome que não foi dito some
+  const ids = GUIA_DIAGNOSTICO.map(([id]) => id);
+  const guia = lista('guia', ['topico'], 20).filter((g) => ids.includes(g.topico));
+  return {
+    sobre: lista('sobre', ['texto'], 4), passo_a_passo: lista('passo_a_passo', ['texto'], 15), pessoas: pessoas.filter((p) => p.nome || p.funcao),
+    ferramentas_usadas: lista('ferramentas_usadas', ['texto'], 12), queriam_ter: lista('queriam_ter', ['texto'], 10),
+    aprendi: lista('aprendi', ['texto'], 12), outros: lista('outros', ['texto'], 10), guia, descartados: caiu
+  };
+}
+// Junta o diagnóstico de todas as conversas de diagnóstico do setor (sem repetir o mesmo texto)
+function diagnosticoJuntado(setorId) {
+  const conversas = diagnosticosDoSetor(setorId);
+  const J = { conversas, sobre: [], passo_a_passo: [], pessoas: [], ferramentas_usadas: [], queriam_ter: [], aprendi: [], outros: [], trava: [], cobertos: {} };
+  const viu = new Set();
+  conversas.forEach((r) => {
+    const D = r.analise && r.analise.diagnostico; if (!D) return;
+    ['sobre', 'passo_a_passo', 'ferramentas_usadas', 'queriam_ter', 'aprendi', 'outros'].forEach((k) => (D[k] || []).forEach((x) => { const c = k + comparavel(x.texto); if (viu.has(c)) return; viu.add(c); J[k].push(Object.assign({ reuniao: r.id }, x)); }));
+    (D.pessoas || []).forEach((p) => {
+      const igual = p.nome && J.pessoas.find((q) => q.nome && comparavel(q.nome) === comparavel(p.nome));
+      if (igual) { if (p.faz && !comparavel(igual.faz).includes(comparavel(p.faz))) igual.faz = [igual.faz, p.faz].filter(Boolean).join('; '); if (!igual.funcao) igual.funcao = p.funcao; }
+      else J.pessoas.push(Object.assign({ reuniao: r.id }, p));
+    });
+    (D.guia || []).forEach((g) => { if (!J.cobertos[g.topico]) J.cobertos[g.topico] = Object.assign({ reuniao: r.id }, g); });
+    ((r.analise.gargalos) || []).forEach((g) => J.trava.push(Object.assign({ reuniao: r.id }, g)));
+  });
+  J.lido = conversas.some((r) => r.analise && r.analise.diagnostico);
+  return J;
+}
+const trechoDe = (x) => x.trecho ? `<a class="trecho diag-trecho" href="#rn-${esc(x.reuniao || '')}" title="${x.fonte ? 'Do documento ' + esc(x.fonte) : 'Abrir a conversa'}">${x.fonte ? `${icone('clipe')}${esc(x.fonte)}: ` : ''}“${esc(x.trecho)}”</a>` : '';
+
+/* ---------- Aba "Diagnóstico" do setor (no lugar das perguntas de marcar) ---------- */
+function diagnosticoPorVozHTML(s) {
+  const J = diagnosticoJuntado(s.id), feitos = J.conversas;
+  const outras = (S.reunioes || []).filter((r) => r.setorId === s.id && !ehDiagnostico(r));
+  const topo = `<section class="diag-voz-topo">${rosto('scout', 'grande')}<div class="diag-voz-tx">
+      <span class="rotulo">Diagnóstico do setor · Scout</span>
+      <h2>${feitos.length ? `${J.lido ? 'Feito' : 'Gravado, falta o time ler'} · ${plural(feitos.length, 'conversa', 'conversas')}` : 'Ainda não feito'}</h2>
+      <p class="meta">${feitos.length ? `Primeiro contato em ${esc(dataBR(feitos[0].data))}. Outra conversa de diagnóstico junta com esta.` : 'Converse com o setor seguindo o guia abaixo e grave no RF Voz. O Scout escreve o diagnóstico; você revisa.'}</p></div>
+    <div class="acoes so-editor"><button class="btn acento" data-acao="gravarDiagnostico" data-id="${esc(s.id)}">${icone('mic')}${feitos.length ? 'Gravar mais uma conversa' : 'Gravar o diagnóstico'}</button>
+      ${J.lido ? `<button class="btn" data-acao="diagParaRelatorio" data-id="${esc(s.id)}">${rosto('report', 'mini')}Levar para o Relatório</button>` : ''}</div></section>`;
+  const guia = `<section class="painel diag-guia"><div class="painel-corpo"><h2>Guia da conversa</h2><p class="meta">Para você perguntar ao setor. Não precisa seguir a ordem nem marcar nada: o Scout vê na gravação o que foi conversado${J.lido ? ' e mostra o que ficou faltando' : ''}.</p>
+    <ol class="diag-topicos">${GUIA_DIAGNOSTICO.map(([id, t, dica]) => { const c = J.cobertos[id]; return `<li class="${J.lido ? (c ? 'coberto' : 'faltou') : ''}"><b>${esc(t)}</b><span>${esc(dica)}</span>${J.lido ? (c ? `<em class="diag-ok">${icone('ok')}conversado</em>` : '<em class="diag-falta">faltou perguntar</em>') : ''}</li>`; }).join('')}</ol></div></section>`;
+  const usar = outras.length ? `<section class="painel"><div class="painel-corpo"><h2>Reuniões deste setor que ainda não são diagnóstico</h2><p class="meta">Se uma delas foi o primeiro contato, use como diagnóstico: o time lê de novo com o Scout.</p>
+    <ul class="diag-outras">${outras.map((r) => `<li><a href="#rn-${esc(r.id)}"><b>${esc(r.titulo)}</b><span class="meta">${esc(dataBR(r.data))}</span></a><button class="btn peq so-editor" data-acao="usarComoDiagnostico" data-id="${esc(r.id)}" ${ia ? '' : 'disabled'}>${rosto('scout', 'mini')}Usar como diagnóstico</button></li>`).join('')}</ul></div></section>` : '';
+  if (!J.lido) return topo + usar + guia;
+  const bloco = (titulo, itens, linha, agente) => itens.length ? `<section class="ag-card ${['sobre', 'passo_a_passo', 'pessoas'].includes(titulo[1]) ? 'largo' : ''}">${cabAgente(agente || 'scout', titulo[0], `<span class="ag-conta">${itens.length}</span>`)}${linha(itens)}</section>` : '';
+  const lista = (itens) => `<ul class="rn-itens">${itens.map((x) => `<li><span>${esc(x.texto)}</span>${trechoDe(x)}</li>`).join('')}</ul>`;
+  const cards = [
+    bloco(['O que é o setor', 'sobre'], J.sobre, lista),
+    bloco(['O passo a passo', 'passo_a_passo'], J.passo_a_passo, (it) => `<ol class="rn-pautas">${it.map((x) => `<li><span>${esc(x.texto)}</span>${trechoDe(x)}</li>`).join('')}</ol>`),
+    bloco(['Quem é quem', 'pessoas'], J.pessoas, (it) => `<div class="rn-tabela diag-pessoas"><div class="rn-linha cab"><span>Pessoa</span><span>Função</span><span>O que faz</span></div>${it.map((p) => `<div class="rn-linha"><span><b>${esc(p.nome || 'nome não foi dito')}</b></span><span class="${p.funcao ? '' : 'nao-dito'}">${esc(p.funcao || 'não foi dita')}</span><span>${esc(p.faz)}${trechoDe(p)}</span></div>`).join('')}</div><p class="meta">Só nomes que foram ditos na conversa. Revise antes de levar para o Relatório.</p>`),
+    bloco(['Com o que trabalham', 'ferramentas_usadas'], J.ferramentas_usadas, lista),
+    bloco(['O que trava', 'trava'], J.trava, (it) => it.map((g) => `<div class="rn-achado"><b>${esc(g.titulo)}</b><p>${esc(g.observacao)}</p>${trechoDe(g)}<div class="rn-achado-pe"><a class="btn peq" href="#rn-${esc(g.reuniao)}">Guardar como gargalo na reunião</a></div></div>`).join(''), 'sherlock'),
+    bloco(['O que queriam ter', 'queriam_ter'], J.queriam_ter, lista, 'builder'),
+    bloco(['O que eu aprendi', 'aprendi'], J.aprendi, lista),
+    bloco(['Outros pontos importantes', 'outros'], J.outros, lista)
+  ].filter(Boolean);
+  return topo + `<div class="ag-grade diag-grade">${cards.join('')}</div>` + guia + usar;
+}
+// "Gravar o diagnóstico": abre o RF Voz já como diagnóstico deste setor
+function gravarDiagnostico(setorId) {
+  const s = setorPorId(setorId); if (!s) return;
+  const ja = diagnosticosDoSetor(s.id).length;
+  ES.rn.rascunho = { titulo: `${ja ? 'Diagnóstico (continuação)' : 'Diagnóstico'} · ${s.nome}`, data: hojeISO(), empresaId: s.empresaId, setorId: s.id, participantes: '', transcricao: '', tipo: 'diagnostico', documentos: [] };
+  location.hash = 'rn-nova';
+}
+async function usarComoDiagnostico(id) {
+  const r = reuniaoPorId(id); if (!r) return;
+  if (!(await confirmar('Usar esta reunião como diagnóstico do setor?', 'O time lê de novo com o Scout e monta o diagnóstico. A transcrição e o que você já guardou não mudam.', 'Usar e ler de novo'))) return;
+  try { await gravar('reunioes', r.id, Object.assign({}, r, { tipo: 'diagnostico', atualizadoEm: agoraISO() })); location.hash = 'rn-' + r.id; setTimeout(() => analisarReuniao(r.id), 150); }
+  catch (x) { toast(x.message, 'erro'); }
+}
+// Report: leva quem é quem e a data do primeiro contato para o Relatório do setor (você revisa lá)
+async function diagParaRelatorio(setorId) {
+  const s = setorPorId(setorId); if (!s) return;
+  const J = diagnosticoJuntado(s.id), P = rascunhoPassagem(s);
+  let novas = 0;
+  J.pessoas.filter((p) => p.nome).forEach((p) => {
+    if (P.pessoas.some((q) => comparavel(q.nome) === comparavel(p.nome))) return;
+    P.pessoas.push({ nome: p.nome, funcao: p.funcao || '', atividades: p.faz || '' }); novas++;
+  });
+  if (!P.inicio && J.conversas[0]) P.inicio = J.conversas[0].data;
+  P.diagnostico = true;   /* a leitura do relatório passa a usar o diagnóstico */
+  if (await guardarPassagem(s.id, true)) { toast(`${novas ? plural(novas, 'pessoa foi', 'pessoas foram') + ' para a Equipe do setor' : 'A equipe já estava no Relatório'}. Gere os textos do relatório para entrar o diagnóstico.`); location.hash = 'sr-' + s.id; }
+}
+
+/* ---------- Editar a reunião (título, data, empresa, setor, quem estava, tipo) ---------- */
+function editarReuniao(id) {
+  const r = reuniaoPorId(id); if (!r) return;
+  const E = { titulo: r.titulo || '', data: r.data || hojeISO(), empresaId: r.empresaId || '', setorId: r.setorId || '', participantes: r.participantes || '', tipo: r.tipo === 'diagnostico' ? 'diagnostico' : 'acompanhamento' };
+  const d = document.getElementById('dlg'); d.className = 'dlg';
+  const pintar = () => {
+    d.innerHTML = `<div class="dlg-form"><div class="dlg-cab"><div><h2 id="dlg-titulo">Editar reunião</h2><p>A transcrição e a leitura do time não mudam.</p></div><button type="button" class="icone-btn" data-fechar aria-label="Fechar">${icone('x')}</button></div>
+      <div class="dlg-corpo">
+        <div class="campo largo"><label for="er-titulo">Título</label><input id="er-titulo" value="${esc(E.titulo)}"></div>
+        <div class="campo"><label for="er-data">Data</label><input type="date" id="er-data" value="${esc(E.data)}"></div>
+        <div class="campo"><label for="er-tipo">Tipo</label><select id="er-tipo"><option value="acompanhamento" ${E.tipo !== 'diagnostico' ? 'selected' : ''}>Acompanhamento</option><option value="diagnostico" ${E.tipo === 'diagnostico' ? 'selected' : ''}>Diagnóstico do setor (primeiro contato)</option></select></div>
+        <div class="campo"><label for="er-empresa">Empresa</label><select id="er-empresa">${opcoesEmpresa(E.empresaId)}</select></div>
+        <div class="campo"><label for="er-setor">Setor</label><select id="er-setor" ${E.empresaId ? '' : 'disabled'}>${opcoesSetor(E.empresaId, E.setorId)}</select></div>
+        <div class="campo largo"><label for="er-quem">Quem estava</label><input id="er-quem" value="${esc(E.participantes)}"></div>
+        <p class="meta" id="er-aviso">${E.tipo === 'diagnostico' && r.tipo !== 'diagnostico' ? 'Virando diagnóstico: depois de salvar, toque em “Ler de novo” para o Scout montar o diagnóstico.' : ''}</p>
+      </div>
+      <div class="dlg-rodape"><div class="dir"><button type="button" class="btn" data-fechar>Cancelar</button><button type="button" class="btn acento" id="er-salvar">Salvar</button></div></div></div>`;
+  };
+  const ler = () => { const v = (k) => (d.querySelector('#er-' + k) || {}).value; E.titulo = v('titulo'); E.data = v('data'); E.tipo = v('tipo'); E.participantes = v('quem'); E.empresaId = v('empresa'); E.setorId = v('setor') || ''; };
+  d.onchange = (ev) => { if (ev.target.id === 'er-empresa') { ler(); E.setorId = ''; pintar(); } else if (ev.target.id === 'er-tipo') { ler(); pintar(); } };
+  d.onclick = async (ev) => {
+    if (!ev.target.closest('#er-salvar')) return;
+    ler();
+    try {
+      await gravar('reunioes', r.id, Object.assign({}, reuniaoPorId(r.id) || r, { titulo: E.titulo.trim() || r.titulo, data: E.data || r.data, empresaId: E.empresaId || '', setorId: E.empresaId ? E.setorId : '', participantes: E.participantes.trim(), tipo: E.tipo, atualizadoEm: agoraISO() }));
+      d.close(); toast('Reunião atualizada.');
+    } catch (x) { toast(x.message, 'erro'); }
+  };
+  pintar(); d.showModal();
+}
+
+// botões e arquivos desta parte
+Object.assign(ACOES_ESTUDIO, {
+  gravarDiagnostico: (id) => gravarDiagnostico(id),
+  usarComoDiagnostico: (id) => usarComoDiagnostico(id),
+  diagParaRelatorio: (id) => diagParaRelatorio(id),
+  editarReuniao: (id) => editarReuniao(id),
+  tirarDocReuniao: (id, el) => tirarDocReuniao(id, el && el.dataset ? el.dataset.i : 0),
+  tipoReuniao: (id) => { const R = lerFormReuniao(); R.tipo = id === 'diagnostico' ? 'diagnostico' : 'acompanhamento'; render(true); }
+});
+document.addEventListener('change', (ev) => {
+  const el = ev.target; if (!el || !el.dataset || el.dataset.docReuniao == null) return;
+  const arquivos = [...(el.files || [])]; el.value = ''; if (arquivos.length) juntarDocumentos(el.dataset.docReuniao, arquivos);
+});
