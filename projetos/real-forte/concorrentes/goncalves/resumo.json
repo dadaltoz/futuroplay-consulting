@@ -1,0 +1,64 @@
+{
+ "url": "https://consultoriagoncalves.com.br/",
+ "titulo": "Consultoria de Empresas - Gonçalves Consultoria e Assessoria",
+ "descricao": "A Gonçalves Consultoria Assessoria atua há mais de quinze anos nas áreas de consultoria, assessoria, mentoria, conselho estratégico e administração",
+ "titulos": [
+  "H3 A Empresa",
+  "H2 Trabalhamos para o seu Sucesso",
+  "H3 Serviços",
+  "H3 Estratégia de Negocios",
+  "H3 Gestão de Crise",
+  "H3 Estratégia Tributária",
+  "H3 Aceleração e Expansão de Negócios",
+  "H3 Nossos Clientes",
+  "H3 Instagram"
+ ],
+ "botoes": [
+  "Fale Conosco",
+  "Saiba mais",
+  "Saiba mais",
+  "Saiba mais",
+  "Saiba mais",
+  "Conheça todos serviços",
+  "Configurações",
+  "Aceitar Todos"
+ ],
+ "fontes": [
+  "Lato"
+ ],
+ "tem_video": false,
+ "cores_hex": [
+  [
+   "fundo",
+   "#0F2751"
+  ],
+  [
+   "fundo",
+   "#DDDDDD"
+  ],
+  [
+   "fundo",
+   "#00294D"
+  ],
+  [
+   "fundo",
+   "#C4A470"
+  ],
+  [
+   "fundo",
+   "#221F1F"
+  ],
+  [
+   "fundo",
+   "#4054B2"
+  ],
+  [
+   "fundo",
+   "#00294D"
+  ],
+  [
+   "fundo",
+   "#001E38"
+  ]
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "url": "https://www.tondoconsultoria.com.br/",
+ "titulo": "Tondo Consultoria | Empresas Familiares",
+ "descricao": "Tondo Consultoria, especializados em apoiar Famílias Empresárias e Empresas Familiares em seus desafios de organização, Sucessão e estruturação da Governança.",
+ "titulos": [
+  "H2 NOSSO LEGADO",
+  "H2 ÁREAS DE ATUAÇÃO",
+  "H2 SOBRE NÓS",
+  "H2 Baixe nossos e-books",
+  "H2 NOSSOS PROFISSIONAIS",
+  "H2 CONTATO Tondo Consultoria"
+ ],
+ "botoes": [
+  "Baixe gratuitamente!"
+ ],
+ "fontes": [
+  "open sans",
+  "roboto-thin",
+  "raleway",
+  "avenir-lt-w01_35-light1475496"
+ ],
+ "tem_video": true,
+ "cores_hex": [
+  [
+   "fundo",
+   "#EAF4F6"
+  ],
+  [
+   "fundo",
+   "#DDDDDD"
+  ],
+  [
+   "fundo",
+   "#026860"
+  ],
+  [
+   "fundo",
+   "#FFFFFF"
+  ],
+  [
+   "fundo",
+   "#DDDDDD"
+  ],
+  [
+   "fundo",
+   "#026860"
+  ],
+  [
+   "fundo",
+   "#026860"
+  ],
+  [
+   "fundo",
+   "#000000"
+  ]
+ ]
+}
