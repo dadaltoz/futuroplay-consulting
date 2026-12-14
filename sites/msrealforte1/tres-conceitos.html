@@ -1,0 +1,173 @@
+<title>Três conceitos Real Forte</title>
+<meta name="claude:search" content="Página de esboço com três conceitos para o site novo de uma consultoria empresarial de Vitória. Cada conceito tem uma tela de abertura desenhada numa moldura de navegador, a ideia, a interação e por que vende. Parece um caderno de propostas de agência, com um receituário, uma linha do tempo e um raio-x interativo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: caderno de propostas para o dono escolher um caminho
+   IDEA a mesa do estúdio com três provas de tela abertas lado a lado, cada uma com a ficha técnica
+   PICTURE três telas de abertura desenhadas em moldura de navegador: receituário, linha do tempo, raio-x vivo
+   COLOUR azul-marinho Real Forte #0F2342, laranja #D9681A, papel #F7F5F1, verde clínico só no raio-x
+   TYPE Fraunces (títulos das telas, voz de consultório tradicional) + Inter
+   LAYOUT laptop: cada conceito é uma faixa com a tela grande à esquerda e a ficha à direita; celular: tela e ficha empilhadas */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#0c1424);--ink:light-dark(#0f2342,#eef1f6);--muted:light-dark(#566175,#9aa6ba);--card:light-dark(#fff,#141f35);--line:light-dark(#e3ded6,#243250);--navy:#0f2342;--laranja:#d9681a;--papel:#fbf8f2;--verde:#1f8a5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.topo{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem)}
+.topo h1{font:700 clamp(32px,4.4vw,50px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 12px;max-width:24ch}
+.topo p{margin:0;max-width:66ch;color:#c9d3e4}
+.topo .reco{margin-top:18px;display:inline-flex;gap:10px;align-items:center;background:var(--laranja);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.conceito{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;border-top:1px solid var(--line)}
+.conceito:first-of-type{border-top:0}
+.ficha h2{font:700 clamp(26px,3vw,34px)/1.1 Fraunces,Georgia,serif;margin:4px 0 10px;letter-spacing:-.02em}
+.ficha .num{color:var(--laranja);font-weight:700}
+.ficha dl{margin:16px 0 0;display:grid;gap:12px}
+.ficha dt{font-weight:700;font-size:14px}
+.ficha dd{margin:2px 0 0;color:var(--muted)}
+.selo{display:inline-block;background:var(--laranja);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px}
+.risco{margin-top:14px;font-size:14px;border-left:3px solid var(--laranja);padding-left:10px;color:var(--muted)}
+.tela{background:var(--card);border-radius:14px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(15,35,66,.45);overflow:hidden;border:1px solid var(--line)}
+.barra{display:flex;gap:6px;align-items:center;padding:10px 12px;background:light-dark(#efeae2,#1b2742)}
+.barra i{width:10px;height:10px;border-radius:50%;background:#d4cdc2}
+.barra span{margin-left:10px;font-size:12px;color:var(--muted);background:var(--card);border-radius:6px;padding:2px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.site{background:var(--papel);color:var(--navy);padding:22px 24px 26px;min-height:360px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;margin-bottom:22px;flex-wrap:wrap}
+.nav b{font-family:Fraunces,Georgia,serif;font-size:17px}
+.nav .bt{background:var(--laranja);color:#fff;border-radius:999px;padding:5px 12px;font-weight:600}
+.site h3{font:700 clamp(28px,3.4vw,42px)/1.04 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;max-width:14ch}
+.site p{margin:0 0 14px;font-size:15px;max-width:52ch;color:#3a4a64}
+/* 1. receituário */
+.c1{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.sintomas{display:grid;gap:8px}
+.sintomas button{all:unset;cursor:pointer;background:#fff;border:1px solid #e2dccf;border-radius:10px;padding:9px 12px;font-size:14px;color:var(--navy)}
+.sintomas button[aria-pressed=true]{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja);font-weight:600}
+.rx{background:#fff;border:1px solid #e2dccf;border-radius:4px;padding:16px;font-size:14px;box-shadow:inset 0 4px 0 var(--laranja)}
+.rx b.rxl{font:700 34px/1 Fraunces,Georgia,serif;color:var(--laranja)}
+.rx h4{margin:6px 0 4px;font:700 19px/1.15 Fraunces,Georgia,serif}
+.rx small{display:block;color:#6a7486;margin-top:10px;font-size:13px}
+/* 2. linha do tempo */
+.linha{position:relative;height:150px;margin:14px 0 6px}
+.linha .eixo{position:absolute;left:0;right:0;top:78px;height:10px;border-radius:5px;background:linear-gradient(90deg,#c7d2e4,var(--navy) 70%,var(--laranja))}
+.marco{position:absolute;top:0;transform:translateX(-50%);text-align:center;width:96px;font-size:12px;line-height:1.25}
+.marco b{display:block;font:700 18px Fraunces,Georgia,serif}
+.marco::after{content:"";position:absolute;left:50%;top:72px;width:2px;height:22px;background:var(--navy)}
+.marco.baixo{top:100px}
+.marco.baixo::after{top:-22px}
+.logos{display:flex;flex-wrap:wrap;gap:6px}
+.logos span{font-size:12px;border:1px solid #d9d2c4;border-radius:999px;padding:3px 10px;background:#fff}
+/* 3. raio-x */
+.c3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.areas{display:grid;gap:7px}
+.areas label{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.areas input{accent-color:var(--laranja);width:100%}
+.fig{position:relative;min-height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.alvo{font-size:14px;margin-top:10px;background:#fff;border:1px solid #e2dccf;border-radius:10px;padding:10px 12px}
+.alvo b{color:var(--laranja)}
+.rodape{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.conceito{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.c1,.c3{grid-template-columns:minmax(0,1fr)}.linha{height:auto;display:grid;gap:8px}.linha .eixo,.marco::after{display:none}.marco,.marco.baixo{position:static;transform:none;width:auto;text-align:left}.site{padding:18px 16px 22px}}
+</style>
+
+<header class="band topo"><div class="wrap">
+  <h1>Três caminhos para o site novo da Real Forte</h1>
+  <p>Esboços da tela de abertura de cada conceito, feitos a partir do diagnóstico do site antigo e dos concorrentes. Nada aqui é o site pronto: você escolhe um no painel e só então o Pixel constrói.</p>
+  <span class="reco">Recomendado: 1 · O consultório</span>
+</div></header>
+
+<main>
+<section class="band" id="c1"><div class="wrap conceito">
+  <div class="tela"><div class="barra"><i></i><i></i><i></i><span>realforteconsultoria.com.br</span></div>
+    <div class="site"><div class="nav"><b>Real Forte</b><span>Especialidades · Equipe · Clientes</span><span class="bt">Agendar diagnóstico</span></div>
+      <div class="c1"><div><h3>Somos médicos de empresas.</h3><p>Desde 1982, em Vitória. Examinamos a empresa inteira, dizemos o que precisa mudar e ficamos até virar resultado.</p>
+        <p style="font-weight:600;margin-bottom:8px">Qual é o sintoma da sua empresa?</p>
+        <div class="sintomas" id="sintomas"></div></div>
+        <div class="rx" id="rx" aria-live="polite"></div></div></div></div>
+  <div class="ficha"><span class="selo">Recomendado</span><h2><span class="num">1</span> O consultório</h2>
+    <p>O site trata o visitante como paciente: ele escolhe o sintoma e recebe a especialidade que costuma tratar aquilo. Quem não sabe o sintoma vai para o Diagnóstico Empresarial.</p>
+    <dl><dt>Interação</dt><dd>Toque num sintoma (ao lado, funcionando) e o receituário mostra a especialidade, o que se faz e o botão para agendar.</dd>
+      <dt>Por que vende</dt><dd>Usa a frase que já é da casa (“Somos médicos de empresas”), põe o diagnóstico como porta de entrada e responde ao que a Victoria e o Juliano Cosno fazem bem (uma chamada só), com o que eles não têm: 44 anos e presidentes de empresa assinando depoimento.</dd>
+      <dt>Referência</dt><dd>Segue a proposta de site feita hoje, com WhatsApp no lugar certo e os 10 serviços agrupados em especialidades.</dd></dl>
+    <p class="risco">A conferir: a proposta de hoje diz “4ª consultoria empresarial mais antiga do Brasil”. Isso não está no site antigo; só entra com a fonte.</p></div>
+</div></section>
+
+<section class="band" id="c2"><div class="wrap conceito">
+  <div class="tela"><div class="barra"><i></i><i></i><i></i><span>realforteconsultoria.com.br</span></div>
+    <div class="site"><div class="nav"><b>Real Forte</b><span>História · Clientes · Serviços</span><span class="bt">Fale com um sócio</span></div>
+      <h3>44 anos ao lado da empresa capixaba.</h3><p>Uma linha do tempo de verdade: quem chegou, o que mudou e quem continua junto.</p>
+      <div class="linha" id="linha"><div class="eixo"></div></div>
+      <div class="logos" id="logos"></div></div></div>
+  <div class="ficha"><h2><span class="num">2</span> 44 anos de Espírito Santo</h2>
+    <p>O site é a história da Real Forte contada pelos clientes: uma linha do tempo de 1982 até hoje, com os marcos da casa e os clientes que entraram em cada época, cada um com o depoimento do presidente.</p>
+    <dl><dt>Interação</dt><dd>Rolar a linha do tempo; cada década abre os clientes e os depoimentos daquela época.</dd>
+      <dt>Por que vende</dt><dd>É o que nenhum concorrente consegue copiar: tempo de casa e clientes conhecidos do ES. A Victoria não mostra depoimento com nome; a Gonçalves mostra nota do Google.</dd>
+      <dt>Referência</dt><dd>Linhas do tempo de empresas familiares tradicionais; aqui, com os marcos da página História.</dd></dl>
+    <p class="risco">Depende de autorização para mostrar logos e depoimentos, e do ano em que cada cliente começou (o site só diz o do Grupo Lima, 2013).</p></div>
+</div></section>
+
+<section class="band" id="c3"><div class="wrap conceito">
+  <div class="tela"><div class="barra"><i></i><i></i><i></i><span>realforteconsultoria.com.br/raio-x</span></div>
+    <div class="site"><div class="nav"><b>Real Forte</b><span>Raio-X · Como trabalhamos</span><span class="bt">Ver meu raio-x</span></div>
+      <h3>Faça o raio-x da sua empresa.</h3><p>Seis perguntas, um minuto. Você vê onde está o peso e leva o resultado para a conversa.</p>
+      <div class="c3"><div class="areas" id="areas"></div><div><div class="fig" id="radar"></div><div class="alvo" id="alvo"></div></div></div></div></div>
+  <div class="ficha"><h2><span class="num">3</span> O raio-x</h2>
+    <p>A porta de entrada é uma ferramenta: o dono avalia seis áreas da empresa e vê o desenho na hora. O resultado vai junto na mensagem de WhatsApp para a Real Forte.</p>
+    <dl><dt>Interação</dt><dd>Arraste as seis barras (ao lado, funcionando): o raio-x se desenha e aponta a área que você mesmo marcou como mais fraca.</dd>
+      <dt>Por que vende</dt><dd>A Victoria já tem autodiagnóstico; este responde à altura, mas é o retrato que o dono faz de si, não uma nota da Real Forte.</dd>
+      <dt>Referência</dt><dd>Autodiagnóstico da Victoria Consultoria; áreas tiradas da página Diagnóstico Empresarial do site antigo.</dd></dl>
+    <p class="risco">Sem nota nem faixa de “bom ou ruim”: isso seria regra da Real Forte e ninguém declarou. O raio-x só compara as áreas entre si.</p></div>
+</div></section>
+
+<footer class="band"><div class="wrap rodape">Esboço para escolha. Os textos das telas são de exemplo, tirados do site antigo; o site final é escrito depois da escolha e passa por você antes de qualquer publicação.</div></footer>
+</main>
+
+<script>
+{
+  // 1. receituário: sintoma → especialidade (serviços do site antigo)
+  const SINT = [
+    ['Os números não fecham', 'Consultoria Financeira e Orçamentária', 'Fluxo de caixa, orçamento e controles para o dinheiro parar de sumir.'],
+    ['A família cresce mais rápido que as regras', 'Governança em Empresas Familiares', 'Regras claras entre família, sócios e gestão, antes que o conflito entre na empresa.'],
+    ['Vendo muito e sobra pouco', 'Planejamento Comercial', 'Onde e como vender, com metas e margem, não só volume.'],
+    ['Não sei para onde levar a empresa', 'Planejamento Estratégico', 'Metas, plano de ação, orçamento e indicadores feitos com os líderes.'],
+    ['Quero vender ou receber sócio', 'Avaliação de Empresas (Valuation)', 'Quanto a empresa vale, por método de mercado, antes de negociar.'],
+    ['Não sei dizer o que está errado', 'Diagnóstico Empresarial', 'O exame completo: entrevistas, dados e pesquisa do setor. Tudo começa aqui.']];
+  let atual = SINT.length - 1;
+  const pinta1 = () => {
+    document.getElementById('sintomas').innerHTML = SINT.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === atual}">${x[0]}</button>`).join('');
+    const x = SINT[atual];
+    document.getElementById('rx').innerHTML = `<b class="rxl">Rx</b><h4>${x[1]}</h4><div>${x[2]}</div><small>Receituário Real Forte · agende o diagnóstico</small>`;
+  };
+  document.getElementById('sintomas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; atual = Number(b.dataset.i); pinta1(); });
+  pinta1();
+
+  // 2. linha do tempo: marcos da página História (posição na escala real de 1982 a 2026)
+  const MARCOS = [[1982, 'Fundação, 1º de maio'], [1992, 'Começa a reorganização'], [2002, 'Foco só em consultoria'], [2009, 'Unidade de RH'], [2013, 'Grupo Lima chega'], [2016, 'Novo sócio consultor'], [2026, '44 anos']];
+  const L = document.getElementById('linha');
+  L.insertAdjacentHTML('beforeend', MARCOS.map(([a, t], i) => `<div class="marco ${i % 2 ? 'baixo' : ''}" style="left:${4 + (a - 1982) / 44 * 92}%"><b>${a}</b>${t}</div>`).join(''));
+  document.getElementById('logos').innerHTML = ["Elson's", 'Lança', 'Café Meridiano', 'Grupo Lima', 'Vitória Industrial', 'Samarco', 'Nicchio Seguros', 'Distrimax'].map((n) => `<span>${n}</span>`).join('');
+
+  // 3. raio-x: o dono marca de 1 a 5; o desenho só compara as áreas entre si
+  const AREAS = [['Estratégia', 3], ['Finanças', 2], ['Comercial', 4], ['Pessoas', 3], ['Processos', 2], ['Governança', 3]];
+  const A = document.getElementById('areas');
+  A.innerHTML = AREAS.map(([n, v], i) => `<label for="ar${i}">${n}<input type="range" id="ar${i}" min="1" max="5" step="1" value="${v}"></label>`).join('');
+  const s = document.getElementById('radar');
+  const desenha = () => {
+    const W = s.clientWidth, H = s.clientHeight, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 34;
+    const val = AREAS.map((_, i) => Number(document.getElementById('ar' + i).value));
+    const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / AREAS.length; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
+    const anel = (k) => AREAS.map((_, i) => pt(i, R * k / 5).join(',')).join(' ');
+    const menor = val.indexOf(Math.min(...val));
+    s.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Raio-x das seis áreas">
+      ${[1, 2, 3, 4, 5].map((k) => `<polygon points="${anel(k)}" fill="none" stroke="#dcd5c8"/>`).join('')}
+      <polygon points="${val.map((v, i) => pt(i, R * v / 5).join(',')).join(' ')}" fill="rgba(31,138,91,.22)" stroke="#1f8a5b" stroke-width="2.5"/>
+      ${AREAS.map(([n], i) => { const [x, y] = pt(i, R + 18); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="${i === menor ? 700 : 500}" fill="${i === menor ? '#d9681a' : '#0f2342'}" style="paint-order:stroke;stroke:#fbf8f2;stroke-width:4px">${n}</text>`; }).join('')}
+      ${val.map((v, i) => { const [x, y] = pt(i, R * v / 5); return `<circle cx="${x}" cy="${y}" r="${i === menor ? 5 : 3.5}" fill="${i === menor ? '#d9681a' : '#1f8a5b'}"/>`; }).join('')}</svg>`;
+    document.getElementById('alvo').innerHTML = `Pelo que você marcou, o peso está em <b>${AREAS[menor][0]}</b>. Leve este raio-x para a conversa com a Real Forte.`;
+  };
+  A.addEventListener('input', desenha);
+  const ro = new ResizeObserver(desenha); ro.observe(s);
+}
+</script>
