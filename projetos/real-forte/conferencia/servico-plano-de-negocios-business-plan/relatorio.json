@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/servico-plano-de-negocios-business-plan.html",
+ "telas": {
+  "computador": {
+   "altura_px": 2225,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  },
+  "celular": {
+   "altura_px": 4351,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  }
+ }
+}

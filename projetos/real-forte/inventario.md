@@ -10,9 +10,9 @@ Varredura completa em 14/12/2026: lista de páginas tirada da API do próprio Wo
 | Cursos | 3 (Cursos e Palestras; Formação de Consultores Empresariais; Planejamento Estratégico de Negócios) | aba Cursos, uma página por curso, com as artes e o link de inscrição originais |
 | Fotos da equipe | 5 (Tayo, Wanderley, Michaela, Filipe, Karini), 150×225 cada | aba Equipe, exibidas no máximo a 150×225 |
 | Foto dos sócios | 1 (banner "44 anos", 1348×463, Tayo, Filipe e Wanderley) | abertura do Início e aba Empresa |
-| Fotos dos autores de depoimento | 10 (9 de 250×250 + `pp.jpg` 340×340) + 1 foto que a home usa no lugar da `pp.jpg` (`WhatsApp-Image-2021-08-05…`, 1280×958) | aba Depoimentos, cada foto com o seu autor |
-| Depoimentos com autor | **10** (Gustavo Lima, Alexandre Fiorot, Cleverson Pancieri, Paulo Vieira Pinto, Flavio Figueiredo Assis, Elson Conde Oliveira, Valeria Conde Oliveira, Wesley Magno Dalapicola, Adriano Nicchio, Rogerio Massucatti) | aba Depoimentos, texto integral; trechos no Início |
-| Logos de clientes | 62 arquivos (47 na home + 15 só na página Clientes), cerca de 50 marcas (várias têm duas versões) | aba Clientes, todas; faixa no Início |
+| Fotos dos autores de depoimento | 11 (9 de 250×250 + `pp.jpg` 340×340 de Rogerio Massucatti + `WhatsApp-Image-2021-08-05…` 1280×958 de Elson Filho, que só aparece na home) | aba Depoimentos, cada foto com o seu autor |
+| Depoimentos com autor | **11** (10 da página Depoimentos: Gustavo Lima, Alexandre Fiorot, Cleverson Pancieri, Paulo Vieira Pinto, Flavio Figueiredo Assis, Elson Conde Oliveira, Valeria Conde Oliveira, Wesley Magno Dalapicola, Adriano Nicchio, Rogerio Massucatti; + Elson Filho, só na home) | aba Depoimentos, texto integral; 3 no Início |
+| Logos de clientes | 62 arquivos (47 na home + 15 só na página Clientes) = **48 marcas** | aba Clientes: as 48 marcas, uma versão de cada, com as margens vazias aparadas (nunca ampliadas); faixa no Início. **Não usados: 14 arquivos que são versão repetida de uma marca já mostrada** (motivo: a mesma marca duas vezes no arquivo de clientes) |
 | Logos de parceiros | 8 arquivos (Centro Contábil, Fiorot, BADA, Chuva, Dra. Flávia Dalla Bernardina, Hedge Tax, APD Advogados, 1 imagem vazia) | aba Parceiros; a vazia sai (motivo: está em branco) |
 | Banners de página | 9 (1600×342: Clientes, Contatos, Depoimentos, Equipe, História, Parceiros, Serviços, Pesquisa, Direcionadores) + banner principal 1280×440 | topo de cada aba correspondente |
 | Ícones de serviço | 2 jogos de 10 (pequenos ~40 px e ~87 px) | menu e cartões de serviço, no tamanho original |
@@ -28,13 +28,14 @@ INÍCIO · EMPRESA · SERVIÇOS (12 páginas) · CURSOS (3 páginas) · EQUIPE �
 
 ## O que o diagnóstico anterior errou (corrigido)
 - **Havia** botão de WhatsApp: plugin "Click to Chat", número 55 27 99977-2126, flutuando no canto.
-- **Havia** fotos da equipe (5) e dos autores dos depoimentos (10).
-- São **10** depoimentos, não 4.
+- **Havia** fotos da equipe (5) e dos autores dos depoimentos (11).
+- São **11** depoimentos, não 4 (10 na página Depoimentos + 1 só na home).
 - Existem 2 serviços fora do menu e 2 páginas de curso que ninguém acha pelo menu.
 
 ## Pendências de material
 - Logo em vetor e selo "44 anos" separado.
 - Fotos da equipe maiores que 150×225 (hoje ficam pequenas por obrigação) e foto atual da Karini (a do site é de WhatsApp).
-- Qual foto acompanha o depoimento de Rogerio Massucatti: a página Depoimentos usa `pp.jpg`, a home usa outra.
+- ~~Qual foto acompanha o depoimento de Rogerio Massucatti~~ resolvido: `pp.jpg` é dele; a outra foto da home é de Elson Filho, autor do 11º depoimento.
+- Frase cortada no site antigo (Diagnóstico Empresarial, Metodologia): "Pesquisas primárias e secundárias do mesmo ramo de atividade e" — mantida como está; pedir o fim da frase.
 - O selo "44 anos" e o nome do arquivo ("43 ANOS") divergem: confirmar o ano que vale.
 - Autorização para usar os logos de clientes e os depoimentos no site novo.

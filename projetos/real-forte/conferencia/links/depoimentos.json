@@ -1,0 +1,137 @@
+[
+  {
+    "texto": "Pular para o conteúdo (#conteudo)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "Real Forte Consultoria, início (/index.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "EMPRESA (/empresa.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "SERVIÇOS (/servicos.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "CURSOS (/cursos.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "EQUIPE (/equipe.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "CLIENTES (/clientes.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "PARCEIROS (/parceiros.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "DEPOIMENTOS (/depoimentos.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "CONTATO (/contato.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "CURRÍCULO (/curriculo.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Marcar diagnóstico (https://wa.me/5527999772126?text=Ol%C3%A1%2C%20Real%20Forte!%20Vim%20pelo%20site%20e%20quero%20marcar%20uma%20conversa%20de%20diagn%C3%B3stico%20para%20a%20minha%20empresa.)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Site da empresa (http://www.grupolima.net.br/)",
+    "ok": false,
+    "nota": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "texto": "Site da empresa (http://www.fiorot.adv.br/)",
+    "ok": false,
+    "nota": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "texto": "Site da empresa (http://www.cafemeridiano.com.br/)",
+    "ok": false,
+    "nota": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "texto": "Site da empresa (http://centrocontabiles.com.br/site/)",
+    "ok": false,
+    "nota": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "texto": "Site da empresa (http://www.lecard.com.br/)",
+    "ok": false,
+    "nota": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "texto": "Site da empresa (http://www.elsons.com.br/)",
+    "ok": false,
+    "nota": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "texto": "Site da empresa (http://vitoriaindustrial.com.br/)",
+    "ok": false,
+    "nota": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "texto": "Site da empresa (http://www.nicchiocorretora.com.br/)",
+    "ok": false,
+    "nota": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "texto": "Site da empresa (http://www.plenatelecom.com.br/)",
+    "ok": false,
+    "nota": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "texto": "(27) 3227-3711 (tel:+552732273711)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "contato@realforteconsultoria.com.br (mailto:contato@realforteconsultoria.com.br)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "Ver no mapa (https://goo.gl/maps/wDKc3enTYN42)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Instagram (https://www.instagram.com/realforteconsultoria/)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "LinkedIn (https://www.linkedin.com/company/real-forte-consultoria/)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Facebook (https://www.facebook.com/RealForteConsultoriaEmpresarial/)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  }
+]

@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/equipe.html",
+ "telas": {
+  "computador": {
+   "altura_px": 2799,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.4
+  },
+  "celular": {
+   "altura_px": 4937,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.4
+  }
+ }
+}

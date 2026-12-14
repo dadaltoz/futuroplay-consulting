@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/",
+ "telas": {
+  "computador": {
+   "altura_px": 5343,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.5
+  },
+  "celular": {
+   "altura_px": 7845,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.4
+  }
+ }
+}

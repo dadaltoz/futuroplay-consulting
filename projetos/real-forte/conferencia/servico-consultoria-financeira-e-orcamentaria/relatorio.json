@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/servico-consultoria-financeira-e-orcamentaria.html",
+ "telas": {
+  "computador": {
+   "altura_px": 2198,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  },
+  "celular": {
+   "altura_px": 4013,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  }
+ }
+}

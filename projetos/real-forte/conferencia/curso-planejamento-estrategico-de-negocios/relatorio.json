@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/curso-planejamento-estrategico-de-negocios.html",
+ "telas": {
+  "computador": {
+   "altura_px": 3533,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.4
+  },
+  "celular": {
+   "altura_px": 6294,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.4
+  }
+ }
+}

@@ -1,0 +1,1 @@
+import{m as r}from"./comum-C0z4IwLn.js";const n=document.querySelector(".evolucao"),s=document.querySelector(".ecg");function e(){const t=n.getBoundingClientRect(),o=Math.min(1,Math.max(0,(innerHeight*.6-t.top)/t.height));s.style.setProperty("--progresso",r?1:o.toFixed(3))}addEventListener("scroll",e,{passive:!0});addEventListener("resize",e);e();

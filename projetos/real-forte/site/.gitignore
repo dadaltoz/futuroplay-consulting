@@ -1,0 +1,5 @@
+# dependências e cache do Vite (reinstala com npm install)
+node_modules/
+.vite/
+# páginas geradas pelo gerar.mjs na raiz (a fonte é o gerar.mjs; o build final fica em dist/)
+/*.html

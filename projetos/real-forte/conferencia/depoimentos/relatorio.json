@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/depoimentos.html",
+ "telas": {
+  "computador": {
+   "altura_px": 3017,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.5
+  },
+  "celular": {
+   "altura_px": 7213,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.5
+  }
+ }
+}

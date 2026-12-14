@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/servico-governanca-corporativa.html",
+ "telas": {
+  "computador": {
+   "altura_px": 3072,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  },
+  "celular": {
+   "altura_px": 5324,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  }
+ }
+}

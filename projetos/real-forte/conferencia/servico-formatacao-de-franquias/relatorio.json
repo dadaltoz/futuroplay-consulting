@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/servico-formatacao-de-franquias.html",
+ "telas": {
+  "computador": {
+   "altura_px": 2857,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  },
+  "celular": {
+   "altura_px": 5123,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  }
+ }
+}

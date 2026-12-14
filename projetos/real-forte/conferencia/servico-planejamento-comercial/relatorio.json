@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/servico-planejamento-comercial.html",
+ "telas": {
+  "computador": {
+   "altura_px": 2980,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  },
+  "celular": {
+   "altura_px": 4610,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  }
+ }
+}

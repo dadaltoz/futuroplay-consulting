@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/empresa.html",
+ "telas": {
+  "computador": {
+   "altura_px": 4049,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.4
+  },
+  "celular": {
+   "altura_px": 6967,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.4
+  }
+ }
+}

@@ -1,0 +1,972 @@
+{
+ "marca": [
+  {
+   "chave": "logo-real-forte",
+   "arquivo": "img/marca/logo-real-forte.webp",
+   "w": 300,
+   "h": 100,
+   "alt": "Real Forte Consultoria · Desde 1982",
+   "origem": "RFC-LOGOTIPO-REAL-FORTER-ORIGINAL-v2.png"
+  },
+  {
+   "chave": "simbolo-real-forte",
+   "arquivo": "img/marca/simbolo-real-forte.webp",
+   "w": 512,
+   "h": 512,
+   "alt": "Símbolo da Real Forte: a torre",
+   "origem": "cropped-icone-rfc-512.jpg"
+  },
+  {
+   "chave": "banner-44-anos",
+   "arquivo": "img/marca/banner-44-anos.webp",
+   "w": 1348,
+   "h": 463,
+   "alt": "Tayo Mattos de Almeida, Filipe Vilela Andrade e Wanderley Dadalto, sócios da Real Forte",
+   "origem": "6236-_-43-ANOS-_-BANNER-ESTÁTICO_Opção-5_1.png"
+  },
+  {
+   "chave": "banner-principal",
+   "arquivo": "img/marca/banner-principal.webp",
+   "w": 1280,
+   "h": 440,
+   "alt": "Movimentando ideias, implantando mudanças, gerando resultados",
+   "origem": "banner-principal-1.png"
+  },
+  {
+   "chave": "socios",
+   "arquivo": "img/marca/socios.webp",
+   "w": 680,
+   "h": 451,
+   "alt": "Tayo Mattos de Almeida, Filipe Vilela Andrade e Wanderley Dadalto, sócios da Real Forte",
+   "origem": "recorte do banner de 44 anos"
+  }
+ ],
+ "equipe": [
+  {
+   "chave": "tayo",
+   "arquivo": "img/equipe/tayo.webp",
+   "w": 150,
+   "h": 225,
+   "alt": "Tayo Mattos de Almeida",
+   "origem": "Tayoi-equipe.png"
+  },
+  {
+   "chave": "wanderley",
+   "arquivo": "img/equipe/wanderley.webp",
+   "w": 150,
+   "h": 225,
+   "alt": "Wanderley Dadalto",
+   "origem": "Wanderlei-equipe.png"
+  },
+  {
+   "chave": "michaela",
+   "arquivo": "img/equipe/michaela.webp",
+   "w": 150,
+   "h": 225,
+   "alt": "Anne Michaela Gomes de Almeida",
+   "origem": "Michaela-equipe.png"
+  },
+  {
+   "chave": "filipe",
+   "arquivo": "img/equipe/filipe.webp",
+   "w": 150,
+   "h": 225,
+   "alt": "Filipe Vilela Andrade",
+   "origem": "Filipe-equipe.png"
+  },
+  {
+   "chave": "karini",
+   "arquivo": "img/equipe/karini.webp",
+   "w": 149,
+   "h": 226,
+   "alt": "Karini De Marchi Frigini",
+   "origem": "WhatsApp-Image-2022-02-21-at-08.29.23-1-e1645445167842.jpeg"
+  }
+ ],
+ "depoimentos": [
+  {
+   "chave": "gustavo-lima",
+   "arquivo": "img/depoimentos/gustavo-lima.webp",
+   "w": 250,
+   "h": 250,
+   "alt": "Gustavo Lima",
+   "origem": "depoimento-gustavolima-real-forte-1.png"
+  },
+  {
+   "chave": "alexandre-fiorot",
+   "arquivo": "img/depoimentos/alexandre-fiorot.webp",
+   "w": 250,
+   "h": 250,
+   "alt": "Alexandre Fiorot",
+   "origem": "depoimento-alexandre-real-forte.png"
+  },
+  {
+   "chave": "cleverson-pancieri",
+   "arquivo": "img/depoimentos/cleverson-pancieri.webp",
+   "w": 250,
+   "h": 250,
+   "alt": "Cleverson Pancieri",
+   "origem": "depoimento-cleverson-real-forte.png"
+  },
+  {
+   "chave": "paulo-vieira-pinto",
+   "arquivo": "img/depoimentos/paulo-vieira-pinto.webp",
+   "w": 250,
+   "h": 250,
+   "alt": "Paulo Vieira Pinto",
+   "origem": "depoimento-paulopinto-real-forte-1.png"
+  },
+  {
+   "chave": "flavio-assis",
+   "arquivo": "img/depoimentos/flavio-assis.webp",
+   "w": 250,
+   "h": 250,
+   "alt": "Flavio Figueiredo Assis",
+   "origem": "depoimento-flavio-real-forte.png"
+  },
+  {
+   "chave": "elson-conde-oliveira",
+   "arquivo": "img/depoimentos/elson-conde-oliveira.webp",
+   "w": 250,
+   "h": 250,
+   "alt": "Elson Conde Oliveira",
+   "origem": "depoimento-elson-real-forte.png"
+  },
+  {
+   "chave": "valeria-conde-oliveira",
+   "arquivo": "img/depoimentos/valeria-conde-oliveira.webp",
+   "w": 250,
+   "h": 250,
+   "alt": "Valeria Conde Oliveira",
+   "origem": "depoimento-valeria-real-forte.png"
+  },
+  {
+   "chave": "wesley-dalapicola",
+   "arquivo": "img/depoimentos/wesley-dalapicola.webp",
+   "w": 250,
+   "h": 250,
+   "alt": "Wesley Magno Dalapicola",
+   "origem": "depoimento-wesley-real-forte.png"
+  },
+  {
+   "chave": "adriano-nicchio",
+   "arquivo": "img/depoimentos/adriano-nicchio.webp",
+   "w": 250,
+   "h": 250,
+   "alt": "Adriano Nicchio",
+   "origem": "depoimento-adriano-real-forte.png"
+  },
+  {
+   "chave": "rogerio-massucatti",
+   "arquivo": "img/depoimentos/rogerio-massucatti.webp",
+   "w": 340,
+   "h": 340,
+   "alt": "Rogerio Massucatti",
+   "origem": "pp.jpg"
+  },
+  {
+   "chave": "elson-filho",
+   "arquivo": "img/depoimentos/elson-filho.webp",
+   "w": 1280,
+   "h": 958,
+   "alt": "Elson Filho",
+   "origem": "WhatsApp-Image-2021-08-05-at-16.53.23-1.jpeg"
+  }
+ ],
+ "clientes": [
+  {
+   "chave": "grupo-lima",
+   "arquivo": "img/clientes/grupo-lima.webp",
+   "w": 250,
+   "h": 182,
+   "alt": "Grupo Lima",
+   "origem": "cliente-grupolima-real-forte.png"
+  },
+  {
+   "chave": "elsons",
+   "arquivo": "img/clientes/elsons.webp",
+   "w": 595,
+   "h": 408,
+   "alt": "Elson's",
+   "origem": "Elsons-logo-oficial-1.png"
+  },
+  {
+   "chave": "cafe-meridiano",
+   "arquivo": "img/clientes/cafe-meridiano.webp",
+   "w": 250,
+   "h": 163,
+   "alt": "Café Meridiano",
+   "origem": "cliente-meridiano-real-forte.png"
+  },
+  {
+   "chave": "vitoria-industrial",
+   "arquivo": "img/clientes/vitoria-industrial.webp",
+   "w": 250,
+   "h": 179,
+   "alt": "Vitória Industrial",
+   "origem": "cliente-vitoriaindustrial-real-forte.png"
+  },
+  {
+   "chave": "samarco",
+   "arquivo": "img/clientes/samarco.webp",
+   "w": 250,
+   "h": 67,
+   "alt": "Samarco",
+   "origem": "cliente-samarco-real-forte.png"
+  },
+  {
+   "chave": "lanca",
+   "arquivo": "img/clientes/lanca.webp",
+   "w": 398,
+   "h": 312,
+   "alt": "Lança Alimentos",
+   "origem": "logo-lança-e1667425998945.png"
+  },
+  {
+   "chave": "nicchio",
+   "arquivo": "img/clientes/nicchio.webp",
+   "w": 250,
+   "h": 102,
+   "alt": "Nicchio Corretora de Seguros",
+   "origem": "cliente-nicchio-real-forte.png"
+  },
+  {
+   "chave": "plena-telecom",
+   "arquivo": "img/clientes/plena-telecom.webp",
+   "w": 250,
+   "h": 148,
+   "alt": "Plena Telecom",
+   "origem": "cliente-plenatelecom-real-forte.png"
+  },
+  {
+   "chave": "gti-telecom",
+   "arquivo": "img/clientes/gti-telecom.webp",
+   "w": 250,
+   "h": 145,
+   "alt": "GTI Telecom",
+   "origem": "cliente-gtitelecom-real-forte.png"
+  },
+  {
+   "chave": "pharmic",
+   "arquivo": "img/clientes/pharmic.webp",
+   "w": 250,
+   "h": 214,
+   "alt": "Pharmic Farmácia de Manipulação",
+   "origem": "cliente-pharmic-real-forte.png"
+  },
+  {
+   "chave": "tec-lit",
+   "arquivo": "img/clientes/tec-lit.webp",
+   "w": 224,
+   "h": 158,
+   "alt": "Tec Lit",
+   "origem": "cliente-teclit-real-forte-1.png"
+  },
+  {
+   "chave": "bom-biscoito",
+   "arquivo": "img/clientes/bom-biscoito.webp",
+   "w": 250,
+   "h": 82,
+   "alt": "Bom Biscoito",
+   "origem": "cliente-bombiscoito-real-forte.png"
+  },
+  {
+   "chave": "costa-gomes",
+   "arquivo": "img/clientes/costa-gomes.webp",
+   "w": 245,
+   "h": 132,
+   "alt": "Costa Gomes Soluções Hospitalares",
+   "origem": "cliente-costagomes-real-forte.png"
+  },
+  {
+   "chave": "disk-pizza-paulista",
+   "arquivo": "img/clientes/disk-pizza-paulista.webp",
+   "w": 250,
+   "h": 115,
+   "alt": "Disk Pizza Paulista",
+   "origem": "cliente-diskpizza-real-forte.png"
+  },
+  {
+   "chave": "fortlar",
+   "arquivo": "img/clientes/fortlar.webp",
+   "w": 243,
+   "h": 146,
+   "alt": "Fortlar",
+   "origem": "cliente-fortlar-real-forte.png"
+  },
+  {
+   "chave": "rede-show",
+   "arquivo": "img/clientes/rede-show.webp",
+   "w": 240,
+   "h": 123,
+   "alt": "Rede Show Supermercados",
+   "origem": "cliente-redeshow-real-forte.png"
+  },
+  {
+   "chave": "studio-brasil",
+   "arquivo": "img/clientes/studio-brasil.webp",
+   "w": 250,
+   "h": 250,
+   "alt": "Studio Brasil Companhia de Eventos",
+   "origem": "cliente-studiobrasil-real-forte.png"
+  },
+  {
+   "chave": "sao-jose",
+   "arquivo": "img/clientes/sao-jose.webp",
+   "w": 800,
+   "h": 236,
+   "alt": "São José Supermercados",
+   "origem": "teste.png"
+  },
+  {
+   "chave": "taki-da-praca-santa-rosa",
+   "arquivo": "img/clientes/taki-da-praca-santa-rosa.webp",
+   "w": 250,
+   "h": 112,
+   "alt": "Taki, Da Praça e Santa Rosa",
+   "origem": "cliente-taki-santarosa-site.png"
+  },
+  {
+   "chave": "zampirolli",
+   "arquivo": "img/clientes/zampirolli.webp",
+   "w": 524,
+   "h": 403,
+   "alt": "Zampirolli",
+   "origem": "Logo-Zampirolli-2-e1613141231280.png"
+  },
+  {
+   "chave": "fimag",
+   "arquivo": "img/clientes/fimag.webp",
+   "w": 791,
+   "h": 473,
+   "alt": "Grupo FIMAG",
+   "origem": "FIMAG.png"
+  },
+  {
+   "chave": "devens",
+   "arquivo": "img/clientes/devens.webp",
+   "w": 678,
+   "h": 433,
+   "alt": "Supermercados Devens",
+   "origem": "Devens.png"
+  },
+  {
+   "chave": "cricare",
+   "arquivo": "img/clientes/cricare.webp",
+   "w": 978,
+   "h": 622,
+   "alt": "Cricaré Supermercados",
+   "origem": "cricaré.png"
+  },
+  {
+   "chave": "rn-telecom",
+   "arquivo": "img/clientes/rn-telecom.webp",
+   "w": 864,
+   "h": 445,
+   "alt": "RN Telecom",
+   "origem": "rn-telecom-1.png"
+  },
+  {
+   "chave": "nova-onda",
+   "arquivo": "img/clientes/nova-onda.webp",
+   "w": 1396,
+   "h": 1333,
+   "alt": "Rede Nova Onda",
+   "origem": "LOGO-NOVA-ONDA-REDE-e1645446411496.png"
+  },
+  {
+   "chave": "soulog",
+   "arquivo": "img/clientes/soulog.webp",
+   "w": 561,
+   "h": 237,
+   "alt": "Soulog",
+   "origem": "logo-soulog.png"
+  },
+  {
+   "chave": "um-superatacado",
+   "arquivo": "img/clientes/um-superatacado.webp",
+   "w": 636,
+   "h": 306,
+   "alt": "UM Superatacado",
+   "origem": "logo-um-atacarejo-1.png"
+  },
+  {
+   "chave": "cleanper",
+   "arquivo": "img/clientes/cleanper.webp",
+   "w": 1346,
+   "h": 388,
+   "alt": "Cleanper Suprimentos de Limpeza Profissional",
+   "origem": "Cleanper_-01.png"
+  },
+  {
+   "chave": "somar",
+   "arquivo": "img/clientes/somar.webp",
+   "w": 1116,
+   "h": 400,
+   "alt": "Somar Food Service",
+   "origem": "Marca-Horizontal_Colorida.png"
+  },
+  {
+   "chave": "vila-vitoria",
+   "arquivo": "img/clientes/vila-vitoria.webp",
+   "w": 1558,
+   "h": 298,
+   "alt": "Grupo Vila Vitória",
+   "origem": "Oficial-horizontal.png"
+  },
+  {
+   "chave": "zumbitos",
+   "arquivo": "img/clientes/zumbitos.webp",
+   "w": 815,
+   "h": 604,
+   "alt": "Zumbitos",
+   "origem": "Apresentação1.png"
+  },
+  {
+   "chave": "balai",
+   "arquivo": "img/clientes/balai.webp",
+   "w": 642,
+   "h": 362,
+   "alt": "Balai vegan treatment",
+   "origem": "Balai.png"
+  },
+  {
+   "chave": "giverny",
+   "arquivo": "img/clientes/giverny.webp",
+   "w": 618,
+   "h": 182,
+   "alt": "Giverny French Privée Club",
+   "origem": "Giverny.png"
+  },
+  {
+   "chave": "trigomais",
+   "arquivo": "img/clientes/trigomais.webp",
+   "w": 751,
+   "h": 441,
+   "alt": "TrigoMais",
+   "origem": "Trigomais.png"
+  },
+  {
+   "chave": "feelin",
+   "arquivo": "img/clientes/feelin.webp",
+   "w": 1600,
+   "h": 644,
+   "alt": "Feelin",
+   "origem": "Feelin.png"
+  },
+  {
+   "chave": "politintas",
+   "arquivo": "img/clientes/politintas.webp",
+   "w": 599,
+   "h": 289,
+   "alt": "Politintas",
+   "origem": "Politintas-1.png"
+  },
+  {
+   "chave": "intercores",
+   "arquivo": "img/clientes/intercores.webp",
+   "w": 514,
+   "h": 173,
+   "alt": "Intercores Distribuidora",
+   "origem": "INTERCORES-logo-2-e1790000243193.png"
+  },
+  {
+   "chave": "trienno",
+   "arquivo": "img/clientes/trienno.webp",
+   "w": 418,
+   "h": 156,
+   "alt": "Trienno Móveis Contemporâneos",
+   "origem": "Trienno-e1789999621757.png"
+  },
+  {
+   "chave": "ws-naturais",
+   "arquivo": "img/clientes/ws-naturais.webp",
+   "w": 361,
+   "h": 293,
+   "alt": "WS Naturais",
+   "origem": "Logo-WS-e1667424728405.png"
+  },
+  {
+   "chave": "oriundi",
+   "arquivo": "img/clientes/oriundi.webp",
+   "w": 514,
+   "h": 193,
+   "alt": "Oriundi Supermercados",
+   "origem": "Logo-oriundi-e1668778042505.png"
+  },
+  {
+   "chave": "central",
+   "arquivo": "img/clientes/central.webp",
+   "w": 397,
+   "h": 286,
+   "alt": "Central",
+   "origem": "logo-central-e1667426316506.png"
+  },
+  {
+   "chave": "distrimax",
+   "arquivo": "img/clientes/distrimax.webp",
+   "w": 513,
+   "h": 232,
+   "alt": "Distrimax",
+   "origem": "logo-distrimax-1-e1667476825184.png"
+  },
+  {
+   "chave": "dpp",
+   "arquivo": "img/clientes/dpp.webp",
+   "w": 460,
+   "h": 348,
+   "alt": "DPP Distribuidora Pontoaponto",
+   "origem": "logo-dpp-e1667426050876.png"
+  },
+  {
+   "chave": "lube",
+   "arquivo": "img/clientes/lube.webp",
+   "w": 600,
+   "h": 240,
+   "alt": "Lube Distribuidora",
+   "origem": "logo-lube-1-e1667476903530.png"
+  },
+  {
+   "chave": "santos",
+   "arquivo": "img/clientes/santos.webp",
+   "w": 573,
+   "h": 209,
+   "alt": "Santos Distribuidor",
+   "origem": "logo-santos-e1667426065730.png"
+  },
+  {
+   "chave": "fiore",
+   "arquivo": "img/clientes/fiore.webp",
+   "w": 939,
+   "h": 488,
+   "alt": "Fiore",
+   "origem": "WhatsApp-Image-2023-12-03-at-18.38.11.jpeg"
+  },
+  {
+   "chave": "cescom",
+   "arquivo": "img/clientes/cescom.webp",
+   "w": 538,
+   "h": 236,
+   "alt": "Cescom Distribuidor",
+   "origem": "Slide1-e1724793997743.png"
+  },
+  {
+   "chave": "vitale-frutti",
+   "arquivo": "img/clientes/vitale-frutti.webp",
+   "w": 1600,
+   "h": 1155,
+   "alt": "Vitale Frutti",
+   "origem": "Fechado_Logo3-1.png"
+  }
+ ],
+ "parceiros": [
+  {
+   "chave": "centro-contabil",
+   "arquivo": "img/parceiros/centro-contabil.webp",
+   "w": 249,
+   "h": 104,
+   "alt": "Centro Contábil",
+   "origem": "parceiro-centrocontabil-real-forte.png"
+  },
+  {
+   "chave": "fiorot",
+   "arquivo": "img/parceiros/fiorot.webp",
+   "w": 250,
+   "h": 97,
+   "alt": "Fiorot Advocacia Tributária e Empresarial",
+   "origem": "parceiro-fiorot-real-forte.png"
+  },
+  {
+   "chave": "bada",
+   "arquivo": "img/parceiros/bada.webp",
+   "w": 1542,
+   "h": 781,
+   "alt": "BADA Advocacia & Consultoria Jurídica",
+   "origem": "BADA.png"
+  },
+  {
+   "chave": "chuva",
+   "arquivo": "img/parceiros/chuva.webp",
+   "w": 713,
+   "h": 305,
+   "alt": "Chuva Comunicação Viva",
+   "origem": "Chuva-4.png"
+  },
+  {
+   "chave": "flavia-dalla-bernardina",
+   "arquivo": "img/parceiros/flavia-dalla-bernardina.webp",
+   "w": 250,
+   "h": 250,
+   "alt": "Flávia Dalla Bernardina Propriedade Intelectual",
+   "origem": "drflavia.png"
+  },
+  {
+   "chave": "hedge-tax",
+   "arquivo": "img/parceiros/hedge-tax.webp",
+   "w": 1369,
+   "h": 401,
+   "alt": "Hedge Tax Consultoria Tributária",
+   "origem": "Hedge-Tax-PRETA-negativa.png"
+  },
+  {
+   "chave": "apd",
+   "arquivo": "img/parceiros/apd.webp",
+   "w": 828,
+   "h": 237,
+   "alt": "APD Advogados",
+   "origem": "LOGO_3-removebg-preview.png"
+  }
+ ],
+ "banners": [
+  {
+   "chave": "clientes",
+   "arquivo": "img/banners/clientes.webp",
+   "w": 1600,
+   "h": 342,
+   "alt": "",
+   "origem": "Banner_Clientes.jpg"
+  },
+  {
+   "chave": "contato",
+   "arquivo": "img/banners/contato.webp",
+   "w": 1600,
+   "h": 342,
+   "alt": "",
+   "origem": "Banner_Contatos.jpg"
+  },
+  {
+   "chave": "depoimentos",
+   "arquivo": "img/banners/depoimentos.webp",
+   "w": 1600,
+   "h": 342,
+   "alt": "",
+   "origem": "Banner_Depoimentos.jpg"
+  },
+  {
+   "chave": "equipe",
+   "arquivo": "img/banners/equipe.webp",
+   "w": 1600,
+   "h": 342,
+   "alt": "",
+   "origem": "Banner_Equipe-1.jpg"
+  },
+  {
+   "chave": "empresa",
+   "arquivo": "img/banners/empresa.webp",
+   "w": 1600,
+   "h": 342,
+   "alt": "",
+   "origem": "Banner_Histo_ria.jpg"
+  },
+  {
+   "chave": "parceiros",
+   "arquivo": "img/banners/parceiros.webp",
+   "w": 1600,
+   "h": 342,
+   "alt": "",
+   "origem": "Banner_Parceiros.jpg"
+  },
+  {
+   "chave": "servicos",
+   "arquivo": "img/banners/servicos.webp",
+   "w": 1600,
+   "h": 342,
+   "alt": "",
+   "origem": "Banner_Servicos.jpg"
+  },
+  {
+   "chave": "curriculo",
+   "arquivo": "img/banners/curriculo.webp",
+   "w": 1600,
+   "h": 342,
+   "alt": "",
+   "origem": "SITE_BANNER-INTERNO_PESQUISA.jpg"
+  },
+  {
+   "chave": "direcionadores",
+   "arquivo": "img/banners/direcionadores.webp",
+   "w": 1600,
+   "h": 558,
+   "alt": "",
+   "origem": "background_direcionadores.png"
+  }
+ ],
+ "icones": [
+  {
+   "chave": "diagnostico-empresarial",
+   "arquivo": "img/icones/diagnostico-empresarial.webp",
+   "w": 87,
+   "h": 85,
+   "alt": "",
+   "origem": "diagnostico-empresarial-1.png"
+  },
+  {
+   "chave": "planejamento-estrategico",
+   "arquivo": "img/icones/planejamento-estrategico.webp",
+   "w": 87,
+   "h": 85,
+   "alt": "",
+   "origem": "planejamento-estrate_gico-1.png"
+  },
+  {
+   "chave": "avaliacao-de-empresas-valuation",
+   "arquivo": "img/icones/avaliacao-de-empresas-valuation.webp",
+   "w": 87,
+   "h": 85,
+   "alt": "",
+   "origem": "avaliacao-de-empresas-1.png"
+  },
+  {
+   "chave": "planejamento-comercial",
+   "arquivo": "img/icones/planejamento-comercial.webp",
+   "w": 87,
+   "h": 85,
+   "alt": "",
+   "origem": "planejamento-comercial-1.png"
+  },
+  {
+   "chave": "formatacao-de-franquias",
+   "arquivo": "img/icones/formatacao-de-franquias.webp",
+   "w": 85,
+   "h": 87,
+   "alt": "",
+   "origem": "Consultoria-em-Formatacao-de-Franquia-01-v2.png"
+  },
+  {
+   "chave": "governanca-corporativa",
+   "arquivo": "img/icones/governanca-corporativa.webp",
+   "w": 87,
+   "h": 85,
+   "alt": "",
+   "origem": "ICONE_Governanca-Corporativa-em-Empresas-Familiares.png"
+  },
+  {
+   "chave": "consultoria-financeira-e-orcamentaria",
+   "arquivo": "img/icones/consultoria-financeira-e-orcamentaria.webp",
+   "w": 87,
+   "h": 85,
+   "alt": "",
+   "origem": "consultoria-financeira-e-orcamentaria-1.png"
+  },
+  {
+   "chave": "plano-de-negocios-business-plan",
+   "arquivo": "img/icones/plano-de-negocios-business-plan.webp",
+   "w": 87,
+   "h": 85,
+   "alt": "",
+   "origem": "plano-de-negocios.png"
+  },
+  {
+   "chave": "recursos-humanos",
+   "arquivo": "img/icones/recursos-humanos.webp",
+   "w": 87,
+   "h": 85,
+   "alt": "",
+   "origem": "recursos-humanos-1.png"
+  },
+  {
+   "chave": "cursos-e-palestras",
+   "arquivo": "img/icones/cursos-e-palestras.webp",
+   "w": 87,
+   "h": 85,
+   "alt": "",
+   "origem": "cursos-e-palestras-1.png"
+  }
+ ],
+ "cursos": [
+  {
+   "chave": "cartaz-planejamento-estrategico-de-negocios",
+   "arquivo": "img/cursos/cartaz-planejamento-estrategico-de-negocios.webp",
+   "w": 280,
+   "h": 410,
+   "alt": "Curso Planejamento Estratégico de Negócios",
+   "origem": "Banner-PLANEJAMENTO-ESTRATEGICO-DE-NEGOCIOS.png"
+  },
+  {
+   "chave": "cartaz-cursos-in-company",
+   "arquivo": "img/cursos/cartaz-cursos-in-company.webp",
+   "w": 280,
+   "h": 410,
+   "alt": "Conheça nossos cursos In Company",
+   "origem": "Banner-cursos-in-company.png"
+  },
+  {
+   "chave": "cartaz-governanca-corporativa",
+   "arquivo": "img/cursos/cartaz-governanca-corporativa.webp",
+   "w": 280,
+   "h": 410,
+   "alt": "Curso Governança Corporativa: Melhores Práticas",
+   "origem": "Banner-governancacorporativa.png"
+  },
+  {
+   "chave": "cartaz-gestao-para-resultados",
+   "arquivo": "img/cursos/cartaz-gestao-para-resultados.webp",
+   "w": 280,
+   "h": 410,
+   "alt": "Curso Gestão para Resultados: Gestores de Alta Performance",
+   "origem": "Banner-GestãoparaResultados.png"
+  },
+  {
+   "chave": "cartaz-formacao-de-consultores",
+   "arquivo": "img/cursos/cartaz-formacao-de-consultores.webp",
+   "w": 280,
+   "h": 410,
+   "alt": "Curso Formação de Consultores Empresariais",
+   "origem": "banner.jpg"
+  },
+  {
+   "chave": "cabecalho-formacao-de-consultores",
+   "arquivo": "img/cursos/cabecalho-formacao-de-consultores.webp",
+   "w": 1280,
+   "h": 720,
+   "alt": "Curso Formação de Consultores Empresariais, realização Real Forte Consultoria",
+   "origem": "Cabeçalho-Formação-de-Consultores-Maio-2022.jpg"
+  },
+  {
+   "chave": "formacao-publico-alvo",
+   "arquivo": "img/cursos/formacao-publico-alvo.webp",
+   "w": 241,
+   "h": 261,
+   "alt": "Público-alvo do curso Formação de Consultores Empresariais",
+   "origem": "Cabeçalho-Ficha-Cadastral-publico1.png"
+  },
+  {
+   "chave": "formacao-carga-horaria",
+   "arquivo": "img/cursos/formacao-carga-horaria.webp",
+   "w": 240,
+   "h": 709,
+   "alt": "Carga horária, material didático e local do curso Formação de Consultores Empresariais",
+   "origem": "Ficha-Cadastral-cargahoraria-local.png"
+  },
+  {
+   "chave": "formacao-inscreva-se",
+   "arquivo": "img/cursos/formacao-inscreva-se.webp",
+   "w": 313,
+   "h": 89,
+   "alt": "Clique aqui e inscreva-se",
+   "origem": "Inscreva-se-2-e1645555088907.jpg"
+  },
+  {
+   "chave": "cabecalho-pen",
+   "arquivo": "img/cursos/cabecalho-pen.webp",
+   "w": 1008,
+   "h": 550,
+   "alt": "Curso Planejamento Estratégico de Negócios, instrutor Wanderley Dadalto",
+   "origem": "Cabeçalho-Ficha-Cadastral-PEN.png"
+  },
+  {
+   "chave": "pen-publico-alvo",
+   "arquivo": "img/cursos/pen-publico-alvo.webp",
+   "w": 308,
+   "h": 261,
+   "alt": "Público-alvo do curso Planejamento Estratégico de Negócios",
+   "origem": "publico-PEN.png"
+  },
+  {
+   "chave": "pen-carga-horaria",
+   "arquivo": "img/cursos/pen-carga-horaria.webp",
+   "w": 328,
+   "h": 135,
+   "alt": "Carga horária do curso Planejamento Estratégico de Negócios",
+   "origem": "cargahoraria-pen.jpg"
+  },
+  {
+   "chave": "pen-conteudos-extras",
+   "arquivo": "img/cursos/pen-conteudos-extras.webp",
+   "w": 327,
+   "h": 135,
+   "alt": "Conteúdos extras do curso Planejamento Estratégico de Negócios",
+   "origem": "cargahorario-extras-PEN.png"
+  },
+  {
+   "chave": "pen-material-didatico",
+   "arquivo": "img/cursos/pen-material-didatico.webp",
+   "w": 240,
+   "h": 609,
+   "alt": "Material didático do curso Planejamento Estratégico de Negócios",
+   "origem": "materialdidatico-pen.png"
+  }
+ ],
+ "iconesAzuis": [
+  {
+   "chave": "diagnostico-empresarial",
+   "arquivo": "img/icones-azuis/diagnostico-empresarial.webp",
+   "w": 51,
+   "h": 37,
+   "alt": "",
+   "origem": "01-diagnostico-empresarial-1.png"
+  },
+  {
+   "chave": "planejamento-estrategico",
+   "arquivo": "img/icones-azuis/planejamento-estrategico.webp",
+   "w": 46,
+   "h": 41,
+   "alt": "",
+   "origem": "02-planejamento-estrategico-1.png"
+  },
+  {
+   "chave": "avaliacao-de-empresas-valuation",
+   "arquivo": "img/icones-azuis/avaliacao-de-empresas-valuation.webp",
+   "w": 35,
+   "h": 38,
+   "alt": "",
+   "origem": "03-icone-avaliacao-de-empresas-1.png"
+  },
+  {
+   "chave": "planejamento-comercial",
+   "arquivo": "img/icones-azuis/planejamento-comercial.webp",
+   "w": 42,
+   "h": 38,
+   "alt": "",
+   "origem": "04-planejamento-comercial.png"
+  },
+  {
+   "chave": "formatacao-de-franquias",
+   "arquivo": "img/icones-azuis/formatacao-de-franquias.webp",
+   "w": 38,
+   "h": 33,
+   "alt": "",
+   "origem": "05-franquias-1-e1551204968632.png"
+  },
+  {
+   "chave": "governanca-corporativa",
+   "arquivo": "img/icones-azuis/governanca-corporativa.webp",
+   "w": 39,
+   "h": 38,
+   "alt": "",
+   "origem": "06-ICONE_Governanc_a-Corporativa-em-Empresas-Familiares-v2.png"
+  },
+  {
+   "chave": "consultoria-financeira-e-orcamentaria",
+   "arquivo": "img/icones-azuis/consultoria-financeira-e-orcamentaria.webp",
+   "w": 36,
+   "h": 39,
+   "alt": "",
+   "origem": "07-consultoria-financeira-e-orcamentaria-1.png"
+  },
+  {
+   "chave": "plano-de-negocios-business-plan",
+   "arquivo": "img/icones-azuis/plano-de-negocios-business-plan.webp",
+   "w": 35,
+   "h": 38,
+   "alt": "",
+   "origem": "08-plano-de-negocios-2.png"
+  },
+  {
+   "chave": "recursos-humanos",
+   "arquivo": "img/icones-azuis/recursos-humanos.webp",
+   "w": 42,
+   "h": 35,
+   "alt": "",
+   "origem": "09-recursos-humanos-1.png"
+  },
+  {
+   "chave": "cursos-e-palestras",
+   "arquivo": "img/icones-azuis/cursos-e-palestras.webp",
+   "w": 24,
+   "h": 37,
+   "alt": "",
+   "origem": "10-cursos-e-palestras-1.png"
+  }
+ ]
+}

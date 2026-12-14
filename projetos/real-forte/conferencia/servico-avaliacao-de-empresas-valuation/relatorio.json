@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/servico-avaliacao-de-empresas-valuation.html",
+ "telas": {
+  "computador": {
+   "altura_px": 2778,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  },
+  "celular": {
+   "altura_px": 5293,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  }
+ }
+}

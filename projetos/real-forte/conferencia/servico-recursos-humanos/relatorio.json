@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/servico-recursos-humanos.html",
+ "telas": {
+  "computador": {
+   "altura_px": 4525,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  },
+  "celular": {
+   "altura_px": 7893,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  }
+ }
+}

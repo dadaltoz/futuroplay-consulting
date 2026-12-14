@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4173/curriculo.html",
+ "telas": {
+  "computador": {
+   "altura_px": 1192,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  },
+  "celular": {
+   "altura_px": 1592,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.3
+  }
+ }
+}
