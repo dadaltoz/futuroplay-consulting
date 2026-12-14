@@ -1,0 +1,263 @@
+<title>Real Forte Consultoria</title>
+<meta name="claude:search" content="Site institucional de uma consultoria empresarial de Vitória, Espírito Santo, em português e inglês. O visitante escolhe o sintoma da empresa e recebe a especialidade num receituário, vê o método, as especialidades, clientes, depoimentos, equipe, história e fala pelo WhatsApp. Parece o site de uma consultoria internacional, azul-petróleo com detalhes em vermelho-laranja.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE occasion, sóbrio: site de consultoria de nível internacional
+   IDEA o consultório de uma clínica de referência: triagem pelo sintoma, receituário, prontuário da empresa
+   PICTURE o receituário vivo no topo: escolhe o sintoma, sai a especialidade e o próximo passo
+   COLOUR azul-petróleo #00354A (logo) dominante, vermelho-laranja #FF3D24 (logo) como sinal, branco e gelo #F3F6F7
+   TYPE Fraunces (títulos, voz de tradição) + Inter
+   LAYOUT laptop: topo petróleo com título à esquerda e receituário à direita, faixas inteiras abaixo; celular: título, receituário, botões */
+:root{color-scheme:light;--petroleo:#00354a;--petroleo2:#0a4a63;--sinal:#ff3d24;--gelo:#f3f6f7;--tinta:#0b2430;--cinza:#5a6b74;--linha:#dde5e8;--branco:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--branco);color:var(--tinta);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.06;margin:0}
+h2{font-size:clamp(30px,4vw,46px);max-width:20ch}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--cinza);max-width:60ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.sinal{background:var(--sinal);color:#fff}
+.btn.vidro{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--sinal);outline-offset:3px}
+/* topo fixo */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--petroleo);color:#fff;padding:12px max(5vw,16px);display:flex;align-items:center;gap:20px}
+.nav img{height:34px;width:auto}
+.nav ul{list-style:none;display:flex;gap:22px;margin:0 0 0 auto;padding:0;font-size:14px}
+.nav ul a{text-decoration:none;opacity:.85}
+.nav ul a:hover{opacity:1}
+.idioma{display:flex;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);overflow:hidden}
+.idioma button{background:none;border:0;color:#fff;font:600 13px Inter,sans-serif;padding:6px 11px;cursor:pointer;opacity:.7}
+.idioma button[aria-pressed=true]{background:#fff;color:var(--petroleo);opacity:1}
+/* abertura */
+.abre{background:var(--petroleo);color:#fff;padding-top:clamp(40px,6vw,80px)}
+.abre .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.abre h1{font-size:clamp(42px,6.2vw,80px);max-width:11ch}
+.abre .lead{color:#c3d6de}
+.abre .botoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.desde{display:inline-block;margin-bottom:18px;font-size:14px;color:#ffb3a8;font-weight:600}
+.consulta{background:#fff;color:var(--tinta);border-radius:20px;padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.consulta h3{font-size:22px}
+.consulta p.meta{margin:6px 0 14px;font-size:14px;color:var(--cinza)}
+.sintomas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sintomas button{all:unset;cursor:pointer;border:1px solid var(--linha);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}
+.sintomas button:hover{border-color:var(--petroleo)}
+.sintomas button[aria-pressed=true]{border-color:var(--sinal);box-shadow:inset 3px 0 0 var(--sinal);font-weight:600}
+.rx{margin-top:16px;border-top:2px solid var(--petroleo);padding-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.rx .r{font:600 44px/1 Fraunces,Georgia,serif;color:var(--sinal);grid-row:span 3}
+.rx h4{margin:0;font:600 20px/1.15 Fraunces,Georgia,serif}
+.rx p{margin:0;font-size:15px;color:var(--cinza)}
+.rx a{font-size:14px;font-weight:600;color:var(--sinal);text-decoration:none}
+/* números */
+.numeros{background:var(--petroleo2);color:#fff;padding-block:28px}
+.numeros .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:18px}
+.numeros b{display:block;font:600 clamp(30px,3.4vw,42px)/1 Fraunces,Georgia,serif}
+.numeros span{font-size:14px;color:#c3d6de}
+/* método */
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;counter-reset:p}
+.passo{padding:0 22px 0 0;border-top:3px solid var(--linha);position:relative;padding-top:22px}
+.passo:first-child{border-top-color:var(--sinal)}
+.passo::before{counter-increment:p;content:counter(p);position:absolute;top:-17px;left:0;width:32px;height:32px;border-radius:50%;background:var(--petroleo);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.passo h3{font-size:22px;margin-bottom:8px}
+.passo p{margin:0;color:var(--cinza);font-size:15px}
+/* especialidades */
+.cinza{background:var(--gelo)}
+.grupos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.grupo{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--linha)}
+.grupo h3{font-size:20px;color:var(--petroleo)}
+.grupo ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.grupo li b{display:block;font-size:15px}
+.grupo li span{font-size:14px;color:var(--cinza)}
+/* clientes */
+.marcas{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.marcas span{border:1px solid var(--linha);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;color:var(--petroleo)}
+/* depoimentos */
+.vozes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:8px}
+.voz{flex:0 0 min(440px,86%);scroll-snap-align:start;background:var(--petroleo);color:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.voz blockquote{margin:0;font:400 19px/1.45 Fraunces,Georgia,serif}
+.voz cite{font-style:normal;font-size:14px;color:#c3d6de}
+.voz cite b{display:block;color:#fff;font-size:15px}
+.setas{display:flex;gap:8px;margin-top:14px}
+.setas button{width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);background:#fff;cursor:pointer;font-size:18px;color:var(--petroleo)}
+/* equipe */
+.equipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5em),1fr));gap:16px;margin-top:36px}
+.pessoa{border-top:3px solid var(--petroleo);padding-top:16px}
+.pessoa .mono{width:52px;height:52px;border-radius:50%;background:var(--gelo);color:var(--petroleo);display:grid;place-items:center;font:600 20px Fraunces,Georgia,serif;margin-bottom:12px}
+.pessoa h3{font-size:20px}
+.pessoa p{margin:6px 0 0;font-size:14.5px;color:var(--cinza)}
+/* história */
+.linha{position:relative;margin-top:44px;height:150px}
+.linha .eixo{position:absolute;left:0;right:0;top:66px;height:8px;border-radius:4px;background:linear-gradient(90deg,#9db8c4,var(--petroleo) 75%,var(--sinal))}
+.marco{position:absolute;top:0;transform:translateX(-50%);width:128px;text-align:center;font-size:13px;line-height:1.3;color:var(--cinza)}
+.marco b{display:block;font:600 20px Fraunces,Georgia,serif;color:var(--tinta)}
+.marco.baixo{top:88px}
+/* contato */
+.contato{background:var(--petroleo);color:#fff}
+.contato .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.contato h2{color:#fff}
+.contato .lead{color:#c3d6de}
+.dados{margin-top:26px;display:grid;gap:14px;font-size:15px}
+.dados b{display:block;color:#ffb3a8;font-size:13px;font-weight:600}
+form{background:#fff;color:var(--tinta);border-radius:20px;padding:24px;display:grid;gap:14px}
+form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+form input,form select,form textarea{font:16px Inter,sans-serif;border:1px solid var(--linha);border-radius:10px;padding:11px 12px;width:100%;background:#fff;color:var(--tinta)}
+form .meta{font-size:13px;color:var(--cinza);margin:0}
+footer{background:#00283a;color:#c3d6de;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer img{height:30px}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:980px){.nav ul{display:none}.grupos{grid-template-columns:repeat(2,minmax(0,1fr))}.passos{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 0}}
+@media(max-width:760px){.abre .wrap,.contato .wrap{grid-template-columns:minmax(0,1fr)}.linha{height:auto;display:grid;gap:10px}.linha .eixo{display:none}.marco,.marco.baixo{position:static;transform:none;width:auto;text-align:left}.marco b{display:inline;margin-right:8px}}
+@media(max-width:560px){.sintomas,.grupos,.passos{grid-template-columns:minmax(0,1fr)}.nav{gap:12px}.nav img{height:28px}.nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<header class="nav">
+  <a href="#inicio" aria-label="Real Forte Consultoria"><img src="LOGO_CLARA" alt="Real Forte Consultoria, desde 1982"></a>
+  <ul><li><a href="#metodo" data-t="n1"></a></li><li><a href="#especialidades" data-t="n2"></a></li><li><a href="#clientes" data-t="n3"></a></li><li><a href="#equipe" data-t="n4"></a></li><li><a href="#historia" data-t="n5"></a></li></ul>
+  <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt">PT</button><button type="button" data-l="en">EN</button></div>
+  <a class="btn sinal" href="#contato" data-t="cta" style="padding:9px 16px"></a>
+</header>
+
+<main id="inicio">
+<section class="band abre"><div class="wrap">
+  <div><span class="desde" data-t="desde"></span><h1 data-t="h1"></h1><p class="lead" data-t="sub"></p>
+    <div class="botoes"><a class="btn sinal" href="#contato" data-t="cta"></a><a class="btn vidro" id="whats" href="https://wa.me/5527999772126" data-t="whats"></a></div></div>
+  <div class="consulta"><h3 data-t="sq"></h3><p class="meta" data-t="sqm"></p><div class="sintomas" id="sintomas"></div><div class="rx" id="rx" aria-live="polite"></div></div>
+</div></section>
+<section class="numeros"><div class="wrap" id="numeros"></div></section>
+
+<section class="band" id="metodo"><div class="wrap"><h2 data-t="mt"></h2><p class="lead" data-t="ml"></p><div class="passos" id="passos"></div></div></section>
+<section class="band cinza" id="especialidades"><div class="wrap"><h2 data-t="et"></h2><p class="lead" data-t="el"></p><div class="grupos" id="grupos"></div></div></section>
+<section class="band" id="clientes"><div class="wrap"><h2 data-t="ct"></h2><p class="lead" data-t="cl"></p><div class="marcas" id="marcas"></div>
+  <div class="vozes" id="vozes"></div><div class="setas"><button type="button" id="ant" aria-label="Anterior">←</button><button type="button" id="prox" aria-label="Próximo">→</button></div></div></section>
+<section class="band cinza" id="equipe"><div class="wrap"><h2 data-t="qt"></h2><p class="lead" data-t="ql"></p><div class="equipe" id="pessoas"></div></div></section>
+<section class="band" id="historia"><div class="wrap"><h2 data-t="ht"></h2><p class="lead" data-t="hl"></p><div class="linha" id="linha"><div class="eixo"></div></div></div></section>
+
+<section class="band contato" id="contato"><div class="wrap">
+  <div><h2 data-t="kt"></h2><p class="lead" data-t="kl"></p>
+    <div class="dados"><div><b data-t="k1"></b>(27) 3227-3711 · (27) 99977-2126</div><div><b>E-mail</b>contato@realforteconsultoria.com.br</div><div><b data-t="k2"></b>Rua José Farias, 160, sala 103, Santa Luíza, Vitória (ES), 29045-300</div></div></div>
+  <form id="form"><label for="f-nome"><span data-t="f1"></span><input id="f-nome" autocomplete="name" required></label>
+    <label for="f-empresa"><span data-t="f2"></span><input id="f-empresa" autocomplete="organization"></label>
+    <label for="f-sintoma"><span data-t="f3"></span><select id="f-sintoma"></select></label>
+    <label for="f-msg"><span data-t="f4"></span><textarea id="f-msg" rows="3"></textarea></label>
+    <button class="btn sinal" type="submit" data-t="f5"></button><p class="meta" data-t="f6"></p></form>
+</div></section>
+</main>
+<footer class="band" style="padding-block:28px"><div class="wrap"><img src="LOGO_CLARA" alt="Real Forte Consultoria">
+  <nav><a href="https://www.linkedin.com/company/real-forte-consultoria/">LinkedIn</a><a href="https://www.instagram.com/realforteconsultoria/">Instagram</a><a href="https://www.facebook.com/RealForteConsultoriaEmpresarial/">Facebook</a></nav>
+  <span data-t="rod"></span></div></footer>
+
+<script>
+{
+  /* Textos em português e inglês. Fatos tirados do site antigo (realforteconsultoria.com.br); nada inventado. */
+  const T = {
+    pt: { n1: 'Método', n2: 'Especialidades', n3: 'Clientes', n4: 'Equipe', n5: 'História', cta: 'Agendar diagnóstico', whats: 'Falar no WhatsApp',
+      desde: 'Consultoria empresarial · Vitória, Espírito Santo · desde 1982', h1: 'Somos médicos de empresas.',
+      sub: 'Examinamos a empresa inteira, dizemos com clareza o que precisa mudar e ficamos ao seu lado até a mudança virar resultado.',
+      sq: 'Qual é o sintoma da sua empresa?', sqm: 'Escolha a frase que mais parece com o que você vive hoje.', rxa: 'Começar pelo diagnóstico →',
+      mt: 'Nenhuma recomendação sai antes do exame.', ml: 'O mesmo rigor de um bom médico, aplicado à sua empresa: primeiro entender, depois tratar, e acompanhar até o resultado aparecer.',
+      et: 'Dez especialidades sob o mesmo teto.', el: 'Estratégia, finanças, governança e pessoas, com sócios que são especialistas em cada área.',
+      ct: 'Empresas que cresceram com a Real Forte.', cl: 'Da indústria ao varejo, da distribuição às telecomunicações. Algumas estão conosco há mais de uma década.',
+      qt: 'Quem vai cuidar da sua empresa.', ql: 'Sócios e consultores com formação em contabilidade, finanças, administração, engenharia e psicologia.',
+      ht: '44 anos de história.', hl: 'Fundada em 1º de maio de 1982 por Maria do Carmo Gomes e Tayo Mattos de Almeida.',
+      kt: 'Vamos examinar a sua empresa?', kl: 'Conte o que está acontecendo. A primeira conversa é para entender o sintoma e dizer por onde começar.',
+      k1: 'Telefones', k2: 'Endereço', f1: 'Seu nome', f2: 'Empresa', f3: 'O que está acontecendo', f4: 'Quer contar mais? (opcional)',
+      f5: 'Enviar pelo WhatsApp', f6: 'Abre o WhatsApp com a mensagem pronta. Você revisa antes de enviar.', rod: '© 2026 Real Forte Consultoria. Vitória, ES.' },
+    en: { n1: 'Method', n2: 'Expertise', n3: 'Clients', n4: 'Team', n5: 'History', cta: 'Book a diagnosis', whats: 'Chat on WhatsApp',
+      desde: 'Business consulting · Vitória, Espírito Santo, Brazil · since 1982', h1: 'We are company doctors.',
+      sub: 'We examine the whole company, tell you clearly what needs to change and stay by your side until the change shows up in the results.',
+      sq: 'What is your company’s symptom?', sqm: 'Pick the sentence that sounds most like what you are living today.', rxa: 'Start with the diagnosis →',
+      mt: 'No recommendation before the examination.', ml: 'The rigour of a good doctor, applied to your company: understand first, then treat, and follow up until the results appear.',
+      et: 'Ten specialties under one roof.', el: 'Strategy, finance, governance and people, led by partners who specialise in each area.',
+      ct: 'Companies that grew with Real Forte.', cl: 'From manufacturing to retail, from distribution to telecom. Some have been with us for over a decade.',
+      qt: 'Who will take care of your company.', ql: 'Partners and consultants trained in accounting, finance, business administration, engineering and psychology.',
+      ht: '44 years of history.', hl: 'Founded on 1 May 1982 by Maria do Carmo Gomes and Tayo Mattos de Almeida.',
+      kt: 'Shall we examine your company?', kl: 'Tell us what is happening. The first conversation is about understanding the symptom and where to start.',
+      k1: 'Phone', k2: 'Address', f1: 'Your name', f2: 'Company', f3: 'What is happening', f4: 'Anything else? (optional)',
+      f5: 'Send via WhatsApp', f6: 'Opens WhatsApp with the message ready. You review it before sending.', rod: '© 2026 Real Forte Consultoria. Vitória, Brazil.' }
+  };
+  // sintoma → especialidade (os 10 serviços do site antigo)
+  const SINT = { pt: [
+      ['Os números não fecham', 'Consultoria Financeira e Orçamentária', 'Fluxo de caixa, orçamento e controles para saber para onde vai o dinheiro.'],
+      ['A família cresce mais rápido que as regras', 'Governança em Empresas Familiares', 'Regras claras entre família, sócios e gestão, antes que o conflito entre na empresa.'],
+      ['Vendemos muito e sobra pouco', 'Planejamento Comercial', 'Onde e como vender, com metas e margem, não só volume.'],
+      ['Não sei para onde levar a empresa', 'Planejamento Estratégico', 'Metas, plano de ação, orçamento e indicadores, construídos com os líderes.'],
+      ['Quero vender, comprar ou receber sócio', 'Avaliação de Empresas (Valuation)', 'Quanto a empresa vale, por método de mercado, antes de negociar.'],
+      ['Não sei dizer o que está errado', 'Diagnóstico Empresarial', 'O exame completo: entrevistas, dados e pesquisa do setor. Tudo começa aqui.']],
+    en: [
+      ['The numbers don’t add up', 'Financial and Budget Consulting', 'Cash flow, budgets and controls so you know where the money goes.'],
+      ['The family grows faster than the rules', 'Governance for Family Businesses', 'Clear rules between family, partners and management, before conflict reaches the company.'],
+      ['We sell a lot and keep little', 'Commercial Planning', 'Where and how to sell, with targets and margins, not just volume.'],
+      ['I don’t know where to take the company', 'Strategic Planning', 'Goals, action plan, budget and indicators, built with your leaders.'],
+      ['I want to sell, buy or bring in a partner', 'Business Valuation', 'What the company is worth, using market methods, before you negotiate.'],
+      ['I can’t tell what is wrong', 'Business Diagnosis', 'The full examination: interviews, data and industry research. Everything starts here.']] };
+  const NUM = { pt: [['1982', 'ano da fundação'], ['44', 'anos de consultoria'], ['10', 'especialidades'], ['40+', 'empresas clientes']], en: [['1982', 'year founded'], ['44', 'years of consulting'], ['10', 'specialties'], ['40+', 'client companies']] };
+  const PASSOS = { pt: [['Exame', 'Entrevistas com empresários e executivos, dados da empresa, pesquisa do setor e observação no dia a dia.'], ['Prognóstico', 'Para onde a empresa caminha se nada mudar, e onde estão as causas, não só os sintomas.'], ['Plano', 'Recomendações viram metas, plano de ação, orçamento e indicadores, feitos com os líderes.'], ['Acompanhamento', 'Seguimos ao lado da equipe na execução, até a mudança aparecer no resultado.']],
+    en: [['Examination', 'Interviews with owners and executives, company data, industry research and on-site observation.'], ['Prognosis', 'Where the company is heading if nothing changes, and where the causes are, not just the symptoms.'], ['Plan', 'Recommendations become goals, action plans, budgets and indicators, built with your leaders.'], ['Follow-up', 'We stay with your team through execution, until the change shows up in the results.']] };
+  const GRUPOS = { pt: [['Estratégia', [['Diagnóstico Empresarial', 'Análise integral para achar a causa dos problemas.'], ['Planejamento Estratégico', 'Da direção às metas e indicadores.'], ['Planejamento Comercial', 'Mercado, vendas e margem.'], ['Plano de Negócios', 'Para novos negócios e investimentos.']]],
+      ['Finanças e valor', [['Consultoria Financeira e Orçamentária', 'Caixa, orçamento e controles.'], ['Avaliação de Empresas (Valuation)', 'Para venda, fusão, sócio ou sucessão.']]],
+      ['Família e expansão', [['Governança em Empresas Familiares', 'Conselho de família, regras e sucessão.'], ['Formatação de Franquias', 'Transformar o negócio em rede.']]],
+      ['Pessoas', [['Recursos Humanos', 'Cargos e salários, seleção, clima e avaliação.'], ['Cursos e Palestras', 'Formação para líderes e equipes.']]]],
+    en: [['Strategy', [['Business Diagnosis', 'A full analysis to find the root causes.'], ['Strategic Planning', 'From direction to goals and indicators.'], ['Commercial Planning', 'Market, sales and margins.'], ['Business Plans', 'For new ventures and investments.']]],
+      ['Finance and value', [['Financial and Budget Consulting', 'Cash, budgets and controls.'], ['Business Valuation', 'For sales, mergers, partners or succession.']]],
+      ['Family and growth', [['Governance for Family Businesses', 'Family council, rules and succession.'], ['Franchise Structuring', 'Turning the business into a network.']]],
+      ['People', [['Human Resources', 'Roles and pay, hiring, climate and assessment.'], ['Courses and Talks', 'Training for leaders and teams.']]]] };
+  const MARCAS = ['Elson’s', 'Lança', 'Café Meridiano', 'Grupo Lima', 'Vitória Industrial', 'Samarco', 'Distrimax', 'Politintas', 'Intercores', 'Trigomais', 'Cleanper', 'Oriundi', 'Devens', 'São José Supermercado', 'Zampirolli', 'Nova Onda', 'Plena Telecom', 'RN Telecom', 'GTi Telecom', 'Pharmic', 'Bom Biscoito', 'Nicchio Seguros', 'Costa Gomes', 'Fortlar', 'Rede Show', 'Disk Pizza'];
+  // depoimentos: trechos do site antigo (em inglês, tradução)
+  const VOZES = [
+    { pt: 'Ao contratar a Real Forte, se prepare para trabalhar muito! Mas valerá muito a pena. Porque eles têm qualificação técnica, experiência e, o principal de todos, compromisso com os resultados.', en: 'When you hire Real Forte, get ready to work hard! But it will be well worth it, because they have technical skill, experience and, above all, commitment to results.', quem: 'Gustavo Lima', cargo: { pt: 'Diretor-Presidente, Grupo Lima · cliente desde 2013', en: 'CEO, Grupo Lima · client since 2013' } },
+    { pt: 'O que mais me agrada não é somente a solução dos problemas imediatos, mas a forma como criam condições para o desenvolvimento e aprimoramento da empresa.', en: 'What I value most is not only solving immediate problems, but how they create the conditions for the company to develop and improve.', quem: 'Cleverson Pancieri', cargo: { pt: 'Presidente, Café Meridiano', en: 'President, Café Meridiano' } },
+    { pt: 'A Real Forte é nossa parceira desde o começo e está envolvida em todos os processos da empresa, desde setor financeiro até o organizacional e RH.', en: 'Real Forte has been our partner from the start and is involved in every process, from finance to organisation and HR.', quem: 'Wesley Magno Dalapicola', cargo: { pt: 'Diretor Presidente, Vitória Industrial', en: 'CEO, Vitória Industrial' } },
+    { pt: 'Podemos atestar a competência da empresa e afirmar que esta parceria nos proporciona grandes resultados.', en: 'We can vouch for their competence and say this partnership brings us great results.', quem: 'Elson Conde Oliveira', cargo: { pt: 'Diretor Presidente, Elson’s Distribuidora', en: 'CEO, Elson’s Distribuidora' } }];
+  const PESSOAS = [
+    ['Tayo Mattos de Almeida', { pt: 'Sócio fundador e Conselheiro Master. Mestre em Contabilidade e Finanças (Utah, EUA). Controladoria, avaliação de empresas e sucessão.', en: 'Founding partner and Master Advisor. MSc in Accounting and Finance (Utah, USA). Controllership, valuation and succession.' }],
+    ['Wanderley Dadalto', { pt: 'Sócio, consultor desde 1992. Mestre em Administração. Estratégia, valuation, governança familiar, franquias e varejo. Membro do IBGC e do IBEF-ES.', en: 'Partner, consultant since 1992. MBA and Master’s in Business. Strategy, valuation, family governance, franchising and retail. Member of IBGC and IBEF-ES.' }],
+    ['Anne Michaela Gomes de Almeida', { pt: 'Sócia e consultora líder de Recursos Humanos. Psicóloga, mestre em Administração (FUCAPE).', en: 'Partner, lead HR consultant. Psychologist, Master’s in Business (FUCAPE).' }],
+    ['Filipe Vilela Andrade', { pt: 'Sócio, consultor desde 2013. Engenheiro de Produção (UFOP). Diagnóstico, planejamento estratégico e comercial.', en: 'Partner, consultant since 2013. Production Engineer (UFOP). Diagnosis, strategic and commercial planning.' }],
+    ['Karini De Marchi Frigini', { pt: 'Consultora desde 2009. Sistemas de gestão da qualidade, mapeamento de processos e excelência em gestão.', en: 'Consultant since 2009. Quality management systems, process mapping and management excellence.' }]];
+  const MARCOS = { pt: [[1982, 'Fundação'], [1992, 'Começa a reorganização'], [2002, 'Foco só em consultoria'], [2009, 'Unidade de Recursos Humanos'], [2016, 'Novo sócio consultor'], [2026, '44 anos']], en: [[1982, 'Founded'], [1992, 'Reorganisation begins'], [2002, 'Consulting only'], [2009, 'HR unit opens'], [2016, 'New consulting partner'], [2026, '44 years']] };
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ini = (n) => n.split(' ').filter((p) => p.length > 2).slice(0, 2).map((p) => p[0]).join('');
+  let L = 'pt', atual = 5;
+  try { if (localStorage.getItem('rf-idioma') === 'en' || location.hash === '#en') L = 'en'; } catch (e) {}
+
+  function pintarRx() {
+    const x = SINT[L][atual];
+    $('#sintomas').innerHTML = SINT[L].map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${i === atual}">${esc(s[0])}</button>`).join('');
+    $('#rx').innerHTML = `<span class="r">Rx</span><h4>${esc(x[1])}</h4><p>${esc(x[2])}</p><a href="#contato">${esc(T[L].rxa)}</a>`;
+  }
+  function pintar() {
+    document.documentElement.lang = L === 'pt' ? 'pt-BR' : 'en';
+    document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T[L][el.dataset.t]; });
+    document.querySelectorAll('.idioma button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === L));
+    pintarRx();
+    $('#numeros').innerHTML = NUM[L].map(([n, t]) => `<div><b>${n}</b><span>${esc(t)}</span></div>`).join('');
+    $('#passos').innerHTML = PASSOS[L].map(([t, d]) => `<div class="passo"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+    $('#grupos').innerHTML = GRUPOS[L].map(([g, itens]) => `<div class="grupo"><h3>${esc(g)}</h3><ul>${itens.map(([n, d]) => `<li><b>${esc(n)}</b><span>${esc(d)}</span></li>`).join('')}</ul></div>`).join('');
+    $('#marcas').innerHTML = MARCAS.map((m) => `<span>${esc(m)}</span>`).join('');
+    $('#vozes').innerHTML = VOZES.map((v) => `<figure class="voz"><blockquote>“${esc(v[L])}”</blockquote><cite><b>${esc(v.quem)}</b>${esc(v.cargo[L])}${L === 'en' ? ' · translated' : ''}</cite></figure>`).join('');
+    $('#pessoas').innerHTML = PESSOAS.map(([n, d]) => `<div class="pessoa"><div class="mono">${ini(n)}</div><h3>${esc(n)}</h3><p>${esc(d[L])}</p></div>`).join('');
+    $('#linha').innerHTML = '<div class="eixo"></div>' + MARCOS[L].map(([a, t], i) => `<div class="marco ${i % 2 ? 'baixo' : ''}" style="left:${5 + (a - 1982) / 44 * 90}%"><b>${a}</b>${esc(t)}</div>`).join('');
+    $('#f-sintoma').innerHTML = SINT[L].map((s, i) => `<option value="${i}" ${i === atual ? 'selected' : ''}>${esc(s[0])}</option>`).join('');
+  }
+  $('#sintomas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; atual = Number(b.dataset.i); pintarRx(); $('#f-sintoma').value = atual; });
+  document.querySelector('.idioma').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; L = b.dataset.l; try { localStorage.setItem('rf-idioma', L); } catch (x) {} pintar(); });
+  $('#ant').addEventListener('click', () => $('#vozes').scrollBy({ left: -$('#vozes').clientWidth * .8, behavior: 'smooth' }));
+  $('#prox').addEventListener('click', () => $('#vozes').scrollBy({ left: $('#vozes').clientWidth * .8, behavior: 'smooth' }));
+  // formulário: monta a mensagem e abre o WhatsApp (o site não envia nada sozinho)
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (id) => $('#' + id).value.trim();
+    const txt = (L === 'pt' ? `Olá, Real Forte! Sou ${v('f-nome')}${v('f-empresa') ? ', da ' + v('f-empresa') : ''}. Sintoma: ${SINT.pt[Number(v('f-sintoma'))][0]}.` : `Hello, Real Forte! I am ${v('f-nome')}${v('f-empresa') ? ' from ' + v('f-empresa') : ''}. Symptom: ${SINT.en[Number(v('f-sintoma'))][0]}.`) + (v('f-msg') ? ' ' + v('f-msg') : '');
+    const a = document.createElement('a'); a.href = 'https://wa.me/5527999772126?text=' + encodeURIComponent(txt); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  pintar();
+}
+</script>
