@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4174/onde.html",
+ "telas": {
+  "computador": {
+   "altura_px": 1214,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.1
+  },
+  "celular": {
+   "altura_px": 1509,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.1
+  }
+ }
+}

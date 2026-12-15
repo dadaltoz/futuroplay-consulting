@@ -1,0 +1,21 @@
+# Conferência · Maré Alta Burger (15/12/2026)
+
+- `conferir.py` nas 6 abas, no computador e no celular: 0 erros, 0 arquivos falhando. Peso da primeira tela: no máximo 1,2 MB (início).
+- Nenhuma aba mais larga que a tela (1440 px e 390 px).
+- Gesto testado com clique automático, no computador e no celular:
+  - 9 ingredientes seguidos: a pilha sobe, a câmera se afasta e a régua acompanha;
+  - total de R$ 57,00, conferido à mão;
+  - "Fechar com o pão", "Tirar o último" (reabre o lanche), "Pôr na comanda" (o contador do topo vai a 1 e o lanche recomeça) e "Começar de novo".
+- Cardápio:
+  - a busca por "ovo" mostra só o Ressaca;
+  - uma busca sem resultado mostra o recado;
+  - o filtro Bebidas mostra 4 itens;
+  - "Montar a partir deste" (Quebra-mar) solta as 8 camadas.
+- Pedir:
+  - sem nome, aparece o erro;
+  - com nome, entrega e observação, a mensagem sai com itens, quantidades e o total de R$ 170,60, conferido.
+- Movimento reduzido: a abertura aparece pronta, sem queda; o toque põe a camada direto no lugar.
+- Marca: o símbolo aparece no menu, na abertura e no rodapé; a faixa e o rodapé dizem "marca fictícia"; o selo "imagem gerada por IA" está em toda foto.
+- O que não foi feito:
+  - auditoria de acessibilidade com ferramenta (Lighthouse) não rodou;
+  - teste em iPhone ou Android de verdade não foi feito, só a emulação de 390 px.

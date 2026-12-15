@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4174/monte.html",
+ "telas": {
+  "computador": {
+   "altura_px": 1174,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.5
+  },
+  "celular": {
+   "altura_px": 1260,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.5
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4174/cardapio.html",
+ "telas": {
+  "computador": {
+   "altura_px": 3606,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.6
+  },
+  "celular": {
+   "altura_px": 6422,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.6
+  }
+ }
+}
