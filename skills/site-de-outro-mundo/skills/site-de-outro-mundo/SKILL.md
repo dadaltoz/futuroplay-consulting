@@ -194,3 +194,11 @@ O site funcionava, mas a peça-assinatura parecia recorte colado. O copinho era 
 - **O movimento tem de ter física de verdade:** peso, queda, quique, respingo, gota, vapor. No vídeo de bebida, a água pula e respinga; no sorvete, a bola afunda um pouco e a calda escorre.
 - **Teste do zoom:** amplie o print da peça-assinatura a 200%. Se parecer adesivo, recorte ou ícone, refaça antes de mostrar.
 
+
+## Lições do segundo teste da Fioretto (nota 8/10: "estamos no caminho certo")
+O mesmo site foi de "tosco" para 8 com quatro mudanças. Elas são o piso para qualquer cliente, não um extra:
+- **Peça real em camadas:** produto gerado no Nim em folhas com a mesma luz, recortado (rembg) e montado entre a parte de trás e a frente da embalagem. A borda cobre a base do produto, e ele pousa com sombra, amasso e quique. A receita está em `projetos/fioretto/site-teste/LEIA-ME.md`.
+- **Composição de vitrine na primeira tela:** palavra gigante de borda a borda com o produto por cima e o botão pousado nele. Régua: os demos de profitize.com.br, em `references/padrao-internacional.md` §2.
+- **Uma tela por produto,** empilhando na rolagem, com o nome gigante e o botão com o nome do produto.
+- **Revisor de olho fresco às cegas:** ele recebe os prints como "versão A" e "versão B", sem saber qual é a nova, e dá nota de 0 a 10 em três critérios: vontade em 3 s, acabamento de perto e se serve só para aquele negócio. Só mostre ao Lucas quando a nova ganhar nos três.
+- **O que ainda faltava para o 10:** a embalagem verdadeira da marca (pedir a foto à empresa), matéria em movimento filmada (calda escorrendo, respingo) e uma troca de material entre as seções (vidro da vitrine, gelo, papel).
