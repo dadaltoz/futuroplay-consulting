@@ -1,0 +1,77 @@
+[
+  {
+    "texto": "Pular para o conteúdo (#conteudo)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "Fioretto Sorveteria, início (index.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Cardápio (cardapio.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Lojas (lojas.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Nossa história (historia.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Contato (contato.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "0 (index.html#balcao)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Montar meu copinho (#balcao)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "@fiorettosorveteria (https://www.instagram.com/fiorettosorveteria/)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "0 sabores no copinhoVer copinho (#copinho-titulo)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "Sorvetes VER → (cardapio.html#sorvetes)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Picolés VER → (cardapio.html#picoles)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Açaí VER → (cardapio.html#acai)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Sobremesas VER → (cardapio.html#sobremesas)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Bolos VER → (cardapio.html#bolos)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  }
+]

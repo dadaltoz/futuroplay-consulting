@@ -1,0 +1,19 @@
+{
+ "alvo": "http://localhost:4175/lojas.html",
+ "telas": {
+  "computador": {
+   "altura_px": 4761,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.1
+  },
+  "celular": {
+   "altura_px": 12233,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.1
+  }
+ }
+}
