@@ -1,6 +1,6 @@
 # Fioretto · Roteiro do site (conceito escolhido: O balcão)
 
-**Status:** construído e conferido em 15/12/2026 (`conferencia/conferencia.md`). Aguardando aprovação do Lucas. Prévia ainda NÃO publicada: imita uma empresa real, então só vira link se o Lucas decidir.
+**Status:** construído e conferido em 15/12/2026 (`conferencia/conferencia.md`). Aguardando aprovação do Lucas. Prévia privada publicada em 15/12/2026 como demonstração não oficial: https://claude.ai/artifact/BvX5QsGAu6xYbiDR5mtNvC (só o Lucas vê).
 
 Escolhido pelo Lucas em 15/12/2026. Proposta · Real Forte Lab. Não vai ao ar no domínio da Fioretto.
 

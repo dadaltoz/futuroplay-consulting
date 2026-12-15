@@ -63,7 +63,7 @@ ${arquivo === "index.html" ? ld(empresa) : arquivo === "lojas.html" ? ld(dadosLo
 </head>
 <body class="${classe}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<div class="faixa-proposta" role="note">Proposta · Real Forte Lab · prévia ainda não aprovada pela Fioretto</div>
+<div class="faixa-proposta" role="note">Demonstração do Real Forte Lab · não é o site oficial da Fioretto · site oficial: <a href="https://www.fioretto.com.br">fioretto.com.br</a></div>
 <header class="topo">
   <a class="marca" href="index.html" aria-label="Fioretto Sorveteria, início">${logo()}</a>
   <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menu</button>
