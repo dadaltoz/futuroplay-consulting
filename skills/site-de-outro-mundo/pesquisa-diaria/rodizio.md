@@ -1,1 +1,2 @@
 2026-12-15 · galeria Claude CMS (chá, esqui, velaria, alfaiataria, leilão, jato, energia, museu, advocacia, lançamento, torrefação) · entrou padrao-internacional.md
+2026-12-15 · catálogo aitmpl.com (931 skills, agentes, comandos, MCPs), Impeccable, Taste Skill, GSAP oficial, premium-frontend-ui, awesome-claude-design · entrou direcao-de-arte.md, receitas 12 a 17, conferir.py com auditoria e 7 telas, revisor de olho fresco

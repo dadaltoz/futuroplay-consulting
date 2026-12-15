@@ -30,6 +30,9 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 - [ ] A primeira tela tem a frase-fato (o quê, para quem, onde), uma linha de apoio de até duas frases e o botão principal sem rolar. No celular, o botão fica preso embaixo.
 - [ ] Cada botão diz o que a pessoa leva ("Montar meu pedido"), nunca "Saiba mais", "Enviar" ou "Clique aqui", e a ação mantém o mesmo nome até o fim.
 - [ ] Busca vazia, formulário enviando ou com erro, e simulador sem regra têm o seu estado escrito (receita 16).
+- [ ] **Teste do gesto interrompido:** um segundo dedo no meio do arrasto, soltar fora da área, trocar de aba no meio e arrastar de novo. Nada trava nem duplica.
+- [ ] **Teste da remoção:** tire cada animação, uma por vez; se ninguém sentiria falta, ela sai.
+- [ ] Tudo que se mexe sozinho por mais de 5 s tem pausa e para fora da tela.
 
 ## Qualidade visual
 - [ ] Nenhuma foto está borrada ou ampliada além do tamanho original.

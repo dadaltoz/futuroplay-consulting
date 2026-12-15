@@ -39,6 +39,21 @@ if (!parado) {
 }
 ```
 
+**Regras oficiais do GSAP que evitam erro** (github.com/greensock/gsap-skills):
+- Separe celular, computador e movimento reduzido com `gsap.matchMedia()`, nunca com um `matchMedia` lido uma vez só. Ao virar o celular ou mudar a preferência, o GSAP desfaz sozinho as animações daquele caso:
+```js
+const mm = gsap.matchMedia();
+mm.add({ computador: "(min-width: 800px)", celular: "(max-width: 799px)", reduzido: "(prefers-reduced-motion: reduce)" }, (ctx) => {
+  const { computador, reduzido } = ctx.conditions;
+  if (reduzido) return;                       // página parada e completa
+  gsap.from(".heroi h1", { autoAlpha: 0, y: computador ? 80 : 40, duration: .9, ease: "power3.out" });
+});
+```
+- Chame `ScrollTrigger.refresh()` depois de `document.fonts.ready` e de carregar os quadros do herói.
+- Crie os gatilhos na ordem em que aparecem na página (ou use `refreshPriority`).
+- O ScrollTrigger vai na timeline, nunca num tween filho dela. Use `scrub` ou `toggleActions`, nunca os dois. Não anime o elemento fixado (`pin`), só os filhos.
+- Nada de `markers` na entrega.
+
 ## 2. Sequência de quadros no canvas (o "3D" que é vídeo)
 Quadros gerados por `fatiar_video.sh` em `public/quadros/heroi/` e `public/quadros/heroi-celular/`.
 ```js
@@ -122,6 +137,7 @@ Runner.run(Runner.create(), motor);
 ```
 
 ## 6. Embalagem que inclina com o ponteiro (vitrine de produto)
+Só ligue efeitos de ponteiro onde há mouse de verdade: `matchMedia("(hover: hover) and (pointer: fine)").matches`. Para seguir o ponteiro sem travar, use `gsap.quickTo(elemento, "x", { duration: .4, ease: "power3" })`. No hover, o elemento fica parado e o filho se mexe (senão a área do hover foge do mouse).
 ```js
 palco.addEventListener("pointermove", (e) => {
   const r = palco.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
@@ -148,6 +164,8 @@ document.querySelectorAll(".abertura path").forEach((p) => p.style.setProperty("
 .entra{transition:transform .9s cubic-bezier(.34,1.5,.5,1),opacity .5s}
 .entra.fora{transform:translateY(60px) scale(.9);opacity:0}
 ```
+**O estado escondido nasce no JavaScript, nunca numa classe escrita no HTML:** se o script falhar, a página aparece inteira. Com GSAP, prefira `gsap.from(alvos, { autoAlpha: 0, y: 40 })` e `ScrollTrigger.batch()` no lugar do `IntersectionObserver`.
+
 **Use em um momento por aba, não em toda seção.** "Surge e sobe" em tudo é marca de página feita por IA. O movimento que acontece sozinho fica para o momento que importa; o resto responde ao toque da pessoa. Para revelar esse momento na rolagem, use `IntersectionObserver` e tire a classe `fora` quando o elemento aparecer.
 
 **Tempos:** microinteração de 150 a 300 ms, troca de aba de 300 a 400 ms. Anime só `transform` e `opacity`, nunca `transition: all`. Entrada com ease-out, saída com ease-in.
@@ -244,4 +262,11 @@ const url = new URL(location); url.searchParams.set("categoria", valor); history
 - **Formulário:** enviando, enviado e erro anunciados em `role="status"`.
 - **Simulador com regra em branco:** mostra "[confirmar com a empresa]", nunca 0.
 - **Erro de carregamento** do 3D ou do vídeo: a foto de reserva aparece sem aviso técnico.
+
+## 17. Plugins do GSAP (todos grátis no pacote `gsap` do npm)
+Não precisa de token nem `.npmrc`.
+- **Catálogo com filtro que reorganiza sem pular:** `const estado = Flip.getState(".item"); /* filtra */ Flip.from(estado, { duration: .5, ease: "power2.inOut", absolute: true });`
+- **Girar ou arrastar com inércia** (roda de produtos, caminhão que enche): `Draggable.create(".roda", { type: "rotation", inertia: true })` com o `InertiaPlugin` registrado.
+- **Título que entra em partes:** `SplitText.create("h1", { type: "lines", aria: "auto", autoSplit: true, onSplit: (s) => gsap.from(s.lines, { yPercent: 100, stagger: .08 }) })`. O `aria: "auto"` mantém o título legível para leitor de tela.
+- Registre cada um: `gsap.registerPlugin(Flip, Draggable, InertiaPlugin, SplitText, ScrollTrigger)`.
 

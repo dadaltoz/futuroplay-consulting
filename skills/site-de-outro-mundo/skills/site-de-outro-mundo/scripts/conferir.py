@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 CONFERIR O SITE · skill "site de outro mundo"
-Abre o site novo no computador, no celular, no tablet (768 px) e numa tela grande (1920 px), rola em etapas, tira prints e lista erros.
+Abre o site novo no computador, no celular, no tablet (768 px), numa tela grande (1920 px), a 320 px,
+com movimento reduzido e sem JavaScript, rola em etapas, tira prints e lista erros.
 Uso:  python conferir.py projetos/empresa/site/index.html projetos/empresa/conferencia [etapas=8]
       (aceita também http://localhost:5173 se o site estiver rodando num servidor)
 Depois, OLHE os prints: o relatório só diz se quebrou, não se ficou bonito.
@@ -22,7 +23,10 @@ def main():
         for nome, cfg in {"computador": dict(viewport={"width": 1440, "height": 900}),
                           "celular": dict(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True),
                           "tablet": dict(viewport={"width": 768, "height": 1024}, is_mobile=True, has_touch=True),
-                          "tela-grande": dict(viewport={"width": 1920, "height": 1080})}.items():
+                          "tela-grande": dict(viewport={"width": 1920, "height": 1080}),
+                          "celular-320": dict(viewport={"width": 320, "height": 640}, is_mobile=True, has_touch=True),
+                          "movimento-reduzido": dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, reduced_motion="reduce"),
+                          "sem-javascript": dict(viewport={"width": 1440, "height": 900}, java_script_enabled=False)}.items():
             ctx = nav.new_context(**cfg, locale="pt-BR"); pg = ctx.new_page(); erros, falhas = [], []
             # mede LCP (maior elemento da primeira tela) e CLS (quanto a página "pula") desde o primeiro byte
             pg.add_init_script("""window.__lcp=0;window.__cls=0;
@@ -30,7 +34,8 @@ def main():
                   new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true});}catch(e){}""")
             pg.on("console", lambda m, e=erros: e.append(m.text[:200]) if m.type == "error" else None)
             pg.on("pageerror", lambda x, e=erros: e.append("ERRO DE SCRIPT: " + str(x)[:200]))
-            pg.on("requestfailed", lambda r, f=falhas: f.append(r.url[-120:]))
+            if nome != "sem-javascript":   # sem script, o navegador cancela os módulos de propósito
+                pg.on("requestfailed", lambda r, f=falhas: f.append(r.url[-120:]))
             pg.goto(alvo, wait_until="load", timeout=60000); pg.wait_for_timeout(2500)
             altura = pg.evaluate("document.documentElement.scrollHeight"); vh = cfg["viewport"]["height"]
             for i in range(etapas):
@@ -42,7 +47,7 @@ def main():
             peso = pg.evaluate("performance.getEntriesByType('resource').reduce((a, r) => a + (r.transferSize || r.encodedBodySize || 0), 0)")
             # auditoria automática: o que dá para pegar sem olho humano
             auditoria = pg.evaluate("""(() => ({
-              lcp_s: +(window.__lcp/1000).toFixed(2), cls: +window.__cls.toFixed(3),
+              lcp_s: +((window.__lcp||0)/1000).toFixed(2), cls: +(window.__cls||0).toFixed(3),
               mais_largo_que_a_tela_px: document.documentElement.scrollWidth - document.documentElement.clientWidth,
               h1: document.querySelectorAll('h1').length,
               lang: document.documentElement.lang,
@@ -50,6 +55,8 @@ def main():
               imagens_sem_alt: [...document.images].filter(i => !i.hasAttribute('alt')).map(i => i.src.slice(-60)),
               imagens_sem_medida: [...document.images].filter(i => !i.getAttribute('width') && !getComputedStyle(i).aspectRatio.match(/\\d/)).length,
               alvos_menores_que_44px: [...document.querySelectorAll('a[href],button,input,select')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.width < 44 && r.height < 44); }).length,
+              botao_na_primeira_tela: [...document.querySelectorAll('a[href],button')].some(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 0 && /pedi|or[cç]ament|whats|comprar|montar|ligar|agendar|visit|reserv/i.test(e.textContent); }),
+              texto_visivel: document.body.innerText.trim().length,
               zoom_bloqueado: /maximum-scale=1|user-scalable=no/.test(document.querySelector('meta[name=viewport]')?.content || '')
             }))()""")
             rel["telas"][nome] = {"altura_px": altura, "erros": erros, "falhas_de_carregamento": falhas, "webgl": webgl, "peso_mb": round(peso / 1e6, 1), "auditoria": auditoria}
@@ -66,7 +73,9 @@ def main():
                   f"{len(a['imagens_sem_alt'])} imagens sem alt" if a['imagens_sem_alt'] else "",
                   f"{a['imagens_sem_medida']} imagens sem width/height ou aspect-ratio" if a['imagens_sem_medida'] else "",
                   f"{a['alvos_menores_que_44px']} alvos de toque menores que 44 px" if n == "celular" and a['alvos_menores_que_44px'] else "",
-                  "zoom bloqueado no viewport" if a['zoom_bloqueado'] else ""]
+                  "zoom bloqueado no viewport" if a['zoom_bloqueado'] else "",
+                  "nenhum botão de ação (pedir, orçamento, WhatsApp, comprar…) na primeira tela" if n == "celular" and not a['botao_na_primeira_tela'] else "",
+                  f"sem JavaScript a página mostra só {a['texto_visivel']} caracteres: algo nasce escondido no HTML" if n == "sem-javascript" and a['texto_visivel'] < 400 else ""]
         for av in filter(None, avisos): print("   ! ", av)
     print(f"Prints em {saida}. Agora olhe um por um.")
 

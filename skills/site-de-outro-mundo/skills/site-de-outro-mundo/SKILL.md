@@ -159,6 +159,9 @@ python "$PASTA_DA_SKILL"/scripts/conferir.py http://localhost:4173 projetos/<emp
 Rode também em cada aba (`/produtos.html` etc.).
 - Zero erros.
 - Olhe cada print.
+- O `conferir.py` roda no computador, no celular, no tablet, em tela grande, a 320 px, com movimento reduzido e sem JavaScript (nada pode sumir), e mede LCP e CLS. Leia os avisos dele.
+- **Revisor de olho fresco:** depois dos prints, abra um subagente novo, sem o histórico da conversa. Ele recebe só os prints, a frase do gesto, a cena de abertura, a ação final, `references/direcao-de-arte.md` e o checklist. Ele faz o papel de uma pessoa com pressa, no celular, com uma mão só, indo do gesto até o botão. Responde com uma palavra (refazer prints, reconstruir, corrigir ou aprovar) e com os achados classificados: P0 impede o uso, P1 quebra função ou o celular, P2 estraga a experiência, P3 é detalhe. O olhar de design vem antes dos detectores automáticos, para não ser influenciado por eles. No máximo duas rodadas.
+- Corrija um defeito por vez e tire novo print. Se o mesmo defeito resistir a 3 tentativas, pare e anote para o Lucas.
 - Se estiverem instaladas, rode as skills `web-design-guidelines` (auditoria de interface e acessibilidade) e `web-quality-audit` (Lighthouse: desempenho, acessibilidade e SEO).
 - Passe o `references/checklist-qualidade.md` inteiro e corrija até passar.
 - Depois mostre ao Lucas.

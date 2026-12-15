@@ -64,7 +64,9 @@ O que o Lucas quer é a sensação de marca internacional cara: cada detalhe tem
 - **Vídeo gerado controlado pela rolagem ou pelo clique:** o respingo, a queda e a calda escorrendo são vídeos curtos de 3 a 6 s, gerados com câmera lenta e fundo liso, fatiados em quadros (receita 10 de `receitas-tecnicas.md`).
 - **Vídeo com fundo transparente** (WebM com transparência ou quadros PNG/WebP com alfa) para o efeito cair por cima da página sem caixa em volta.
 - **Partículas e líquido em canvas ou WebGL** só para o detalhe fino (gotas, névoa, brilho, bolhas), por cima da imagem real, nunca no lugar dela.
-- **Microdetalhes em tudo que se toca:** botão que afunda com sombra, cursor que reage ao produto, transição com desfoque de movimento, som opcional (desligado até a pessoa ligar).
+- **Microdetalhes em tudo que se toca:** botão que afunda com sombra, cursor que reage ao produto (só com mouse de verdade), transição com desfoque de movimento, som opcional (desligado até a pessoa ligar).
+- **A marca nos cantos que ninguém lembra:** cor da seleção de texto (`::selection`), cursor de digitação (`caret-color`), barra de rolagem e anel de foco nas cores da marca; números e preços com `tabular-nums`.
+- **Tudo que se mexe sozinho por mais de 5 segundos** (inclusive o vídeo de abertura em loop) tem botão de pausa, e para quando sai da tela ou a aba fica escondida.
 
 **Antes de gerar, escreva a lista de estados da peça.** Exemplo, para o copinho: copo vazio em três quartos, 38 bolas soltas com alfa vistas de cima e de lado, respingo de calda, copo cheio de frente.
 

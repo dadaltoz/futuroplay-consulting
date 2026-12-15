@@ -40,6 +40,12 @@ O premium não é um estilo só. Cada ofício tem o seu registro, e o site tem d
 | Esporte, turismo | energia, lugar | grotesca enorme, cor do lugar | condição ao vivo (pistas abertas, maré, clima) |
 | Comércio e varejo local | confiança prática | robusta, cores da fachada | retirada, entrega e balcão de verdade, com horário |
 
+**Orçamento de efeito por tipo de negócio:**
+- **Ofício técnico** (indústria, energia, tecnologia, engenharia): pode ter efeito abstrato (shader, fundo vivo, partícula, dado ao vivo).
+- **Lugar e serviço** (restaurante, loja, clínica, escritório, hotel): o movimento vem da foto ou do vídeo real do lugar, não de efeito abstrato.
+- **Produto** (alimento, bebida, cosmético, moda): a peça aparece grande, com uma foto diferente por seção e matéria que se mexe (`fazer-desejar.md`).
+- **Claro ou escuro:** decida com uma frase sobre a cena física: quem usa, onde e sob que luz. O comprador da distribuidora no celular, no galpão, de dia, pede fundo claro e contraste alto.
+
 **O botão diz o que a pessoa leva:** verbo + coisa ("Montar meu pedido", "Pedir orçamento da obra", "Ver lojas abertas"). Nunca "Saiba mais", "Enviar" ou "Clique aqui".
 
 **Duas portas quando há dois públicos:** se a empresa vende ao consumidor e ao lojista, abra as duas portas logo no Início.
@@ -69,5 +75,7 @@ O premium não é um estilo só. Cada ofício tem o seu registro, e o site tem d
 - Skills de design para Claude Code: Impeccable (github.com/pbakaus/impeccable), Taste Skill (github.com/leonxlnx/taste-skill), frontend-design da Anthropic (github.com/anthropics/skills), skills oficiais do GSAP (github.com/greensock/gsap-skills), premium-frontend-ui (github.com/github/awesome-copilot). Ler as regras e trazer só o que melhora esta skill.
 - Catálogos de skills, agentes, comandos e prompts: aitmpl.com (código em github.com/davila7/claude-code-templates, mais de 900 skills), awesome-claude-design (github.com/rohitg00/awesome-claude-design), vibehackers.io, claudemarketplaces.com, skills.sh.
 - Prompts e exemplos de sites com Claude Code: motionsites.tech (prompts de sites animados com prévia), styles.refero.design (estilos com DESIGN.md), markanamedia.com (galeria comentada), biblioteca de prompts da documentação do Claude Code (code.claude.com/docs/en/prompt-library).
+- Para estudar como as marcas organizam o próprio sistema visual (nunca para copiar): getdesign.md e github.com/VoltAgent/awesome-design-md.
+- Textos de quem testou a fundo: o caderno "prompting for frontend aesthetics" (github.com/anthropics/claude-cookbooks), o fluxo de revisão de design com subagentes e Playwright (github.com/OneRedOak/claude-code-workflows), as "impressões digitais" do visual padrão de IA (samhenri.gold/blog/20260418-claude-design) e os prompts completos de 3D e shader (ileanamarcut.substack.com/p/claude-design).
 - Quando a rede bloquear um site, busque o repositório do GitHub por trás dele: o código dos catálogos e das skills quase sempre está lá.
 - Marcas líderes de cada segmento, no mundo e no Brasil.
