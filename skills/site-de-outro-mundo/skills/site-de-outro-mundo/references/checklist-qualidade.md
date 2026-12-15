@@ -71,3 +71,11 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 - [ ] Os dados da empresa estão marcados para o Google (schema.org), só com dados reais.
 - [ ] O texto importante está em HTML, e não preso no canvas ou no 3D.
 - [ ] A prévia tem `noindex` e não está no domínio da empresa.
+
+### Composição de vitrine (régua profitize.com.br)
+- [ ] A primeira tela NÃO é "título à esquerda, produto à direita": tem palavra gigante de borda a borda e a peça real por cima dela.
+- [ ] Os produtos-chave têm uma tela cada (seção presa na rolagem), com o nome gigante e o botão com o nome do produto.
+- [ ] Cada mudança de seção muda a matéria do fundo (papel, forno, caixa, vitrine), não só a cor de um cartão.
+- [ ] Em 1440 px a página ocupa a tela de verdade: nada de coluna de celular com faixas vazias dos lados.
+- [ ] Não sobrou resto de modelo pronto: a meta description, o `name` do `manifest.json`, o `theme-color` e o favicon são do cliente.
+- [ ] `conferir.py` mede o LCP e o botão da primeira tela ANTES de rolar (corrigido em 15/12/2026: antes media depois da rolagem e acusava falso alarme).

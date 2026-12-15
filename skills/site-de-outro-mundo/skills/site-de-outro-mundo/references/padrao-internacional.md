@@ -52,6 +52,15 @@ O premium não é um estilo só. Cada ofício tem o seu registro, e o site tem d
 
 **Frase de abertura concreta**, nunca slogan: "Torrado na terça. Na sua porta na sexta." vale mais que "Qualidade em cada grão". Use os fatos do próprio cliente.
 
+**A composição de vitrine (o nível que o Lucas pediu: profitize.com.br, seção Projetos).** Os quatro demos de lá (Fermento, pizzaria; Torra, café; Grau, ótica; Prado, financeiro) dividem cinco mecânicas. São elas que separam o site premium do "título à esquerda, foto à direita" de modelo pronto:
+1. **Palavra gigante + produto na frente.** O nome do produto ou a frase de duas palavras ocupa a largura da tela (15 a 20 vw), e a peça real recortada fica POR CIMA da metade de baixo das letras. O texto pequeno se divide nos dois cantos de baixo (à esquerda o fato do ofício, à direita o contato ou o horário). O botão pousa em cima do produto. No celular, a palavra continua de borda a borda.
+2. **Uma tela por produto, presa na rolagem.** A seção fica parada enquanto a rolagem troca o produto: a palavra gigante vira o nome do sabor ("Margherita", "Calabresa"), a peça é trocada com um giro ou uma queda, e o botão leva o nome dele ("Pedir margherita"). Um contador discreto ("Sabor 1 de 5") mostra onde a pessoa está.
+3. **Mídia dentro da frase.** Uma foto ou um vídeo pequeno entre duas palavras do título ("Torra [xícara] Café"). Fica no tamanho de uma palavra, com cantos retos e sem moldura.
+4. **A matéria do ofício troca o fundo da seção:** creme do papel → preto do forno → papelão da caixa de entrega → gravura no rodapé. Cada mudança de seção é uma mudança de material, não de cor de cartão.
+5. **Dois tipos, contraste forte:** grotesca firme (Clash Display, Cabinet Grotesk, Geist) com serifada itálica elegante (Gambetta, Playfair, Newsreader) só para a palavra que canta, e mono pequena para as etiquetas. Fatos curtos do processo, com número real do cliente ("Massa de 48 horas", "90 segundos a 450 °C", "Doze minutos a 210 °C").
+
+Leve a mecânica, nunca o layout, o texto, as fotos ou a gravura. Os demos usam CNPJ de exemplo, preços e lotes inventados: isso não entra aqui. Número só se o cliente tiver.
+
 **Faixa viva no topo ou no rodapé:** uma linha com o dado real do dia (aberta agora, próxima entrega, estoque, horário de hoje). Faz o site parecer em operação, não um folheto.
 
 ## 3. O que NÃO entra (reprovado mesmo aparecendo em galerias)
@@ -69,6 +78,8 @@ O premium não é um estilo só. Cada ofício tem o seu registro, e o site tem d
 - **Cadastro antes da ferramenta,** pop-up de e-mail e contagem de visitantes.
 
 ## 4. Onde pesquisar (a tarefa diária usa esta lista)
+- **profitize.com.br, seção Projetos** (indicação do Lucas: "eu quero premium assim"). Os demos ficam em `<nome>-demo.vercel.app`: prado, grau, torra, fermento. É a régua de acabamento para produto e comida. Não confundir com profitize.ai, que é um app financeiro atrás de login.
+- **Antes de estudar uma indicação, gaste um minuto no título e no HTML.** Se for app atrás de login ou página só de entrada, registre como "descartado" no `pesquisa-diaria/` e siga.
 - Galerias de sites feitos com IA: Claude CMS examples (https://claudecms.com/examples/), PROMPTBUILT gallery (https://promptbuilt.gallery/), claude-directory no GitHub.
 - Sites premiados: Awwwards (Site of the Day, filtros WebGL e por categoria), CSS Design Awards, FWA, Godly, Siteinspire, Land-book, Kentico Site of the Year (bom para indústria, B2B e logística).
 - Técnica com código aberto: Codrops (tympanus.net/codrops), exemplos do Three.js e do GSAP.

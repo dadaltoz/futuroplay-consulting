@@ -1,0 +1,986 @@
+[
+ {
+  "uf": "ES",
+  "grupo": "Vitória",
+  "nome": "Camburi",
+  "endereco": "Av. Dante Michelini, 301 — Camburi, Vitória/ES",
+  "horario": "Todos os dias, 12h à meia-noite",
+  "contato": "Tel: (27) 3019-1408 · (27) 99579-5321",
+  "fones": [
+   {
+    "tipo": "Tel",
+    "numero": "(27) 3019-1408"
+   },
+   {
+    "tipo": "Tel",
+    "numero": "(27) 99579-5321"
+   }
+  ],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Dante%20Michelini%2C%20301%2C%20Vit%C3%B3ria%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "12:00",
+    "c": "24:00"
+   }
+  ],
+  "pos": [
+   -20.283,
+   -40.292
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Vitória",
+  "nome": "Jardim Camburi — Belmiro T. Pimenta",
+  "endereco": "R. Belmiro Teixeira Pimenta, 513, Loja 03 — Jardim Camburi, Vitória/ES",
+  "horario": "Todos os dias, 12h às 22h30",
+  "contato": "Tel: (27) 3024-0029",
+  "fones": [
+   {
+    "tipo": "Tel",
+    "numero": "(27) 3024-0029"
+   }
+  ],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=R.%20Belmiro%20Teixeira%20Pimenta%2C%20513%2C%20Vit%C3%B3ria%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "12:00",
+    "c": "22:30"
+   }
+  ],
+  "pos": [
+   -20.262,
+   -40.27
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Vitória",
+  "nome": "Jardim Camburi — Agenor Amaro",
+  "endereco": "R. Agenor Amaro dos Santos, 201, Loja 5 — Jardim Camburi, Vitória/ES",
+  "horario": "Quarta a domingo, 12h às 20h",
+  "contato": "WhatsApp: (27) 99238-0095",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(27) 99238-0095"
+   }
+  ],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=R.%20Agenor%20Amaro%20dos%20Santos%2C%20201%2C%20Vit%C3%B3ria%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "12:00",
+    "c": "20:00"
+   }
+  ],
+  "pos": [
+   -20.258,
+   -40.268
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Vitória",
+  "nome": "Jardim Camburi — Ruy Pinto Bandeira",
+  "endereco": "R. Ruy Pinto Bandeira, 621, Lojas 02 e 04 — Jardim Camburi, Vitória/ES",
+  "horario": "Todos os dias, 11h às 22h",
+  "contato": "WhatsApp: (27) 99888-0129",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(27) 99888-0129"
+   }
+  ],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=R.%20Ruy%20Pinto%20Bandeira%2C%20621%2C%20Vit%C3%B3ria%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "11:00",
+    "c": "22:00"
+   }
+  ],
+  "pos": [
+   -20.263,
+   -40.274
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Vitória",
+  "nome": "Jardim da Penha",
+  "endereco": "R. Eugenílio Ramos, 51, Loja 01, Bloco B — Jardim da Penha, Vitória/ES",
+  "horario": "Todos os dias, 10h às 23h",
+  "contato": "Tel: (27) 3020-2742",
+  "fones": [
+   {
+    "tipo": "Tel",
+    "numero": "(27) 3020-2742"
+   }
+  ],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=R.%20Eugen%C3%ADlio%20Ramos%2C%2051%2C%20Vit%C3%B3ria%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "10:00",
+    "c": "23:00"
+   }
+  ],
+  "pos": [
+   -20.286,
+   -40.296
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Vitória",
+  "nome": "Morada de Camburi",
+  "endereco": "Av. Presidente Costa e Silva, 560, Loja 01 — Morada de Camburi, Vitória/ES",
+  "horario": "Seg a sáb, 12h–22h · Dom, 13h–22h",
+  "contato": "",
+  "fones": [],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Presidente%20Costa%20e%20Silva%2C%20560%2C%20Vit%C3%B3ria%20ES",
+  "horas": [
+   {
+    "d": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "12:00",
+    "c": "22:00"
+   },
+   {
+    "d": [
+     0
+    ],
+    "o": "13:00",
+    "c": "22:00"
+   }
+  ],
+  "pos": [
+   -20.275,
+   -40.285
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Vitória",
+  "nome": "Bento Ferreira",
+  "endereco": "Av. Carlos Moreira Lima, 495 — Bento Ferreira, Vitória/ES",
+  "horario": "Consulte os horários na loja",
+  "contato": "",
+  "fones": [],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Carlos%20Moreira%20Lima%2C%20495%2C%20Vit%C3%B3ria%20ES",
+  "horas": null,
+  "pos": [
+   -20.311,
+   -40.318
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Vila Velha",
+  "nome": "Praia da Costa I",
+  "endereco": "Av. Antonio Gil Veloso, 102, Loja B — Praia da Costa, Vila Velha/ES",
+  "horario": "Todos os dias, 12h à meia-noite",
+  "contato": "WhatsApp: (27) 99284-1723",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(27) 99284-1723"
+   }
+  ],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Antonio%20Gil%20Veloso%2C%20102%2C%20Vila%20Velha%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "12:00",
+    "c": "24:00"
+   }
+  ],
+  "pos": [
+   -20.333,
+   -40.285
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Vila Velha",
+  "nome": "Praia da Costa II",
+  "endereco": "Av. Antonio Gil Veloso, 1.980, Loja B — Praia da Costa, Vila Velha/ES",
+  "horario": "Todos os dias, 12h à meia-noite",
+  "contato": "WhatsApp: (27) 99284-1723",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(27) 99284-1723"
+   }
+  ],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Antonio%20Gil%20Veloso%2C%201980%2C%20Vila%20Velha%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "12:00",
+    "c": "24:00"
+   }
+  ],
+  "pos": [
+   -20.348,
+   -40.29
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Vila Velha",
+  "nome": "Itaparica",
+  "endereco": "Av. Saturnino Rangel Mauro, 3.250, Loja 09 — Itaparica, Vila Velha/ES",
+  "horario": "Terça a domingo, 12h às 22h",
+  "contato": "Tel: (27) 3434-0924 · WhatsApp: (27) 99575-2358",
+  "fones": [
+   {
+    "tipo": "Tel",
+    "numero": "(27) 3434-0924"
+   },
+   {
+    "tipo": "WhatsApp",
+    "numero": "(27) 99575-2358"
+   }
+  ],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Saturnino%20Rangel%20Mauro%2C%203250%2C%20Vila%20Velha%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "12:00",
+    "c": "22:00"
+   }
+  ],
+  "pos": [
+   -20.369,
+   -40.301
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Serra e Cariacica",
+  "nome": "Serra — Colina de Laranjeiras",
+  "endereco": "Av. Braúna, 529, Loja 04 — Colina de Laranjeiras, Serra/ES",
+  "horario": "Ter a qui, 14h30–21h · Sex, 14h30–22h · Sáb, 13h30–22h · Dom, 12h–21h30",
+  "contato": "WhatsApp: (27) 99757-3149",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(27) 99757-3149"
+   }
+  ],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Bra%C3%BAna%2C%20529%2C%20Colina%20de%20Laranjeiras%2C%20Serra%20ES",
+  "horas": [
+   {
+    "d": [
+     2,
+     3,
+     4
+    ],
+    "o": "14:30",
+    "c": "21:00"
+   },
+   {
+    "d": [
+     5
+    ],
+    "o": "14:30",
+    "c": "22:00"
+   },
+   {
+    "d": [
+     6
+    ],
+    "o": "13:30",
+    "c": "22:00"
+   },
+   {
+    "d": [
+     0
+    ],
+    "o": "12:00",
+    "c": "21:30"
+   }
+  ],
+  "pos": [
+   -20.195,
+   -40.255
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Serra e Cariacica",
+  "nome": "Cariacica — Campo Grande",
+  "endereco": "Av. Jerusalém, 52, Loja 01 — Vila Palestina, Cariacica/ES",
+  "horario": "Todos os dias, 13h às 23h",
+  "contato": "Tel: (27) 3091-0037 · WhatsApp: (27) 99941-1442",
+  "fones": [
+   {
+    "tipo": "Tel",
+    "numero": "(27) 3091-0037"
+   },
+   {
+    "tipo": "WhatsApp",
+    "numero": "(27) 99941-1442"
+   }
+  ],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Jerusal%C3%A9m%2C%2052%2C%20Vila%20Palestina%2C%20Cariacica%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "13:00",
+    "c": "23:00"
+   }
+  ],
+  "pos": [
+   -20.338,
+   -40.372
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Guarapari",
+  "nome": "Centro",
+  "endereco": "Av. Desembargador Lourival de Almeida, 05, Ed. Caparaó, Loja 03 — Centro, Guarapari/ES",
+  "horario": "Todos os dias, 11h às 22h · No verão, 10h à meia-noite",
+  "contato": "Tel: (27) 99272-3446",
+  "fones": [
+   {
+    "tipo": "Tel",
+    "numero": "(27) 99272-3446"
+   }
+  ],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Desembargador%20Lourival%20de%20Almeida%2C%2005%2C%20Centro%2C%20Guarapari%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "11:00",
+    "c": "22:00"
+   }
+  ],
+  "pos": [
+   -20.672,
+   -40.498
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Guarapari",
+  "nome": "Bacutia — Enseada Azul",
+  "endereco": "Av. Viña del Mar, 274 — Enseada Azul, Guarapari/ES",
+  "horario": "Sexta, sábado e domingo, 12h às 22h",
+  "contato": "Tel: (27) 99887-8851",
+  "fones": [
+   {
+    "tipo": "Tel",
+    "numero": "(27) 99887-8851"
+   }
+  ],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Vi%C3%B1a%20del%20Mar%2C%20274%2C%20Enseada%20Azul%2C%20Guarapari%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     5,
+     6
+    ],
+    "o": "12:00",
+    "c": "22:00"
+   }
+  ],
+  "pos": [
+   -20.64,
+   -40.475
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Guarapari",
+  "nome": "Praia do Morro",
+  "endereco": "Av. Beira Mar, 1.030, Ed. Platinum — Praia do Morro, Guarapari/ES",
+  "horario": "Consulte os horários na loja",
+  "contato": "",
+  "fones": [],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Beira%20Mar%2C%201030%2C%20Praia%20do%20Morro%2C%20Guarapari%20ES",
+  "horas": null,
+  "pos": [
+   -20.65,
+   -40.487
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Guarapari",
+  "nome": "Setiba",
+  "endereco": "Rua Rubi, 610 — Setiba, Guarapari/ES",
+  "horario": "Consulte os horários na loja",
+  "contato": "",
+  "fones": [],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Rubi%2C%20610%2C%20Setiba%2C%20Guarapari%20ES",
+  "horas": null,
+  "pos": [
+   -20.635,
+   -40.43
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Anchieta",
+  "nome": "Praia dos Castelhanos",
+  "endereco": "Av. Beira Mar, 1.183, Loja 01 — Praia dos Castelhanos, Anchieta/ES",
+  "horario": "Consulte os horários na loja",
+  "contato": "",
+  "fones": [],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Beira%20Mar%2C%201183%2C%20Castelhanos%2C%20Anchieta%20ES",
+  "horas": null,
+  "pos": [
+   -20.825,
+   -40.62
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Anchieta",
+  "nome": "Ubu",
+  "endereco": "Rua Manoel Miranda Garcia, 100 — Ubu, Anchieta/ES",
+  "horario": "Consulte os horários na loja",
+  "contato": "",
+  "fones": [],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Manoel%20Miranda%20Garcia%2C%20100%2C%20Ubu%2C%20Anchieta%20ES",
+  "horas": null,
+  "pos": [
+   -20.8,
+   -40.59
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Anchieta",
+  "nome": "Iriri",
+  "endereco": "Av. Dom Helvécio Gomes, 513 — Centro, Iriri, Anchieta/ES",
+  "horario": "Consulte os horários na loja",
+  "contato": "WhatsApp: (28) 99972-9228",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(28) 99972-9228"
+   }
+  ],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Dom%20Helv%C3%A9cio%20Gomes%2C%20513%2C%20Iriri%2C%20Anchieta%20ES",
+  "horas": null,
+  "pos": [
+   -20.835,
+   -40.705
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Norte e interior do ES",
+  "nome": "Aracruz — Jardins",
+  "endereco": "Rua Flor de Lótus, 236 — Jardins, Aracruz/ES",
+  "horario": "Consulte os horários na loja",
+  "contato": "",
+  "fones": [],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Flor%20de%20L%C3%B3tus%2C%20236%2C%20Jardins%2C%20Aracruz%20ES",
+  "horas": null,
+  "pos": [
+   -19.82,
+   -40.275
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Norte e interior do ES",
+  "nome": "São Gabriel da Palha",
+  "endereco": "Av. Bertolo Malacarne, 61 — Glória, São Gabriel da Palha/ES",
+  "horario": "Todos os dias, 11h às 21h45",
+  "contato": "Delivery: (27) 99601-6137",
+  "fones": [
+   {
+    "tipo": "Delivery",
+    "numero": "(27) 99601-6137"
+   }
+  ],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Bertolo%20Malacarne%2C%2061%2C%20S%C3%A3o%20Gabriel%20da%20Palha%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "11:00",
+    "c": "21:45"
+   }
+  ],
+  "pos": [
+   -19.017,
+   -40.536
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Norte e interior do ES",
+  "nome": "Conceição da Barra",
+  "endereco": "Praça Getúlio Vargas, 97 — Centro, Conceição da Barra/ES",
+  "horario": "Ter a qui, 13h–21h30 · Sex a dom, 13h–23h · Fecha às segundas",
+  "contato": "Tel: (27) 99894-4112",
+  "fones": [
+   {
+    "tipo": "Tel",
+    "numero": "(27) 99894-4112"
+   }
+  ],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a%20Get%C3%BAlio%20Vargas%2C%2097%2C%20Concei%C3%A7%C3%A3o%20da%20Barra%20ES",
+  "horas": [
+   {
+    "d": [
+     2,
+     3,
+     4
+    ],
+    "o": "13:00",
+    "c": "21:30"
+   },
+   {
+    "d": [
+     0,
+     5,
+     6
+    ],
+    "o": "13:00",
+    "c": "23:00"
+   }
+  ],
+  "pos": [
+   -18.593,
+   -39.732
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Norte e interior do ES",
+  "nome": "Itaúnas",
+  "endereco": "R. Adolpho Pereira Duarte — Itaúnas, Conceição da Barra/ES",
+  "horario": "Todos os dias, 12h30 às 22h30",
+  "contato": "WhatsApp: (21) 99874-2299",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(21) 99874-2299"
+   }
+  ],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=R.%20Adolpho%20Pereira%20Duarte%2C%20Ita%C3%BAnas%2C%20Concei%C3%A7%C3%A3o%20da%20Barra%20ES",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "12:30",
+    "c": "22:30"
+   }
+  ],
+  "pos": [
+   -18.418,
+   -39.7
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Norte e interior do ES",
+  "nome": "São Mateus — Guriri",
+  "endereco": "Av. Gov. Eurico Vieira de Rezende — Guriri, São Mateus/ES",
+  "horario": "Ter a qui, 14h–21h · Sex, 14h–22h · Sáb, 13h–22h · Dom, 12h–20h",
+  "contato": "WhatsApp: (27) 99502-5725",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(27) 99502-5725"
+   }
+  ],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Governador%20Eurico%20Vieira%20de%20Rezende%2C%20Guriri%2C%20S%C3%A3o%20Mateus%20ES",
+  "horas": [
+   {
+    "d": [
+     2,
+     3,
+     4
+    ],
+    "o": "14:00",
+    "c": "21:00"
+   },
+   {
+    "d": [
+     5
+    ],
+    "o": "14:00",
+    "c": "22:00"
+   },
+   {
+    "d": [
+     6
+    ],
+    "o": "13:00",
+    "c": "22:00"
+   },
+   {
+    "d": [
+     0
+    ],
+    "o": "12:00",
+    "c": "20:00"
+   }
+  ],
+  "pos": [
+   -18.735,
+   -39.745
+  ]
+ },
+ {
+  "uf": "ES",
+  "grupo": "Norte e interior do ES",
+  "nome": "Sooretama",
+  "endereco": "R. Henrique Alves Paixão, 282 — Centro, Sooretama/ES, CEP 29927-031",
+  "horario": "Seg e ter, 12h–20h · Qua e qui, 12h–21h · Sex e sáb, 12h–22h · Dom, 12h–21h30",
+  "contato": "WhatsApp: (27) 99762-5833",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(27) 99762-5833"
+   }
+  ],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=R.%20Henrique%20Alves%20Paix%C3%A3o%2C%20282%2C%20Centro%2C%20Sooretama%20ES",
+  "horas": [
+   {
+    "d": [
+     1,
+     2
+    ],
+    "o": "12:00",
+    "c": "20:00"
+   },
+   {
+    "d": [
+     3,
+     4
+    ],
+    "o": "12:00",
+    "c": "21:00"
+   },
+   {
+    "d": [
+     5,
+     6
+    ],
+    "o": "12:00",
+    "c": "22:00"
+   },
+   {
+    "d": [
+     0
+    ],
+    "o": "12:00",
+    "c": "21:30"
+   }
+  ],
+  "pos": [
+   -19.19,
+   -40.097
+  ]
+ },
+ {
+  "uf": "RJ",
+  "grupo": "Rio de Janeiro — Capital",
+  "nome": "Botafogo",
+  "endereco": "R. São Clemente, 164, Loja D — Botafogo, Rio de Janeiro/RJ",
+  "horario": "Seg a sáb, 11h–20h · Dom, 11h–18h",
+  "contato": "WhatsApp: (21) 97405-6000",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(21) 97405-6000"
+   }
+  ],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=R.%20S%C3%A3o%20Clemente%2C%20164%2C%20Botafogo%2C%20Rio%20de%20Janeiro%20RJ",
+  "horas": [
+   {
+    "d": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "11:00",
+    "c": "20:00"
+   },
+   {
+    "d": [
+     0
+    ],
+    "o": "11:00",
+    "c": "18:00"
+   }
+  ],
+  "pos": [
+   -22.951,
+   -43.186
+  ]
+ },
+ {
+  "uf": "RJ",
+  "grupo": "Rio de Janeiro — Capital",
+  "nome": "Tijuca",
+  "endereco": "R. Campos Sales, 74 — Tijuca, Rio de Janeiro/RJ",
+  "horario": "Todos os dias, 10h às 20h · No inverno, até 19h",
+  "contato": "WhatsApp: (21) 99763-3589",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(21) 99763-3589"
+   }
+  ],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=R.%20Campos%20Sales%2C%2074%2C%20Tijuca%2C%20Rio%20de%20Janeiro%20RJ",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "10:00",
+    "c": "20:00"
+   }
+  ],
+  "pos": [
+   -22.921,
+   -43.23
+  ]
+ },
+ {
+  "uf": "RJ",
+  "grupo": "Rio de Janeiro — Capital",
+  "nome": "Saquarema",
+  "endereco": "R. Coronel João Bravo, 37 — Saquarema/RJ",
+  "horario": "Dom a qui, 11h–22h · Sex e sáb, 11h–23h",
+  "contato": "WhatsApp: (22) 99996-0164",
+  "fones": [
+   {
+    "tipo": "WhatsApp",
+    "numero": "(22) 99996-0164"
+   }
+  ],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=R.%20Coronel%20Jo%C3%A3o%20Bravo%2C%2037%2C%20Saquarema%20RJ",
+  "horas": [
+   {
+    "d": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "o": "11:00",
+    "c": "22:00"
+   },
+   {
+    "d": [
+     5,
+     6
+    ],
+    "o": "11:00",
+    "c": "23:00"
+   }
+  ],
+  "pos": [
+   -22.92,
+   -42.51
+  ]
+ },
+ {
+  "uf": "RJ",
+  "grupo": "Campos dos Goytacazes",
+  "nome": "Pelinca",
+  "endereco": "Av. Pelinca, 433, Loja 01 — Campos dos Goytacazes/RJ",
+  "horario": "Ter a dom, 12h à meia-noite · Seg, 12h–22h",
+  "contato": "Tel: (22) 3056-2787",
+  "fones": [
+   {
+    "tipo": "Tel",
+    "numero": "(22) 3056-2787"
+   }
+  ],
+  "ifood": true,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Pelinca%2C%20433%2C%20Campos%20dos%20Goytacazes%20RJ",
+  "horas": [
+   {
+    "d": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "o": "12:00",
+    "c": "24:00"
+   },
+   {
+    "d": [
+     1
+    ],
+    "o": "12:00",
+    "c": "22:00"
+   }
+  ],
+  "pos": [
+   -21.757,
+   -41.334
+  ]
+ },
+ {
+  "uf": "RJ",
+  "grupo": "Campos dos Goytacazes",
+  "nome": "Barão da Lagoa Dourada",
+  "endereco": "R. Barão da Lagoa Dourada, 211 — Campos dos Goytacazes/RJ",
+  "horario": "Consulte os horários na loja",
+  "contato": "",
+  "fones": [],
+  "ifood": false,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=R.%20Bar%C3%A3o%20da%20Lagoa%20Dourada%2C%20211%2C%20Campos%20dos%20Goytacazes%20RJ",
+  "horas": null,
+  "pos": [
+   -21.752,
+   -41.324
+  ]
+ }
+]

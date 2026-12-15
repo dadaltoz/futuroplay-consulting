@@ -43,6 +43,8 @@ Movimento que entrega IA: entrada "surge e sobe" em toda seção e efeito de pas
 - **Conselho da Chanel:** antes de sair de casa, olhe no espelho e tire um acessório. Antes de mostrar ao Lucas, tire um efeito.
 
 ## Tipografia
+- **A palavra gigante é tipografia de exibição, não título de seção.** Na abertura e nas telas de produto, ela vai de 15 a 20 vw, em linha só, e a peça real passa por cima dela. Título "grande" de 5 rem ao lado de uma foto ainda é layout de modelo pronto.
+- **Par de contraste:** grotesca firme + serifada itálica para a palavra que canta + mono pequena nas etiquetas. Uma família só, em pesos diferentes, deixa a página com cara de painel.
 - Escala clara, com pesos, larguras e espaçamentos escolhidos (referência: *The Elements of Typographic Style*).
 - Linhas com menos de 80 caracteres. Serifada pode ser um pouco mais longa; dê a ela um pouco mais de entrelinha que à sem serifa.
 - No título, o próprio tratamento da letra é parte do desenho, não só o veículo do texto.

@@ -37,6 +37,10 @@ def main():
             if nome != "sem-javascript":   # sem script, o navegador cancela os módulos de propósito
                 pg.on("requestfailed", lambda r, f=falhas: f.append(r.url[-120:]))
             pg.goto(alvo, wait_until="load", timeout=60000); pg.wait_for_timeout(2500)
+            # LCP e botão na primeira tela são medidos AQUI, antes de rolar: depois da rolagem o LCP
+            # passa a contar fotos do fim da página e o "primeira tela" vira a última tela.
+            antes = pg.evaluate("""() => ({ lcp_s: +((window.__lcp||0)/1000).toFixed(2),
+              botao_na_primeira_tela: [...document.querySelectorAll('a[href],button')].some(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 0 && /pedi|or[cç]ament|whats|comprar|montar|ligar|agendar|visit|reserv/i.test(e.textContent); }) })""")
             altura = pg.evaluate("document.documentElement.scrollHeight"); vh = cfg["viewport"]["height"]
             for i in range(etapas):
                 y = int((altura - vh) * i / max(1, etapas - 1))
@@ -59,7 +63,7 @@ def main():
               texto_visivel: document.body.innerText.trim().length,
               zoom_bloqueado: /maximum-scale=1|user-scalable=no/.test(document.querySelector('meta[name=viewport]')?.content || '')
             }))()""")
-            rel["telas"][nome] = {"altura_px": altura, "erros": erros, "falhas_de_carregamento": falhas, "webgl": webgl, "peso_mb": round(peso / 1e6, 1), "auditoria": auditoria}
+            rel["telas"][nome] = {"altura_px": altura, "erros": erros, "falhas_de_carregamento": falhas, "webgl": webgl, "peso_mb": round(peso / 1e6, 1), "auditoria": {**auditoria, **antes}}
             ctx.close()
         nav.close()
     json.dump(rel, open(os.path.join(saida, "relatorio.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -1,0 +1,152 @@
+{
+ "alvo": "http://localhost:4176",
+ "telas": {
+  "computador": {
+   "altura_px": 9849,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 1.2,
+   "auditoria": {
+    "lcp_s": 0.15,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 3956,
+    "zoom_bloqueado": false
+   }
+  },
+  "celular": {
+   "altura_px": 11169,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 1.2,
+   "auditoria": {
+    "lcp_s": 0.15,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 3916,
+    "zoom_bloqueado": false
+   }
+  },
+  "tablet": {
+   "altura_px": 12031,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 1.2,
+   "auditoria": {
+    "lcp_s": 0.13,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 3916,
+    "zoom_bloqueado": false
+   }
+  },
+  "tela-grande": {
+   "altura_px": 10929,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 1.2,
+   "auditoria": {
+    "lcp_s": 0.09,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 3956,
+    "zoom_bloqueado": false
+   }
+  },
+  "celular-320": {
+   "altura_px": 10452,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 1.2,
+   "auditoria": {
+    "lcp_s": 0.11,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 3916,
+    "zoom_bloqueado": false
+   }
+  },
+  "movimento-reduzido": {
+   "altura_px": 11169,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 1.2,
+   "auditoria": {
+    "lcp_s": 0.11,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 3916,
+    "zoom_bloqueado": false
+   }
+  },
+  "sem-javascript": {
+   "altura_px": 9880,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 1.2,
+   "auditoria": {
+    "lcp_s": 0,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 3956,
+    "zoom_bloqueado": false
+   }
+  }
+ }
+}
