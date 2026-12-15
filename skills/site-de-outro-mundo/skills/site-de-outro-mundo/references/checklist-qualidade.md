@@ -13,6 +13,7 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 - [ ] Todos os produtos estão no catálogo, inclusive os das páginas 2, 3, 4… do site antigo.
 - [ ] Nada foi inventado: nem número, nem preço, nem depoimento, nem prêmio, nem cliente.
 - [ ] O texto soa como gente e como a marca, sem frase de efeito vazia.
+- [ ] Três varreduras no texto. "E daí?": toda característica diz o que a pessoa ganha. "Prova?": toda afirmação tem fonte no raio-x; sem fonte, sai ou vira [confirmar com a empresa]. "Palavra vazia": cortadas "qualidade", "excelência", "soluções", "compromisso", "referência no mercado".
 
 ## Negócio e mercado
 - [ ] O site leva à ação do objetivo definido em `pesquisa.md` (vender, orçamento, revendedor…).
@@ -25,6 +26,10 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 - [ ] A pessoa entende o que fazer em 3 segundos, sem ler instrução longa.
 - [ ] O site tem várias abas, com navegação clara e transições entre elas.
 - [ ] Todo caminho termina num botão de ação real que funciona.
+
+- [ ] A primeira tela tem a frase-fato (o quê, para quem, onde), uma linha de apoio de até duas frases e o botão principal sem rolar. No celular, o botão fica preso embaixo.
+- [ ] Cada botão diz o que a pessoa leva ("Montar meu pedido"), nunca "Saiba mais", "Enviar" ou "Clique aqui", e a ação mantém o mesmo nome até o fim.
+- [ ] Busca vazia, formulário enviando ou com erro, e simulador sem regra têm o seu estado escrito (receita 16).
 
 ## Qualidade visual
 - [ ] Nenhuma foto está borrada ou ampliada além do tamanho original.
@@ -52,7 +57,10 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 - [ ] A primeira tela aparece em até 3 segundos no 4G; o peso total da primeira tela fica em até 3 MB.
 - [ ] O gesto funciona com o dedo no celular.
 - [ ] Com `prefers-reduced-motion`, a página fica parada, completa e bonita.
-- [ ] Contraste de texto legível e foco visível no teclado.
+- [ ] Contraste de texto de pelo menos 4,5:1, sem cinza claro (o celular é lido no sol), e foco visível no teclado.
+- [ ] Link "Pular para o conteúdo", `lang="pt-BR"`, zoom liberado e página inteira a 200% de zoom sem quebrar.
+- [ ] O `conferir.py` não mostra aviso (página mais larga que a tela, botão sem nome, imagem sem alt ou sem medida, alvo menor que 44 px) e mede LCP até 2,5 s e CLS até 0,1 no celular, em três rodadas seguidas.
+- [ ] Conferido também em 768 px (tablet) e 1920 px: nada vaza para o lado, nada se sobrepõe, nenhum texto é cortado.
 - [ ] O rodapé tem "Proposta · Real Forte Lab" até a empresa aprovar.
 
 ## Google e compartilhamento

@@ -8,7 +8,7 @@ Esta lista é ponto de partida. Se o negócio não está aqui, use o método do 
 2. **A ideia sai da própria marca.** Slogan, história, nome de produto, ritual de uso. A Lança tem "em cada momento do seu dia", então o gesto foi arrastar o sol pelo dia.
 3. **Tátil.** Tudo responde ao toque: hover, arrasto com inércia, quique, sombra que segue a luz e som opcional.
 4. **Termina em ação.** Todo gesto desemboca num botão real: WhatsApp, pedido, orçamento, visita ou ligação.
-5. **Funciona no celular.** Se o gesto não vira toque com o polegar, ele está errado.
+5. **Funciona no celular.** Se o gesto não vira toque com o polegar, ele está errado. O botão de ação fica embaixo, ao alcance do polegar. Todo alvo tem pelo menos 44 px e 8 px de folga. Todo arrastar (montar o prato, encher o caminhão) tem também um botão "+ adicionar", para quem não consegue arrastar.
 
 ## Catálogo por segmento
 

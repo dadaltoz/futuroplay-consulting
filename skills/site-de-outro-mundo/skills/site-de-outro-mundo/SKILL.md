@@ -1,12 +1,28 @@
 ---
 name: "site-de-outro-mundo"
-description: Use quando mandarem o link do site atual de uma empresa e pedirem um site novo, de nova geração, feito sob medida para o segmento dela (o "site de outro mundo" do Pixel, no Real Forte Lab). Lê o site atual inteiro, monta o dossiê da marca e o inventário, pesquisa o segmento, os concorrentes da região e as referências internacionais, inventa a interação certa para aquele negócio, gera as imagens e constrói um site com várias abas.
+description: Use quando pedirem para refazer, redesenhar ou criar do zero o site de uma empresa (com ou sem o link do site atual), quando falarem em "site de outro mundo", site premium, site novo para cliente, ou mandarem `/site-de-outro-mundo missao <id>` (missão do painel do Real Forte Lab). Lê o site atual inteiro, monta o dossiê da marca e o inventário, pesquisa o segmento, os concorrentes da região e as referências internacionais, inventa o simulador do ofício certo para aquele negócio, gera as imagens e constrói um site com várias abas, conferido no computador e no celular. Não use para um ajuste pontual num site já entregue nem só para publicar.
 ---
 
 # Site de outro mundo · Pixel · Real Forte Lab
 
 Entra: o link do site atual de uma empresa e, se houver, o que ela quer com o site novo.
 Sai: um site com várias abas que faz a pessoa pensar "quem foi o gênio que fez isso?". Ele é feito para AQUELE negócio, com a marca dele em primeiro lugar e tudo o que o site antigo tinha, em versão viva.
+
+## Onde estão os scripts e o que ler em cada etapa
+Os scripts ficam na pasta `scripts/` ao lado deste arquivo. Antes de rodar, descubra a pasta da skill (instalada como plugin, ela fica em `${CLAUDE_PLUGIN_ROOT}/skills/site-de-outro-mundo`):
+```bash
+PASTA_DA_SKILL="$(dirname "$(find / -path '*site-de-outro-mundo/SKILL.md' 2>/dev/null | head -1)")"
+```
+
+| Etapa | Leia agora | Não precisa ler ainda |
+|---|---|---|
+| Missão do painel | `references/missao-do-painel.md` | o resto até a etapa certa |
+| 1 a 3 (raio-x, marca, diagnóstico) | `references/marca-e-inventario.md` | receitas, checklist |
+| 4 (pesquisa) | `references/pesquisa-de-mercado.md`, `references/padrao-internacional.md` | receitas |
+| 5 (conceitos) | `references/cena-por-segmento.md`, `references/biblioteca-de-gestos.md`, `references/fazer-desejar.md`, `references/padrao-internacional.md` | receitas, SEO |
+| 6 (roteiro) | `references/direcao-de-arte.md` | receitas |
+| 7 e 8 (imagens e construção) | `references/fazer-desejar.md` (acabamento e "código ou Nim"), `references/receitas-tecnicas.md`, `references/seo-e-publicacao.md` | pesquisa |
+| 9 (conferência) | `references/checklist-qualidade.md`, `references/direcao-de-arte.md` (autocrítica) | — |
 
 ## Quando vem do painel (missão "Refazer site a partir de um link")
 Se o pedido for `/site-de-outro-mundo missao <id>` ou falar de "missão do painel", leia antes `references/missao-do-painel.md`. Quem constrói é você, o Claude Code. O painel só abre a missão, mostra o andamento e guarda as aprovações.
@@ -43,7 +59,7 @@ Se o pedido for `/site-de-outro-mundo missao <id>` ou falar de "missão do paine
    - Experiência-assinatura no Início, e uma aba própria para cada assunto.
 
 ## Etapas
-Uma pasta por cliente: `projetos/<empresa>/`. Duas etapas param para aprovação do Lucas (🔒). Se ele não estiver na conversa, siga com a recomendação e registre isso no topo do `roteiro.md`.
+Uma pasta por cliente: `projetos/<empresa>/`. Duas etapas param para aprovação do Lucas (🔒). Numa missão do painel, pare sempre nessas duas etapas. Numa conversa em que o Lucas não está, siga com a recomendação e registre isso no topo do `roteiro.md`.
 
 ### 0. Briefing (quatro perguntas, só se o Lucas estiver na conversa)
 1. Qual o objetivo principal do site: vender online, gerar pedido ou orçamento, atrair revendedor, fortalecer a marca, recrutar?
@@ -55,7 +71,7 @@ Se ele não souber ou não estiver, siga: a etapa 4 deduz pelo site e marca como
 
 ### 1. Raio-X do site inteiro
 ```bash
-python .claude/skills/site-de-outro-mundo/scripts/raio_x.py <link> projetos/<empresa>/raio-x
+python "$PASTA_DA_SKILL"/scripts/raio_x.py <link> projetos/<empresa>/raio-x
 ```
 - O script visita as páginas internas e segue a paginação das listas (página 2, 3…), baixa as imagens, guarda o logo em SVG quando existe e lista os vídeos.
 - Leia o `dossie.md` e **olhe todos os prints e as imagens** com a ferramenta de imagem.
@@ -95,6 +111,8 @@ Use `pesquisa.md` e `references/biblioteca-de-gestos.md`. Três ideias diferente
 - a cena de abertura (os primeiros 3 segundos);
 - o momento "caramba";
 - o botão de ação em que termina (o do objetivo do site);
+- **a forma da página, com nome** tirado do ofício (romaneio para a distribuidora, objeto no pedestal para a indústria, cardápio escrito à mão para o restaurante). Os três conceitos não podem ter a mesma forma nem o mesmo menu;
+- **o simulador do ofício** (`references/padrao-internacional.md`), com as regras que a empresa precisa declarar;
 - **qual referência inspirou** (com link) e o que muda para ficar com a cara da empresa;
 - **por que deixa os concorrentes da região para trás.**
 
@@ -103,7 +121,9 @@ Recomende uma, explique por quê e espere o Lucas escolher.
 ### 6. Mapa do site e roteiro (`roteiro.md`)
 - **Mapa das abas**, ajustado ao segmento: Início (experiência-assinatura), Produtos ou Serviços (catálogo completo com busca e filtro), Sobre, Vídeos ou Galeria (se houver material) e Contato.
 - **Para cada aba:** o que aparece, o que a pessoa faz, a microexperiência daquela aba e o texto em português de gente.
-- **Direção de arte:** cores e tipografia do `marca.md`, ritmo, textura e som (opcional, desligado até a pessoa ligar).
+- **Plano de direção de arte antes do código** (`references/direcao-de-arte.md`): de 4 a 6 cores com nome e hex (as da marca primeiro), as fontes e o papel de cada uma, o rascunho em texto de cada aba e o alinhamento, e três princípios. Depois revise o plano contra os sinais de página de IA e anote o que mudou e por quê. Textura e som (opcional, desligado até a pessoa ligar).
+- **Um botão principal por aba**, com verbo e o que a pessoa leva ("Montar meu pedido"), e no máximo um secundário com outra cara. O principal volta depois do simulador, depois da prova e no fim da aba.
+- **As dúvidas que travam a compra** (de `pesquisa.md`), respondidas perto do botão só com o que a empresa diz.
 - **Versão de celular de cada gesto.**
 
 ### 7. Imagens e vídeos
@@ -113,12 +133,11 @@ Escolha nesta ordem:
    - Decida sozinho entre código e Nim pelo custo-benefício (seção "Efeito: código ou Nim?" de `references/fazer-desejar.md`) e diga na entrega quantos créditos gastou.
    - Primeiro a imagem-mestra, aprovada.
    - Depois o vídeo de 5 a 8 segundos, com câmera simples e quadro inicial e final definidos.
-   - Gere sem esperar o ok e diga na entrega quantas gerações fez e quantos créditos gastou.
 3. **Feito em código:** Three.js, canvas, SVG ou shaders. Estádio, mapa e prédio saem bem só com código.
 
 Para transformar o vídeo em quadros:
 ```bash
-bash .claude/skills/site-de-outro-mundo/scripts/fatiar_video.sh video.mp4 projetos/<empresa>/site/public/quadros/heroi 24 1600
+bash "$PASTA_DA_SKILL"/scripts/fatiar_video.sh video.mp4 projetos/<empresa>/site/public/quadros/heroi 24 1600
 ```
 
 ### 8. Construção
@@ -135,7 +154,7 @@ Leia `references/receitas-tecnicas.md` e `references/seo-e-publicacao.md`. Se es
 ### 9. 🔒 Conferência
 ```bash
 cd projetos/<empresa>/site && npm run build && (npx vite preview --port 4173 &) && sleep 3
-python .claude/skills/site-de-outro-mundo/scripts/conferir.py http://localhost:4173 projetos/<empresa>/conferencia 10
+python "$PASTA_DA_SKILL"/scripts/conferir.py http://localhost:4173 projetos/<empresa>/conferencia 10
 ```
 Rode também em cada aba (`/produtos.html` etc.).
 - Zero erros.

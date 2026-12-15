@@ -28,11 +28,13 @@ Buscas úteis (adapte):
 - `<segmento> tendências 2026`, `<segmento> o que o consumidor valoriza`
 - `<segmento em inglês> consumer trends`, `<segmento em inglês> buying journey`
 
+**As dúvidas que travam a compra.** Liste de 3 a 5 dúvidas do segmento que fazem a pessoa desistir: prazo, entrega na região, pedido mínimo, forma de pagamento, atendimento. No site elas são respondidas perto do botão, só com o que a empresa diz; o que ela não diz nasce em branco, com o nome de quem declara. Para achar as palavras que o cliente usa, leia avaliações públicas, sem citar nenhuma como depoimento.
+
 ## 3. Concorrentes da região (a barra a superar)
 - Busque `<segmento> <cidade>` e `<segmento> <estado>`, e também os concorrentes que a própria empresa cita.
 - Escolha de 3 a 5 e passe cada um no raio-x leve, só para os prints:
 ```bash
-python .claude/skills/site-de-outro-mundo/scripts/raio_x.py <link-do-concorrente> projetos/<empresa>/concorrentes/<nome> --so-prints
+python "$PASTA_DA_SKILL"/scripts/raio_x.py <link-do-concorrente> projetos/<empresa>/concorrentes/<nome> --so-prints
 ```
 - Para cada um, anote: o que faz bem, o que faz mal e o que **nenhum** deles faz. Esse buraco é a oportunidade.
 

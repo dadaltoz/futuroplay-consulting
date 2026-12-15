@@ -5,7 +5,7 @@ Peças prontas para montar a experiência. Ajuste ao caso; não cole tudo.
 ## 0. Projeto (Vite, várias abas, transição entre páginas)
 ```bash
 npm create vite@latest site -- --template vanilla
-cd site && npm i three gsap lenis matter-js
+cd site && npm i three gsap lenis matter-js @fontsource-variable/<fonte-da-marca>   # fontes também pelo npm, nunca por link do Google Fonts
 ```
 `vite.config.js`, uma entrada por aba:
 ```js
@@ -87,6 +87,12 @@ render.setAnimationLoop(() => { controle.update(); render.render(cena, camera); 
 ```
 Para objetos repetidos (milhares de poltronas, pontos no mapa), use `THREE.InstancedMesh`: um só desenho para todos.
 
+**Reserva em camadas:** a foto real fica por baixo do canvas (não trocada por script), e o 3D só carrega depois que a página fica interativa. Se o 3D falhar, a foto já está lá. Comprima o modelo antes:
+```bash
+npx @gltf-transform/cli optimize modelo.glb modelo-leve.glb --compress draco --texture-compress webp
+```
+Depois de montar, tire print: o objeto tem de estar visível, proporcional e inteiro.
+
 ## 4. Arrastar com física (montar o prato, carregar o caminhão)
 ```js
 import Matter from "matter-js";
@@ -142,14 +148,23 @@ document.querySelectorAll(".abertura path").forEach((p) => p.style.setProperty("
 .entra{transition:transform .9s cubic-bezier(.34,1.5,.5,1),opacity .5s}
 .entra.fora{transform:translateY(60px) scale(.9);opacity:0}
 ```
-Para revelar na rolagem, use `IntersectionObserver` e tire a classe `fora` quando o elemento aparecer.
+**Use em um momento por aba, não em toda seção.** "Surge e sobe" em tudo é marca de página feita por IA. O movimento que acontece sozinho fica para o momento que importa; o resto responde ao toque da pessoa. Para revelar esse momento na rolagem, use `IntersectionObserver` e tire a classe `fora` quando o elemento aparecer.
+
+**Tempos:** microinteração de 150 a 300 ms, troca de aba de 300 a 400 ms. Anime só `transform` e `opacity`, nunca `transition: all`. Entrada com ease-out, saída com ease-in.
 
 ## 9. Desempenho
 - Fotos em WebP; no herói, `fetchpriority="high"`; no resto, `loading="lazy"`.
 - **Nunca mostre uma imagem maior que o tamanho original dela.** No CSS, `max-width` igual à largura real dividida por 2 (telas retina).
 - Quadros de sequência: carregue os 10 primeiros logo e o resto depois que a página abrir.
 - Three.js: `setPixelRatio(Math.min(2, devicePixelRatio))`; pare o desenho quando a seção sair da tela.
-- Fontes: no máximo 2 famílias, com `display=swap`.
+- Fontes: no máximo 2 famílias, em woff2, instaladas pelo npm (`@fontsource-variable/...`) ou servidas da pasta `public/fontes` com `font-display: swap`.
+- **Reserve o espaço** de toda imagem, vídeo e canvas com `width`/`height` ou `aspect-ratio`, para a página não pular (CLS até 0,1).
+- A imagem da abertura com `<link rel="preload">` e `fetchpriority="high"`, nunca `loading="lazy"`. As outras com `srcset` (LCP até 2,5 s no celular).
+- **No toque do gesto, responda na tela no mesmo quadro** e jogue o cálculo pesado para o `requestAnimationFrame` seguinte. Nenhuma tarefa acima de 50 ms (INP até 200 ms).
+- Vídeo em loop com mais de 5 s tem botão de pausa e para quando sai da tela:
+```js
+new IntersectionObserver(([e]) => e.isIntersecting ? video.play() : video.pause()).observe(video);
+```
 - Com `prefers-reduced-motion`, nada de Lenis, nada de quique, imagem final parada.
 
 ## 10. Efeito realista por cima da página (respingo, calda, água pulando)
@@ -185,4 +200,48 @@ peca.animate([
 ], { duration: 700, easing: "cubic-bezier(.2,.7,.3,1)" });
 ```
 Quando várias peças se empilham, cada uma assenta um pouco dentro da de baixo (sobreposição de 25 a 35%) e gira de leve (±6°), para não parecer pilha de adesivos.
+
+## 12. Tipografia que se ajusta sozinha
+```css
+h1, h2 { font-size: clamp(2.4rem, 5vw + 1rem, 7rem); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+p { max-width: 65ch; line-height: 1.6; }
+body { font-size: 1rem; }                      /* nunca menos de 16 px no celular */
+.preco, .medida, .quantidade { font-variant-numeric: tabular-nums; }
+```
+Escreva `10&nbsp;kg` (o número não se separa da unidade) e use "…" de verdade.
+
+## 13. Celular: polegar, alvos e tela cheia de verdade
+```css
+.heroi { min-height: 100dvh; }                 /* dvh: a barra do navegador não corta a abertura */
+a, button { min-height: 44px; touch-action: manipulation; }
+.acao-fixa { position: fixed; inset: auto 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+```
+Nunca `maximum-scale=1` no viewport: a pessoa precisa poder dar zoom.
+
+## 14. Formulário de pedido ou orçamento sem sistema ligado
+O site não tem servidor: o formulário monta a mensagem e abre o WhatsApp (ou o e-mail) da empresa.
+```js
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const d = new FormData(form);
+  const texto = `Olá! Sou ${d.get("nome")}, de ${d.get("cidade")}.\n${d.get("mensagem")}`;
+  location.href = `https://wa.me/55${NUMERO_DA_EMPRESA}?text=${encodeURIComponent(texto)}`;   // número do raio-x
+});
+```
+- Peça só o que a empresa usa para responder. Uma coluna, rótulo sempre visível, `type`, `inputmode` e `autocomplete` certos.
+- O erro aparece ao lado do campo, sem apagar o que foi digitado. Mais de 5 campos: em etapas, com "passo 2 de 3".
+- Depois do envio, diga o próximo passo. Prazo de resposta só se a empresa declarar.
+
+## 15. Escolha no endereço (para mandar no WhatsApp)
+O filtro do catálogo e o resultado do simulador vão para o endereço (`?categoria=bebidas`, `?mix=…&cx=12`). O mesmo link reabre o mesmo resultado e pode ir para o sócio ou o comprador.
+```js
+const url = new URL(location); url.searchParams.set("categoria", valor); history.replaceState(null, "", url);
+// ao abrir a página: const inicial = new URL(location).searchParams.get("categoria");
+```
+
+## 16. Estados que ninguém pede
+- **Busca vazia:** "Nenhum produto com 'xyz'. Limpar busca" (o botão limpa).
+- **Formulário:** enviando, enviado e erro anunciados em `role="status"`.
+- **Simulador com regra em branco:** mostra "[confirmar com a empresa]", nunca 0.
+- **Erro de carregamento** do 3D ou do vídeo: a foto de reserva aparece sem aviso técnico.
 

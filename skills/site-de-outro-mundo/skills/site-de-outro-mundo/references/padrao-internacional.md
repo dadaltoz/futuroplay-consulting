@@ -22,7 +22,11 @@ Como levar para os nossos clientes:
   - **clínica:** marcar o sintoma e ver o caminho do atendimento;
   - **transportadora:** origem e destino redesenhando a rota e o prazo;
   - **sorveteria:** montar o copinho com peso e calda de verdade.
-- O resultado do simulador termina no botão de ação do objetivo do site (pedido, orçamento, WhatsApp, visita).
+- O resultado do simulador termina no botão de ação do objetivo do site (pedido, orçamento, WhatsApp, visita), **levando o resultado junto**: o pedido montado vira o texto da mensagem (receita 14).
+- **Ele não pede nada antes.** O resultado aparece antes de qualquer cadastro ou contato.
+- **Teste da utilidade:** ele ajudaria quem nunca vai comprar da empresa? Se não, é enfeite.
+- **Cartão para compartilhar:** no fim, gere um cartão vertical 1080 × 1350 com o resultado, o logo pequeno e as cores da marca, com o botão "Mandar no WhatsApp" (`navigator.share` no celular, baixar no computador). Teste do print: fica bonito como captura e não tem número inventado.
+- **A escolha vai para o endereço** (receita 15), para o mesmo link reabrir o mesmo resultado.
 
 ## 2. Cada segmento fala de um jeito (e continua premium)
 O premium não é um estilo só. Cada ofício tem o seu registro, e o site tem de soar como o melhor daquele ofício:
@@ -36,6 +40,10 @@ O premium não é um estilo só. Cada ofício tem o seu registro, e o site tem d
 | Esporte, turismo | energia, lugar | grotesca enorme, cor do lugar | condição ao vivo (pistas abertas, maré, clima) |
 | Comércio e varejo local | confiança prática | robusta, cores da fachada | retirada, entrega e balcão de verdade, com horário |
 
+**O botão diz o que a pessoa leva:** verbo + coisa ("Montar meu pedido", "Pedir orçamento da obra", "Ver lojas abertas"). Nunca "Saiba mais", "Enviar" ou "Clique aqui".
+
+**Duas portas quando há dois públicos:** se a empresa vende ao consumidor e ao lojista, abra as duas portas logo no Início.
+
 **Frase de abertura concreta**, nunca slogan: "Torrado na terça. Na sua porta na sexta." vale mais que "Qualidade em cada grão". Use os fatos do próprio cliente.
 
 **Faixa viva no topo ou no rodapé:** uma linha com o dado real do dia (aberta agora, próxima entrega, estoque, horário de hoje). Faz o site parecer em operação, não um folheto.
@@ -47,10 +55,19 @@ O premium não é um estilo só. Cada ofício tem o seu registro, e o site tem d
 - **Copiar** layout, texto, marca, foto ou código de outro site. Das referências se leva só a mecânica.
 - **Efeito que não conta nada do negócio** (partícula solta, cursor enfeitado) e **biblioteca externa por link** (só pelo npm, dentro do projeto).
 - **Fonte paga sem licença** e **vídeo pesado** sem versão leve para o celular.
+- **Os sinais de página gerada por IA** listados em `references/direcao-de-arte.md` (creme com terracota, cartões iguais, rótulo em caixa-alta acima de todo título, "surge e sobe" em toda seção…).
+- **Gatilhos de manipulação:** escassez falsa, contagem regressiva, "últimas unidades", preço âncora, isca. Garantia, teste grátis e "sem compromisso" só se a empresa declarar.
+- **Página "nós contra o concorrente"** ou "alternativa a X": expõe o cliente e foge do escopo.
+- **Quiz com resultado de frase de efeito** ("Você é um Arquiteto da Meia-Noite").
+- **Imagem de banco ou cena 3D da comunidade** (Unsplash, Spline de terceiros) no lugar do produto do cliente.
+- **Cadastro antes da ferramenta,** pop-up de e-mail e contagem de visitantes.
 
 ## 4. Onde pesquisar (a tarefa diária usa esta lista)
 - Galerias de sites feitos com IA: Claude CMS examples (https://claudecms.com/examples/), PROMPTBUILT gallery (https://promptbuilt.gallery/), claude-directory no GitHub.
 - Sites premiados: Awwwards (Site of the Day, filtros WebGL e por categoria), CSS Design Awards, FWA, Godly, Siteinspire, Land-book, Kentico Site of the Year (bom para indústria, B2B e logística).
 - Técnica com código aberto: Codrops (tympanus.net/codrops), exemplos do Three.js e do GSAP.
-- Skills de design para Claude Code: Impeccable (github.com/pbakaus/impeccable), Taste Skill (github.com/leonxlnx/taste-skill), frontend-design da Anthropic. Ler as regras e trazer só o que melhora esta skill.
+- Skills de design para Claude Code: Impeccable (github.com/pbakaus/impeccable), Taste Skill (github.com/leonxlnx/taste-skill), frontend-design da Anthropic (github.com/anthropics/skills), skills oficiais do GSAP (github.com/greensock/gsap-skills), premium-frontend-ui (github.com/github/awesome-copilot). Ler as regras e trazer só o que melhora esta skill.
+- Catálogos de skills, agentes, comandos e prompts: aitmpl.com (código em github.com/davila7/claude-code-templates, mais de 900 skills), awesome-claude-design (github.com/rohitg00/awesome-claude-design), vibehackers.io, claudemarketplaces.com, skills.sh.
+- Prompts e exemplos de sites com Claude Code: motionsites.tech (prompts de sites animados com prévia), styles.refero.design (estilos com DESIGN.md), markanamedia.com (galeria comentada), biblioteca de prompts da documentação do Claude Code (code.claude.com/docs/en/prompt-library).
+- Quando a rede bloquear um site, busque o repositório do GitHub por trás dele: o código dos catálogos e das skills quase sempre está lá.
 - Marcas líderes de cada segmento, no mundo e no Brasil.
