@@ -1,0 +1,56 @@
+# Padrão internacional: o que entra e o que não entra
+
+Leia antes dos três conceitos e de novo na conferência. Vem da pesquisa diária de sites premium feitos por estúdios e por IA (Claude Code e outras). A pasta `pesquisa-diaria/` do repositório guarda as fontes de cada dia.
+
+## 1. O que o concorrente jamais terá: o simulador do ofício
+Os melhores sites feitos com IA não mostram o produto; **põem a pessoa para fazer o trabalho do ofício com cálculo de verdade**. Exemplos vistos na galeria do Claude CMS (https://claudecms.com/examples/):
+- **Casa de chá:** escolhe temperatura, folha e tempo, e a xícara muda de cor e força.
+- **Estação de esqui:** um controle de hora do dia recalcula a posição do sol e repinta a montanha.
+- **Velaria:** troca tecido, área e vento, e o diagrama calcula a velocidade do barco.
+- **Alfaiataria:** a pessoa dá as medidas e o site risca o molde do paletó e dá o preço.
+- **Leilão:** sala de lances ao vivo com incremento real e calculadora da comissão do comprador.
+- **Fretamento de jato:** planejador de rota que redesenha o mapa, a cabine e o orçamento item por item.
+- **Fusão nuclear:** console que calcula a física e recusa o disparo impossível.
+- **Museu:** planta baixa em SVG que leva à compra do ingresso com horário.
+
+Como levar para os nossos clientes:
+- O simulador usa **só a regra real da empresa**. Prazo, preço, limite e faixa que não estão no site antigo nascem **em branco**, com o rótulo de quem declara o número, e entram na lista de pedidos à empresa. Nunca preencha com valor "razoável".
+- Exemplos de simulador por tipo de empresa (adaptar, nunca copiar):
+  - **distribuidora:** montar o pedido do mix por caixa e ver o caminhão encher;
+  - **indústria:** escolher a especificação e ver a peça ou a embalagem mudar;
+  - **construtora:** trocar o andar e a hora do dia e ver a luz no apartamento;
+  - **clínica:** marcar o sintoma e ver o caminho do atendimento;
+  - **transportadora:** origem e destino redesenhando a rota e o prazo;
+  - **sorveteria:** montar o copinho com peso e calda de verdade.
+- O resultado do simulador termina no botão de ação do objetivo do site (pedido, orçamento, WhatsApp, visita).
+
+## 2. Cada segmento fala de um jeito (e continua premium)
+O premium não é um estilo só. Cada ofício tem o seu registro, e o site tem de soar como o melhor daquele ofício:
+
+| Segmento | Registro | Tipografia e cor | Detalhe que mostra o nível |
+|---|---|---|---|
+| Fotografia, arte, museu | silêncio, espaço | fina e grande, uma cor dona da página | a foto real ocupa o espaço, nada disputa com ela |
+| Advocacia, contabilidade, banco | autoridade | serifada clássica, carvão e bronze ou marinho | logotipo vertical que encolhe na rolagem, frase que se preenche ao rolar |
+| Indústria, tecnologia de ponta | precisão | grotesca firme, fundo escuro, dado ao vivo | números técnicos reais em faixas finas, console que calcula |
+| Hospitalidade, chá, café, comida | calma e apetite | serifada editorial, papel, tons da matéria | data e hora reais (próxima torra, horário de hoje), frase concreta de quando chega |
+| Esporte, turismo | energia, lugar | grotesca enorme, cor do lugar | condição ao vivo (pistas abertas, maré, clima) |
+| Comércio e varejo local | confiança prática | robusta, cores da fachada | retirada, entrega e balcão de verdade, com horário |
+
+**Frase de abertura concreta**, nunca slogan: "Torrado na terça. Na sua porta na sexta." vale mais que "Qualidade em cada grão". Use os fatos do próprio cliente.
+
+**Faixa viva no topo ou no rodapé:** uma linha com o dado real do dia (aberta agora, próxima entrega, estoque, horário de hoje). Faz o site parecer em operação, não um folheto.
+
+## 3. O que NÃO entra (reprovado mesmo aparecendo em galerias)
+- **Produto desenhado em CSS ou SVG chapado** (relógio, frasco, saco de café, ferramentas em ilustração plana). Fica com cara de clip-art; é o erro do copinho da Fioretto. Produto é foto ou geração realista.
+- **Clichê de SaaS:** gradiente roxo, cartão de vidro, bolhas pastel, painel falso com números inventados.
+- **Número inventado** para dar credibilidade ("4,9 de 38 mil avaliações", "99,99% de disponibilidade") sem fonte do cliente.
+- **Copiar** layout, texto, marca, foto ou código de outro site. Das referências se leva só a mecânica.
+- **Efeito que não conta nada do negócio** (partícula solta, cursor enfeitado) e **biblioteca externa por link** (só pelo npm, dentro do projeto).
+- **Fonte paga sem licença** e **vídeo pesado** sem versão leve para o celular.
+
+## 4. Onde pesquisar (a tarefa diária usa esta lista)
+- Galerias de sites feitos com IA: Claude CMS examples (https://claudecms.com/examples/), PROMPTBUILT gallery (https://promptbuilt.gallery/), claude-directory no GitHub.
+- Sites premiados: Awwwards (Site of the Day, filtros WebGL e por categoria), CSS Design Awards, FWA, Godly, Siteinspire, Land-book, Kentico Site of the Year (bom para indústria, B2B e logística).
+- Técnica com código aberto: Codrops (tympanus.net/codrops), exemplos do Three.js e do GSAP.
+- Skills de design para Claude Code: Impeccable (github.com/pbakaus/impeccable), Taste Skill (github.com/leonxlnx/taste-skill), frontend-design da Anthropic. Ler as regras e trazer só o que melhora esta skill.
+- Marcas líderes de cada segmento, no mundo e no Brasil.

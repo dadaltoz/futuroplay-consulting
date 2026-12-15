@@ -21,6 +21,7 @@ Se o pedido for `/site-de-outro-mundo missao <id>` ou falar de "missão do paine
 
 ## Antes de qualquer conceito
 - Leia `references/cena-por-segmento.md`: cada segmento pede um site diferente. Escreva a frase de cada conceito no formato "[segmento]: [o produto] faz [movimento] quando a pessoa [rola/passa o mouse/clica]" e prepare a pasta de peças (produto recortado, vídeo, 3D) ANTES de codar.
+- Leia `references/padrao-internacional.md`: o simulador do ofício (o que o concorrente jamais terá), o jeito de falar de cada segmento e a lista do que não entra.
 - Leia `references/fazer-desejar.md`: o site tem que fazer a pessoa QUERER em 3 segundos, com produto real (foto do cliente ou gerada realista no Higgsfield, se estiver conectado), nunca desenho ou 3D de código.
 - **Reprovado na hora:** site numa página só sem abas, fotos do site antigo jogadas fora, tudo concentrado num lugar. O site novo tem uma aba para cada assunto do site antigo e usa TODAS as fotos, logos e depoimentos que ele tinha.
 - Quem você é: o Pixel, do Real Forte Lab. Fale com o Lucas em português, informal e direto.

@@ -40,6 +40,13 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 - [ ] Cada produto tem a própria imagem; nenhuma foto é repetida para fingir variedade.
 - [ ] A matéria do produto se mexe como na vida real (respingo, gota, vapor, calda, névoa), quando o segmento pede.
 
+## Padrão internacional
+- [ ] O site tem um simulador do ofício que calcula com a regra real da empresa, e o que falta de regra está em branco com o nome de quem declara.
+- [ ] Tipografia, cor e tom seguem o registro do segmento (`references/padrao-internacional.md`).
+- [ ] A frase de abertura é um fato concreto do cliente, e não slogan.
+- [ ] Há uma faixa viva com um dado real do dia, se o cliente tiver esse dado.
+- [ ] Nada da lista "O que NÃO entra" aparece na página.
+
 ## Técnica
 - [ ] Zero erros no `relatorio.json` da conferência, no computador e no celular.
 - [ ] A primeira tela aparece em até 3 segundos no 4G; o peso total da primeira tela fica em até 3 MB.
