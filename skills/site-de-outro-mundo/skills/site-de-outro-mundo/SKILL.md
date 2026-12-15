@@ -109,9 +109,10 @@ Recomende uma, explique por quê e espere o Lucas escolher.
 Escolha nesta ordem:
 1. **Material do cliente**, tirado do raio-x. Nunca amplie além da resolução original; recorte de fundo só em foto de fundo liso, conferindo a borda.
 2. **Gerado com IA**, para ambiente e cena, nunca para a embalagem ou o rótulo (a IA redesenha o rótulo). Use o gerador que estiver conectado (Higgsfield, Nim, fal, ou Wan rodando no computador):
+   - Decida sozinho entre código e Nim pelo custo-benefício (seção "Efeito: código ou Nim?" de `references/fazer-desejar.md`) e diga na entrega quantos créditos gastou.
    - Primeiro a imagem-mestra, aprovada.
    - Depois o vídeo de 5 a 8 segundos, com câmera simples e quadro inicial e final definidos.
-   - Diga quantas gerações vai fazer antes de gastar créditos.
+   - Gere sem esperar o ok e diga na entrega quantas gerações fez e quantos créditos gastou.
 3. **Feito em código:** Three.js, canvas, SVG ou shaders. Estádio, mapa e prédio saem bem só com código.
 
 Para transformar o vídeo em quadros:

@@ -34,7 +34,7 @@ O que deixa um site amador, e por isso está proibido:
   - uma foto por produto principal;
   - duas ou três fotos de ambiente ou de uso;
   - versão vertical e leve para o celular.
-- **Antes de gerar,** me mostre a lista e o custo estimado em créditos. Espere o meu ok.
+- **Pode gerar sem esperar o meu ok,** escolhendo pelo custo-benefício (seção "Efeito: código ou Nim?"). Na entrega, me diga a lista do que gerou e os créditos gastos.
 - **Confira cada peça olhando.** Mão, texto ou logo deformado, produto diferente do real, cara de IA: refaça.
 
 ## A técnica dos sites caros
@@ -66,7 +66,24 @@ O que o Lucas quer é a sensação de marca internacional cara: cada detalhe tem
 - **Partículas e líquido em canvas ou WebGL** só para o detalhe fino (gotas, névoa, brilho, bolhas), por cima da imagem real, nunca no lugar dela.
 - **Microdetalhes em tudo que se toca:** botão que afunda com sombra, cursor que reage ao produto, transição com desfoque de movimento, som opcional (desligado até a pessoa ligar).
 
-**Antes de gerar, escreva a lista de estados da peça.** Exemplo, para o copinho: copo vazio em três quartos, 38 bolas soltas com alfa vistas de cima e de lado, respingo de calda, copo cheio de frente. Mostre a lista e o custo de créditos e espere o ok.
+**Antes de gerar, escreva a lista de estados da peça.** Exemplo, para o copinho: copo vazio em três quartos, 38 bolas soltas com alfa vistas de cima e de lado, respingo de calda, copo cheio de frente.
+
+## Efeito: código ou Nim? Escolha pelo custo-benefício
+O Lucas autorizou: **decida sozinho** entre fazer em código ou gerar no Nim, sempre pelo melhor custo-benefício, e diga na entrega quantos créditos gastou e em quê. Não precisa esperar o ok para cada geração.
+
+**Faça em código (custo zero) tudo o que o código faz parecer real:**
+- sombra de contato, sombra própria, brilho de luz por cima, reflexo;
+- achatar, quicar, assentar, empilhar com sobreposição e giro leve;
+- gotas de condensação, bolhas subindo, névoa, vapor, faíscas, granulação, desfoque de movimento (canvas ou WebGL por cima da imagem real);
+- reação ao cursor, ao toque e à rolagem.
+
+**Gere no Nim só o que o código não faz parecer real:**
+- **Imagem** (o mais barato): o produto, cada estado da peça e os recortes com fundo liso para tirar. **Junte vários numa geração só** e recorte depois: na Fioretto, 3 imagens de vitrine viraram 36 cubas. Mesma rodada, mesma luz.
+- **Vídeo** (o mais caro): só o momento de maior impacto, de 3 a 6 s, em que a matéria se mexe (o respingo, a calda escorrendo, a água pulando). Um vídeo bom, reaproveitado em várias peças, vale mais que vários medianos.
+- Consulte o preço no `models_explore` e o saldo no `get_credit_balance` antes. Comece na resolução menor que fica nítida no tamanho em que a peça aparece; não pague 4K para mostrar com 600 px.
+- Confira cada geração olhando (skill de conferência do Nim). Gerou mal: corrija o pedido e gere de novo uma vez; se errar de novo, troque por código e anote como pendência.
+
+**A conta que decide:** o efeito aparece na peça-assinatura ou na abertura? Vale crédito. Aparece em detalhe de seção? Faça em código.
 
 ## Conferência antes de me mostrar
 1. Prints no computador (1440 px) e no celular (390 px) de cada aba. **Olhe os prints.**
