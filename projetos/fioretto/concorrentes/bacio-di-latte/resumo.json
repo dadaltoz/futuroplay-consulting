@@ -1,0 +1,66 @@
+{
+ "url": "https://baciodilatte.com.br/",
+ "titulo": "Bacio di Latte | Home",
+ "descricao": "",
+ "titulos": [
+  "H2 Conheça nossos produtos",
+  "H1 Gelatos",
+  "H1 Caffetteria",
+  "H1 Bacio Casa",
+  "H1 Pasticceria",
+  "H1 Presentes",
+  "H1 Siga a gente!",
+  "H1 Nossa História",
+  "H2 Receba nossas novidades em primeira mão. Cadastre-se.",
+  "H3 Institucional",
+  "H3 Produtos",
+  "H3 Certificado",
+  "H3 Contato"
+ ],
+ "botoes": [
+  "ver instagram"
+ ],
+ "fontes": [
+  "workSansRegular",
+  "newsReaderMedium",
+  "newsReaderRegular",
+  "-apple-system",
+  "workSansSimiBold",
+  "workSansBold"
+ ],
+ "tem_video": false,
+ "cores_hex": [
+  [
+   "fundo",
+   "#FFF3E6"
+  ],
+  [
+   "fundo",
+   "#FFFFFF"
+  ],
+  [
+   "fundo",
+   "#FFFFFF"
+  ],
+  [
+   "texto",
+   "#4E4E56"
+  ],
+  [
+   "fundo",
+   "#F4F4F5"
+  ],
+  [
+   "texto",
+   "#333343"
+  ],
+  [
+   "fundo",
+   "#FAD3D5"
+  ],
+  [
+   "texto",
+   "#4F2C1D"
+  ]
+ ]
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato — Fioretto Sorveteria</title>
+<meta name="description" content="Fale com a Fioretto: dúvidas gerais, imprensa e relacionamento institucional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <img src="https://fioretto.com.br/wp-content/uploads/2024/04/LOGO-VERDE-E-VERMOELHO-FIORETTO-1.png" alt="Fioretto Sorveteria">
+    </a>
+    <button class="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="lojas.html" class="nav-lojas">Lojas</a>
+      <a href="cardapio.html">Cardápio</a>
+      <a href="historia.html">Nossa História</a>
+      <a href="contato.html" class="active">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--verde-claro)">Contato</p>
+    <h1 class="display-lg">Vamos <span class="accent">conversar?</span></h1>
+    <p class="lead">Canal para dúvidas gerais, imprensa e relacionamento institucional. Para pedidos e horários, fale direto com a sua loja.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap contato-grid">
+    <form class="form reveal" id="form-contato">
+      <div class="field">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" required placeholder="Seu nome completo">
+      </div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required placeholder="voce@email.com">
+      </div>
+      <div class="field">
+        <label for="telefone">Telefone (opcional)</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+      </div>
+      <div class="field">
+        <label for="assunto">Assunto</label>
+        <select id="assunto" name="assunto" required>
+          <option value="Dúvidas gerais">Dúvidas gerais</option>
+          <option value="Imprensa">Imprensa</option>
+          <option value="Relacionamento institucional">Relacionamento institucional</option>
+          <option value="Elogios e sugestões">Elogios e sugestões</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" required placeholder="Como podemos ajudar?"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="border:none;cursor:pointer;justify-content:center">Enviar mensagem <span class="arrow">→</span></button>
+    </form>
+
+    <div>
+      <ul class="contato-info reveal">
+        <li>
+          <strong>Lojas e pedidos</strong>
+          Cada unidade tem WhatsApp e horários próprios. <a href="lojas.html" style="text-decoration:underline">Encontre a sua loja</a>.
+        </li>
+        <li>
+          <strong>Redes sociais</strong>
+          <a href="https://www.instagram.com/fiorettosorveteria/" target="_blank" rel="noopener" style="text-decoration:underline">Instagram @fiorettosorveteria</a><br>
+          <a href="https://www.facebook.com/fiorettosorveteria" target="_blank" rel="noopener" style="text-decoration:underline">Facebook /fiorettosorveteria</a>
+        </li>
+        <li>
+          <strong>Onde estamos</strong>
+          Mais de 25 unidades no Espírito Santo e no Rio de Janeiro.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="border:none;padding-top:0">
+      <span>Fioretto Sorveteria © 2026 — Todos os direitos reservados</span>
+      <span><a href="index.html">Início</a> · <a href="lojas.html">Lojas</a> · <a href="cardapio.html">Cardápio</a> · <a href="historia.html">Nossa história</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

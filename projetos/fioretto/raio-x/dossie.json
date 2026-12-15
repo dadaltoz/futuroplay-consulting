@@ -1,0 +1,306 @@
+{
+ "url": "https://fioretto.com.br/",
+ "titulo": "Fioretto Sorveteria — Momentos sempre mais saborosos",
+ "descricao": "Desde 1982, a Fioretto transforma cada visita em uma celebração de sabores. Sorvetes, picolés, açaí, sobremesas e bolos gelados no Espírito Santo e Rio de Janeiro.",
+ "og_imagem": "",
+ "favicon": "",
+ "idioma": "pt-BR",
+ "titulos": [
+  "H1 Momentos sempre mais saborosos",
+  "H2 Mais de 42 anos de dedicação e excelência",
+  "H3 Sorveteria boutique desde 1982",
+  "H3 O sabor da sua infância",
+  "H3 Receitas exclusivas",
+  "H2 Escolha seu preferido",
+  "H3 Sorvetes",
+  "H3 Picolés",
+  "H3 Açaí",
+  "H3 Sobremesas",
+  "H3 Bolos",
+  "H2 Desde 1982, cada visita é uma celebração de sabores",
+  "H2 Quem prova, volta",
+  "H2 Um feed com gosto de férias"
+ ],
+ "paragrafos": [
+  "A primeira e única sorveteria boutique do Brasil.",
+  "A primeira e única no segmento boutique no Brasil. Qualidade superior e exclusividade de sabores, com preço competitivo.",
+  "Marca de memória da família capixaba. Você escolhe e serve seu sorvete preferido do jeito que você mais gosta.",
+  "Receitas vindas da Itália, preparo semi-artesanal e ingredientes escolhidos individualmente para garantir a máxima qualidade.",
+  "Somos a primeira e única sorveteria boutique, com sabores e produtos exclusivos para quem busca qualidade superior. Utilizamos apenas os melhores ingredientes, selecionados individualmente. Cada sabor conta uma história de dedicação e excelência.",
+  "\"Uma das melhores sorveterias da região, sem sombra de dúvidas. Grande variedade de sabores, todos com excelente qualidade. Sistema self service além de preparações clássicas pedidas à parte.\"",
+  "\"Essa rede de sorveterias é maravilhosa. Estive em Vitória, Vila Velha e Guarapari. Experimentei nos três lugares, uma delícia. Variedade de sabores e incrementos como caldas e confeitos.\"",
+  "\"Eu amo os sorvetes da Fioretto desde sempre! Não sou de comer muitos doces, mas a Fioretto eu não resisto!\"",
+  "Sorveteria boutique desde 1982, no Espírito Santo e no Rio de Janeiro.",
+  "Grande Vitória: Vitória, Vila Velha, Serra e Cariacica",
+  "Guarapari e Anchieta: Centro, Bacutia, Praia do Morro, Setiba, Castelhanos, Ubu e Iriri",
+  "Norte e interior: Aracruz, Sooretama, São Gabriel da Palha, Conceição da Barra, Itaúnas e São Mateus",
+  "Horários em geral das 12h às 22h — confira cada unidade na página de lojas."
+ ],
+ "botoes": [
+  "Ver cardápio →",
+  "Encontrar loja →",
+  "Conhecer nossa história →",
+  "Seguir no Instagram →"
+ ],
+ "cores": [
+  [
+   "fundo rgb(18, 57, 30)",
+   2790538
+  ],
+  [
+   "fundo rgb(28, 90, 46)",
+   1404797
+  ],
+  [
+   "fundo rgb(241, 232, 215)",
+   1095210
+  ],
+  [
+   "fundo rgb(255, 253, 248)",
+   332615
+  ],
+  [
+   "fundo rgb(240, 78, 77)",
+   33582
+  ],
+  [
+   "texto rgb(34, 32, 27)",
+   27840
+  ],
+  [
+   "texto rgb(110, 104, 92)",
+   26840
+  ],
+  [
+   "texto rgba(251, 246, 236, 0.75)",
+   15120
+  ],
+  [
+   "texto rgb(251, 246, 236)",
+   14960
+  ],
+  [
+   "texto rgb(240, 78, 77)",
+   6640
+  ],
+  [
+   "texto rgba(251, 246, 236, 0.55)",
+   5800
+  ],
+  [
+   "texto rgba(251, 246, 236, 0.5)",
+   3680
+  ],
+  [
+   "texto rgb(241, 232, 215)",
+   3200
+  ],
+  [
+   "texto rgb(137, 198, 90)",
+   2480
+  ]
+ ],
+ "fontes": [
+  "Inter",
+  "Madurai Slab"
+ ],
+ "imagens": [],
+ "contatos": {
+  "telefones": [],
+  "emails": [],
+  "whatsapp": [],
+  "redes": [
+   "https://www.instagram.com/fiorettosorveteria/",
+   "https://www.facebook.com/fiorettosorveteria"
+  ],
+  "telefones_no_texto": [],
+  "ceps": []
+ },
+ "tem_video": false,
+ "videos": [],
+ "svg_logos": [],
+ "tamanho_texto": 2725,
+ "paginas_internas": [
+  {
+   "url": "https://fioretto.com.br/cardapio.html",
+   "titulos": [
+    "H1 Feito com os melhores ingredientes, um sabor de cada vez",
+    "H2 Monte o sorvete do seu jeito",
+    "H3 O self service é a experiência Fioretto",
+    "H3 Frutas",
+    "H3 Chocolates",
+    "H3 Cremes e especiais",
+    "H3 Sem lactose",
+    "H3 Zero açúcar",
+    "H2 O clássico no palito, do jeito Fioretto",
+    "H3 Cremes e clássicos",
+    "H3 Frutas",
+    "H3 Sem lactose",
+    "H3 Zero açúcar",
+    "H2 Açaí de qualidade diferenciada",
+    "H2 Montadas na hora, à parte do self service",
+    "H3 Banana Split",
+    "H3 Volcano",
+    "H3 Petit Gateau",
+    "H3 Suave Bahia",
+    "H3 Excalibur",
+    "H3 Sundae",
+    "H3 Capuccino Gelado",
+    "H3 Milk Shake",
+    "H2 Para celebrar em boa companhia",
+    "H3 Tentação"
+   ],
+   "paragrafos": [
+    "Sorvetes no self service, picolés, açaí, sobremesas montadas e bolos gelados. Tudo com receitas exclusivas e preparo semi-artesanal.",
+    "Aqui, quem monta o sorvete é você: escolha entre dezenas de sabores, combine quantos quiser no mesmo copinho e finalize com caldas, confeitos e coberturas. Você define a quantidade — e cada visita vira uma combinação nova.",
+    "Escolha os sabores e combine vários no mesmo copinho.",
+    "Complete com caldas, confeitos e coberturas à parte.",
+    "Coloque o quanto quiser: a porção é você quem define.",
+    "Açaí com Leite em Pó Zero sem adição de açúcar",
+    "Chocolate com Nutella Zero sem adição de açúcar",
+    "Receitas cremosas e frutas de verdade, com a mesma seleção de ingredientes dos nossos sorvetes.",
+    "Cremoso, encorpado e servido geladinho: o açaí da Fioretto segue o mesmo padrão de qualidade dos nossos sorvetes. Peça puro, para sentir o sabor da fruta, ou monte com os complementos que preferir — em diferentes tamanhos.",
+    "Puro — para quem gosta do sabor intenso da fruta",
+    "Com complementos — granola, leite em pó, banana, morango, leite condensado e paçoca, entre outros",
+    "Tamanhos — opções para todas as fomes, no copo ou na tigela",
+    "Preparadas pedido a pedido, com sorvete, caldas e finalizações que transformam a visita em celebração.",
+    "3 bolas de sorvete, banana, cereja, chantilly, calda à escolha (chocolate, caramelo ou morango), castanha de caju e biscoitinho.",
+    "3 bolas de sorvete, morangos picados, Kit Kat, biscoito Oreo, Nutella, chantilly, castanha de caju e biscoitinhos.",
+    "Bolo crocante com calda de chocolate quente por dentro e 1 bola de sorvete. Sugestão da casa: sorvete de creme.",
+    "1 bola de sorvete de creme, cocada quente, chantilly, cereja, biscoitinho e coco ralado queimado.",
+    "1 bola de sorvete de creme, petit gateau, calda de chocolate especial, chantilly, castanha de caju e um picolé de morango espetado nestas delícias.",
+    "2 bolas de sorvete, cereja, chantilly, calda à escolha (chocolate, caramelo ou morango), castanha de caju e biscoitinho.",
+    "Sorvete de café batido com capuccino e finalizado com chantilly.",
+    "Sorvete do sabor que você escolher, batido com leite. Nas versões 300 ml ou garrafa de 400 ml.",
+    "A linha de bolos de sorvete da Fioretto, em dois tamanhos: 15 cm e 20 cm. Opções a pronta entrega nas lojas ou por encomenda.",
+    "O equilíbrio perfeito entre doçura e frescor.",
+    "Intenso, para os apaixonados por chocolate.",
+    "Para quem ama o encontro do sorvete com o amendoim.",
+    "Encomendas e disponibilidade de pronta entrega variam por unidade — fale com a loja mais perto de você.",
+    "Potes de sorvete, açaí e caixas de picolé para o freezer de casa. Disponíveis nas lojas e no delivery.",
+    "Seu sabor preferido em potes de 300 ml, 500 ml e 800 ml, além da caixa de 1,5 litro.",
+    "O açaí Fioretto em potes de 300 ml e 500 ml, pronto para montar em casa.",
+    "10 unidades dos seus sabores preferidos para ter sempre à mão."
+   ]
+  },
+  {
+   "url": "https://fioretto.com.br/historia.html",
+   "titulos": [
+    "H1 Desde 1982, cada visita é uma celebração de sabores",
+    "H2 Bem-vindo à Fioretto",
+    "H2 Da fábrica à colherada, com orgulho capixaba",
+    "H3 Ingredientes escolhidos um a um",
+    "H3 Segurança em primeiro lugar",
+    "H3 O descanso que intensifica o sabor",
+    "H3 O toque final, à mão",
+    "H2 O que faz da Fioretto a Fioretto",
+    "H3 Sorveteria boutique",
+    "H3 Preparo semi-artesanal",
+    "H3 Ingredientes selecionados",
+    "H3 Experiência diferenciada",
+    "H3 Trajetória",
+    "H2 Hoje são mais de 25 unidades no ES e no RJ"
+   ],
+   "paragrafos": [
+    "Desde 1982, transformamos cada visita em uma celebração de sabores e momentos mais saborosos. Somos a primeira e única sorveteria boutique, com sabores e produtos exclusivos para quem busca uma qualidade superior.",
+    "Utilizamos apenas os melhores ingredientes, selecionados individualmente, para garantir a máxima qualidade. Cada sabor conta uma história de dedicação e excelência.",
+    "Venha nos visitar e descubra por que a Fioretto é mais do que uma sorveteria: é uma experiência de sabores e memórias com gosto da sua infância.",
+    "Na fábrica da Fioretto, o aroma de frutas frescas e chocolate preenche o ar. \"Nossa receita veio da Itália, e os ingredientes vêm de todas as partes do mundo diretamente para nossa fábrica\", conta Angela Contarato, sócia proprietária.",
+    "Tudo começa com a escolha criteriosa dos melhores ingredientes, garantindo frescor e sabor autêntico em cada receita.",
+    "Os ingredientes líquidos são aquecidos a temperaturas precisas, assegurando um produto seguro e de alta qualidade.",
+    "A mistura homogeneizada repousa até que o perfil de sabor se desenvolva plenamente — o segredo da cremosidade Fioretto.",
+    "Biscoitos triturados na Torta de Limão, Ovomaltine crocante, trufas artesanais: cada adição é incorporada logo após o sorvete sair da máquina.",
+    "Primeira e única no segmento boutique no Brasil. Proposta de qualidade superior e exclusividade de sabores, com preço competitivo.",
+    "Receitas exclusivas vindas da Itália, produzidas com carinho e excelência, finalizadas manualmente.",
+    "Apenas os melhores ingredientes, escolhidos individualmente para garantir a máxima qualidade em cada receita.",
+    "Ambiente familiar e agradável, lojas confortáveis e o sistema self service, onde o cliente monta o próprio sorvete.",
+    "Mais de 42 anos de história. Marca de memória da família capixaba: cada sabor conta uma história de dedicação e excelência.",
+    "Do Espírito Santo para o Rio de Janeiro — sempre com o mesmo cuidado de 1982."
+   ]
+  },
+  {
+   "url": "https://fioretto.com.br/contato.html",
+   "titulos": [
+    "H1 Vamos conversar?"
+   ],
+   "paragrafos": [
+    "Canal para dúvidas gerais, imprensa e relacionamento institucional. Para pedidos e horários, fale direto com a sua loja.",
+    "Lojas e pedidos Cada unidade tem WhatsApp e horários próprios. Encontre a sua loja.",
+    "Redes sociais Instagram @fiorettosorveteria Facebook /fiorettosorveteria",
+    "Onde estamos Mais de 25 unidades no Espírito Santo e no Rio de Janeiro."
+   ]
+  }
+ ],
+ "cores_hex": [
+  [
+   "fundo",
+   "#12391E",
+   2790538
+  ],
+  [
+   "fundo",
+   "#1C5A2E",
+   1404797
+  ],
+  [
+   "fundo",
+   "#F1E8D7",
+   1095210
+  ],
+  [
+   "fundo",
+   "#FFFDF8",
+   332615
+  ],
+  [
+   "fundo",
+   "#F04E4D",
+   33582
+  ],
+  [
+   "texto",
+   "#22201B",
+   27840
+  ],
+  [
+   "texto",
+   "#6E685C",
+   26840
+  ],
+  [
+   "texto",
+   "#FBF6EC",
+   15120
+  ],
+  [
+   "texto",
+   "#FBF6EC",
+   14960
+  ],
+  [
+   "texto",
+   "#F04E4D",
+   6640
+  ],
+  [
+   "texto",
+   "#FBF6EC",
+   5800
+  ],
+  [
+   "texto",
+   "#FBF6EC",
+   3680
+  ],
+  [
+   "texto",
+   "#F1E8D7",
+   3200
+  ],
+  [
+   "texto",
+   "#89C65A",
+   2480
+  ]
+ ]
+}
