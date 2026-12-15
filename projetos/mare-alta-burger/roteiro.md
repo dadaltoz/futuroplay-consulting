@@ -34,3 +34,6 @@ Frase: hamburgueria: os ingredientes caem e se empilham quando a pessoa toca em 
 ## Limites de tamanho das fotos
 - Cada camada aparece com no máximo 440 px de largura na tela, abaixo da largura original das fotos (572 a 861 px).
 - Fotos dos lanches no cardápio: no máximo 520 px; os ambientes, no máximo 1600 px.
+
+## Prévia privada
+- 15/12/2026: https://claude.ai/artifact/YDJMfwRmPFSBCRwK7T7ELC (55 arquivos, só o Lucas vê). Esperando aprovação.
