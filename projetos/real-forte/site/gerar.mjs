@@ -405,7 +405,7 @@ ${chamadaFinal("Quer um curso dentro da sua empresa?")}
 
 for (const c of cursos) {
   pagina({
-    arquivo: c.pagina.slice(1), ativa: "cursos", script: "comum",
+    arquivo: c.pagina, ativa: "cursos", script: "comum",
     titulo: `Curso ${c.nome} · Real Forte`,
     descricao: `Curso ${c.nome}, da Real Forte Consultoria: objetivos, conteúdo programático, instrutores e certificação.`,
     corpo: `

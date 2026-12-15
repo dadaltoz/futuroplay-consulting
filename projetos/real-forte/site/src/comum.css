@@ -437,3 +437,6 @@ input[type="search"]:focus, .ficha-consulta :is(input, select, textarea):focus {
   .cracha-fila a { width: 100%; padding: 14px 8px; }
   .cracha-fila img { width: 96px; }
 }
+
+/* link de reserva da ficha de contato (aparece depois de tocar no botão) */
+.ficha-link { display: block; margin-top: 10px; font-weight: 700; }

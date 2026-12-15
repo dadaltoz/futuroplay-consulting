@@ -22,5 +22,18 @@ ficha.addEventListener("submit", (e) => {
     d.get("mensagem") ? `O que a empresa está sentindo: ${d.get("mensagem").trim()}` : "",
     d.get("comunicados") ? "Aceito receber comunicados da Real Forte Consultoria." : "",
   ].filter(Boolean);
-  window.open(`https://wa.me/${NUMERO}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank", "noopener");
+  const endereco = `https://wa.me/${NUMERO}?text=${encodeURIComponent(linhas.join("\n"))}`;
+  // Tenta abrir direto. Alguns navegadores e visualizadores bloqueiam janela aberta por script,
+  // então o link fica sempre visível embaixo do botão, para a pessoa tocar.
+  try { window.open(endereco, "_blank", "noopener"); } catch {}
+  let link = ficha.querySelector(".ficha-link");
+  if (!link) {
+    link = document.createElement("a");
+    link.className = "ficha-link";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Se o WhatsApp não abriu, toque aqui para abrir com a mensagem pronta →";
+    ficha.querySelector(".ficha-erro").after(link);
+  }
+  link.href = endereco;
 });

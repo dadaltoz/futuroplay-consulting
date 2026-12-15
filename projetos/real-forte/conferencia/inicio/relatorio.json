@@ -1,5 +1,5 @@
 {
- "alvo": "http://localhost:4173/",
+ "alvo": "http://localhost:4173/index.html",
  "telas": {
   "computador": {
    "altura_px": 5343,
