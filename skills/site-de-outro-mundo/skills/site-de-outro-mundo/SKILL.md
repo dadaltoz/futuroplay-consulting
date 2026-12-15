@@ -160,10 +160,12 @@ Rode também em cada aba (`/produtos.html` etc.).
 - Zero erros.
 - Olhe cada print.
 - O `conferir.py` roda no computador, no celular, no tablet, em tela grande, a 320 px, com movimento reduzido e sem JavaScript (nada pode sumir), e mede LCP e CLS. Leia os avisos dele.
-- **Revisor de olho fresco:** depois dos prints, abra um subagente novo, sem o histórico da conversa. Ele recebe só os prints, a frase do gesto, a cena de abertura, a ação final, `references/direcao-de-arte.md` e o checklist. Ele faz o papel de uma pessoa com pressa, no celular, com uma mão só, indo do gesto até o botão. Responde com uma palavra (refazer prints, reconstruir, corrigir ou aprovar) e com os achados classificados: P0 impede o uso, P1 quebra função ou o celular, P2 estraga a experiência, P3 é detalhe. O olhar de design vem antes dos detectores automáticos, para não ser influenciado por eles. No máximo duas rodadas.
+- **Revisor de olho fresco:** depois dos prints, abra um subagente novo, sem o histórico da conversa. Ele recebe só os prints, a frase do gesto, a cena de abertura, a ação final, `references/direcao-de-arte.md` e o checklist. Ele faz o papel de uma pessoa com pressa, no celular, com uma mão só, indo do gesto até o botão. Ele aplica também os três testes do checklist: lembrança ("uma hora depois, o que você descreveria?"), olhos semicerrados (o botão é o ponto mais forte do print borrado?) e troca de logo. Responde com uma palavra (refazer prints, reconstruir, corrigir ou aprovar) e com os achados classificados: P0 impede o uso, P1 quebra função ou o celular, P2 estraga a experiência, P3 é detalhe. O olhar de design vem antes dos detectores automáticos, para não ser influenciado por eles. No máximo duas rodadas.
 - Corrija um defeito por vez e tire novo print. Se o mesmo defeito resistir a 3 tentativas, pare e anote para o Lucas.
 - Se estiverem instaladas, rode as skills `web-design-guidelines` (auditoria de interface e acessibilidade) e `web-quality-audit` (Lighthouse: desempenho, acessibilidade e SEO).
-- Passe o `references/checklist-qualidade.md` inteiro e corrija até passar.
+- Passe o `references/checklist-qualidade.md` inteiro e corrija até passar. As **recusas contáveis** do `conferir.py` (3 seções seguidas com o mesmo fundo, rótulo em caixa-alta acima de título, fonte do padrão de gerador, parágrafo com mais de 45 palavras…) precisam estar zeradas.
+- **Painel de ajuste escondido:** com `?ajuste` no endereço, uma caixa pequena deixa mudar ao vivo as durações, as curvas e o desfoque do movimento. O Lucas afina o ritmo olhando, em vez de pedir por texto. O painel não existe sem o parâmetro.
+- **Vídeo de prévia:** grave com o Playwright (`record_video_dir`) 20 a 30 s rolando o Início no computador e no celular, passando pelo gesto. O vídeo mostra o movimento que os prints não mostram.
 - Depois mostre ao Lucas.
 
 ### 10. Entrega (`apresentacao.md`)
@@ -172,6 +174,8 @@ Rode também em cada aba (`/produtos.html` etc.).
 - Prints de antes e depois, lado a lado, por aba.
 - O link de visualização.
 - A lista de pedidos à empresa (da etapa 3).
+- **A lista das peças ilustrativas:** cada imagem ou vídeo gerado por IA numa linha, com o arquivo e o pedido à empresa ("trocar pela foto real do copinho verde", "filmar a calda no balcão"). É o que separa a entrega do 10.
+- O `CLAUDE.md` do projeto no formato de DESIGN.md (`references/cena-por-segmento.md`): materiais, cores por papel, tipografia por papel, Faça/Evite e Movimento. Cada seção-assinatura numa pasta própria (`src/secoes/<nome>/`), para ser trocada ou reaproveitada sem quebrar o resto.
 
 ## Regras inegociáveis
 - **Nada inventado.** Onde faltar, escreva `[confirmar com a empresa]`. Depoimento ou avaliação inventados: nunca, nem como exemplo.
@@ -202,3 +206,15 @@ O mesmo site foi de "tosco" para 8 com quatro mudanças. Elas são o piso para q
 - **Uma tela por produto,** empilhando na rolagem, com o nome gigante e o botão com o nome do produto.
 - **Revisor de olho fresco às cegas:** ele recebe os prints como "versão A" e "versão B", sem saber qual é a nova, e dá nota de 0 a 10 em três critérios: vontade em 3 s, acabamento de perto e se serve só para aquele negócio. Só mostre ao Lucas quando a nova ganhar nos três.
 - **O que ainda faltava para o 10:** a embalagem verdadeira da marca (pedir a foto à empresa), matéria em movimento filmada (calda escorrendo, respingo) e uma troca de material entre as seções (vidro da vitrine, gelo, papel).
+
+## Lições da varredura completa das referências (15/12/2026)
+Quatro varreduras, feitas a pedido do Lucas: os 48 exemplos do Claude CMS, as 92 landing pages da biblioteca Profitize Build, o código das 4 demos da Profitize e o catálogo inteiro do aitmpl.com. As fontes estão em `pesquisa-diaria/2026-12-15-varredura/`. O que entrou como regra:
+- **Troca de material tem forma definida** (`padrao-internacional.md` §2, item 4): um palco só com a peça atravessando o site, a peça parada com o mundo trocando por variante, ou fundos nomeados como material. Nunca 3 seções seguidas com o mesmo fundo, e o `conferir.py` conta isso.
+- **A matéria filmada é um capítulo**, não um efeito por cima (receitas 31 e 32). Antes de gerar, faça o teste literal da cena. O fundo do vídeo é o fundo da seção, e o loop não tem emenda.
+- **A página imita o documento do ofício** e a prova diz o método (`cena-por-segmento.md`). O premium não muda de segmento; mudam o documento, a matéria e a prova.
+- **Tipografia pela voz do mundo do cliente** (`direcao-de-arte.md`). Isso corrigiu uma contradição antiga: a skill mandava itálico e letra mono e, ao mesmo tempo, os listava como sinal de IA. Agora o itálico aparece uma vez por aba e a mono só com dado técnico real.
+- **Simulador que diz não e oferece a saída,** com a conta inteira e o resultado preso no menu ou na barra de baixo (`padrao-internacional.md` §1).
+- **Linhas novas de segmento:** indústria (a peça abre nas camadas de fabricação), distribuição (a operação contada por destino, "chega até mim?" na primeira tela), agro (calendário de safra) e oficina ou construção (a foto vira desenho técnico).
+- **Acabamento invisível das demos** (receitas 18 a 30): palavra medida pela tinta, um gesto igual a um passo, curvas da casa, movimento reduzido que mantém a história e quadros carregados do grosso para o fino.
+- **Peso da pasta por mecânica:** 3D leve ou código até 7 MB; filme preso à rolagem de 25 a 45 MB, com a primeira tela sempre em até 3 MB.
+

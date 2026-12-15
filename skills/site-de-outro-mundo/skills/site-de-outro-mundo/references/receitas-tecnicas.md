@@ -53,6 +53,7 @@ mm.add({ computador: "(min-width: 800px)", celular: "(max-width: 799px)", reduzi
 - Crie os gatilhos na ordem em que aparecem na página (ou use `refreshPriority`).
 - O ScrollTrigger vai na timeline, nunca num tween filho dela. Use `scrub` ou `toggleActions`, nunca os dois. Não anime o elemento fixado (`pin`), só os filhos.
 - Nada de `markers` na entrega.
+- **Três linhas que as demos premium sempre têm:** `ScrollTrigger.config({ ignoreMobileResize: true })` (a barra do navegador no celular não refaz tudo), `history.scrollRestoration = "manual"` com `scrollTo(0, 0)` no início de site com filme preso, e o Lenis desligado no toque (`(hover: none) and (pointer: coarse)`): no dedo a rolagem é a nativa. Detalhes na receita 29.
 
 ## 2. Sequência de quadros no canvas (o "3D" que é vídeo)
 Quadros gerados por `fatiar_video.sh` em `public/quadros/heroi/` e `public/quadros/heroi-celular/`.
@@ -75,6 +76,8 @@ gsap.to(estado, { q: TOTAL - 1, snap: "q", ease: "none", onUpdate: desenhar,
   scrollTrigger: { trigger: "#heroi", start: "top top", end: "+=300%", scrub: 0.5, pin: true } });
 ```
 Com movimento reduzido, mostre só o último quadro como imagem fixa.
+
+**Carga:** para mais de 40 quadros, use a receita 24 (do grosso para o fino, com `manifest.json`). No máximo 120 quadros por capítulo e versão de celular com metade da resolução.
 
 ## 3. Clicar num objeto 3D e a câmera voar até ele (estádio, prédio, mapa)
 ```js
@@ -158,6 +161,7 @@ document.querySelectorAll(".abertura path").forEach((p) => p.style.setProperty("
 ```
 - **Logo em imagem:** revele com máscara (`clip-path: inset(0 100% 0 0)` → `inset(0)`) e uma leve subida.
 - A abertura dura no máximo 1,8 s, só acontece na primeira visita da sessão, e um clique pula.
+- **Quando o cliente tem um número real de processo** (horas de fermentação, temperatura de torra, prazo de entrega), use a receita 25: a abertura conta esse número. Esta receita fica para quem só tem o logo.
 
 ## 8. Entradas com "mola"
 ```css
@@ -168,12 +172,13 @@ document.querySelectorAll(".abertura path").forEach((p) => p.style.setProperty("
 
 **Use em um momento por aba, não em toda seção.** "Surge e sobe" em tudo é marca de página feita por IA. O movimento que acontece sozinho fica para o momento que importa; o resto responde ao toque da pessoa. Para revelar esse momento na rolagem, use `IntersectionObserver` e tire a classe `fora` quando o elemento aparecer.
 
-**Tempos:** microinteração de 150 a 300 ms, troca de aba de 300 a 400 ms. Anime só `transform` e `opacity`, nunca `transition: all`. Entrada com ease-out, saída com ease-in.
+**Tempos:** microinteração de 150 a 300 ms, troca de aba de 300 a 400 ms. Título e troca de cena são mais lentos (0,95 a 1,25 s), e a saída é sempre mais curta que a entrada: veja as curvas da casa na receita 27. Anime só `transform` e `opacity`, nunca `transition: all`. Entrada com ease-out, saída com ease-in.
 
 ## 9. Desempenho
 - Fotos em WebP; no herói, `fetchpriority="high"`; no resto, `loading="lazy"`.
 - **Nunca mostre uma imagem maior que o tamanho original dela.** No CSS, `max-width` igual à largura real dividida por 2 (telas retina).
-- Quadros de sequência: carregue os 10 primeiros logo e o resto depois que a página abrir.
+- Quadros de sequência: do grosso para o fino (receita 24). A página libera com 1 em cada 8 quadros, e o resto chega enquanto a pessoa olha a abertura.
+- **Orçamento por mecânica:** site de 3D leve ou código fica até 7 MB no total; site com matéria filmada presa à rolagem pode ter de 25 a 45 MB, **mas a primeira tela continua com até 3 MB** e o filme carrega por capítulo.
 - Three.js: `setPixelRatio(Math.min(2, devicePixelRatio))`; pare o desenho quando a seção sair da tela.
 - Fontes: no máximo 2 famílias, em woff2, instaladas pelo npm (`@fontsource-variable/...`) ou servidas da pasta `public/fontes` com `font-display: swap`.
 - **Reserve o espaço** de toda imagem, vídeo e canvas com `width`/`height` ou `aspect-ratio`, para a página não pular (CLS até 0,1).
@@ -202,6 +207,8 @@ function tocar(quadros, tela, fps = 24) {
 ```
 Com movimento reduzido, não toque: mostre só o estado final.
 
+**Quando a matéria é a cena, e não um enfeite por cima**, use a receita 31 (capítulo de matéria em tela cheia). Esta receita fica para o respingo pequeno sobre a peça.
+
 ## 11. Peça que pousa com peso (bola no copo, produto na mesa)
 A peça é uma imagem com fundo transparente gerada na mesma sessão. O peso vem de três coisas juntas: a sombra de contato, o achatamento na chegada e o quique curto.
 ```css
@@ -228,6 +235,8 @@ body { font-size: 1rem; }                      /* nunca menos de 16 px no celula
 ```
 Escreva `10&nbsp;kg` (o número não se separa da unidade) e use "…" de verdade.
 
+O `clamp()` vale para títulos. A **palavra gigante de exibição** (abertura e tela de produto) é medida pela tinta da fonte: receita 18.
+
 ## 13. Celular: polegar, alvos e tela cheia de verdade
 ```css
 .heroi { min-height: 100dvh; }                 /* dvh: a barra do navegador não corta a abertura */
@@ -235,6 +244,8 @@ a, button { min-height: 44px; touch-action: manipulation; }
 .acao-fixa { position: fixed; inset: auto 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 ```
 Nunca `maximum-scale=1` no viewport: a pessoa precisa poder dar zoom.
+
+**Celular se decide pela forma da tela, não só pela largura:** `(max-width: 759px), (aspect-ratio <= 4/5)`. Tablet em pé recebe o layout do celular (receita 29).
 
 ## 14. Formulário de pedido ou orçamento sem sistema ligado
 O site não tem servidor: o formulário monta a mensagem e abre o WhatsApp (ou o e-mail) da empresa.
@@ -270,3 +281,372 @@ Não precisa de token nem `.npmrc`.
 - **Título que entra em partes:** `SplitText.create("h1", { type: "lines", aria: "auto", autoSplit: true, onSplit: (s) => gsap.from(s.lines, { yPercent: 100, stagger: .08 }) })`. O `aria: "auto"` mantém o título legível para leitor de tela.
 - Registre cada um: `gsap.registerPlugin(Flip, Draggable, InertiaPlugin, SplitText, ScrollTrigger)`.
 
+---
+
+# Receitas do padrão vitrine (lidas no código das demos premium, 15/12/2026)
+Código próprio, escrito a partir do que as demos fazem. Os números de tempo e de peso são medidas, não chute. Nada foi copiado delas.
+
+## 18. Palavra gigante que encosta nas duas bordas (medida, não chutada)
+O "15 a 20 vw" erra por fonte: cada letra tem uma sobra lateral diferente, e a palavra nunca encosta de verdade. Meça a tinta da palavra com o `canvas` e calcule o tamanho que faz a tinta ocupar a largura exata.
+```js
+const regua = document.createElement("canvas").getContext("2d");
+function encaixar(el, { familia, peso = 700, estilo = "normal", folga = 8 }) {
+  regua.font = `${estilo} ${peso} 100px ${familia}`;           // mede a 100 px e escala
+  const t = regua.measureText(el.textContent.trim());
+  const tinta = t.actualBoundingBoxLeft + t.actualBoundingBoxRight; // largura da tinta, sem a sobra lateral
+  const largura = el.parentElement.clientWidth - folga * 2;
+  const tam = (100 * largura) / tinta;
+  el.style.fontSize = `${tam}px`;
+  el.style.marginLeft = `${folga + (t.actualBoundingBoxLeft * tam) / 100}px`; // a primeira letra encosta na folga
+  el.style.whiteSpace = "nowrap";
+}
+await document.fonts.load('700 100px "Fonte-da-marca"');        // mede só depois da fonte carregada
+encaixar(document.querySelector(".palavra"), { familia: '"Fonte-da-marca"' });
+addEventListener("resize", () => encaixar(document.querySelector(".palavra"), { familia: '"Fonte-da-marca"' }));
+```
+- Folga de 6 a 10 px no celular e cerca de 0,6% da largura no computador.
+- O nome de cada produto (receita 22) usa a mesma conta, com teto de 34% da altura da tela para não engolir a foto.
+- **Letras que crescem como massa:** quebre a palavra em `<span>` por letra (o texto inteiro fica num `.sr-only` para o leitor de tela) e anime `scaleY` de 0,6 a 1 com `transform-origin` na linha de base, ordem aleatória, 1 s, curva com leve passada do ponto (`M0,0 C0.14,0 0.2,1.09 0.4,1.085 C0.56,1.08 0.6,0.976 0.74,0.982 C0.86,0.988 0.9,1 1,1` no `CustomEase`). Para sair, `scaleY` até 0 em 0,38 s.
+
+## 19. Um palco só: o produto atravessa o site inteiro
+Em vez de várias seções presas, uma seção presa (`pin`) longa, medida em "telas" (ex.: 13,5 telas). A rolagem vira um relógio `s` de 0 a 13,5, e cada cena é um intervalo desse relógio. A peça (a pizza, o copinho, a embalagem) é **um único elemento** que vai de cena em cena: do herói ao cardápio, ao forno, à caixa, ao pedido.
+```js
+const CENAS = { heroi: [0, 1], corte: 0.95, cardapio: [1.9, 5.65], forno: [6.1, 7.95], caixa: [10.05, 10.7], fim: 13.5 };
+const lim = (x) => Math.min(1, Math.max(0, x));
+const faixa = (s, a, b) => lim((s - a) / (b - a));
+const suave = (x) => (x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+const mistura = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, d: a.d + (b.d - a.d) * k, giro: a.giro + (b.giro - a.giro) * k });
+
+let alvo = 0, s = 0, poses;                       // poses = posições calculadas do layout (refaça no resize)
+ScrollTrigger.create({ trigger: ".palco", start: "top top", end: () => `+=${CENAS.fim * innerHeight}`,
+  pin: true, invalidateOnRefresh: true, onUpdate: (st) => (alvo = st.progress * CENAS.fim) });
+
+gsap.ticker.add((_, dt) => {
+  const k = 1 - (1 - (celular ? 0.13 : 0.16)) ** Math.min(4, dt / 16.67);   // suaviza igual em 60 e 120 Hz
+  s += (alvo - s) * k;
+  let p = mistura(poses.heroi, poses.centro, suave(faixa(s, ...CENAS.heroi)));
+  p = mistura(p, poses.forno, suave(faixa(s, ...CENAS.forno)));
+  peca.style.transform = `translate3d(${p.x - p.d / 2}px, ${p.y - p.d / 2}px, 0) scale(${p.d / TAM}) rotate(${p.giro}deg)`;
+  disparos(s);                                     // eventos por limiar (abaixo)
+});
+```
+- **Duas velocidades:** o que é viagem (a peça andando, a janela mudando de forma) acompanha a rolagem; o que é acontecimento (o corte em fatias, o título que entra, o contador de 0 a 90 s) **dispara ao cruzar o limiar e toca no próprio tempo** (0,9 a 1,1 s). Assim o texto nunca fica pela metade.
+- **Modo pressa:** meça a velocidade do relógio; acima de ~2,5 telas por segundo, saídas duram 0,12 s e entradas não começam. Quem rola rápido não vê nada atrasado.
+- **Poses vêm do layout:** calcule cada pose (x, y, diâmetro, giro) a partir das medidas da tela no `resize` e no `ScrollTrigger.refresh`, com regras próprias para celular (no celular a peça do herói tem 1,36 × a largura e vaza pelos lados).
+- **Menu e Tab levam ao tempo certo:** cada item do menu guarda o `s` do capítulo e chama `lenis.scrollTo(inicio + s * innerHeight, { duration: 1.8 })`. Na tecla Tab, leve ao próximo capítulo e foque o botão dele só quando ficar visível.
+- Com movimento reduzido: o palco e as cenas continuam; os disparos viram corte seco (duração 0) e não há Lenis.
+
+## 20. Janela que troca de matéria (arco do forno → cartão → caixa)
+A troca de material entre seções não é um corte de cor: é uma janela que muda de forma e, dentro dela, camadas de matéria que sobem uma sobre a outra.
+```js
+// cada forma: lados (px) + raios horizontais e verticais dos 4 cantos
+const arco   = { l, r, t, b, rx: [w/2, w/2, 6, 6], ry: [h*.8, h*.8, 6, 6] };   // boca do forno
+const cartao = { l: 12, r: W-12, t: 84, b: H-12, rx: [24,24,24,24], ry: [24,24,24,24] };
+const caixa  = { l: cx-q, r: cx+q, t: cy-q, b: cy+q, rx: [8,8,8,8], ry: [8,8,8,8] };
+const mix = (a, b, k) => ({ ...Object.fromEntries(["l","r","t","b"].map((n) => [n, a[n] + (b[n]-a[n]) * k])),
+  rx: a.rx.map((v, i) => v + (b.rx[i]-v) * k), ry: a.ry.map((v, i) => v + (b.ry[i]-v) * k) });
+function janela(f) {
+  janelaEl.style.clipPath = `inset(${f.t}px ${W - f.r}px ${H - f.b}px ${f.l}px round ${f.rx.join("px ")}px / ${f.ry.join("px ")}px)`;
+}
+// no relógio da receita 19:
+const abre = suave(faixa(s, 8, 8.7)), fecha = suave(faixa(s, 9.65, 10.3));
+janela(fecha > 0 ? mix(cartao, caixa, fecha) : mix(arco, cartao, abre));
+camadaMassa.style.transform = `translateY(${(1 - suave(faixa(s, 8.05, 8.65))) * 100}%)`;
+camadaKraft.style.transform = `translateY(${(1 - suave(faixa(s, 9.67, 10.2))) * 100}%)`;
+```
+- **O fundo da página muda de cor pela matéria, por interpolação de uma rampa**, não por troca: creme da farinha → tostado → marrom da casca → preto do forno (4 cores tiradas das fotos). Ao passar de 50% da rampa, o menu troca para o tema escuro (`data-theme`).
+- As camadas internas são fotos reais (forno aceso, miolo da massa, papel kraft, fundo da caixa). A luz do forno (`--lit`) acende com a rampa.
+- Na sorveteria: vitrine (vidro gelado) → balcão de mármore → copinho → embalagem para viagem. Na indústria: galpão → bancada → caixa de expedição.
+
+## 21. Seção que chega com borda de matéria (curva ou papel rasgado)
+**Curva que assenta:** a seção seguinte sobe com o topo em arco e fica reta ao encostar no topo da tela.
+```js
+function chegaCurva(sec, alturaVh = celular ? 18 : 30) {
+  ScrollTrigger.create({ trigger: sec, start: "top bottom", end: "top top", onUpdate: ({ progress }) => {
+    const r = alturaVh * (1 - suave(progress));
+    sec.style.clipPath = r < .05 ? "none" : `inset(0 round 50% 50% 0 0 / ${r}vh ${r}vh 0 0)`;
+  } });
+}
+document.querySelectorAll("[data-chega]").forEach((s) => chegaCurva(s));
+```
+**Papel rasgado** (cardápio, embalagem, comanda): a borda é uma faixa repetida com três imagens geradas uma vez (a forma do rasgo como máscara, a luz da fibra e a sombra), mais um grão leve.
+```css
+.rasgo { position: relative; height: 48px; }
+.rasgo::before { content: ""; position: absolute; inset: 0; background: url(/img/rasgo-sombra.webp) top / auto 100% repeat-x; }
+.rasgo::after  { content: ""; position: absolute; inset: 0;
+  background: url(/img/rasgo-luz.webp) top / auto 100% repeat-x, url(/img/grao.webp) 0 0 / 300px, var(--papel);
+  background-blend-mode: normal, soft-light;
+  mask: url(/img/rasgo-forma.webp) top / auto 100% repeat-x; }
+```
+As três peças do rasgo saem de uma foto real de papel rasgado (ou do Nim, com fundo liso), recortadas em faixas de 1 a 2 KB cada. O mesmo rasgo, em 14 px, vira o sublinhado dos links.
+
+## 22. Uma tela por produto: um gesto, um passo
+A seção fica presa e cada produto ocupa um passo. O passo não depende de quanto a pessoa rolou, e sim de ela ter feito **um gesto deliberado**.
+```js
+// fila: nunca pula dois passos de uma vez e respeita um tempo mínimo entre trocas
+function fila(aplicar, minimo = 0.65) {
+  let atual = 0, alvo = 0, ocupado = false;
+  const anda = () => { if (ocupado || atual === alvo) return;
+    const de = atual; atual += Math.sign(alvo - atual); ocupado = true;
+    aplicar(atual, de, Math.sign(atual - de));
+    gsap.delayedCall(minimo, () => { ocupado = false; anda(); }); };
+  return { ir: (n) => { alvo = n; anda(); } };
+}
+const passos = fila(trocar, reduzido ? 0.15 : 0.65);
+ScrollTrigger.create({ trigger: ".sabores", start: "top top", end: () => `+=${innerHeight * (N + 1)}`, pin: true,
+  onUpdate: (st) => passos.ir(Math.round(Math.min(1, st.progress * 1.4) * (N - 1))) });
+```
+- **Intenção da roda** (trackpad solta inércia por 1 s): guarde os últimos 36 valores de `deltaY`; só conta como gesto novo quando a média dos 6 últimos for maior ou igual à dos 36 e passar de 3, somando 24 px. Depois de um passo, trave 0,8 s. No toque, um arrasto acumulado acima de 36 px = um passo.
+- **A troca:** o nome gigante sai para cima (`yPercent: -120`, 0,4 s, curva de saída) e o novo entra por baixo (1 s, curva de entrada); a foto nova abre em círculo girando (`clip-path: circle(0%)` → `circle(71%)` com `rotate: -28°` → 0, 1,05 s); um anel de 12 marcas em volta gira 30° por produto; a lista de itens troca linha a linha (0,05 s entre linhas).
+- **Peça que assenta:** quando o prato é o produto, ele gira numa roda (raio maior que a tela, só 3 visíveis); no passar do mouse ou no toque ele sobe 1% e a sombra cresce 3,5%; no clique, achata 4% e volta com mola (`cubic-bezier(.2,1.6,.38,1)`).
+- **Sem depender da rolagem:** setas e pontos com `aria-current`, teclas ← e →, e `aria-label` "Sabor 2 de 5, Marinara. Girar para Calabresa". O botão do passo leva o nome do produto.
+
+## 23. Mídia dentro da frase que vira a tela inteira
+"Torra [▶] Café": o vídeo começa do tamanho de uma palavra e cresce até a tela cheia na rolagem; as palavras são empurradas para os lados.
+```html
+<h1 class="frase"><span class="w" data-lado="esq">Torra</span><span class="miolo" aria-hidden="true"></span><span class="w serif" data-lado="dir">Café</span></h1>
+<canvas class="tela-filme" aria-hidden="true"></canvas>
+```
+```css
+.miolo { display: inline-block; width: 1.46em; height: .82em; }   /* em: cresce junto com a fonte */
+.tela-filme { position: absolute; inset: 0; }
+```
+```js
+let caixa;                                         // onde está o miolo dentro do palco (medir no resize)
+function medir() { const p = palco.getBoundingClientRect(), m = miolo.getBoundingClientRect();
+  caixa = { x: m.left - p.left, y: m.top - p.top, w: m.width, h: m.height }; }
+function abrir(k) {                                // k de 0 (palavra) a 1 (tela cheia), já suavizado
+  const x = caixa.x * (1 - k), y = caixa.y * (1 - k), w = caixa.w + (W - caixa.w) * k, h = caixa.h + (H - caixa.h) * k;
+  tela.style.clipPath = `inset(${y}px ${W - x - w}px ${H - y - h}px ${x}px round ${3 * (1 - k)}px)`;
+  esq.style.transform = `translateX(${x - caixa.x}px)`;
+  dir.style.transform = `translateX(${x + w - (caixa.x + caixa.w)}px)`;
+}
+```
+- **Parado, o vídeo não congela:** enquanto ninguém rola (s < 0,2 tela), os quadros vão e voltam a 24 por segundo (vai-e-vem), e o canto tem botão de pausa.
+- **Capítulos que sobem como folha:** o capítulo seguinte entra de baixo desenhado no mesmo `canvas` com o topo em elipse (altura 30% da tela no começo, 0 no fim) e uma sombra de 48 px para cima; o anterior escurece até 62%. Um contador "01 / 03" e uma barra fina mostram o capítulo.
+- No celular, a primeira palavra fica em cima (empurrada para cima, não para o lado).
+- No rodapé, a mesma frase volta (abrindo do centro: `inset(0 50% 0 50%)` → `inset(0)`), fechando o site como abriu.
+
+## 24. Quadros carregados do grosso para o fino
+Substitui o "carregue os 10 primeiros" da receita 2. A sequência fica numa pasta com um `manifest.json` (`count`, `fps`, `width`, `height`, `ext`, `chapters`).
+```js
+async function carregarQuadros(base, { simultaneos = 6, aoAvancar } = {}) {
+  const m = await (await fetch(`${base}/manifest.json`)).json();
+  const quadros = Array(m.count), nome = (i) => `${base}/${String(i + 1).padStart(4, "0")}.${m.ext}`;
+  const ordem = [0, m.count - 1], visto = new Set(ordem), essenciais = new Set(ordem);
+  for (let passo = 16; passo >= 1; passo /= 2)
+    for (let i = 0; i < m.count; i += passo) { if (passo >= 8) essenciais.add(i); if (!visto.has(i)) { visto.add(i); ordem.push(i); } }
+  let feitos = 0, faltam = essenciais.size, liberar;
+  const grosso = new Promise((r) => (liberar = r));
+  const um = async (i) => { const im = new Image(); im.src = nome(i);
+    try { await im.decode(); quadros[i] = im; } catch {} aoAvancar?.(++feitos, essenciais.size);
+    if (essenciais.has(i) && --faltam <= 0) liberar(); };
+  await um(ordem.shift());
+  Promise.all(Array.from({ length: simultaneos }, async () => { for (let i; (i = ordem.shift()) !== undefined;) await um(i); })).then(liberar);
+  const pegar = (i) => { i = Math.max(0, Math.min(m.count - 1, Math.round(i)));       // o carregado mais perto
+    for (let d = 0; d < m.count; d++) { if (quadros[i - d]) return quadros[i - d]; if (quadros[i + d]) return quadros[i + d]; } return null; };
+  return { m, pegar, grosso };
+}
+const filme = await carregarQuadros("/quadros/filme", { aoAvancar: (f, t) => abertura.progresso(f / t) });
+await filme.grosso;          // 1 em cada 8 quadros: já dá para rolar sem buraco
+```
+- Medida de referência: 365 quadros de 1280 × 720 em WebP somam 17,9 MB (24 a 50 KB cada). Libera a página depois do 1 em cada 8 (~46 quadros, ~2 MB); o resto vem enquanto a pessoa olha a abertura.
+- Celular: `devicePixelRatio` limitado a 1,5 no canvas. Pasta `-hd` só se pedirem (`?hd`).
+- Desenhe só quando a chave mudar (quadro + posição + tamanho), não a cada volta do `requestAnimationFrame`.
+
+## 25. Abertura que conta o fato do ofício
+A barra de carregamento vira o número do ofício, e só com número real do cliente:
+- pizzaria: "0 h → 48 h de fermentação" enquanto as letras do nome sobem como massa (receita 18);
+- torrefação: um grão em contorno que se enche com as cores da torra (verde → amarelo → caramelo → marrom → escuro) e "20 °C → 210 °C";
+- ótica: a acuidade "20/200 → 20/20" enquanto o símbolo se desenha, e a saída é um desfoque (receita 26).
+```js
+const RAMPA = ["#7f8a52", "#b3a064", "#c48a4f", "#8a5430", "#4a2c19"];       // cores medidas nas fotos do processo
+const cor = gsap.utils.interpolate(RAMPA);
+const estado = { v: 0 }; let teto = 0;                                       // teto = quanto já carregou de verdade
+gsap.ticker.add(() => { estado.v = Math.min(teto, estado.v + gsap.ticker.deltaRatio() / 60 * 0.75);
+  enchimento.style.transform = `translateY(${(1 - estado.v) * 100}%)`; enchimento.style.fill = cor(estado.v);
+  numero.textContent = Math.round(20 + estado.v * 190); });
+```
+- O número anda no máximo a 75% por segundo e nunca passa do que carregou: dura no mínimo 1,3 a 1,4 s e não mente.
+- A saída é o gesto do ofício (desfoque, vapor, porta do forno), 0,45 a 0,7 s. Depois a peça entra (subindo de baixo e girando −55°, 1,9 s, `expo.out`).
+- Com movimento reduzido: número final direto, sem enchimento, 0,3 s de esmaecer.
+- Supera a receita 7 quando o cliente tem um número de processo; a receita 7 fica para quem só tem logo.
+
+## 26. A troca no verbo do ofício (exemplo da ótica: foco)
+Escolha a transição pelo que o ofício faz com a matéria: a pizzaria **corta** (a peça se abre em 8 fatias com `clip-path: polygon`), o café **sobe** (folha com borda curva), a ótica **foca**. A versão leve, sem WebGL, desfoca a página inteira:
+```js
+const foco = { px: 0 }, aplicar = () => (interface.style.filter = foco.px > .05 ? `blur(${foco.px}px)` : "none");
+function trocarComFoco(trocar) {
+  return gsap.timeline()
+    .to(foco, { px: 10, duration: .7, ease: "power2.in", onUpdate: aplicar })
+    .add(trocar)                                                            // troca o produto no ponto mais embaçado
+    .to(foco, { px: 0, duration: 1.5, ease: "power2.out", onUpdate: aplicar });
+}
+// abertura "melhor assim ou assim?": 16 → 1,6 → 6,5 → 0 px
+gsap.timeline().to(foco, { px: 1.6, duration: .7, ease: "power2.inOut", onUpdate: aplicar })
+  .to(foco, { px: 6.5, duration: .42, ease: "power2.inOut", onUpdate: aplicar })
+  .to(foco, { px: 0, duration: .75, ease: "power3.out", onUpdate: aplicar });
+```
+- **Pulo longo no menu** (mais de 1,5 seção): em vez de rolar 6 telas, desfoque 0,3 s, salte (`lenis.scrollTo(y, { immediate: true })`) e foque em 0,9 s. Vale para qualquer segmento com outra matéria (vapor no café, farinha na padaria).
+- Use `filter: blur` só num invólucro e só durante a troca (custa caro); remova (`none`) no fim.
+- **Fatias:** para cortar a peça, monte 8 `div` com a mesma foto e `clip-path: polygon(...)` de cada fatia, com borda levemente irregular (sorteio fixo por fatia); cada fatia afasta 7% do diâmetro na direção da sua bissetriz e gira de 1 a 3°.
+
+## 27. Curvas e tempos da casa (um jogo por site)
+Cada demo define 4 curvas com nome e usa só elas. Registre no `CustomEase` (grátis no pacote `gsap`) e espelhe em variáveis CSS:
+```js
+CustomEase.create("casa-entra", "0.16,1,0.3,1");    // entradas: rápida no começo, pousa devagar
+CustomEase.create("casa-sai",   "0.7,0,0.84,0");    // saídas: começa devagar e some rápido
+CustomEase.create("casa-troca", "0.76,0,0.24,1");   // viagens e trocas de cena
+CustomEase.create("casa-mola",  "0.2,1.6,0.38,1");  // só para o que volta de um aperto
+```
+```css
+:root { --entra: cubic-bezier(.16,1,.3,1); --sai: cubic-bezier(.7,0,.84,0); --troca: cubic-bezier(.76,0,.24,1); }
+```
+- **Tempos medidos nas quatro demos:** entrada de título 0,95 a 1,05 s; texto de apoio 0,9 s, 16 a 18 px de subida; saída 0,32 a 0,4 s (sempre menor que a entrada); troca de cena 0,95 a 1,25 s; contador 1,1 a 1,6 s; intervalo entre linhas 0,07 a 0,08 s; entre letras 0,035 a 0,05 s.
+- **Revelação de linha com máscara:** cada linha num `span` com `overflow: hidden`; o filho sai de `yPercent: 118` (ou 120) para 0. Na saída, vai para −120 e esmaece. Sem `SplitText`, quebre nas `<br>` do próprio título.
+- **Saída rápida quando a pessoa rola rápido** (receita 19) e **hover desligado enquanto rola**: `html.rolando` entra no `scroll` e só sai quando o mouse se mexe de verdade (mais de 2 px), e os efeitos de hover ficam sob `html:not(.rolando)`.
+- Toque: o estado de "apertado" entra 70 ms depois do dedo (para não acender ao rolar), sai se o dedo andar mais de 10 px e dura 380 ms depois de soltar.
+
+## 28. Cursor e barra de rolagem da marca (só com mouse)
+```js
+if (!reduzido && matchMedia("(pointer: fine)").matches) {
+  const c = Object.assign(document.createElement("div"), { className: "cursor", ariaHidden: "true" });
+  c.innerHTML = "<i></i><span></span>"; document.body.append(c); document.documentElement.classList.add("com-cursor");
+  const vx = gsap.quickTo(c, "x", { duration: .45, ease: "casa-entra" }), vy = gsap.quickTo(c, "y", { duration: .45, ease: "casa-entra" });
+  addEventListener("pointermove", (e) => { vx(e.clientX); vy(e.clientY); c.classList.add("on"); }, { passive: true });
+  addEventListener("pointerover", (e) => { const a = e.target.closest("a, button, label, [data-cursor]");
+    c.classList.toggle("link", !!a); c.querySelector("span").textContent = a?.dataset.cursor ?? ""; });
+}
+```
+- O rótulo vem do HTML (`data-cursor="Arrastar"`, `"Pedir"`), nunca de enfeite. Sem o cursor próprio, o site funciona igual.
+- **Barra de rolagem fina:** 4 px, aparece ao rolar e some 0,9 s depois; ao passar o mouse vira 7 px e pode ser arrastada (`setPointerCapture` e `lenis.scrollTo(y, { immediate: true })`); no tema escuro troca de cor; no toque não existe.
+
+## 29. Movimento reduzido e celular (o que as quatro fazem igual)
+- **Reduzido não apaga a história:** as cenas presas e os passos continuam; cada animação vira corte (duração 0 a 0,15 s), sem Lenis, sem cursor, sem vai-e-vem, sem o desfoque da abertura. No CSS: `transition: none !important; animation: none !important` em tudo.
+- **Celular é decidido pela forma da tela, não só pela largura:** `(width <= 759px), (aspect-ratio <= 4/5)` ou `(max-width: 760px), (orientation: portrait) and (max-width: 1100px)`. Tablet em pé recebe o layout do celular.
+- **Lenis só onde há roda:** desligue em `(hover: none) and (pointer: coarse)` ou deixe `syncTouch: false`; no toque a rolagem é a nativa. `ScrollTrigger.config({ ignoreMobileResize: true })` para a barra do navegador não refazer tudo. `history.scrollRestoration = "manual"` e `scrollTo(0, 0)` no início do filme.
+- **Imagens próprias para o celular:** fotos do herói em retrato (1024 × 1536) e paisagem (1536 × 1024), servidas por `<picture>`/`media`; a peça do herói maior que a tela, vazando nas laterais.
+- **WebGL só com placa de vídeo de verdade:** antes de ligar, teste num `Worker` se o `WEBGL_debug_renderer_info` responde `swiftshader|llvmpipe|software`; se sim, mostre a foto. (O Playwright roda em placa de software: o teste também evita falso erro na conferência.)
+
+## 30. O produto faz a função dele sobre a própria página (versão leve, sem WebGL)
+Na ótica Grau, a página inteira fica desfocada e só o que está atrás das lentes dos óculos aparece nítido ("Tudo em foco"); cada tipo de lente mostra a sua propriedade (perto e longe, sem reflexo à noite, grau alto). O original usa three.js e um shader de refração (pesado demais para o nosso padrão). A versão leve faz o mesmo efeito com duas camadas e uma máscara:
+```html
+<div class="cena">
+  <div class="camada borrada" aria-hidden="true">…mesmo conteúdo…</div>
+  <div class="camada nitida">…conteúdo real (é esta que o leitor de tela lê)…</div>
+  <img class="produto" src="/img/oculos-recortado.webp" alt="Armação redonda de acetato">
+</div>
+```
+```css
+.camada { position: absolute; inset: 0; }
+.borrada { filter: blur(10px) saturate(.9); }
+.nitida { mask: radial-gradient(circle var(--r) at var(--ax) var(--ay), #000 98%, transparent),
+                 radial-gradient(circle var(--r) at var(--bx) var(--by), #000 98%, transparent); }
+```
+```js
+function seguirLentes() {                       // centro das lentes medido na foto recortada (em % da imagem)
+  const r = produto.getBoundingClientRect(), c = cena.getBoundingClientRect();
+  const lente = (px, py) => [r.left - c.left + r.width * px, r.top - c.top + r.height * py];
+  const [ax, ay] = lente(.29, .52), [bx, by] = lente(.71, .52);
+  Object.entries({ ax, ay, bx, by, r: r.width * .17 }).forEach(([k, v]) => cena.style.setProperty(`--${k}`, `${v}px`));
+}
+gsap.ticker.add(seguirLentes);                    // o produto se move com a rolagem; as lentes vão junto
+```
+- O produto é foto real recortada; as lentes são medidas na própria foto.
+- Outros ofícios: o protetor solar escurece só a área que ele cobre (`filter: brightness(.7) sepia(.2)` na máscara); a lupa do joalheiro amplia (`scale(1.6)` na camada nítida); a película automotiva escurece o vidro; o filtro de água deixa nítido o que passa por ele.
+- Com movimento reduzido: as lentes ficam paradas no centro e a camada borrada perde o desfoque (fica só 20% mais escura).
+
+## 31. Capítulo de matéria em tela cheia (calda, respingo, grão, líquido caindo)
+É o que separa o 8 do 10 na comida e na bebida: a matéria em movimento **é uma seção inteira**, não um efeito por cima. Fica entre duas seções de produto, presa por 150 a 250 vh, com uma legenda curta de processo e, se houver, um número real do cliente ("Calda feita no dia").
+1. **Teste literal antes de gerar:** escreva "a cena mostra X; o assunto do site é X". Se os dois X não forem o mesmo substantivo (calda de chocolate ≠ tinta preta escorrendo), recuse a cena.
+2. **O fundo do vídeo é o fundo da seção.** No pedido ao Nim, dê o hex da seção de destino ("fundo liso #2a1912, a mesma luz das fotos dos sabores"). Cena escura numa página clara parece um buraco; se não der para casar, faça uma janela emoldurada de propósito (receita 20).
+3. **Gere de 4 a 6 s em macro**, câmera parada ou num movimento só, e confira com a skill de revisão do Nim.
+4. **Loop sem emenda:**
+```bash
+# vaivém: só para matéria simétrica (vapor, névoa, giro lento, brilho). Nunca para calda ou queda: a gravidade ao contrário denuncia.
+ffmpeg -i in.mp4 -filter_complex "[0:v]reverse[r];[0:v][r]concat=n=2:v=1:a=0,format=yuv420p[v]" -map "[v]" -an loop.mp4
+# emenda cruzada: para calda, respingo e água (D = duração em segundos). O fim se dissolve no começo.
+ffmpeg -i in.mp4 -filter_complex "[0:v]split[a][b];[a]trim=1:D,setpts=PTS-STARTPTS[corpo];[b]trim=0:1,setpts=PTS-STARTPTS[inicio];[corpo][inicio]xfade=transition=fade:duration=1:offset=D-2,format=yuv420p[v]" -map "[v]" -an loop.mp4
+```
+5. **Fatie em quadros** (`fatiar_video.sh`, até 120 por capítulo, metade da resolução para o celular) e carregue pela receita 24. Ou use o `<video>` com `muted playsinline` quando a cena só toca, sem depender da rolagem.
+6. **Movimento reduzido:** o quadro mais bonito, parado, com a mesma legenda.
+7. **Marque como ilustrativa** na lista de entrega, com o pedido à empresa: "filmar a calda de vocês no balcão".
+
+---
+
+# Receitas tiradas da galeria Claude CMS (varredura funda de 15/12/2026)
+
+## 32. Clipe que toca uma vez e segura o último quadro (com orçamento de decodificador)
+Matéria filmada curta (calda, vapor, respingo, 2 a 4 s) que toca ao entrar na tela, **para no quadro final** e só volta a zero quando sai. Não fica em loop pedindo atenção. O celular tem poucos decodificadores de vídeo: com vinte `<video>` ligados, o `play()` começa a falhar. Por isso só o vídeo do herói nasce com `src`; os outros ficam em `data-src`, são aquecidos a uma tela de distância e liberados ao sair.
+```html
+<video class="clipe" muted playsinline preload="none" poster="/img/calda-final.webp" data-src="/video/calda.mp4" width="1280" height="720"></video>
+```
+```js
+const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const perto = new IntersectionObserver((itens) => itens.forEach(({ target: v, isIntersecting }) => {
+  if (isIntersecting && !v.src) { v.src = v.dataset.src; v.load(); }                         // aquece uma tela antes
+  if (!isIntersecting && v.src && v !== heroi) { v.removeAttribute("src"); v.load(); }        // devolve o decodificador
+}), { rootMargin: "100% 0px" });
+const dentro = new IntersectionObserver((itens) => itens.forEach(({ target: v, isIntersecting }) => {
+  if (reduzido) return;                                                                        // fica o pôster (o quadro final)
+  if (isIntersecting) v.play().catch(() => {}); else { v.pause(); v.currentTime = 0; }         // volta a zero só ao sair
+}), { threshold: 0.5 });
+document.querySelectorAll(".clipe").forEach((v) => { v.loop = false; perto.observe(v); dentro.observe(v); });
+```
+- O pôster é o **último quadro** (`ffmpeg -sseof -0.1 -i calda.mp4 -frames:v 1 calda-final.webp`): com movimento reduzido ou sem rede, a pessoa vê a cena pronta.
+- Para matéria que acompanha a rolagem, use a 31; esta é para o clipe que acontece sozinho.
+
+## 33. A parede muda com a rolagem (uma variável e todas as cores por `color-mix`)
+A troca de material acontece sem corte: enquanto a seção entra, uma variável `--p` vai de 0 a 1 e o fundo, o texto e os tons de apoio passam de um material para o outro (creme da casquinha → cacau).
+```css
+.parede { --p: 0;
+  --fundo: color-mix(in oklch, var(--material-a) calc(100% - var(--p) * 100%), var(--material-b));
+  --texto: color-mix(in oklch, var(--texto-a) calc(100% - var(--p) * 100%), var(--texto-b));
+  background: var(--fundo); color: var(--texto); }
+```
+```js
+gsap.to(".parede", { "--p": 1, ease: "none",
+  scrollTrigger: { trigger: ".parede", start: "top 80%", end: "top 20%", scrub: true } });
+```
+- As cores `--material-a` e `--material-b` vêm da tabela de fundos nomeados do roteiro.
+- **Confira o contraste no meio da travessia** (`--p: .5`), não só nas pontas: é onde o texto some. Se cair abaixo de 4,5:1, troque o texto de uma vez em `--p: .5` em vez de misturar.
+- Com movimento reduzido, a troca acontece num corte, no meio da seção.
+
+## 34. A escolha do visitante repinta a página (paleta derivada de um matiz)
+Quando a pessoa escolhe a folha do chá, o sabor, o tecido ou a hora do dia, a página inteira muda de cor junto, até o botão de compra. Um só número gera a paleta.
+```css
+:root { --matiz: 25; --forca: 0.12; }
+body { --fundo: oklch(0.96 calc(var(--forca) * .2) var(--matiz)); --tinta: oklch(0.25 calc(var(--forca) * .6) var(--matiz));
+  --acento: oklch(0.62 var(--forca) var(--matiz)); --apoio: oklch(0.86 calc(var(--forca) * .5) var(--matiz));
+  background: var(--fundo); color: var(--tinta); transition: background-color .6s var(--troca, ease); }
+```
+```js
+// cada sabor guarda o matiz medido na foto dele (paleta.py), nunca inventado
+function escolher(sabor) { document.documentElement.style.setProperty("--matiz", sabor.matiz);
+  document.documentElement.style.setProperty("--forca", sabor.forca); }
+```
+- O matiz de cada opção sai da foto real dela, medido com `scripts/paleta.py`.
+- Teste o contraste nas duas pontas da faixa de matizes. A cor da marca (logo, menu) não entra no matiz: ela fica fixa.
+
+## 35. Fio condutor: uma linha atravessa a página e as fotos se abrem dela
+Uma linha fina (o traço do ofício: costura, régua, trilho, fio do chocolate) desce pela página; cada foto nasce fechada sobre a linha e se abre a partir dela por recorte.
+```css
+.foto-do-fio { --abre: 0; clip-path: inset(0 calc(50% - var(--abre) * 50%) round 2px); }   /* abre do centro, onde passa a linha */
+.fio { position: absolute; left: 50%; width: 1px; background: currentColor; transform-origin: top; scale: 1 var(--desce, 0); }
+```
+```js
+const suave = (x) => x * x * (3 - 2 * x);                                   // smoothstep
+document.querySelectorAll(".foto-do-fio").forEach((f) => ScrollTrigger.create({ trigger: f, start: "top 85%", end: "top 35%",
+  onUpdate: ({ progress }) => f.style.setProperty("--abre", suave(progress)) }));
+gsap.to(".fio", { "--desce": 1, ease: "none", scrollTrigger: { trigger: "main", start: "top top", end: "bottom bottom", scrub: true } });
+```
+- Com movimento reduzido: o fio aparece inteiro e as fotos abertas.
+- O fio é o grafismo-assinatura (`direcao-de-arte.md`): nunca um enfeite sem ofício.
+
+## 36. Peça 3D de verdade no meio das fotos (GLB leve, carregado só quando aparece)
+Uma ou duas peças-ícone (a joia, a peça usinada, o calçado) em 3D real no mosaico de fotos. Na indústria, o desenho 3D (CAD) do cliente vira o GLB.
+- Arquivo GLB comprimido (`npx gltf-transform optimize peca.glb peca-leve.glb --compress meshopt --texture-compress webp`), de preferência abaixo de 2 MB.
+- Three.js pelo npm (`three` e `three/examples/jsm/loaders/GLTFLoader.js`), luz de estúdio de um HDR pequeno e sombra sobre o material da marca.
+- Carregue só quando a célula entrar na tela (`IntersectionObserver`), pare o `requestAnimationFrame` fora dela e não gire sozinho com movimento reduzido.
+- O clique abre em tela cheia com "Arraste para girar". Sempre tenha uma foto no lugar enquanto carrega, e se não houver placa de vídeo de verdade (receita 29).
+- Sem o arquivo 3D real do cliente, não invente o modelo: use a foto.

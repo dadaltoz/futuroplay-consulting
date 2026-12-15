@@ -29,7 +29,15 @@ Movimento que entrega IA: entrada "surge e sobe" em toda seção e efeito de pas
 **Passada 1: o plano, escrito no `roteiro.md` antes do código.**
 - **Cor:** de 4 a 6 hex com nome, saídos de `marca.md`.
 - **Tipo:** as famílias e o papel de cada uma. Uma família basta; se forem duas, que sejam claramente diferentes. Nada das famílias que você usaria em qualquer projeto.
+- **Materiais (é daqui que sai a troca de material entre seções):**
+  - Liste 7 candidatos tirados da casa do comprador: a embalagem que ele compra, o guia impresso que lê, a placa da rua dele, o uniforme da profissão, o equipamento do ofício, a notação técnica da área (tabela nutricional, planta, ficha técnica), a matéria-prima.
+  - Se mais de 3 forem da mesma família (papel, metal, vidro, tecido, matéria comestível, letra pintada…), cave até cobrir **3 famílias**. O primeiro que vem à cabeça é o mais genérico; o terceiro ou o quarto costuma ser o mais lembrável.
+  - Escolha de 3 a 4 e escreva a tabela **"Fundos nomeados"**: nome do material, cor de fundo, cor do texto, cor de acento e em que seção entra. Exemplo na sorveteria: vidro da vitrine, mármore do balcão, papel do copinho, calda escura. Cada seção usa um deles, e **nunca 3 seções seguidas com o mesmo**.
+- **Cor de destaque que pertence à matéria:** o acento só aparece onde a matéria dele existe (o dourado da calda só na calda, o laranja da fagulha só na solda, o âmbar da luz de pista só na luz). Na interface fica o neutro e a cor da marca.
+- **Um conceito fotográfico só para todas as imagens:** uma ideia que faz 40 fotos parecerem uma campanha ("toda peça vestida numa estátua de mármore", "todo produto sobre a pedra da região"). Escreva a frase do conceito antes de gerar ou pedir fotos.
+- **Grafismo-assinatura:** um sinal do ofício (carimbo, pesponto, traço de régua, recorte, grade da planta) que aparece no herói e se repete 2 ou 3 vezes, costurando as seções. É sinal gráfico, nunca o produto desenhado.
 - **Layout:** o conceito numa frase e um esboço em texto (ASCII) de cada aba; alinhamento (esquerda, centro, justificado).
+- **Menu:** também é decisão de direção de arte, porque aparece em todas as abas. A barra "logo à esquerda, links no meio, botão à direita" lida três vezes vira assinatura de gerador. Alternativas: barra de comando embaixo, faixa de status com dado vivo, índice horizontal, menu escondido na abertura e que aparece ao rolar, barra lateral fixa no computador.
 - **Princípios:** três frases sobre o que torna este site único.
 
 **Revisão do plano antes de construir:** pense em como seria um site para um pedido parecido de outro cliente. Se alguma parte do plano chegaria no mesmo lugar, ela é padrão e não escolha: revise, e escreva no roteiro o que mudou e por quê.
@@ -43,14 +51,17 @@ Movimento que entrega IA: entrada "surge e sobe" em toda seção e efeito de pas
 - **Conselho da Chanel:** antes de sair de casa, olhe no espelho e tire um acessório. Antes de mostrar ao Lucas, tire um efeito.
 
 ## Tipografia
-- **A palavra gigante é tipografia de exibição, não título de seção.** Na abertura e nas telas de produto, ela vai de 15 a 20 vw, em linha só, e a peça real passa por cima dela. Título "grande" de 5 rem ao lado de uma foto ainda é layout de modelo pronto.
-- **Par de contraste:** grotesca firme + serifada itálica para a palavra que canta + mono pequena nas etiquetas. Uma família só, em pesos diferentes, deixa a página com cara de painel.
+- **A palavra gigante é tipografia de exibição, não título de seção.** Na abertura e nas telas de produto, ela encosta nas duas bordas, em linha só, e a peça real passa por cima dela. Meça pela tinta da fonte (receita 18), não por vw. Título "grande" de 5 rem ao lado de uma foto ainda é layout de modelo pronto.
+- **Escolha a fonte pela voz do mundo do cliente,** não por lista: cartaz de feira e letreiro pintado (sorveteria, hortifruti), egípcia de embalagem (alimento industrial), grotesca de placa e de máquina (indústria, logística), serifada de livro e de jornal (advocacia, editora), letra de receita médica e de tabela de exame (saúde). Playfair, Newsreader, Instrument Serif, Fraunces, Space Mono e IBM Plex já são o "padrão de gerador": só entram se a marca usar.
+- **Par de contraste:** uma de exibição com personalidade e uma de texto neutra, sem terceira família. O itálico (ou a outra cor) aparece **uma vez por aba**, na palavra que canta da abertura ou da tela de produto, nunca em todo título; a letra mono, só onde o ofício tem dado técnico real (lote, norma, temperatura). Isso resolve o conflito com os sinais de IA da lista acima: o erro é o tratamento repetido em todo título, não o tratamento em si.
 - Escala clara, com pesos, larguras e espaçamentos escolhidos (referência: *The Elements of Typographic Style*).
 - Linhas com menos de 80 caracteres. Serifada pode ser um pouco mais longa; dê a ela um pouco mais de entrelinha que à sem serifa.
 - No título, o próprio tratamento da letra é parte do desenho, não só o veículo do texto.
 
 ## Texto dentro do design
 - Palavra no site existe para facilitar entender e usar. Pergunte o que a tela precisa dizer antes de escrever.
+- **Orçamento de palavras:** título até 12 palavras, parágrafo até 45, aba de serviço até cerca de 500. Quando passar, não corte adjetivo: troque o parágrafo por material (uma foto com legenda de uma linha, uma lista de três, uma citação em tamanho de exibição, um número grande **só se for número real do cliente**).
+- **Lista de serviços ou de linhas de produto como índice tipográfico numerado,** no lugar da grade de cartões iguais: cada item é uma linha da largura da tela (número, nome grande, prazo ou unidade à direita). Ao passar o mouse, a foto do serviço passa por trás da linha; no celular, cada linha vira uma faixa tocável que abre a foto. Aqui a numeração é permitida, porque é índice de verdade.
 - Escreva do lado de quem usa: "Ver lojas abertas", não "Consultar unidades".
 - Voz ativa. O botão diz exatamente o que acontece ("Pedir orçamento", não "Enviar"), e a ação mantém o mesmo nome no fluxo inteiro: o botão "Montar pedido" gera o aviso "Pedido montado".
 - Erro e tela vazia dão direção: dizem o que houve e como resolver, sem pedir desculpa e sem ser vago. Tela vazia é convite para agir.

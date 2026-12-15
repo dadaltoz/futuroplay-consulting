@@ -1,6 +1,6 @@
 # Cada segmento pede um site diferente
 
-Padrão de referência: a biblioteca do ProfitizeBuild (profitize.com.br/build/landing-pages, 91 sites, um por nicho). Estudado em 14/12/2026. Leve daqui **a mecânica e o nível**, nunca o layout, o texto ou as imagens deles.
+Padrão de referência: a biblioteca do ProfitizeBuild (profitize.com.br/build/landing-pages, 92 páginas, uma por nicho, cada uma com vídeo de prévia). Estudada em 14/12/2026 e varrida página por página em 15/12/2026. Ela é feita para negócio local e consumidor final: para indústria, distribuição, atacado e agro, as linhas abaixo foram escritas pelo Lab a partir dos análogos mais próximos. Leve daqui **a mecânica e o nível**, nunca o layout, o texto ou as imagens deles.
 
 ## A fórmula
 Cada site dessa biblioteca se resume em UMA frase:
@@ -27,13 +27,39 @@ Cada site dessa biblioteca se resume em UMA frase:
 | Turismo e hospedagem | Estar lá | Plano contínuo de drone, janela de avião que abre, um dia contado por horários. |
 | Serviços locais (barbearia, salão, academia, pet) | Querer marcar | O objeto do ofício em 3D (cadeira, ferramenta, peça de academia). Cada serviço com seu objeto. Agendamento direto. |
 | Escola e educação | Pertencer | Lousa, caderno que se desdobra, montagem de vídeos das turmas. |
+| **Indústria / fabricante** | "Isso é bem feito por dentro" | A peça se abre nas camadas reais de fabricação (carcaça, mecanismo, acabamento; ou embalagem, produto, matéria-prima), e cada camada acende com material, norma ou tolerância em letra técnica. Termina em "Pedir ficha técnica" ou "Pedir orçamento". Fundo de estúdio, peça real fotografada. |
+| **Distribuição e logística** | "Chega até mim, e chega certo" | A operação contada por destino: cada praça ou rota é um capítulo em tela cheia, com o nome da cidade em letra gigante e a ficha pequena no pé (o que vai, de onde, prazo), só com dado real. A primeira tela responde "atende minha região?" com CEP ou cidade. Equipe e motoristas reais com uma frase de trajetória. |
+| **Bebida e alimento com variantes** (cachaça, laticínio, café, suco, linha de produtos) | "Quero provar essa" | A embalagem fica parada no centro e o mundo troca por variante: fundo, cor do líquido, rótulo e a matéria-prima daquela variante flutuando em volta. A matéria em movimento ganha um capítulo em tela cheia (calda, líquido caindo, grão no vapor). |
+| **Agro, hortifruti e produtor** | "É fresco, é da época" | Calendário da safra: que produto existe em que mês, a fruta do mês em destaque. A garrafa ou caixa leva à página de cada produto. |
+| **Construção, arquitetura e oficina de serviço** | "Entendo o que vão fazer" | A foto real vira desenho técnico e volta: o projeto riscado em traço branco sobre o terreno, o carro ou a máquina em planta com cada serviço aceso no ponto onde é feito. A legenda continua de uma cena para a outra ("Do desenho… ao acabamento… à chave"). |
+| **Serviço que depende do endereço** (gás, água, energia solar, internet, assistência técnica) | "Atende aqui? Quanto custa?" | A primeira tela já tem 2 a 3 campos (CEP, tipo de imóvel, valor da conta) com resposta imediata, sem cadastro. Etapas de instalação numeradas. |
+| **Ótica, farmácia e varejo técnico** | "Vou enxergar / me cuidar melhor" | O produto faz a função dele na própria página: a lente deixa nítido o site embaçado, o protetor escurece só onde cobre. O prazo real acompanha a peça do dia 1 ao dia da entrega. |
+| **Serviços profissionais** (advocacia, contabilidade, consultoria) | "Sabem do que estão falando" | Os serviços em índice tipográfico numerado da largura da tela, com a foto ou a ferramenta aparecendo ao passar o mouse, no lugar da grade de cartões. Preto e branco com grão, sócios com foto real. |
+
+## O documento do ofício (a cara da página)
+Escolha no roteiro, para cada cliente, o documento que a página imita na diagramação. É o que impede a "mesma casca" em todo segmento:
+
+| Segmento | Documento | Matéria | Prova |
+|---|---|---|---|
+| Distribuidora e atacado | romaneio, nota de carga, tabela de mix | papelão, palete, lacre | dia de entrega por região, data de corte |
+| Indústria | ficha técnica, desenho com cotas, laudo | metal, peça usinada, embalagem de expedição | norma, tolerância, ensaio, lote |
+| Alimentação e bebida | cardápio, placa de sabores, rótulo, comanda | a matéria-prima em close, o papel da embalagem | data de produção, lote, origem |
+| Construção e arquitetura | planta, memorial descritivo, diário de obra | concreto, madeira, traço técnico | etapas com data, metragem |
+| Clínica e laboratório | receituário, laudo, ficha de anamnese | papel clínico, vidro fosco | registro do profissional, como o exame é feito |
+| Advocacia e contabilidade | parecer, petição, balancete | papel encorpado, um metal | etapas, prazos, de onde vem cada valor |
+| Varejo e moda | etiqueta, provador, lookbook | o tecido, a sacola | tabela de medidas, troca |
 
 ## Como esses sites são produzidos (e por que ficam profissionais)
 Cada item da biblioteca vem com quatro peças. Faça igual para cada cliente:
-1. **Prompt longo e específico (~5 mil tokens):** propósito, cena-assinatura descrita quadro a quadro, sistema visual (cores medidas, fontes, espaçamento) e o conteúdo real do cliente.
-2. **CLAUDE.md na raiz do projeto:** as regras do site, que não se perdem entre uma sessão e outra.
-3. **Checklist de ajuste (cerca de 11 passos):** trocar textos, cores, imagens, contatos, SEO e conferir no celular.
-4. **Pasta de arquivos pronta ANTES de codar (5 a 7 MB):** produto recortado em PNG, vídeos de drone ou do produto, modelos 3D, texturas. **O site é tão bom quanto essas peças.** Sem elas, o resultado volta a ser genérico. Use as fotos do cliente; o que faltar, gere no Higgsfield com o mesmo produto do cliente e marque como "ilustrativa, trocar pela real".
+1. **Prompt longo e específico (de 2 a 9 mil tokens, média de 5 mil; o tamanho não segue a qualidade):** propósito, cena-assinatura descrita quadro a quadro, sistema visual (cores medidas, fontes, espaçamento) e o conteúdo real do cliente.
+2. **CLAUDE.md na raiz do projeto, no formato de um DESIGN.md:** as regras do site, que não se perdem entre uma sessão e outra. Seções fixas:
+   - **Materiais:** a tabela de fundos nomeados, com nome, fundo, texto, acento e seção;
+   - **Cores por papel**: o que cada cor faz;
+   - **Tipografia por papel**: exibição, texto, dado técnico;
+   - **Faça / Evite:** cinco de cada, tirados do plano revisado;
+   - **Movimento:** as 4 curvas da casa, os tempos e o verbo do ofício na transição.
+3. **Checklist de ajuste (de 10 a 18 passos; cresce com o número de peças filmadas):** trocar textos, cores, imagens, contatos, SEO e conferir no celular. **Cada peça gerada por IA tem uma linha própria**, com o arquivo e o pedido à empresa ("ilustrativa: trocar pela foto real do copinho verde"). Assim fica visível o que ainda separa a entrega do 10.
+4. **Pasta de arquivos pronta ANTES de codar.** O peso segue a mecânica: **3D leve ou código, até 7 MB; matéria filmada presa à rolagem, de 25 a 45 MB** (15 dos 16 itens pesados da biblioteca são de filme), com quadros para computador e para celular e carga por capítulo. A primeira tela continua com até 3 MB. produto recortado em PNG, vídeos de drone ou do produto, modelos 3D, texturas. **O site é tão bom quanto essas peças.** Sem elas, o resultado volta a ser genérico. Use as fotos do cliente; o que faltar, gere no Higgsfield com o mesmo produto do cliente e marque como "ilustrativa, trocar pela real".
 
 ## Coisas que esses sites sempre têm
 - Um momento-assinatura só, forte, na abertura. O resto é calmo e bem diagramado.

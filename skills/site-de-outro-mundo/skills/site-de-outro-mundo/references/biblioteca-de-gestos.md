@@ -38,6 +38,14 @@ Esta lista é ponto de partida. Se o negócio não está aqui, use o método do 
 | Time de futebol | Entrar em campo pelo túnel | O estádio explode em som e luz | Vídeo preso à rolagem + áudio |
 | Farmácia | Montar a rotina do dia | Lembretes viram uma linha do tempo | Cartões arrastáveis |
 | Oficina mecânica | Abrir o capô | As peças se separam com o nome de cada uma | Vista explodida, sequência ou 3D |
+| Indústria / fabricante | Abrir a peça em camadas | Cada camada acende com o material e a norma reais | Fotos por camada recortadas na mesma luz + rolagem presa |
+| Indústria de bebida ou alimento | Trocar a variante | O mundo em volta troca de cor e de matéria-prima; a embalagem fica parada | Fotos da embalagem + fundos por variante + capítulo filmado |
+| Distribuidora regional | Digitar o CEP | A rota acende até a cidade e mostra o dia de entrega declarado | Mapa em SVG + campo na primeira tela |
+| Ótica | Pôr os óculos | O site embaçado fica nítido atrás das lentes | Duas camadas e máscara (receita 30) |
+| Arquitetura / engenharia | Riscar o projeto | O traço técnico se desenha sobre a foto do terreno real | SVG sobre quadros da mesma câmera |
+
+## O verbo da transição
+Escolha a transição pelo que o ofício faz com a matéria, e use o mesmo verbo na troca de produto e no pulo longo do menu (receita 26): a pizzaria **corta**, o café **sobe** como folha, a ótica **foca**, a padaria **levanta farinha**, a gráfica **imprime**, a transportadora **carrega**, a sorveteria **derrete** ou **pinga**. Esmaecer genérico é a transição de quem não pensou no ofício.
 
 ## Método para um segmento novo (5 perguntas)
 1. O que o cliente **pega na mão, escolhe ou imagina** na hora de comprar?

@@ -12,6 +12,7 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 - [ ] Todas as linhas do `inventario.md` têm destino, e as que não entraram têm o motivo escrito.
 - [ ] Todos os produtos estão no catálogo, inclusive os das páginas 2, 3, 4… do site antigo.
 - [ ] Nada foi inventado: nem número, nem preço, nem depoimento, nem prêmio, nem cliente.
+- [ ] Cada número diz de onde veio (o método ou a fonte), e a data que aparece (próxima entrega, corte do pedido) é calculada pela regra declarada, não escrita à mão.
 - [ ] O texto soa como gente e como a marca, sem frase de efeito vazia.
 - [ ] Três varreduras no texto. "E daí?": toda característica diz o que a pessoa ganha. "Prova?": toda afirmação tem fonte no raio-x; sem fonte, sai ou vira [confirmar com a empresa]. "Palavra vazia": cortadas "qualidade", "excelência", "soluções", "compromisso", "referência no mercado".
 
@@ -47,6 +48,9 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 - [ ] A luz vem do mesmo lado em todas as peças geradas.
 - [ ] Cada produto tem a própria imagem; nenhuma foto é repetida para fingir variedade.
 - [ ] A matéria do produto se mexe como na vida real (respingo, gota, vapor, calda, névoa), quando o segmento pede.
+- [ ] Em comida, bebida e cosmético, a matéria tem um **capítulo em tela cheia** (receita 31), não só um efeito por cima.
+- [ ] Toda cena gerada passou no **teste literal** ("a cena mostra X; o assunto do site é X") e o fundo do vídeo é o fundo da seção onde ele pousa.
+- [ ] O vídeo em loop não pula na emenda (assista três voltas seguidas).
 
 ## Padrão internacional
 - [ ] O site tem um simulador do ofício que calcula com a regra real da empresa, e o que falta de regra está em branco com o nome de quem declara.
@@ -59,12 +63,22 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 - [ ] Zero erros no `relatorio.json` da conferência, no computador e no celular.
 - [ ] A primeira tela aparece em até 3 segundos no 4G; o peso total da primeira tela fica em até 3 MB.
 - [ ] O gesto funciona com o dedo no celular.
-- [ ] Com `prefers-reduced-motion`, a página fica parada, completa e bonita.
+- [ ] Com `prefers-reduced-motion`, a página fica parada, completa e bonita, **e a história continua inteira**: as cenas presas e os passos ficam, só a animação vira corte seco.
+- [ ] **Teste do trackpad:** na tela por produto, um gesto de roda solto (com inércia) troca um produto só, nunca três. Setas e teclado também trocam.
+- [ ] O simulador foi acionado de verdade na conferência e o texto que ele monta (a mensagem do WhatsApp, o cartão de 1080 × 1350) foi lido inteiro.
 - [ ] Contraste de texto de pelo menos 4,5:1, sem cinza claro (o celular é lido no sol), e foco visível no teclado.
 - [ ] Link "Pular para o conteúdo", `lang="pt-BR"`, zoom liberado e página inteira a 200% de zoom sem quebrar.
 - [ ] O `conferir.py` não mostra aviso (página mais larga que a tela, botão sem nome, imagem sem alt ou sem medida, alvo menor que 44 px) e mede LCP até 2,5 s e CLS até 0,1 no celular, em três rodadas seguidas.
 - [ ] Conferido também em 768 px (tablet) e 1920 px: nada vaza para o lado, nada se sobrepõe, nenhum texto é cortado.
 - [ ] O rodapé tem "Proposta · Real Forte Lab" até a empresa aprovar.
+- [ ] Todo efeito de WebGL ou WebGPU tem uma foto ou um quadro parado no lugar quando não roda (tela preta reprova).
+- [ ] Vídeo com movimento reduzido mostra o pôster parado (o quadro final), não toca.
+- [ ] Todas as fotos e vídeos são servidos do próprio projeto, nunca de um host de terceiros: se ele cair, a loja fica vazia.
+
+## Os três testes do revisor de olho fresco
+- [ ] **Lembrança:** "fechou a aba; uma hora depois, o que você descreveria?". Se a resposta for um clima ("era bonito, clean"), a direção não se comprometeu: refaça a peça-assinatura.
+- [ ] **Olhos semicerrados:** com o print da primeira tela borrado, o botão principal é o ponto mais chamativo.
+- [ ] **Troca de logo:** com o logo de um concorrente, o site deixaria de fazer sentido.
 
 ## Google e compartilhamento
 - [ ] Cada aba tem title, description, um h1 e imagem de compartilhamento.
@@ -75,7 +89,11 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 ### Composição de vitrine (régua profitize.com.br)
 - [ ] A primeira tela NÃO é "título à esquerda, produto à direita": tem palavra gigante de borda a borda e a peça real por cima dela.
 - [ ] Os produtos-chave têm uma tela cada (seção presa na rolagem), com o nome gigante e o botão com o nome do produto.
-- [ ] Cada mudança de seção muda a matéria do fundo (papel, forno, caixa, vitrine), não só a cor de um cartão.
+- [ ] Cada mudança de seção muda a matéria do fundo (papel, forno, caixa, vitrine), não só a cor de um cartão. O `roteiro.md` tem a tabela de **fundos nomeados** e o `conferir.py` não acusa 3 seções seguidas com o mesmo fundo.
+- [ ] As seções chegam com borda de matéria (curva que assenta ou papel rasgado) onde a troca de material acontece.
+- [ ] As **recusas contáveis** do `conferir.py` estão zeradas: rótulo em caixa-alta acima de título, texto em degradê, emoji em botão, fonte do padrão de gerador sem a marca usar, parágrafo com mais de 45 palavras.
+- [ ] A transição de troca usa o verbo do ofício (cortar, subir, focar, pingar), não um esmaecer qualquer.
+- [ ] O grafismo-assinatura do ofício aparece no herói e mais 2 ou 3 vezes.
 - [ ] Em 1440 px a página ocupa a tela de verdade: nada de coluna de celular com faixas vazias dos lados.
 - [ ] Não sobrou resto de modelo pronto: a meta description, o `name` do `manifest.json`, o `theme-color` e o favicon são do cliente.
 - [ ] `conferir.py` mede o LCP e o botão da primeira tela ANTES de rolar (corrigido em 15/12/2026: antes media depois da rolagem e acusava falso alarme).

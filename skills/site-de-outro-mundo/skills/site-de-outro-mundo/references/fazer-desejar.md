@@ -39,7 +39,7 @@ O que deixa um site amador, e por isso está proibido:
 
 ## A técnica dos sites caros
 - **Rolagem que controla o vídeo:**
-  - extraia o vídeo em 120 a 180 quadros `.webp` com ffmpeg e desenhe num `<canvas>`, controlado pelo GSAP ScrollTrigger;
+  - extraia o vídeo em até 120 quadros `.webp` por capítulo (metade da resolução no celular) com ffmpeg e desenhe num `<canvas>`, controlado pelo GSAP ScrollTrigger. Carregue do grosso para o fino (receita 24): a demo de café com 365 quadros pesou 18 MB e levou 4,1 s para abrir no celular;
   - no celular, ligue os quadros à altura total da página e pré-carregue os quadros, senão o toque passa voando pelo vídeo.
 - **Acabamento de cinema, sem exagero:** granulação de filme, vinheta e partículas leves, só quando combinarem com a marca.
 - **Comece pela interação de um site de referência, não por um tema visual.** Pesquise antes:
@@ -59,6 +59,10 @@ O que o Lucas quer é a sensação de marca internacional cara: cada detalhe tem
 - **Luz coerente:** a luz vem do mesmo lado em todas as peças, com brilho na parte de cima e sombra própria embaixo. Peças geradas em sessões diferentes não combinam: gere todas na mesma rodada.
 - **Variedade real:** cada sabor, cada produto com a própria imagem. Nunca a mesma foto recortada em vários lugares.
 - **Matéria viva:** o que é líquido respinga, o que é gelado sua e solta névoa fria, o que é quente solta vapor, o que é cremoso escorre. Em bebida, a água pulando realista, as gotas no vidro e as bolhas subindo são o que faz parecer comercial de TV.
+- **A matéria ganha um capítulo inteiro** (receita 31): entre duas seções de produto, um close macro em tela cheia, preso à rolagem, com legenda de processo. É a diferença entre o 8 e o 10 da Fioretto. Efeito pequeno por cima da peça (receita 10) não substitui o capítulo.
+- **Teste literal, antes de gerar qualquer cena:** "a cena mostra X; o assunto do site é X". Se os dois X não forem o mesmo substantivo, recuse. Tinta escorrendo não é calda; fumaça colorida não é vapor de café.
+- **O fundo do vídeo é o fundo da seção onde ele vai pousar.** Escreva no pedido o hex da seção. Cena escura numa página clara parece um buraco na página; se não der para casar, faça uma janela emoldurada de propósito.
+- **Loop sem emenda:** vaivém só para matéria simétrica (vapor, névoa, brilho); para calda, respingo e água, a emenda cruzada (receita 31). O loop que pula a cada 6 s é o defeito que mais entrega vídeo gerado.
 
 **Como chegar lá (escolha pelo segmento):**
 - **Vídeo gerado controlado pela rolagem ou pelo clique:** o respingo, a queda e a calda escorrendo são vídeos curtos de 3 a 6 s, gerados com câmera lenta e fundo liso, fatiados em quadros (receita 10 de `receitas-tecnicas.md`).

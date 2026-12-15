@@ -63,7 +63,30 @@ def main():
               texto_visivel: document.body.innerText.trim().length,
               zoom_bloqueado: /maximum-scale=1|user-scalable=no/.test(document.querySelector('meta[name=viewport]')?.content || '')
             }))()""")
-            rel["telas"][nome] = {"altura_px": altura, "erros": erros, "falhas_de_carregamento": falhas, "webgl": webgl, "peso_mb": round(peso / 1e6, 1), "auditoria": {**auditoria, **antes}}
+            # recusas contáveis: sinais de página gerada por IA que dá para contar (meta: zero em cada um)
+            recusas = pg.evaluate("""(() => {
+              const visivel = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+              // fundo de cada seção de primeiro nível, para contar 3 seguidas iguais
+              const secoes = [...document.querySelectorAll('main > section, main > div > section, body > section, main > article')].filter(visivel);
+              const fundo = (e) => { let n = e; while (n) { const s = getComputedStyle(n);
+                if (s.backgroundImage !== 'none') return s.backgroundImage.slice(0, 40);
+                if (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent') return s.backgroundColor;
+                n = n.parentElement; } return 'rgb(255, 255, 255)'; };
+              const fundos = secoes.map(fundo); let seguidas = 1, pior = fundos.length ? 1 : 0;
+              for (let i = 1; i < fundos.length; i++) { seguidas = fundos[i] === fundos[i - 1] ? seguidas + 1 : 1; pior = Math.max(pior, seguidas); }
+              // rótulo curto em caixa-alta logo antes de h1/h2
+              const rotulos = [...document.querySelectorAll('h1, h2')].filter(h => { const a = h.previousElementSibling;
+                return a && visivel(a) && a.innerText.trim().length < 40 && (getComputedStyle(a).textTransform === 'uppercase' || /^[^a-zà-ú]+$/.test(a.innerText.trim())); }).length;
+              const gradiente_no_texto = [...document.querySelectorAll('h1, h2, h3, p, span')].filter(e => /text/.test(getComputedStyle(e).backgroundClip || getComputedStyle(e).webkitBackgroundClip || '')).length;
+              const emoji_em_botao = [...document.querySelectorAll('a, button')].filter(e => /\\p{Extended_Pictographic}/u.test(e.textContent)).length;
+              const padrao = /playfair|newsreader|instrument serif|fraunces|space mono|ibm plex|inter\\b/i;
+              const fontes = [...new Set([...document.querySelectorAll('h1, h2, h3, p, a, button')].map(e => getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g, '').trim()))];
+              const paragrafos_longos = [...document.querySelectorAll('p')].filter(p => visivel(p) && p.innerText.trim().split(/\\s+/).length > 45).length;
+              return { secoes: fundos.length, mesmo_fundo_seguidas: pior, rotulo_caixa_alta_antes_do_titulo: rotulos,
+                gradiente_no_texto, emoji_em_botao, familias: fontes, familias_padrao_de_gerador: fontes.filter(f => padrao.test(f)),
+                paragrafos_com_mais_de_45_palavras: paragrafos_longos, palavras_na_aba: document.body.innerText.trim().split(/\\s+/).length };
+            })()""")
+            rel["telas"][nome] = {"altura_px": altura, "erros": erros, "falhas_de_carregamento": falhas, "webgl": webgl, "peso_mb": round(peso / 1e6, 1), "auditoria": {**auditoria, **antes}, "recusas": recusas}
             ctx.close()
         nav.close()
     json.dump(rel, open(os.path.join(saida, "relatorio.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -81,6 +104,17 @@ def main():
                   "nenhum botão de ação (pedir, orçamento, WhatsApp, comprar…) na primeira tela" if n == "celular" and not a['botao_na_primeira_tela'] else "",
                   f"sem JavaScript a página mostra só {a['texto_visivel']} caracteres: algo nasce escondido no HTML" if n == "sem-javascript" and a['texto_visivel'] < 400 else ""]
         for av in filter(None, avisos): print("   ! ", av)
+        r = t["recusas"]
+        if n == "computador":   # as recusas não mudam por tela; mostra uma vez
+            print(f"   Recusas contáveis (meta zero): {r['secoes']} seções · fontes {', '.join(r['familias'][:4])}")
+            recusas = [f"{r['mesmo_fundo_seguidas']} seções seguidas com o mesmo fundo (máximo 2: troque o material)" if r['mesmo_fundo_seguidas'] >= 3 else "",
+                       f"{r['rotulo_caixa_alta_antes_do_titulo']} rótulos em caixa-alta logo acima de título" if r['rotulo_caixa_alta_antes_do_titulo'] else "",
+                       f"{r['gradiente_no_texto']} textos com degradê (background-clip: text)" if r['gradiente_no_texto'] else "",
+                       f"{r['emoji_em_botao']} botões ou links com emoji" if r['emoji_em_botao'] else "",
+                       f"fontes do padrão de gerador: {', '.join(r['familias_padrao_de_gerador'])} (só se a marca usar)" if r['familias_padrao_de_gerador'] else "",
+                       f"{len(r['familias'])} famílias de fonte (o plano pede 2)" if len(r['familias']) > 3 else "",
+                       f"{r['paragrafos_com_mais_de_45_palavras']} parágrafos com mais de 45 palavras (troque por material)" if r['paragrafos_com_mais_de_45_palavras'] else ""]
+            for av in filter(None, recusas): print("   x ", av)
     print(f"Prints em {saida}. Agora olhe um por um.")
 
 if __name__ == "__main__":

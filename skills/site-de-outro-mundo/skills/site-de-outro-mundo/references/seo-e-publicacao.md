@@ -45,3 +45,9 @@ Só com dados que estão no site antigo:
 ```
 - Quando a empresa aprovar, a equipe dela (ou a Real Forte, se contratada) publica no domínio oficial e tira o `noindex`.
 - Na versão final: `sitemap.xml` com todas as abas, `robots.txt` apontando para ele, e `canonical` e `og:url` em cada aba.
+
+## Ser citado pelas IAs de busca (só na versão final)
+- O `robots.txt` não bloqueia OAI-SearchBot, Claude-SearchBot e PerplexityBot. Confira também se a hospedagem ou o firewall do cliente não barram esses robôs por padrão.
+- A 1ª ou a 2ª frase de cada aba responde à pergunta que o comprador faria a uma IA ("quem distribui X em Viana?", "sorveteria self service em Vila Velha aberta agora"), só com fato real do cliente.
+- Perguntas frequentes valem pelo texto na página; desde maio de 2026 o Google não mostra mais resultado especial para elas. O `llms.txt` é opcional: nenhum buscador grande o usa hoje.
+- Para mostrar ao cliente antes e depois se ele aparece nas respostas das IAs, há a skill `ai-search-check` (catálogo aitmpl, só texto, sem chave). Ela conta "aparece em 4 de 11 perguntas" e separa "não checado" de "ausente".
