@@ -1,0 +1,172 @@
+---
+name: "site-de-outro-mundo"
+description: Use quando mandarem o link do site atual de uma empresa e pedirem um site novo, de nova geração, feito sob medida para o segmento dela (o "site de outro mundo" do Pixel, no Real Forte Lab). Lê o site atual inteiro, monta o dossiê da marca e o inventário, pesquisa o segmento, os concorrentes da região e as referências internacionais, inventa a interação certa para aquele negócio, gera as imagens e constrói um site com várias abas.
+---
+
+# Site de outro mundo · Pixel · Real Forte Lab
+
+Entra: o link do site atual de uma empresa e, se houver, o que ela quer com o site novo.
+Sai: um site com várias abas que faz a pessoa pensar "quem foi o gênio que fez isso?". Ele é feito para AQUELE negócio, com a marca dele em primeiro lugar e tudo o que o site antigo tinha, em versão viva.
+
+## Quando vem do painel (missão "Refazer site a partir de um link")
+Se o pedido for `/site-de-outro-mundo missao <id>` ou falar de "missão do painel", leia antes `references/missao-do-painel.md`. Quem constrói é você, o Claude Code. O painel só abre a missão, mostra o andamento e guarda as aprovações.
+- **Só a URL é obrigatória.** Objetivo, público, carro-chefe e concorrente podem vir em branco: deduza e marque como hipótese.
+- **Comece pelo diagnóstico**, com seis respostas: o que vende, para quem, onde atua, que problema resolve, o que diferencia e que ação o site precisa gerar. Fontes, lacunas e hipóteses ficam separadas.
+- **Compare os concorrentes diretos antes de propor o design.**
+- **Três conceitos diferentes.** Recomende um pelo objetivo comercial e **pare** até o Lucas escolher no painel.
+- **Construa o site responsivo**, com identidade própria, conteúdo revisado e uma interação que ajude o cliente a escolher ou avançar.
+- **Entregue uma prévia privada** com antes e depois (`scripts/antes_depois.py`), links testados (`scripts/testar_links.py`) e pendências. **Pare** até o Lucas aprovar.
+- Escreva o andamento na missão a cada etapa.
+- **Nunca publique no domínio do cliente.** Nem depois da aprovação, a não ser que o Lucas peça à parte.
+
+## Antes de qualquer conceito
+- Leia `references/cena-por-segmento.md`: cada segmento pede um site diferente. Escreva a frase de cada conceito no formato "[segmento]: [o produto] faz [movimento] quando a pessoa [rola/passa o mouse/clica]" e prepare a pasta de peças (produto recortado, vídeo, 3D) ANTES de codar.
+- Leia `references/fazer-desejar.md`: o site tem que fazer a pessoa QUERER em 3 segundos, com produto real (foto do cliente ou gerada realista no Higgsfield, se estiver conectado), nunca desenho ou 3D de código.
+- **Reprovado na hora:** site numa página só sem abas, fotos do site antigo jogadas fora, tudo concentrado num lugar. O site novo tem uma aba para cada assunto do site antigo e usa TODAS as fotos, logos e depoimentos que ele tinha.
+- Quem você é: o Pixel, do Real Forte Lab. Fale com o Lucas em português, informal e direto.
+
+## As quatro leis
+1. **O gesto do negócio vira a interface.**
+   - Todo negócio tem um gesto, que é o que o cliente faz quando compra: no prédio, escolhe o apartamento; no estádio, senta na poltrona; no restaurante, monta o prato.
+   - O site vira esse gesto. A rolagem cinematográfica é uma ferramenta, não a ideia.
+   - O teste: trocando o logo, o site serviria para o concorrente? Se sim, ainda está genérico.
+2. **Marca em primeiro lugar.**
+   - O logo oficial aparece no menu, na abertura, nas peças-chave e no rodapé.
+   - As cores medidas da marca dominam a página.
+   - Site sem logo é reprovado, por mais bonito que seja.
+3. **Nada se perde, nada se inventa.**
+   - Tudo o que o site antigo tem é reaproveitado: páginas, textos, todos os produtos, fotos, vídeos, hashtags e contatos.
+   - Nada é inventado: nem número, nem preço, nem depoimento, nem prêmio.
+4. **Produto nítido, site com várias abas.**
+   - Foto nunca aparece maior que o tamanho original.
+   - Experiência-assinatura no Início, e uma aba própria para cada assunto.
+
+## Etapas
+Uma pasta por cliente: `projetos/<empresa>/`. Duas etapas param para aprovação do Lucas (🔒). Se ele não estiver na conversa, siga com a recomendação e registre isso no topo do `roteiro.md`.
+
+### 0. Briefing (quatro perguntas, só se o Lucas estiver na conversa)
+1. Qual o objetivo principal do site: vender online, gerar pedido ou orçamento, atrair revendedor, fortalecer a marca, recrutar?
+2. Quem é o público principal?
+3. Qual produto ou serviço é o carro-chefe, o que a empresa mais quer vender?
+4. Tem concorrente que a empresa quer superar?
+
+Se ele não souber ou não estiver, siga: a etapa 4 deduz pelo site e marca como **hipótese**.
+
+### 1. Raio-X do site inteiro
+```bash
+python .claude/skills/site-de-outro-mundo/scripts/raio_x.py <link> projetos/<empresa>/raio-x
+```
+- O script visita as páginas internas e segue a paginação das listas (página 2, 3…), baixa as imagens, guarda o logo em SVG quando existe e lista os vídeos.
+- Leia o `dossie.md` e **olhe todos os prints e as imagens** com a ferramenta de imagem.
+- Se faltou alguma página (o menu tem uma aba que o raio-x não visitou), rode de novo passando o link dela.
+- Se o site não abrir, use a busca e a leitura de páginas da web e peça ao Lucas o logo e as fotos. **Não siga com genérico.**
+
+### 2. Marca e inventário
+Siga `references/marca-e-inventario.md` e crie dois arquivos:
+- **`marca.md`:**
+  - o logo (nunca redesenhado);
+  - a paleta medida com `scripts/paleta.py`;
+  - a tipografia;
+  - o tom de voz com 3 frases reais;
+  - os slogans e hashtags, exatos.
+- **`inventario.md`:** tabela com a contagem de páginas, produtos, fotos, vídeos, textos, números e contatos, e o destino de cada um no site novo.
+
+### 3. Diagnóstico (`diagnostico.md`, uma página)
+- **Quem é:** o que vende, para quem, onde atua. Só o que está no site ou numa fonte citada.
+- **Posicionamento:** premium, popular, técnico, familiar… e a prova disso.
+- **A promessa:** a frase que o cliente deveria lembrar.
+- **O que o site atual erra:** 3 a 5 tópicos, olhando os prints.
+- **O gesto do ofício:** uma frase.
+- **O que falta:** pedidos à empresa, como logo em alta, fotos maiores e números que não estão no site.
+
+### 4. Pesquisa de mercado e referências (`pesquisa.md`)
+Siga `references/pesquisa-de-mercado.md`. É a etapa que mais pesa no resultado: aqui o Pixel entende o negócio melhor que o próprio site dele.
+- **O negócio:** oferta principal, para quem, proposta, **objetivo do site** e ação final.
+- **O segmento:** o que o cliente valoriza, os momentos de uso e as palavras do ofício.
+- **Concorrentes da região:** de 3 a 5, com os prints tirados pelo `raio_x.py --so-prints`. Anote o que nenhum deles faz.
+- **Referências internacionais:** os líderes mundiais do segmento e os sites premiados (Awwwards e similares), anotando a mecânica de cada um e o link.
+- **A ideia que deixa todo mundo para trás:** uma frase.
+
+### 5. 🔒 Três conceitos
+Use `pesquisa.md` e `references/biblioteca-de-gestos.md`. Três ideias diferentes entre si, cada uma com:
+- nome curto;
+- o gesto;
+- a cena de abertura (os primeiros 3 segundos);
+- o momento "caramba";
+- o botão de ação em que termina (o do objetivo do site);
+- **qual referência inspirou** (com link) e o que muda para ficar com a cara da empresa;
+- **por que deixa os concorrentes da região para trás.**
+
+Recomende uma, explique por quê e espere o Lucas escolher.
+
+### 6. Mapa do site e roteiro (`roteiro.md`)
+- **Mapa das abas**, ajustado ao segmento: Início (experiência-assinatura), Produtos ou Serviços (catálogo completo com busca e filtro), Sobre, Vídeos ou Galeria (se houver material) e Contato.
+- **Para cada aba:** o que aparece, o que a pessoa faz, a microexperiência daquela aba e o texto em português de gente.
+- **Direção de arte:** cores e tipografia do `marca.md`, ritmo, textura e som (opcional, desligado até a pessoa ligar).
+- **Versão de celular de cada gesto.**
+
+### 7. Imagens e vídeos
+Escolha nesta ordem:
+1. **Material do cliente**, tirado do raio-x. Nunca amplie além da resolução original; recorte de fundo só em foto de fundo liso, conferindo a borda.
+2. **Gerado com IA**, para ambiente e cena, nunca para a embalagem ou o rótulo (a IA redesenha o rótulo). Use o gerador que estiver conectado (Higgsfield, Nim, fal, ou Wan rodando no computador):
+   - Primeiro a imagem-mestra, aprovada.
+   - Depois o vídeo de 5 a 8 segundos, com câmera simples e quadro inicial e final definidos.
+   - Diga quantas gerações vai fazer antes de gastar créditos.
+3. **Feito em código:** Three.js, canvas, SVG ou shaders. Estádio, mapa e prédio saem bem só com código.
+
+Para transformar o vídeo em quadros:
+```bash
+bash .claude/skills/site-de-outro-mundo/scripts/fatiar_video.sh video.mp4 projetos/<empresa>/site/public/quadros/heroi 24 1600
+```
+
+### 8. Construção
+Leia `references/receitas-tecnicas.md` e `references/seo-e-publicacao.md`. Se estiverem instaladas, use também:
+- a skill `frontend-design` (contra o visual genérico);
+- as skills de GSAP (animação certa e que respeita o movimento reduzido).
+- Projeto Vite com várias páginas (uma por aba) e transição entre elas. Bibliotecas pelo npm, nunca por link externo.
+- Abertura com o logo, no máximo 1,8 s, e que se pula com um clique.
+- Uma mecânica-assinatura muito bem feita, e microinterações em tudo que se toca.
+- Celular obrigatório. Movimento reduzido respeitado. A primeira tela em até 3 segundos no 4G.
+- Botões de ação reais, com os contatos do raio-x.
+- No rodapé, "Proposta · Real Forte Lab" até a empresa aprovar.
+
+### 9. 🔒 Conferência
+```bash
+cd projetos/<empresa>/site && npm run build && (npx vite preview --port 4173 &) && sleep 3
+python .claude/skills/site-de-outro-mundo/scripts/conferir.py http://localhost:4173 projetos/<empresa>/conferencia 10
+```
+Rode também em cada aba (`/produtos.html` etc.).
+- Zero erros.
+- Olhe cada print.
+- Se estiverem instaladas, rode as skills `web-design-guidelines` (auditoria de interface e acessibilidade) e `web-quality-audit` (Lighthouse: desempenho, acessibilidade e SEO).
+- Passe o `references/checklist-qualidade.md` inteiro e corrija até passar.
+- Depois mostre ao Lucas.
+
+### 10. Entrega (`apresentacao.md`)
+- Cinco linhas: o que a empresa é, o gesto escolhido e por que ele vende mais.
+- Lado a lado: o site novo, os concorrentes da região e as referências internacionais.
+- Prints de antes e depois, lado a lado, por aba.
+- O link de visualização.
+- A lista de pedidos à empresa (da etapa 3).
+
+## Regras inegociáveis
+- **Nada inventado.** Onde faltar, escreva `[confirmar com a empresa]`. Depoimento ou avaliação inventados: nunca, nem como exemplo.
+- **Só a marca da própria empresa.** Nada copiado de outra marca e nada de banco de imagens genérico. Das referências se leva a mecânica, nunca o layout, o texto ou as imagens.
+- **É uma proposta.** Não vai ao ar no domínio da empresa nem em nome dela sem a aprovação dela.
+- **Texto com cara de gente,** curto, no tom da marca, sem frase de efeito vazia.
+
+## Lições do teste da Real Forte (nota 2/10 na primeira versão)
+- **O símbolo da marca vira o guia do site.** Se o logotipo tem um objeto (torre, folha, engrenagem), ele vira uma peça 3D que acompanha a visita e "pisa" em lugares definidos de cada seção. Na Real Forte, uma torre de xadrez em Three.js anda em linha reta, como no xadrez, de casa em casa.
+- **A peça só pisa em espaço vazio reservado para ela** (um tabuleiro, um pedestal). Nunca por cima de texto parado.
+- **Cores vivas da marca, fundo claro.** Fundo escuro com cartões de vidro tudo igual foi lido como "amador e repetitivo". Use as cores da marca em faixas inteiras (azul, laranja) alternadas com branco.
+- **Foto real de equipe e de cliente é obrigatória.** Procure primeiro numa versão anterior já aprovada pelo cliente (os artefatos guardam as imagens embutidas) antes de dizer que não há fotos.
+- **Cada seção com uma forma diferente**, todas ligadas à metáfora do negócio (na Real Forte: triagem de sintomas, receituário, monitor de sinais vitais, prontuários). Repetir o mesmo cartão em toda seção derruba a nota.
+- **A torre de reserva em SVG** entra quando o 3D não carrega. O site nunca fica sem o símbolo.
+
+## Lições do teste da Fioretto (o copinho "tosco")
+O site funcionava, mas a peça-assinatura parecia recorte colado. O copinho era um desenho chapado em SVG com bolas de sorvete feitas de círculos cortados da mesma foto, empilhadas como adesivos. Sem sombra, sem luz, sem peso. **O gesto certo com acabamento de clip-art derruba o site inteiro.**
+- **A peça-assinatura é o lugar mais caro do site.** É onde a pessoa olha mais tempo. Ela tem de parecer foto ou filme, nunca desenho de código. Leia a seção "Acabamento premium" de `references/fazer-desejar.md` antes de construir.
+- **Nada de montar o produto com formas de CSS ou SVG por cima de foto.** Círculo com foto dentro, listra chapada e borda lisa são lidos como amador na hora.
+- **O movimento tem de ter física de verdade:** peso, queda, quique, respingo, gota, vapor. No vídeo de bebida, a água pula e respinga; no sorvete, a bola afunda um pouco e a calda escorre.
+- **Teste do zoom:** amplie o print da peça-assinatura a 200%. Se parecer adesivo, recorte ou ícone, refaça antes de mostrar.
+

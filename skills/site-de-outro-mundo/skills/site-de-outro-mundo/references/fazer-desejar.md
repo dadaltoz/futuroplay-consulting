@@ -1,0 +1,78 @@
+# Fazer a pessoa querer: o padrão dos sites caros
+
+Leia antes dos três conceitos e de novo antes da conferência.
+
+## A regra de ouro: o site tem que fazer a pessoa QUERER
+O site não é bonito por ser bonito. Quem abre tem que desejar o produto em 3 segundos.
+- **Comida:** água na boca.
+- **Imóvel:** se ver morando lá.
+- **Indústria:** confiar na precisão.
+- **Consultoria:** enxergar o resultado.
+- **Clínica:** sentir alívio.
+
+Para cada cliente, escreva numa frase **qual é o desejo** e **qual cena desperta esse desejo**. Essa cena é a abertura do site.
+
+O que deixa um site amador, e por isso está proibido:
+- **Produto genérico:** desenho, 3D de código ou banco de imagem no lugar do produto real. Se o cliente tem foto boa, use. Se não tem, gere no Higgsfield uma versão realista, igual ao produto dele, e marque como "imagem ilustrativa, trocar pela foto real" na lista de pendências.
+- **Layout de template:** cartões iguais em grade, fundo chapado, a mesma seção repetida.
+- **Animação que não tem a ver com o negócio.** Toda animação conta algo do produto.
+- **Texto vazio de propaganda.** Use palavras concretas do que a pessoa vê, sente e ganha.
+
+## Como usar o Higgsfield
+- **Dirija como diretor de fotografia, nunca com pedido vago.** Pedido vago dá vídeo genérico. Diga:
+  - o que acontece na cena;
+  - a lente (macro, 35 mm, aérea);
+  - o movimento de câmera;
+  - a luz (dura lateral, contraluz, hora dourada);
+  - o fundo;
+  - a velocidade (câmera lenta);
+  - o detalhe que dá desejo (vapor, brilho, textura, gente usando).
+- **Uma sessão de fotos só.** Mesma luz, mesmo fundo e mesma paleta em todas as peças do site.
+- **Peças típicas:**
+  - vídeo de abertura em loop de 6 a 8 s;
+  - vídeo de "montagem" ou "revelação" para a rolagem controlar;
+  - uma foto por produto principal;
+  - duas ou três fotos de ambiente ou de uso;
+  - versão vertical e leve para o celular.
+- **Antes de gerar,** me mostre a lista e o custo estimado em créditos. Espere o meu ok.
+- **Confira cada peça olhando.** Mão, texto ou logo deformado, produto diferente do real, cara de IA: refaça.
+
+## A técnica dos sites caros
+- **Rolagem que controla o vídeo:**
+  - extraia o vídeo em 120 a 180 quadros `.webp` com ffmpeg e desenhe num `<canvas>`, controlado pelo GSAP ScrollTrigger;
+  - no celular, ligue os quadros à altura total da página e pré-carregue os quadros, senão o toque passa voando pelo vídeo.
+- **Acabamento de cinema, sem exagero:** granulação de filme, vinheta e partículas leves, só quando combinarem com a marca.
+- **Comece pela interação de um site de referência, não por um tema visual.** Pesquise antes:
+  - Awwwards, Godly, One Page Love;
+  - os líderes do segmento no mundo;
+  - os concorrentes da região.
+- **Ordem do pedido para você mesmo:** propósito → interação-assinatura → peças a gerar → sistema visual (cores medidas da marca, tipografia, espaçamento).
+- **A primeira versão é rascunho.** Confira e melhore em rodadas antes de me mostrar.
+- **O que um site de vitrine não resolve sozinho:** pagamento, agendamento, login, formulário ligado a sistema. Liste como pendência e não finja que funciona.
+
+## Acabamento premium: o que separa o site caro do site de template
+O que o Lucas quer é a sensação de marca internacional cara: cada detalhe tem luz, peso e matéria. Isso se decide nos mínimos detalhes, não no layout.
+
+**A peça-assinatura (o produto que a pessoa monta, escolhe ou mexe):**
+- **É imagem ou vídeo realista, nunca desenho.** Gere no Nim ou no Higgsfield cada estado da peça com a mesma luz, a mesma lente e o mesmo fundo: o copo vazio, cada bola separada com fundo transparente, o copo cheio. Monte por camadas sobre essas imagens, não com círculos de CSS.
+- **Peso e contato:** toda peça que pousa tem sombra de contato macia embaixo, afunda um pouco no que está por baixo e assenta com um quique curto. Nada flutua solto.
+- **Luz coerente:** a luz vem do mesmo lado em todas as peças, com brilho na parte de cima e sombra própria embaixo. Peças geradas em sessões diferentes não combinam: gere todas na mesma rodada.
+- **Variedade real:** cada sabor, cada produto com a própria imagem. Nunca a mesma foto recortada em vários lugares.
+- **Matéria viva:** o que é líquido respinga, o que é gelado sua e solta névoa fria, o que é quente solta vapor, o que é cremoso escorre. Em bebida, a água pulando realista, as gotas no vidro e as bolhas subindo são o que faz parecer comercial de TV.
+
+**Como chegar lá (escolha pelo segmento):**
+- **Vídeo gerado controlado pela rolagem ou pelo clique:** o respingo, a queda e a calda escorrendo são vídeos curtos de 3 a 6 s, gerados com câmera lenta e fundo liso, fatiados em quadros (receita 10 de `receitas-tecnicas.md`).
+- **Vídeo com fundo transparente** (WebM com transparência ou quadros PNG/WebP com alfa) para o efeito cair por cima da página sem caixa em volta.
+- **Partículas e líquido em canvas ou WebGL** só para o detalhe fino (gotas, névoa, brilho, bolhas), por cima da imagem real, nunca no lugar dela.
+- **Microdetalhes em tudo que se toca:** botão que afunda com sombra, cursor que reage ao produto, transição com desfoque de movimento, som opcional (desligado até a pessoa ligar).
+
+**Antes de gerar, escreva a lista de estados da peça.** Exemplo, para o copinho: copo vazio em três quartos, 38 bolas soltas com alfa vistas de cima e de lado, respingo de calda, copo cheio de frente. Mostre a lista e o custo de créditos e espere o ok.
+
+## Conferência antes de me mostrar
+1. Prints no computador (1440 px) e no celular (390 px) de cada aba. **Olhe os prints.**
+2. **Teste dos 3 segundos:** olhando só o print da abertura, dá vontade? Se não, refaça a abertura.
+3. **Teste do zoom:** amplie a 200% o print da peça-assinatura no meio do gesto. Se parecer adesivo, recorte, ícone ou desenho, refaça.
+4. **Teste da troca de logo:** se eu trocar o logo, o site serve para o concorrente? Se sim, ainda está genérico.
+5. Lighthouse no celular: desempenho, acessibilidade e SEO.
+6. Todos os links e botões testados (`scripts/testar_links.py`) e antes e depois (`scripts/antes_depois.py`).
+7. Nada inventado: número, preço, prêmio e depoimento só com fonte. O que falta vira pendência.
