@@ -25,9 +25,18 @@ O Lucas viu esta lista e confirmou: "entendeu certo". É a régua do que é ousa
 | clingr.me | beleza | o aparelho surge e se abre na frente da modelo |
 | roughworks.ca/lamacraft | construtora de decks (estudo do estúdio) | o deck e o portão se montam em desenho 3D, etapa por etapa |
 | terminal-industries.com | pátio de caminhões | o pátio ao pôr do sol vira imagem de máquina; termina num simulador |
+| sedlecky-kaolin.com | mineração (caulim) | a operação inteira em maquete 3D azul: cava, fábrica com as etapas, laboratório, expedição |
+| cornrevolution.resn.global | sementes de milho | a espiga se abre em fios dourados que viram DNA e depois uma constelação genética |
+| metaltek.ca | painéis metálicos para obra | o painel gira em 3D e mostra o corte e as camadas de cada tipo |
+| kai-group.com/global/design | facas | a faca corta em câmera lenta e o corte vira uma linha que desenha no ar |
+| deltacafes.com/en/coffee-cycle | café | uma linha desce e liga os capítulos: origem, torra, blend, prova |
+| southcliffdentalgroup.com | clínica odontológica | a câmera voa sobre o penhasco do nome, atravessa nuvens e chega num dente dourado |
+| cognac.fr/en | destilados | filme de vinhedo, uva e alambique abrindo cada capítulo, cada um com cor de fundo |
 
 O que eles têm em comum: a matéria real do produto (comida, metal, pedra, manteiga, carga) em tela cheia; a cor da marca dominando; uma frase curta por tela; e o processo do ofício contado em ordem. Nenhum usa partícula genérica.
 Em perfume, sérum, tecido e moda **não achamos ninguém fazendo**: é onde o cliente pode ser o primeiro.
+Rodada 2 (outros segmentos): serviço sem produto físico também tem matéria (o lugar do nome, no dentista); indústria pesada vira maquete viva; agro e semente mudam de estado para a genética.
+Não deu para ver daqui (bloqueio de robô ou tela de entrada): Fornasetti Profumi (vela queimando), Parmigiani Kalpa, Chanel, TAG Heuer, Lightweight, NRG, Volcán, PrimeAsia Leather, RÜPAL (paletes).
 
 ## Como pesquisar ousadia (o método que funcionou)
 1. A busca na web acha candidatos (Awwwards, FWA, estudos de caso dos estúdios), mas o texto da busca exagera ou está velho: dois dos "melhores" pela busca tinham saído do ar.
