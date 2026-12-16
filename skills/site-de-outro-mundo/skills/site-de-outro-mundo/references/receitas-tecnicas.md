@@ -650,3 +650,69 @@ Uma ou duas peças-ícone (a joia, a peça usinada, o calçado) em 3D real no mo
 - Carregue só quando a célula entrar na tela (`IntersectionObserver`), pare o `requestAnimationFrame` fora dela e não gire sozinho com movimento reduzido.
 - O clique abre em tela cheia com "Arraste para girar". Sempre tenha uma foto no lugar enquanto carrega, e se não houver placa de vídeo de verdade (receita 29).
 - Sem o arquivo 3D real do cliente, não invente o modelo: use a foto.
+
+---
+
+# Receitas da ousadia (pedido do Lucas depois da Camocim, 16/12/2026)
+
+## 37. A matéria muda de estado sobre o produto real (exemplo: a lata que sua com a rolagem)
+O produto fica parado e **a matéria em cima dele muda** conforme a pessoa desce: a lata gelada embaça, junta gota e escorre; o pão doura; o vidro do perfume pega luz; a fruta brilha de orvalho. A ousadia está em o estado mudar, não o produto. Por isso o rótulo **nunca** passa pela IA: ele é a foto real, e a matéria é uma camada separada, cortada pelo contorno do produto.
+
+Camadas, de baixo para cima, todas do mesmo tamanho:
+1. `lata.webp`: foto real recortada, fundo transparente (rembg ou preenchimento pelos cantos; confira a borda a 200%).
+2. `nevoa.webp`: o fosco da condensação, gerado no ChatGPT ou no Nim **sem o produto** ("fine condensation mist texture, macro, transparent background, light from the left"). Também sai em código: ruído branco desfocado.
+3. `gotas.webp`: gotas paradas, do mesmo jeito ("scattered water droplets of different sizes, macro photo, light from the left, transparent background, no object").
+4. canvas: as gotas que escorrem, feitas em código porque precisam de gravidade de verdade.
+
+```html
+<div class="peca" style="--p:0">
+  <img src="/img/lata.webp" alt="Lata de [produto]" width="900" height="1600">
+  <img class="materia nevoa" src="/img/nevoa.webp" alt="" aria-hidden="true">
+  <img class="materia gotas" src="/img/gotas.webp" alt="" aria-hidden="true">
+  <canvas class="materia escorre" aria-hidden="true"></canvas>
+</div>
+```
+```css
+.peca { position: relative; aspect-ratio: 9 / 16; height: 80svh; }
+.peca > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* a matéria só existe dentro do contorno da lata: a própria foto recortada é a máscara */
+.materia { -webkit-mask: url(/img/lata.webp) center / contain no-repeat; mask: url(/img/lata.webp) center / contain no-repeat; pointer-events: none; }
+.nevoa { opacity: calc(var(--p) * 1.6); mix-blend-mode: screen; }              /* embaça primeiro */
+.gotas { opacity: clamp(0, calc(var(--p) * 2 - .5), 1); mix-blend-mode: normal; }  /* depois juntam gotas */
+```
+```js
+// A rolagem empurra o estado: 0 = lata seca, 1 = lata suando e escorrendo
+const peca = document.querySelector(".peca"), tela = peca.querySelector(".escorre"), ctx = tela.getContext("2d");
+let progresso = 0, gotas = [];
+ScrollTrigger.create({ trigger: ".capitulo-lata", start: "top top", end: "+=200%", pin: true, scrub: true,
+  onUpdate: (st) => { progresso = st.progress; peca.style.setProperty("--p", progresso); } });
+
+function novaGota() {   // nasce no alto da lata, num ponto qualquer da largura
+  return { x: Math.random() * tela.width, y: tela.height * (0.1 + Math.random() * 0.3), r: 2 + Math.random() * 4, v: 0, parada: Math.random() * 60 };
+}
+function quadro() {
+  const largura = Math.round(tela.clientWidth * Math.min(devicePixelRatio, 1.5)), altura = Math.round(tela.clientHeight * Math.min(devicePixelRatio, 1.5));
+  if (tela.width !== largura || tela.height !== altura) { tela.width = largura; tela.height = altura; } // só muda de tamanho quando a tela muda
+  ctx.clearRect(0, 0, tela.width, tela.height);
+  const quantas = progresso < 0.55 ? 0 : Math.round((progresso - 0.55) * 60);   // só escorre na reta final
+  while (gotas.length < quantas) gotas.push(novaGota());
+  gotas.length = Math.min(gotas.length, quantas);
+  for (const g of gotas) {
+    if (g.parada-- > 0) continue;                       // a gota segura um instante antes de descer
+    g.v = Math.min(g.v + 0.08, 3 + g.r * 0.4); g.y += g.v; // peso: acelera e tem limite, como água no vidro
+    const rastro = ctx.createLinearGradient(g.x, g.y - g.r * 14, g.x, g.y);
+    rastro.addColorStop(0, "rgba(255,255,255,0)"); rastro.addColorStop(1, "rgba(255,255,255,.35)");
+    ctx.fillStyle = rastro; ctx.fillRect(g.x - g.r * 0.35, g.y - g.r * 14, g.r * 0.7, g.r * 14);   // o caminho limpo que ela deixa
+    ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fill();                                          // a gota, com o brilho do lado da luz
+    if (g.y > tela.height) Object.assign(g, novaGota());
+  }
+  requestAnimationFrame(quadro);
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(quadro);
+```
+- **Celular:** a mesma peça, `height: 70svh`, no máximo 25 gotas no canvas.
+- **Movimento reduzido:** a lata já suada (névoa e gotas em `opacity: 1`), parada, com a mesma legenda.
+- **Teste de verdade:** amplie o print a 200% no meio do capítulo. Gota tem brilho do lado da luz e sombra do outro; se parecer bolinha branca chapada, troque a camada de gotas por foto (ChatGPT/Nim) e deixe no canvas só o rastro.
+- **Com vídeo em vez de camadas** (Nim, quadro inicial = foto real da lata): só se o rótulo continuar idêntico a 200% em todos os quadros. Na dúvida, camadas.
+- A mesma receita serve para outros estados: pão que doura (`filter: sepia() saturate()` crescendo + camada de crosta), fruta com orvalho, vidro de perfume que pega luz (camada de reflexo que corre com a rolagem), tecido que molha.
