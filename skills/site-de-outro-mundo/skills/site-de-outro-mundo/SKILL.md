@@ -19,7 +19,7 @@ PASTA_DA_SKILL="$(dirname "$(find / -path '*site-de-outro-mundo/SKILL.md' 2>/dev
 | Missão do painel | `references/missao-do-painel.md` | o resto até a etapa certa |
 | 1 a 3 (raio-x, marca, diagnóstico) | `references/marca-e-inventario.md` | receitas, checklist |
 | 4 (pesquisa) | `references/pesquisa-de-mercado.md`, `references/padrao-internacional.md` | receitas |
-| 5 (conceitos) | `references/cena-por-segmento.md`, `references/biblioteca-de-gestos.md`, `references/fazer-desejar.md`, `references/padrao-internacional.md` | receitas, SEO |
+| 5 (conceitos) | `references/ousadia-por-segmento.md` (a aposta ousada do segmento), `references/cena-por-segmento.md`, `references/biblioteca-de-gestos.md`, `references/fazer-desejar.md`, `references/padrao-internacional.md` | receitas, SEO |
 | 6 (roteiro) | `references/interface-premium.md` (e os prints de `references/regua/`), `references/direcao-de-arte.md` | receitas |
 | 7 e 8 (imagens e construção) | `references/fazer-desejar.md` (acabamento e "código ou Nim"), `references/receitas-tecnicas.md`, `references/seo-e-publicacao.md` | pesquisa |
 | 9 (conferência) | `references/interface-premium.md` (teste lado a lado), `references/checklist-qualidade.md`, `references/direcao-de-arte.md` (autocrítica) | — |
@@ -215,7 +215,7 @@ Nota do Lucas: **9/10** ("para um feijão com arroz, 10/10"). O piso está resol
 - **Matéria filmada como capítulo:** um vídeo gerado no Nim, preso à rolagem, da matéria do ofício em movimento (na Camocim seria a cereja caindo e quicando no terreiro, a torra, o café escorrendo).
 - **Uma peça que atravessa as abas:** o símbolo da marca (o jacu, o grão) sai de uma aba e chega na outra pela transição, em vez de cada aba começar do zero.
 - **Uma cena que só aquele negócio tem,** grande o bastante para virar o print que a pessoa manda para alguém.
-Escreva a aposta no `roteiro.md` com o custo (créditos e peso da pasta) e confira com o revisor às cegas se ela subiu a nota de "vontade em 3 s".
+A ousadia de cada segmento, com exemplos reais e o caminho mais barato para fazer, está em `references/ousadia-por-segmento.md`; o exemplo do Lucas (a lata que sua com a rolagem) é a receita 37. Escreva a aposta no `roteiro.md` com o custo (créditos e peso da pasta) e confira com o revisor às cegas se ela subiu a nota de "vontade em 3 s".
 - **Foto pequena do cliente vira 4K antes do código.** O site antigo tinha fotos de 900 a 1.900 px e embalagens de 500 px. Ampliadas no SeedVR2 (cerca de 83 créditos no total), viraram fotos de 3.840 px e embalagens de 2.096 × 2.592. Cada ampliação entra na lista das peças ilustrativas, com o pedido da foto original.
 - **Confira o rótulo ampliado a 200%.** Letra grande e logo saem fiéis; letra miúda (selo, tabela) pode sair embaralhada. Se embaralhou, a peça aparece menor ou a letra miúda fica fora do enquadramento.
 - **Vídeo com frase queimada na imagem entra inteiro, sem palavra gigante por cima.** O filme da Camocim já escreve "a força e a excelência da terra para o mundo"; por cima dele, só as notas dos cantos e o botão.

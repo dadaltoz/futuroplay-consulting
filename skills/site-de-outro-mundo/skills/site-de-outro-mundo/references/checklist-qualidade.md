@@ -108,3 +108,4 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 - [ ] Em 1440 px a página ocupa a tela de verdade: nada de coluna de celular com faixas vazias dos lados.
 - [ ] Não sobrou resto de modelo pronto: a meta description, o `name` do `manifest.json`, o `theme-color` e o favicon são do cliente.
 - [ ] `conferir.py` mede o LCP e o botão da primeira tela ANTES de rolar (corrigido em 15/12/2026: antes media depois da rolagem e acusava falso alarme).
+- [ ] Tem uma aposta ousada do segmento (`ousadia-por-segmento.md`): a matéria do ofício muda de estado com a rolagem ou o gesto, o rótulo continua sendo a foto real, e no celular e com movimento reduzido a mesma ideia aparece.
