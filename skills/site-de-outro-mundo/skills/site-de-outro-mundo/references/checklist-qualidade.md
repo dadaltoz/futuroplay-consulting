@@ -2,6 +2,16 @@
 
 Passe item por item olhando os prints da conferência. O que não passar, corrija e confira de novo.
 
+## Interface premium (lei zero: vem antes de tudo)
+- [ ] No teste lado a lado (`scripts/lado_a_lado.py`), o revisor às cegas não achou nenhuma referência da régua mais cara que o nosso, no computador e no celular.
+- [ ] A primeira tela tem no máximo 7 elementos.
+- [ ] Só dois tamanhos de letra por tela: a exibição enorme e o texto pequeno. Nenhum tamanho do meio.
+- [ ] Menu pequeno e discreto, sem barra cheia nem botão grande colorido.
+- [ ] Nenhuma caixa, cartão com sombra ou moldura em volta de texto.
+- [ ] Um botão só por tela, com o verbo do pedido.
+- [ ] Margens laterais iguais em toda a página, com respiro largo.
+- [ ] Todas as fotos parecem da mesma sessão (mesma luz, mesmo fundo).
+
 ## Marca
 - [ ] O logo oficial aparece no menu, na abertura e no rodapé, nítido, sem distorção e sem ser redesenhado.
 - [ ] A cor dominante da marca ocupa grandes áreas da página, e não só detalhes.

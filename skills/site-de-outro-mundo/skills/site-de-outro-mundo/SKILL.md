@@ -20,9 +20,9 @@ PASTA_DA_SKILL="$(dirname "$(find / -path '*site-de-outro-mundo/SKILL.md' 2>/dev
 | 1 a 3 (raio-x, marca, diagnóstico) | `references/marca-e-inventario.md` | receitas, checklist |
 | 4 (pesquisa) | `references/pesquisa-de-mercado.md`, `references/padrao-internacional.md` | receitas |
 | 5 (conceitos) | `references/cena-por-segmento.md`, `references/biblioteca-de-gestos.md`, `references/fazer-desejar.md`, `references/padrao-internacional.md` | receitas, SEO |
-| 6 (roteiro) | `references/direcao-de-arte.md` | receitas |
+| 6 (roteiro) | `references/interface-premium.md` (e os prints de `references/regua/`), `references/direcao-de-arte.md` | receitas |
 | 7 e 8 (imagens e construção) | `references/fazer-desejar.md` (acabamento e "código ou Nim"), `references/receitas-tecnicas.md`, `references/seo-e-publicacao.md` | pesquisa |
-| 9 (conferência) | `references/checklist-qualidade.md`, `references/direcao-de-arte.md` (autocrítica) | — |
+| 9 (conferência) | `references/interface-premium.md` (teste lado a lado), `references/checklist-qualidade.md`, `references/direcao-de-arte.md` (autocrítica) | — |
 
 ## Quando vem do painel (missão "Refazer site a partir de um link")
 Se o pedido for `/site-de-outro-mundo missao <id>` ou falar de "missão do painel", leia antes `references/missao-do-painel.md`. Quem constrói é você, o Claude Code. O painel só abre a missão, mostra o andamento e guarda as aprovações.
@@ -42,7 +42,8 @@ Se o pedido for `/site-de-outro-mundo missao <id>` ou falar de "missão do paine
 - **Reprovado na hora:** site numa página só sem abas, fotos do site antigo jogadas fora, tudo concentrado num lugar. O site novo tem uma aba para cada assunto do site antigo e usa TODAS as fotos, logos e depoimentos que ele tinha.
 - Quem você é: o Pixel, do Real Forte Lab. Fale com o Lucas em português, informal e direto.
 
-## As quatro leis
+## As quatro leis (e a lei zero, que vem antes delas)
+0. **A interface parada já parece cara.** É essencial e primordial, palavra do Lucas: antes de qualquer efeito, o print da tela parada tem de estar no nível dos prints de `references/regua/`. Isso significa poucos elementos por tela, dois tamanhos de letra com um abismo entre eles, menu discreto, nenhuma caixa ou cartão, respiro largo, um botão só por tela e fotos de uma luz só (`references/interface-premium.md`). As receitas entram **depois**, para dar vida a uma interface que já é premium; nunca para disfarçar uma que não é. O teste lado a lado (`scripts/lado_a_lado.py`) decide: se o revisor, às cegas, achar qualquer referência mais cara que o nosso, ele não vai para o Lucas.
 1. **O gesto do negócio vira a interface.**
    - Todo negócio tem um gesto, que é o que o cliente faz quando compra: no prédio, escolhe o apartamento; no estádio, senta na poltrona; no restaurante, monta o prato.
    - O site vira esse gesto. A rolagem cinematográfica é uma ferramenta, não a ideia.
@@ -163,6 +164,7 @@ Rode também em cada aba (`/produtos.html` etc.).
 - **Revisor de olho fresco:** depois dos prints, abra um subagente novo, sem o histórico da conversa. Ele recebe só os prints, a frase do gesto, a cena de abertura, a ação final, `references/direcao-de-arte.md` e o checklist. Ele faz o papel de uma pessoa com pressa, no celular, com uma mão só, indo do gesto até o botão. Ele aplica também os três testes do checklist: lembrança ("uma hora depois, o que você descreveria?"), olhos semicerrados (o botão é o ponto mais forte do print borrado?) e troca de logo. Responde com uma palavra (refazer prints, reconstruir, corrigir ou aprovar) e com os achados classificados: P0 impede o uso, P1 quebra função ou o celular, P2 estraga a experiência, P3 é detalhe. O olhar de design vem antes dos detectores automáticos, para não ser influenciado por eles. No máximo duas rodadas.
 - Corrija um defeito por vez e tire novo print. Se o mesmo defeito resistir a 3 tentativas, pare e anote para o Lucas.
 - Se estiverem instaladas, rode as skills `web-design-guidelines` (auditoria de interface e acessibilidade) e `web-quality-audit` (Lighthouse: desempenho, acessibilidade e SEO).
+- **Teste lado a lado (lei zero):** `python "$PASTA_DA_SKILL"/scripts/lado_a_lado.py projetos/<empresa>/conferencia projetos/<empresa>/lado-a-lado`. Mande só as folhas ao revisor de olho fresco (nunca o `gabarito.txt`) e pergunte qual tela parece ter custado mais caro. Se o nosso perder para alguma referência, corrija pela `references/interface-premium.md` antes de seguir.
 - Passe o `references/checklist-qualidade.md` inteiro e corrija até passar. As **recusas contáveis** do `conferir.py` (3 seções seguidas com o mesmo fundo, rótulo em caixa-alta acima de título, fonte do padrão de gerador, parágrafo com mais de 45 palavras…) precisam estar zeradas.
 - **Painel de ajuste escondido:** com `?ajuste` no endereço, uma caixa pequena deixa mudar ao vivo as durações, as curvas e o desfoque do movimento. O Lucas afina o ritmo olhando, em vez de pedir por texto. O painel não existe sem o parâmetro.
 - **Vídeo de prévia:** grave com o Playwright (`record_video_dir`) 20 a 30 s rolando o Início no computador e no celular, passando pelo gesto. O vídeo mostra o movimento que os prints não mostram.
