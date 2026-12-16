@@ -20,7 +20,7 @@
 ## Abas
 | Aba | O que tem | Botão principal |
 |---|---|---|
-| Início | filme da serra · olho do jacu · vitrine do Jacu · 5 cafés um por tela · terreiro · 1962 · convite | Comprar café / Montar minha visita |
+| Início | filme da serra · olho do jacu · vitrine do Jacu · 5 cafés um por tela · cerejas caindo · terreiro · 1962 · convite | Comprar café / Montar minha visita |
 | Cafés | ficha de prova (preparo × gosto) · a história de cada café · os 28 itens da loja com busca e filtro | Comprar <café> |
 | Jacu | origem · mesa · 27 países · formatos e preços · Jacu Bird Wildlife Foundation | Comprar o Jacu |
 | Fazenda | linha do tempo 1962–2008 · qualidade · biodinamismo · ROC · 3 depoimentos reais · selos e prêmios · relatório | Agendar visita |
@@ -51,9 +51,10 @@
 | `jacu-lata` | a letra miúda do selo ROC saiu embaralhada na ampliação (já era ilegível no original) | foto da lata em alta |
 | `site/public/img/fotos/` olho-cor, jacu-mata, terreiro, colheita-balde, maos-cereja, casa-salao, expresso, henrique-lavoura, pedra-azul, casa-lagoa, cafe-amarelo, jacu-papel | fotos do site atual ampliadas 2× por IA, até 3.840 px | os arquivos originais das fotos |
 | `olho-jacu` | a foto do galho com cor só na cereja madura: calculada em código (máscara por cor), não gerada | — |
+| `site/public/img/fotos/cerejas-caindo-*` | cerejas caindo no terreiro suspenso: **gerada por IA** (ChatGPT, a partir do prompt do Pixel) e ampliada 2× no Nim; marcada "Imagem ilustrativa" no próprio site | uma foto real da secagem, com a cereja caindo no terreiro |
 | `pedra-azul`, `jacu-papel` | cortadas para tirar a faixa "GALERIA" que vinha queimada na foto do site atual | os originais sem a faixa |
 
-**Créditos do Nim:** 83 gastos (de 151 para 68), todos em ampliação. Nenhuma imagem foi inventada.
+**Créditos do Nim:** 87 gastos (de 151 para 64), todos em ampliação. Só uma imagem é gerada por IA (as cerejas caindo), e ela vem marcada como ilustrativa.
 
 ## O que ainda falta para o 10
 - A embalagem fotografada de verdade, em alta (pedido 2).

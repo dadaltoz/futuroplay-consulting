@@ -73,7 +73,7 @@ function fundoEm(x, y) {
   topo.style.visibility = "";
   while (el && el !== document.body) {
     // Foto ou vídeo cheio: conta como escuro (todas têm véu escuro no topo)
-    if (el.matches(".cab-foto, .heroi, .passaro, .terreiro, .convite, .fundacao, .contato, .olho")) return 0.1;
+    if (el.matches(".cab-foto, .heroi, .passaro, .materia, .terreiro, .convite, .fundacao, .contato, .olho")) return 0.1;
     const fundo = getComputedStyle(el).backgroundColor;
     const c = claridade(fundo);
     if (c !== null) return c;

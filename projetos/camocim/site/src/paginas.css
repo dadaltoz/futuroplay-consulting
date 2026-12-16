@@ -64,6 +64,13 @@
 .terreiro-foto img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 60%; }
 .terreiro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.5), rgba(0,0,0,0) 38%); }
 
+/* Matéria: as cerejas caindo no terreiro (imagem ilustrativa, gerada e ampliada por IA) */
+.materia { position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; background: #1A2619; }
+.materia .foto-cheia { object-position: 30% 50%; }
+.materia::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(8,14,10,.62), rgba(8,14,10,0) 55%); }
+.materia-corpo { position: absolute; z-index: 2; right: var(--margem); top: 50%; translate: 0 -50%; max-width: 520px; display: grid; gap: 18px; }
+.materia-corpo p { max-width: 34ch; font-size: 16px; }
+.materia-corpo em { display: block; }
 .desde { position: relative; background: var(--terreiro); color: var(--tinta-escura); padding: clamp(80px, 14vh, 160px) 0 clamp(80px, 12vh, 140px); overflow: hidden; }
 .desde .palavra { color: var(--tinta-escura); }
 .desde-corpo { display: grid; grid-template-columns: minmax(0, 34vw) minmax(0, 36ch); gap: 32px 5vw; align-items: end; padding: 0 var(--margem); margin-top: -4vw; position: relative; }
@@ -266,6 +273,9 @@ legend { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opac
   .cafe-tela .canto-dir { font-size: 0; bottom: 92px; left: 50%; right: auto; translate: -50% 0; text-align: center; max-width: none; white-space: nowrap; }
   .cafe-tela .canto-dir br { display: none; }
   .cafe-tela .cafe-preco { font-size: 14px; margin: 0; }
+  .materia::after { background: linear-gradient(0deg, rgba(8,14,10,.75), rgba(8,14,10,0) 55%); }
+  .materia-corpo { top: auto; bottom: 64px; translate: none; left: var(--margem); }
+  .materia .canto-esq { bottom: auto; top: 92px; }
   .desde-corpo { grid-template-columns: 1fr; margin-top: 8vw; }
   .desde .link-texto { grid-column: 1; }
   .ficha, .montar { grid-template-columns: minmax(0, 1fr); }

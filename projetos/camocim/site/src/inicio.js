@@ -135,6 +135,12 @@ if (passo) {
   }));
 }
 
+// ---------- Matéria: as cerejas assentam e o título sobe ----------
+const materia = document.querySelector(".materia .foto-cheia");
+if (materia && !movimentoReduzido) {
+  gsap.fromTo(materia, { scale: 1.14 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".materia", start: "top bottom", end: "bottom top", scrub: true } });
+}
+
 // ---------- Terreiro: a foto assenta enquanto passa ----------
 const terreiro = document.querySelector(".terreiro-foto img");
 if (terreiro && !movimentoReduzido) {

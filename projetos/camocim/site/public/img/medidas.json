@@ -863,5 +863,16 @@
 989
 ],
 "pasta": "img/produtos"
+},
+"cerejas-caindo": {
+"w": 3360,
+"h": 1888,
+"larguras": [
+640,
+1280,
+1920,
+3360
+],
+"pasta": "img/fotos"
 }
 }

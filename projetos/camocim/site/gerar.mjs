@@ -197,10 +197,19 @@ const inicio = pagina({
   <nav class="cafes-pontos" aria-label="Trocar de café">${cafesDoInicio.map((c, i) => `<button type="button" data-ir="${i}" aria-label="Café ${i + 1} de ${cafesDoInicio.length}, ${c.curto}"><i></i></button>`).join("")}</nav>
 </section>
 
+<section class="materia" aria-labelledby="materia-titulo">
+  ${img("cerejas-caindo", "Cerejas de café maduras caindo sobre o terreiro suspenso, com a mata ao fundo (imagem ilustrativa)", { sizes: "100vw", classe: "foto-cheia" })}
+  <div class="materia-corpo">
+    <h2 id="materia-titulo" class="exibe-media">Selecionados <em>um a um.</em></h2>
+    <p>Toda a colheita é feita manualmente, por uma equipe própria da fazenda.</p>
+  </div>
+  <p class="nota canto-esq miudo">Imagem ilustrativa</p>
+</section>
+
 <section class="terreiro" aria-label="Terreiro suspenso">
   <div class="terreiro-foto">${img("terreiro", "Café secando no terreiro suspenso, com a Pedra Azul ao fundo", { sizes: "100vw" })}</div>
-  <p class="nota canto-esq">Colheita manual,<br>por equipe própria da fazenda.</p>
-  <p class="nota canto-dir">Grãos selecionados um a um<br>e secos em terreiro suspenso.</p>
+  <p class="nota canto-esq">Pedra Azul,<br>1.200 metros de altitude.</p>
+  <p class="nota canto-dir">Os grãos secam<br>em terreiro suspenso.</p>
 </section>
 
 <section class="desde" aria-labelledby="desde-titulo">
