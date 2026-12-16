@@ -45,7 +45,7 @@ Monte uma tabela com contagem, para nada se perder:
 **Regra:** cada linha precisa de um destino. "Não usado" só com o motivo escrito.
 
 ## 3. Nitidez das fotos
-- Confira a resolução de cada foto de produto. **Nunca exiba maior que o tamanho original.**
+- Confira a resolução de cada foto de produto. **Nunca exiba maior que o arquivo.** Se o arquivo é pequeno, amplie antes com o SeedVR2 (seção "Fotos sempre em HD" de `fazer-desejar.md`) e registre como peça ilustrativa.
 - Foto pequena: mostre pequena (numa vitrine, em grade) e coloque o arquivo maior na lista de pedidos para a empresa.
 - Recorte de fundo: só em foto com fundo liso. Confira a borda ampliando o print.
 - A melhor fonte é a arte original das embalagens, que fica com o marketing da empresa ou da agência dela.

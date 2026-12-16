@@ -91,6 +91,18 @@ O Lucas autorizou: **decida sozinho** entre fazer em código ou gerar no Nim, se
 
 **A conta que decide:** o efeito aparece na peça-assinatura ou na abertura? Vale crédito. Aparece em detalhe de seção? Faça em código.
 
+## Fotos sempre em HD (regra do Lucas: "HD ultra 4K bonito")
+Toda foto que aparece grande no site novo tem de estar nítida numa tela 4K. Foto do site antigo quase sempre vem pequena (de 500 a 1.900 px), e esticar no navegador é reprovado. O caminho:
+1. **Separe o que vai aparecer grande:** tela cheia, palco de produto, cabeçalho de aba. Miniatura de loja (72 px) não precisa.
+2. **Amplie no Nim com o `upscale_image` (SeedVR2):** de 4× para embalagem e de 2× para foto, até chegar perto de 3.840 px no lado maior. Custo medido na Camocim: cerca de 3 créditos por embalagem (4×) e de 4 a 6 por foto (2×). Confira o saldo antes com `get_credit_balance`.
+3. **Mínimo de 512 px por lado na entrada.** Se a embalagem tem 500 × 630, ponha uma borda branca até 520 × 648 antes de mandar.
+4. **Envio:** `media_upload` dá o endereço de envio; um mesmo endereço serve para vários arquivos (`curl -F file=@...`). O host `mcp.nim.video` precisa estar liberado na rede do ambiente.
+5. **Confira a 200%:** a letra grande e o logo do rótulo têm de sair iguais ao original. A letra miúda pode embaralhar; se embaralhou, mostre a peça menor ou corte essa parte. Nunca use a IA para "consertar" rótulo.
+6. **Gere os tamanhos para o site** (640, 1.280, 1.920 e 3.840 de largura em webp, nunca maior que o arquivo ampliado) e guarde as medidas num `medidas.json`, para o `srcset` escolher o arquivo certo em cada tela.
+7. **Registre:** cada foto ampliada entra na lista das peças ilustrativas da entrega ("ampliada por IA a partir da foto do site; pedir o original em alta").
+
+Sem crédito no Nim: avise o Lucas, use a foto no tamanho em que ela fica nítida (nunca esticada) e peça o original à empresa.
+
 ## Sem crédito no Nim: o Lucas gera as fotos no ChatGPT
 Antes de gerar, some o custo de todas as peças (`models_explore`) e compare com o saldo (`get_credit_balance`). Se não der, ou se o Nim não estiver conectado, **não troque a foto por desenho e não pare o projeto.** Escreva o arquivo `projetos/<empresa>/pedido-de-fotos.md` e mande ao Lucas. Ele gera no ChatGPT e devolve as imagens na conversa.
 

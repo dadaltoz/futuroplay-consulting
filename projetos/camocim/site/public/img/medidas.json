@@ -1,0 +1,867 @@
+{
+"olho-cor": {
+"w": 3840,
+"h": 1888,
+"larguras": [
+640,
+1280,
+1920,
+3840
+],
+"pasta": "img/fotos"
+},
+"olho-jacu": {
+"w": 3840,
+"h": 1888,
+"larguras": [
+640,
+1280,
+1920,
+3840
+],
+"pasta": "img/fotos"
+},
+"jacu-mata": {
+"w": 3856,
+"h": 2128,
+"larguras": [
+640,
+1280,
+1920,
+3840
+],
+"pasta": "img/fotos"
+},
+"jacu-galho": {
+"w": 1956,
+"h": 794,
+"larguras": [
+640,
+1280,
+1920,
+1956
+],
+"pasta": "img/fotos"
+},
+"terreiro": {
+"w": 3824,
+"h": 1760,
+"larguras": [
+640,
+1280,
+1920,
+3824
+],
+"pasta": "img/fotos"
+},
+"colheita-balde": {
+"w": 4112,
+"h": 2736,
+"larguras": [
+640,
+1280,
+1920,
+3840
+],
+"pasta": "img/fotos"
+},
+"maos-cereja": {
+"w": 3232,
+"h": 2096,
+"larguras": [
+640,
+1280,
+1920,
+3232
+],
+"pasta": "img/fotos"
+},
+"casa-salao": {
+"w": 3840,
+"h": 2560,
+"larguras": [
+640,
+1280,
+1920,
+3840
+],
+"pasta": "img/fotos"
+},
+"expresso": {
+"w": 3808,
+"h": 2544,
+"larguras": [
+640,
+1280,
+1920,
+3808
+],
+"pasta": "img/fotos"
+},
+"henrique-lavoura": {
+"w": 3840,
+"h": 2160,
+"larguras": [
+640,
+1280,
+1920,
+3840
+],
+"pasta": "img/fotos"
+},
+"pedra-azul": {
+"w": 3840,
+"h": 1335,
+"larguras": [
+640,
+1280,
+1920,
+3840
+],
+"pasta": "img/fotos"
+},
+"casa-lagoa": {
+"w": 3840,
+"h": 1984,
+"larguras": [
+640,
+1280,
+1920,
+3840
+],
+"pasta": "img/fotos"
+},
+"cafe-amarelo": {
+"w": 3840,
+"h": 2256,
+"larguras": [
+640,
+1280,
+1920,
+3840
+],
+"pasta": "img/fotos"
+},
+"olivar-1962": {
+"w": 605,
+"h": 351,
+"larguras": [
+605
+],
+"pasta": "img/fotos"
+},
+"henrique-1996": {
+"w": 605,
+"h": 451,
+"larguras": [
+605
+],
+"pasta": "img/fotos"
+},
+"jacu-2006": {
+"w": 605,
+"h": 352,
+"larguras": [
+605
+],
+"pasta": "img/fotos"
+},
+"mao-cerejas": {
+"w": 1438,
+"h": 790,
+"larguras": [
+640,
+1280,
+1438
+],
+"pasta": "img/fotos"
+},
+"serra-drone": {
+"w": 2560,
+"h": 980,
+"larguras": [
+640,
+1280,
+1920,
+2560
+],
+"pasta": "img/fotos"
+},
+"drone-fazenda": {
+"w": 1440,
+"h": 810,
+"larguras": [
+640,
+1280,
+1440
+],
+"pasta": "img/fotos"
+},
+"cerejas-mao": {
+"w": 768,
+"h": 460,
+"larguras": [
+640,
+768
+],
+"pasta": "img/fotos"
+},
+"cerejas-galho": {
+"w": 1438,
+"h": 779,
+"larguras": [
+640,
+1280,
+1438
+],
+"pasta": "img/fotos"
+},
+"casa-pedra": {
+"w": 2048,
+"h": 1366,
+"larguras": [
+640,
+1280,
+1920,
+2048
+],
+"pasta": "img/fotos"
+},
+"casa-fachada": {
+"w": 2048,
+"h": 1366,
+"larguras": [
+640,
+1280,
+1920,
+2048
+],
+"pasta": "img/fotos"
+},
+"casa-varanda": {
+"w": 785,
+"h": 442,
+"larguras": [
+640,
+785
+],
+"pasta": "img/fotos"
+},
+"casa-interna": {
+"w": 785,
+"h": 442,
+"larguras": [
+640,
+785
+],
+"pasta": "img/fotos"
+},
+"jacu-escultura": {
+"w": 702,
+"h": 909,
+"larguras": [
+640,
+702
+],
+"pasta": "img/fotos"
+},
+"cup-of-excellence": {
+"w": 1917,
+"h": 1049,
+"larguras": [
+640,
+1280,
+1917
+],
+"pasta": "img/fotos"
+},
+"terreiro-maos": {
+"w": 1917,
+"h": 847,
+"larguras": [
+640,
+1280,
+1917
+],
+"pasta": "img/fotos"
+},
+"henrique-jacu": {
+"w": 888,
+"h": 666,
+"larguras": [
+640,
+888
+],
+"pasta": "img/fotos"
+},
+"jacu-pacote-mesa": {
+"w": 768,
+"h": 460,
+"larguras": [
+640,
+768
+],
+"pasta": "img/fotos"
+},
+"jacu-papel": {
+"w": 2854,
+"h": 1792,
+"larguras": [
+640,
+1280,
+1920,
+2854
+],
+"pasta": "img/fotos"
+},
+"jacu-coado": {
+"w": 1920,
+"h": 948,
+"larguras": [
+640,
+1280,
+1920
+],
+"pasta": "img/fotos"
+},
+"eventos": {
+"w": 768,
+"h": 552,
+"larguras": [
+640,
+768
+],
+"pasta": "img/fotos"
+},
+"medicao": {
+"w": 1917,
+"h": 1084,
+"larguras": [
+640,
+1280,
+1917
+],
+"pasta": "img/fotos"
+},
+"premio-sustentavel": {
+"w": 888,
+"h": 542,
+"larguras": [
+640,
+888
+],
+"pasta": "img/fotos"
+},
+"terraco": {
+"w": 741,
+"h": 494,
+"larguras": [
+640,
+741
+],
+"pasta": "img/fotos"
+},
+"andrew-barnett": {
+"w": 696,
+"h": 563,
+"larguras": [
+640,
+696
+],
+"pasta": "img/fotos"
+},
+"biodinamicos": {
+"w": 907,
+"h": 386,
+"larguras": [
+640,
+907
+],
+"pasta": "img/fotos"
+},
+"dryelle": {
+"w": 579,
+"h": 466,
+"larguras": [
+579
+],
+"pasta": "img/fotos"
+},
+"henrique-retrato": {
+"w": 606,
+"h": 490,
+"larguras": [
+606
+],
+"pasta": "img/fotos"
+},
+"equipe-terreiro": {
+"w": 647,
+"h": 431,
+"larguras": [
+640,
+647
+],
+"pasta": "img/fotos"
+},
+"relatorio-2025": {
+"w": 960,
+"h": 701,
+"larguras": [
+640,
+960
+],
+"pasta": "img/fotos"
+},
+"relatorio-2024": {
+"w": 960,
+"h": 701,
+"larguras": [
+640,
+960
+],
+"pasta": "img/fotos"
+},
+"jacu-lata": {
+"w": 985,
+"h": 2016,
+"larguras": [
+480,
+960,
+985
+],
+"pasta": "img/produtos"
+},
+"camocim": {
+"w": 854,
+"h": 2201,
+"larguras": [
+480,
+854
+],
+"pasta": "img/produtos"
+},
+"casa-sloper": {
+"w": 1286,
+"h": 1910,
+"larguras": [
+480,
+960,
+1286
+],
+"pasta": "img/produtos"
+},
+"cascara": {
+"w": 1021,
+"h": 1667,
+"larguras": [
+480,
+960,
+1021
+],
+"pasta": "img/produtos"
+},
+"geleia": {
+"w": 1347,
+"h": 1357,
+"larguras": [
+480,
+960,
+1347
+],
+"pasta": "img/produtos"
+},
+"icatu": {
+"w": 958,
+"h": 1850,
+"larguras": [
+480,
+958
+],
+"pasta": "img/produtos"
+},
+"jacu-100g": {
+"w": 1003,
+"h": 1857,
+"larguras": [
+480,
+960,
+1003
+],
+"pasta": "img/produtos"
+},
+"mel": {
+"w": 938,
+"h": 1180,
+"larguras": [
+480,
+938
+],
+"pasta": "img/produtos"
+},
+"moka": {
+"w": 846,
+"h": 2184,
+"larguras": [
+480,
+846
+],
+"pasta": "img/produtos"
+},
+"logo-branco": {
+"w": 1240,
+"h": 272,
+"larguras": [
+400,
+1240
+],
+"pasta": "img/marca"
+},
+"logo-preto": {
+"w": 620,
+"h": 136,
+"larguras": [
+400,
+620
+],
+"pasta": "img/marca"
+},
+"jacu-traco": {
+"w": 287,
+"h": 245,
+"larguras": [
+287
+],
+"pasta": "img/marca"
+},
+"selos-1": {
+"w": 761,
+"h": 124,
+"larguras": [
+400,
+761
+],
+"pasta": "img/marca"
+},
+"selos-2": {
+"w": 527,
+"h": 109,
+"larguras": [
+400,
+527
+],
+"pasta": "img/marca"
+},
+"jacubird-marca": {
+"w": 311,
+"h": 121,
+"larguras": [
+311
+],
+"pasta": "img/marca"
+},
+"selo-ibd": {
+"w": 476,
+"h": 186,
+"larguras": [
+400,
+476
+],
+"pasta": "img/marca"
+},
+"selo-roc": {
+"w": 402,
+"h": 157,
+"larguras": [
+400,
+402
+],
+"pasta": "img/marca"
+},
+"selo-demeter": {
+"w": 474,
+"h": 219,
+"larguras": [
+400,
+474
+],
+"pasta": "img/marca"
+},
+"selo-fairtrade": {
+"w": 275,
+"h": 382,
+"larguras": [
+275
+],
+"pasta": "img/marca"
+},
+"selo-bsca": {
+"w": 299,
+"h": 173,
+"larguras": [
+299
+],
+"pasta": "img/marca"
+},
+"selo-coe": {
+"w": 178,
+"h": 174,
+"larguras": [
+178
+],
+"pasta": "img/marca"
+},
+"selo-renaissance": {
+"w": 189,
+"h": 189,
+"larguras": [
+189
+],
+"pasta": "img/marca"
+},
+"loja-89640757": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-89639528": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-89639027": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-89605160": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-399130825": {
+"w": 357,
+"h": 450,
+"larguras": [
+357
+],
+"pasta": "img/loja"
+},
+"loja-358283549": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-358279548": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-329921609": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-306507900": {
+"w": 461,
+"h": 325,
+"larguras": [
+461
+],
+"pasta": "img/loja"
+},
+"loja-306498829": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-302423520": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-302423100": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-302421624": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-300330379": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-261958141": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-196759646": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-91889768": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-91883862": {
+"w": 750,
+"h": 1000,
+"larguras": [
+750
+],
+"pasta": "img/loja"
+},
+"loja-91854149": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-89645668": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-89644574": {
+"w": 750,
+"h": 1000,
+"larguras": [
+750
+],
+"pasta": "img/loja"
+},
+"loja-89644343": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-89644027": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-89643404": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-89642567": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-89642237": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-89641712": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"loja-89641082": {
+"w": 500,
+"h": 630,
+"larguras": [
+500
+],
+"pasta": "img/loja"
+},
+"xicara": {
+"w": 2048,
+"h": 1389,
+"larguras": [
+640,
+1280,
+1920,
+2048
+],
+"pasta": "img/fotos"
+},
+"microlote": {
+"w": 989,
+"h": 1628,
+"larguras": [
+480,
+960,
+989
+],
+"pasta": "img/produtos"
+}
+}

@@ -1,0 +1,250 @@
+{
+ "alvo": "http://localhost:4173/jacu.html",
+ "telas": {
+  "computador": {
+   "altura_px": 6091,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.9,
+   "auditoria": {
+    "lcp_s": 0.1,
+    "cls": 0.014,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 13,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 3043,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 6,
+    "mesmo_fundo_seguidas": 1,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Montserrat",
+     "Bodoni Moda"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 483
+   }
+  },
+  "celular": {
+   "altura_px": 6593,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.7,
+   "auditoria": {
+    "lcp_s": 0.12,
+    "cls": 0.004,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 2989,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 6,
+    "mesmo_fundo_seguidas": 1,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Montserrat",
+     "Bodoni Moda"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 474
+   }
+  },
+  "tablet": {
+   "altura_px": 7283,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.7,
+   "auditoria": {
+    "lcp_s": 0.1,
+    "cls": 0.001,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 2989,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 6,
+    "mesmo_fundo_seguidas": 1,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Montserrat",
+     "Bodoni Moda"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 474
+   }
+  },
+  "tela-grande": {
+   "altura_px": 6988,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.9,
+   "auditoria": {
+    "lcp_s": 0.08,
+    "cls": 0.015,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 13,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 3043,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 6,
+    "mesmo_fundo_seguidas": 1,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Montserrat",
+     "Bodoni Moda"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 483
+   }
+  },
+  "celular-320": {
+   "altura_px": 6276,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.5,
+   "auditoria": {
+    "lcp_s": 0.1,
+    "cls": 0.01,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 2989,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 6,
+    "mesmo_fundo_seguidas": 1,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Montserrat",
+     "Bodoni Moda"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 474
+   }
+  },
+  "movimento-reduzido": {
+   "altura_px": 6593,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.5,
+   "auditoria": {
+    "lcp_s": 0.07,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 2989,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 6,
+    "mesmo_fundo_seguidas": 1,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Montserrat",
+     "Bodoni Moda"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 474
+   }
+  },
+  "sem-javascript": {
+   "altura_px": 6053,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.9,
+   "auditoria": {
+    "lcp_s": 0,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 13,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 3043,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 6,
+    "mesmo_fundo_seguidas": 1,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Montserrat",
+     "Bodoni Moda"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 483
+   }
+  }
+ }
+}

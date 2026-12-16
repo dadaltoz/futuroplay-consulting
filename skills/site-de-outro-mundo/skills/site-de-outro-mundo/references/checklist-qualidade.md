@@ -48,6 +48,7 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 ## Qualidade visual
 - [ ] Nenhuma foto está borrada ou ampliada além do tamanho original.
 - [ ] Os recortes de fundo estão limpos (ampliar e conferir a borda).
+- [ ] Toda foto grande está em HD (de 2K a 4K, ampliada no SeedVR2 se veio pequena), nenhuma esticada pelo navegador, e o rótulo ampliado foi conferido a 200%.
 - [ ] O espaçamento é consistente e os textos estão alinhados em colunas que terminam juntas.
 - [ ] Não há texto escondido atrás de imagem, nem imagem cortada sem querer.
 

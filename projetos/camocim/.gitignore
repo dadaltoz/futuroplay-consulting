@@ -1,0 +1,8 @@
+# fotos e vídeos do site antigo (107 MB): baixe de novo com o raio_x.py da skill
+raio-x/imagens/
+raio-x/videos/
+# arquivos pesados de preparo: as versões para o site já estão em site/public/img
+site/brutos/ampliadas/
+site/brutos/para-ampliar/
+site/brutos/recortes/
+site/brutos/*.jpg

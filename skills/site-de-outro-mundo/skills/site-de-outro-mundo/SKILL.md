@@ -129,7 +129,7 @@ Recomende uma, explique por quê e espere o Lucas escolher.
 
 ### 7. Imagens e vídeos
 Escolha nesta ordem:
-1. **Material do cliente**, tirado do raio-x. Nunca amplie além da resolução original; recorte de fundo só em foto de fundo liso, conferindo a borda.
+1. **Material do cliente**, tirado do raio-x, **sempre em HD, de 2K a 4K.** O navegador nunca estica uma foto; quem amplia é o ampliador de IA (SeedVR2 no Nim), antes de construir. Recorte de fundo só em foto de fundo liso, conferindo a borda. O passo a passo, o custo e a conferência estão na seção "Fotos sempre em HD" de `references/fazer-desejar.md`.
 2. **Gerado com IA**, para ambiente e cena, nunca para a embalagem ou o rótulo (a IA redesenha o rótulo). Use o gerador que estiver conectado (Higgsfield, Nim, fal, ou Wan rodando no computador):
    - Decida sozinho entre código e Nim pelo custo-benefício (seção "Efeito: código ou Nim?" de `references/fazer-desejar.md`) e diga na entrega quantos créditos gastou.
    - **Se o crédito do Nim não der para todas as peças, ou o Nim não estiver conectado:** escreva o `pedido-de-fotos.md` (um prompt pronto por imagem) e mande ao Lucas, que gera no ChatGPT e devolve as fotos na conversa. Nunca troque a foto por desenho por falta de crédito.
@@ -209,6 +209,13 @@ O mesmo site foi de "tosco" para 8 com quatro mudanças. Elas são o piso para q
 - **Uma tela por produto,** empilhando na rolagem, com o nome gigante e o botão com o nome do produto.
 - **Revisor de olho fresco às cegas:** ele recebe os prints como "versão A" e "versão B", sem saber qual é a nova, e dá nota de 0 a 10 em três critérios: vontade em 3 s, acabamento de perto e se serve só para aquele negócio. Só mostre ao Lucas quando a nova ganhar nos três.
 - **O que ainda faltava para o 10:** a embalagem verdadeira da marca (pedir a foto à empresa), matéria em movimento filmada (calda escorrendo, respingo) e uma troca de material entre as seções (vidro da vitrine, gelo, papel).
+
+## Lições do teste da Fazenda Camocim (16/12/2026)
+- **Foto pequena do cliente vira 4K antes do código.** O site antigo tinha fotos de 900 a 1.900 px e embalagens de 500 px. Ampliadas no SeedVR2 (cerca de 83 créditos no total), viraram fotos de 3.840 px e embalagens de 2.096 × 2.592. Cada ampliação entra na lista das peças ilustrativas, com o pedido da foto original.
+- **Confira o rótulo ampliado a 200%.** Letra grande e logo saem fiéis; letra miúda (selo, tabela) pode sair embaralhada. Se embaralhou, a peça aparece menor ou a letra miúda fica fora do enquadramento.
+- **Vídeo com frase queimada na imagem entra inteiro, sem palavra gigante por cima.** O filme da Camocim já escreve "a força e a excelência da terra para o mundo"; por cima dele, só as notas dos cantos e o botão.
+- **Rótulo branco some no recorte automático.** O rembg apagou a etiqueta branca do Icatu. Se o fundo é liso, recorte por preenchimento a partir dos cantos (limiar 28) e confira a borda.
+- **Efeito feito em código sobre a foto real vale mais que imagem gerada.** O "olho do jacu" (lavoura cinza, só a cereja madura vermelha) saiu de uma máscara por cor sobre a foto do cliente, com os buracos do brilho preenchidos e o fundo desfocado tirado. Zero crédito e zero rótulo redesenhado.
 
 ## Lições da varredura completa das referências (15/12/2026)
 Quatro varreduras, feitas a pedido do Lucas: os 48 exemplos do Claude CMS, as 92 landing pages da biblioteca Profitize Build, o código das 4 demos da Profitize e o catálogo inteiro do aitmpl.com. As fontes estão em `pesquisa-diaria/2026-12-15-varredura/`. O que entrou como regra:
