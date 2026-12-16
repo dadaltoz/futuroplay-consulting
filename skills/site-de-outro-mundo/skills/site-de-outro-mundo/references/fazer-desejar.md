@@ -91,6 +91,24 @@ O Lucas autorizou: **decida sozinho** entre fazer em código ou gerar no Nim, se
 
 **A conta que decide:** o efeito aparece na peça-assinatura ou na abertura? Vale crédito. Aparece em detalhe de seção? Faça em código.
 
+## Sem crédito no Nim: o Lucas gera as fotos no ChatGPT
+Antes de gerar, some o custo de todas as peças (`models_explore`) e compare com o saldo (`get_credit_balance`). Se não der, ou se o Nim não estiver conectado, **não troque a foto por desenho e não pare o projeto.** Escreva o arquivo `projetos/<empresa>/pedido-de-fotos.md` e mande ao Lucas. Ele gera no ChatGPT e devolve as imagens na conversa.
+
+O arquivo tem:
+1. **Uma instrução de abertura**, para colar primeiro e uma vez só: "Vou te pedir N imagens para o site da [empresa]. Todas precisam parecer da mesma sessão de fotos: mesma luz, mesma lente, mesmo fundo e mesma paleta. Gere uma por vez, na ordem, nesta mesma conversa." Manter tudo numa conversa só é o que segura a luz igual entre as fotos.
+2. **Um bloco por imagem, pronto para colar**, com:
+   - o **nome do arquivo** que ele deve usar ao salvar (`03-calda-fundo-cacau.png`);
+   - o **formato** (`16:9`, `4:3`, `1:1` ou `9:16`) e onde a imagem entra no site;
+   - o **pedido em inglês**, escrito como diretor de fotografia: o que aparece, a lente, o ângulo da câmera, a luz e de que lado ela vem, o fundo **com o hex** da seção onde a foto vai pousar (ou "transparent background" para peça recortada), a textura que dá vontade e o que **não** pode aparecer (texto, logo, mão deformada, rótulo inventado).
+3. **Uma lista de conferência**, para ele olhar antes de mandar: luz do mesmo lado em todas, nada de texto ou logo inventado, produto parecido com o real.
+4. **Como devolver:** anexar as imagens aqui na conversa, com o nome do arquivo de cada uma.
+
+Regras que valem igual ao Nim:
+- Nunca pedir a embalagem, o rótulo ou o logo da marca para a IA desenhar. Isso vem de foto da empresa.
+- Ao receber, **olhe cada imagem**. Confira a borda do recorte ampliando a 200%, o tamanho real e a luz. Se alguma reprovar, mande de volta só o bloco dela corrigido, dizendo o que mudou.
+- Guarde os originais em `projetos/<empresa>/brutos/chatgpt/` e marque cada uma como "ilustrativa, gerada no ChatGPT" na lista de peças da entrega.
+- Vídeo (calda, respingo) o ChatGPT não entrega com a mesma confiança: peça a foto do instante mais bonito e faça o movimento em código (receitas 10, 11 e 33), ou deixe o capítulo de matéria como pendência.
+
 ## Conferência antes de me mostrar
 1. Prints no computador (1440 px) e no celular (390 px) de cada aba. **Olhe os prints.**
 2. **Teste dos 3 segundos:** olhando só o print da abertura, dá vontade? Se não, refaça a abertura.

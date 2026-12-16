@@ -132,6 +132,7 @@ Escolha nesta ordem:
 1. **Material do cliente**, tirado do raio-x. Nunca amplie além da resolução original; recorte de fundo só em foto de fundo liso, conferindo a borda.
 2. **Gerado com IA**, para ambiente e cena, nunca para a embalagem ou o rótulo (a IA redesenha o rótulo). Use o gerador que estiver conectado (Higgsfield, Nim, fal, ou Wan rodando no computador):
    - Decida sozinho entre código e Nim pelo custo-benefício (seção "Efeito: código ou Nim?" de `references/fazer-desejar.md`) e diga na entrega quantos créditos gastou.
+   - **Se o crédito do Nim não der para todas as peças, ou o Nim não estiver conectado:** escreva o `pedido-de-fotos.md` (um prompt pronto por imagem) e mande ao Lucas, que gera no ChatGPT e devolve as fotos na conversa. Nunca troque a foto por desenho por falta de crédito.
    - Primeiro a imagem-mestra, aprovada.
    - Depois o vídeo de 5 a 8 segundos, com câmera simples e quadro inicial e final definidos.
 3. **Feito em código:** Three.js, canvas, SVG ou shaders. Estádio, mapa e prédio saem bem só com código.
