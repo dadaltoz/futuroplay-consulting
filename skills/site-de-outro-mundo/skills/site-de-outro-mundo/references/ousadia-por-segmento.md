@@ -9,6 +9,31 @@ Os melhores sites premiados repetem três padrões:
 2. **A rolagem é o tempo do processo:** montar, explodir em peças, crescer, subir a montanha, percorrer a rota.
 3. **Física observada de verdade:** a equipe da Dialed filmou a gota de espresso caindo no papel antes de programar. Antes de construir, olhe a matéria real (vídeo de referência ou o próprio produto) e anote como ela se comporta: peso, tempo, brilho, rastro.
 
+4. **A rolagem é o relógio do momento** (o princípio do Lucas, 16/12/2026): a pessoa rola e o momento físico acontece; para de rolar e ele congela no ar; sobe a página e ele volta. Café caindo na água e o respingo; cerveja e a espuma subindo; chocolate partindo; concreto sendo despejado; caixa caindo no palete; farinha levantando na bancada. Vale para todos os segmentos.
+
+## Exemplos conferidos (abertos e rolados em 16/12/2026)
+O Lucas viu esta lista e confirmou: "entendeu certo". É a régua do que é ousado. Prints na ordem da rolagem em `pesquisa-diaria/ousadia-2026-12-16/` (página `index.html`).
+| Site | Segmento | O que a rolagem faz (visto nos prints) |
+|---|---|---|
+| freshpet.com | ração | os ingredientes reais caem no ar e assentam no pote |
+| oporasibiri.ru | fábrica de mastros de metal | o mastro sai do desenho técnico e vira peça real; depois a fábrica: projeto, chapa, chapa dobrada em tubo, carregamento |
+| prodiam.co.za/oldest | diamantes | a pedra se forma na lava, com a frase mudando ("o carbono virou diamante") |
+| savor.it | manteiga | a matéria em macro tela a tela: a manteiga, a gota escorrendo da colher, os cubos |
+| toptier.relats.com | capas para cabos (indústria) | a malha laranja em macro, a capa deslizando sobre o cabo, a máquina onde ela vai |
+| unitedcarriers.com | logística | o globo com as rotas, o guindaste empilhando contêineres, o caminhão |
+| emons.de | transportadora | o armazém da marca em maquete 3D com os caminhões, depois os números reais |
+| clingr.me | beleza | o aparelho surge e se abre na frente da modelo |
+| roughworks.ca/lamacraft | construtora de decks (estudo do estúdio) | o deck e o portão se montam em desenho 3D, etapa por etapa |
+| terminal-industries.com | pátio de caminhões | o pátio ao pôr do sol vira imagem de máquina; termina num simulador |
+
+O que eles têm em comum: a matéria real do produto (comida, metal, pedra, manteiga, carga) em tela cheia; a cor da marca dominando; uma frase curta por tela; e o processo do ofício contado em ordem. Nenhum usa partícula genérica.
+Em perfume, sérum, tecido e moda **não achamos ninguém fazendo**: é onde o cliente pode ser o primeiro.
+
+## Como pesquisar ousadia (o método que funcionou)
+1. A busca na web acha candidatos (Awwwards, FWA, estudos de caso dos estúdios), mas o texto da busca exagera ou está velho: dois dos "melhores" pela busca tinham saído do ar.
+2. **Abra e role cada candidato** com `scripts/rolar_e_fotografar.js` e olhe os prints. Só entra na skill o que foi visto funcionando.
+3. Se o site carregar em branco, faltou endereço de arquivo (3D, vídeo, scripts): a mensagem do proxy diz qual. Se a rede bloquear, anote "não abriu" e liste os endereços para o Lucas liberar.
+
 ## As três perguntas antes de escolher
 1. **Qual é a matéria do ofício e como ela muda?** (gelo derrete, massa cresce, concreto sobe, grão torra, tecido cai)
 2. **O que a pessoa sente no corpo?** (frio, cheiro, peso, altura) A ousadia mira isso.
@@ -40,7 +65,7 @@ Legenda: **exemplo** = site real achado pela busca em 16/12/2026 (a rede não ab
 | Sorvete e doceria | A bola começa a suar e pingar se a pessoa demora; a rolagem "devolve o frio". | Ideia (Boba Ice Cream foi Site of the Day, mecânica não confirmada). |
 | Padaria e confeitaria | A massa cresce e doura com a rolagem; o croissant abre em corte mostrando as camadas. | Exemplos sem mecânica confirmada: UND NY e Bernice Bakery (awwwards.com/inspiration/pastry-scroll-animation-und-ny). |
 | Restaurante e hamburgueria | O prato se monta (ou se desmonta) em camadas com a rolagem; cada camada é um ingrediente real com nome. | Exemplo só em projeto pessoal e template: NOIRGRID Burgers (discourse.threejs.org/t/noirgrid-burgers-an-interactive-3d-web-experience-built-layer-by-layer/95492). |
-| Pet | O pote se enche de ração real com a rolagem. | **Exemplo:** Freshpet, "Food Bowl Scroll Animation" (awwwards.com/inspiration/process-freshpet-1). |
+| Pet | O pote se enche de ração real com a rolagem. | **Conferido:** Freshpet, os ingredientes caem no ar e assentam no pote (freshpet.com). |
 
 ### Beleza, moda e luxo
 | Segmento | A ousadia | Exemplo ou ideia |
@@ -49,7 +74,7 @@ Legenda: **exemplo** = site real achado pela busca em 16/12/2026 (a rede não ab
 | Perfume | A rolagem desce pela pirâmide olfativa dentro do frasco; cada nota muda a cor do líquido e da luz. | Ideia (só conceito de portfólio, Sugondhi). |
 | Higiene e limpeza | A espuma cobre a tela e a rolagem enxágua, revelando a superfície limpa. | Ideia. |
 | Moda e calçados | O tecido cai e assenta com a rolagem; o tênis se monta peça por peça no ateliê. | **Exemplo:** Finely Crafted, tour 3D pelo ateliê mostrando como o tênis foi feito (awwwards.com/sites/finely-crafted). |
-| Joias e relógios | A pedra é lapidada pela rolagem, do bruto ao brilhante; a peça pega luz quando para. | **Exemplo:** Deep-Time Diamond, a rolagem lapida o diamante, código aberto (discourse.threejs.org/t/deep-time-diamond-a-scroll-driven-rough-to-brilliant-morph-with-three-js/95561). 365 A Year of Cartier (awwwards.com/behind-the-scenes-designing-and-building-365-a-year-of-cartier.html). |
+| Joias e relógios | A pedra é lapidada pela rolagem, do bruto ao brilhante; a peça pega luz quando para. | **Conferido:** ProDiam, a pedra se forma na lava (prodiam.co.za/oldest). **Exemplo:** Deep-Time Diamond, a rolagem lapida o diamante, código aberto (discourse.threejs.org/t/deep-time-diamond-a-scroll-driven-rough-to-brilliant-morph-with-three-js/95561). 365 A Year of Cartier (awwwards.com/behind-the-scenes-designing-and-building-365-a-year-of-cartier.html). |
 
 ### Construção, casa e indústria
 | Segmento | A ousadia | Exemplo ou ideia |
