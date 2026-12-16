@@ -104,8 +104,11 @@ atualizarTopo();
 export { atualizarTopo };
 
 // ---------- Abertura com o logo: só na primeira visita da sessão, um clique pula (receita 7) ----------
-if (!sessionStorage.getItem("camocim-abriu") && !movimentoReduzido && document.body.classList.contains("pg-inicio")) {
-  sessionStorage.setItem("camocim-abriu", "1");
+// sessionStorage pode faltar (navegador privado, página embutida): sem ele, a abertura simplesmente toca
+function jaAbriu() { try { return sessionStorage.getItem("camocim-abriu"); } catch { return null; } }
+function marcarAbriu() { try { sessionStorage.setItem("camocim-abriu", "1"); } catch {} }
+if (!jaAbriu() && !movimentoReduzido && document.body.classList.contains("pg-inicio")) {
+  marcarAbriu();
   const capa = document.createElement("div");
   capa.className = "abertura";
   capa.setAttribute("aria-hidden", "true");

@@ -77,6 +77,7 @@ function pagina({ arquivo, titulo, descricao, corpo, script, tema = "escuro", cl
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(titulo)}</title>
+<meta name="claude:search" content="Proposta de site (demonstração, não oficial) para a Fazenda Camocim, café orgânico e biodinâmico de Pedra Azul, no Espírito Santo. A pessoa rola pela história da fazenda, revela o olho do jacu, vê um café por tela com preço, monta a ficha do café ideal e calcula a visita guiada. Fotos da serra em tela cheia, palavras gigantes em Bodoni e cores tiradas das embalagens.">
 <meta name="description" content="${esc(descricao)}">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="${esc(titulo)}">
