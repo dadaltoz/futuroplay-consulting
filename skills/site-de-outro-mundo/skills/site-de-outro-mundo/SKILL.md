@@ -211,6 +211,11 @@ O mesmo site foi de "tosco" para 8 com quatro mudanças. Elas são o piso para q
 - **O que ainda faltava para o 10:** a embalagem verdadeira da marca (pedir a foto à empresa), matéria em movimento filmada (calda escorrendo, respingo) e uma troca de material entre as seções (vidro da vitrine, gelo, papel).
 
 ## Lições do teste da Fazenda Camocim (16/12/2026)
+Nota do Lucas: **9/10** ("para um feijão com arroz, 10/10"). O piso está resolvido: marca, fotos em 4K, uma tela por produto, simulador, zero recusas. O que faltou para o 10 foi **ousadia**. A partir daqui, todo site leva pelo menos uma aposta além do piso, decidida no conceito (etapa 5) e não no fim:
+- **Matéria filmada como capítulo:** um vídeo gerado no Nim, preso à rolagem, da matéria do ofício em movimento (na Camocim seria a cereja caindo e quicando no terreiro, a torra, o café escorrendo).
+- **Uma peça que atravessa as abas:** o símbolo da marca (o jacu, o grão) sai de uma aba e chega na outra pela transição, em vez de cada aba começar do zero.
+- **Uma cena que só aquele negócio tem,** grande o bastante para virar o print que a pessoa manda para alguém.
+Escreva a aposta no `roteiro.md` com o custo (créditos e peso da pasta) e confira com o revisor às cegas se ela subiu a nota de "vontade em 3 s".
 - **Foto pequena do cliente vira 4K antes do código.** O site antigo tinha fotos de 900 a 1.900 px e embalagens de 500 px. Ampliadas no SeedVR2 (cerca de 83 créditos no total), viraram fotos de 3.840 px e embalagens de 2.096 × 2.592. Cada ampliação entra na lista das peças ilustrativas, com o pedido da foto original.
 - **Confira o rótulo ampliado a 200%.** Letra grande e logo saem fiéis; letra miúda (selo, tabela) pode sair embaralhada. Se embaralhou, a peça aparece menor ou a letra miúda fica fora do enquadramento.
 - **Vídeo com frase queimada na imagem entra inteiro, sem palavra gigante por cima.** O filme da Camocim já escreve "a força e a excelência da terra para o mundo"; por cima dele, só as notas dos cantos e o botão.
