@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marbrasa · Do bloco ao projeto</title>
+<meta name="description" content="Mármores, granitos e quartzitos de pedreiras exclusivas, em Cachoeiro de Itapemirim (ES). Veja cada pedra, de onde ela vem e onde ela pode ir.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Marbrasa · Do bloco ao projeto">
+<meta property="og:description" content="Mármores, granitos e quartzitos de pedreiras exclusivas, há 57 anos.">
+<meta property="og:image" content="/img/cenas/forest-wave-1600.webp">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff2">
+<link rel="icon" href="/marca/simbolo.png">
+<link rel="preload" as="image" href="/img/cenas/forest-wave-fosco-1600.webp" imagesrcset="/img/cenas/forest-wave-fosco-960.webp 960w, /img/cenas/forest-wave-fosco-1600.webp 1600w, /img/cenas/forest-wave-fosco-2400.webp 2400w" imagesizes="100vw" media="(min-width:700px)">
+<link rel="preload" as="image" href="/img/cenas/forest-wave-cel-fosco-1000.webp" imagesrcset="/img/cenas/forest-wave-cel-fosco-600.webp 600w, /img/cenas/forest-wave-cel-fosco-1000.webp 1000w" imagesizes="100vw" media="(max-width:699px)">
+<script type="module" src="/src/inicio.js"></script>
+</head>
+<body class="pagina-inicio">
+<!--cabecalho:inicio:escuro-->
+<main id="conteudo">
+  <section class="tear" data-tear aria-labelledby="titulo-inicio">
+    <picture class="tear__fosco">
+      <source media="(max-width:699px)" srcset="/img/cenas/forest-wave-cel-fosco-600.webp 600w, /img/cenas/forest-wave-cel-fosco-1000.webp 1000w" sizes="100vw">
+      <img src="/img/cenas/forest-wave-fosco-1600.webp" srcset="/img/cenas/forest-wave-fosco-960.webp 960w, /img/cenas/forest-wave-fosco-1600.webp 1600w, /img/cenas/forest-wave-fosco-2400.webp 2400w" sizes="100vw" alt="" width="5072" height="3012" fetchpriority="high">
+    </picture>
+    <picture class="tear__polido">
+      <source media="(max-width:699px)" srcset="/img/cenas/forest-wave-cel-600.webp 600w, /img/cenas/forest-wave-cel-1000.webp 1000w" sizes="100vw">
+      <img data-polido src="/img/cenas/forest-wave-1600.webp" srcset="/img/cenas/forest-wave-960.webp 960w, /img/cenas/forest-wave-1600.webp 1600w, /img/cenas/forest-wave-2400.webp 2400w" sizes="100vw" alt="Chapa de quartzito Forest Wave polida, verde-azulada com veios claros" width="5072" height="3012" decoding="async">
+    </picture>
+    <canvas class="tear__tela" data-tela aria-hidden="true"></canvas>
+    <div class="tear__laminas" data-laminas aria-hidden="true"></div>
+    <div class="tear__sombra" aria-hidden="true"></div>
+
+    <p class="tear__etiqueta etiqueta">
+      <span>Quartzito <b>Forest Wave</b></span>
+      <span>Pedreira exclusiva · Bahia</span>
+      <span data-acabamento>Acabamento: <b>polido</b></span>
+      <span class="tear__medidor" data-medidor hidden><i style="--polido:0"></i><span class="num" data-porcento>0 %</span> polida</span>
+    </p>
+
+    <div class="tear__texto">
+      <h1 id="titulo-inicio">Do bloco ao projeto.</h1>
+      <p>Mármores, granitos e quartzitos de pedreiras exclusivas, há 57 anos.</p>
+      <div class="tear__botoes">
+        <a class="botao botao--cheio" href="/pedras.html">Ver as pedras</a>
+        <button class="seta tear__polir" type="button" data-polir-tudo hidden>Polir a chapa inteira</button>
+      </div>
+      <p class="tear__dica apoio" data-dica hidden><span class="so-mouse">Passe o mouse na chapa para polir.</span><span class="so-dedo">Deslize o dedo de lado na chapa para polir.</span></p>
+    </div>
+  </section>
+
+  <section class="faixa faixa--clara familias" aria-labelledby="t-familias">
+    <div class="largo">
+      <header class="cabeca-secao">
+        <h2 id="t-familias">Três famílias de pedra.<br><span class="apoio">27 materiais, das rochas clássicas às exóticas.</span></h2>
+      </header>
+    </div>
+    <!-- Serraria: cada família entra como um bloco que o fio diamantado corta e o polimento revela.
+         Sem JS ou com movimento reduzido, os três blocos aparecem prontos, um embaixo do outro. -->
+    <div class="serraria" data-serraria>
+      <ol class="serraria__regua" aria-hidden="true"><li></li><li></li><li></li></ol>
+      <article class="bloco" data-bloco="0">
+        <figure class="bloco__chapa">
+          <img class="bloco__fosca" src="/img/pedras/via-lactea-1841.webp" srcset="/img/pedras/via-lactea-960.webp 960w, /img/pedras/via-lactea-1600.webp 1600w, /img/pedras/via-lactea-1841.webp 1841w" sizes="100vw" alt="" aria-hidden="true" width="1841" height="1143" loading="lazy" decoding="async">
+          <img class="bloco__polida" src="/img/pedras/via-lactea-1841.webp" srcset="/img/pedras/via-lactea-960.webp 960w, /img/pedras/via-lactea-1600.webp 1600w, /img/pedras/via-lactea-1841.webp 1841w" sizes="100vw" alt="Chapa de Via Láctea · granito" width="1841" height="1143" loading="lazy" decoding="async">
+          <span class="bloco__luz" aria-hidden="true"></span>
+          <figcaption class="bloco__legenda">Via Láctea · granito</figcaption>
+        </figure>
+        <span class="bloco__fio" aria-hidden="true"></span>
+        <div class="bloco__texto">
+          <h3>Granitos <span class="bloco__qtd num">7 pedras</span></h3>
+          <p>Os granitos da Marbrasa se destacam pela alta resistência: uso interno e externo, em bancada, piso e escada.</p>
+          <a class="seta" href="/pedras.html?familia=granitos">Ver os granitos</a>
+        </div>
+      </article>
+      <article class="bloco" data-bloco="1">
+        <figure class="bloco__chapa">
+          <img class="bloco__fosca" src="/img/pedras/super-white-1740.webp" srcset="/img/pedras/super-white-960.webp 960w, /img/pedras/super-white-1600.webp 1600w, /img/pedras/super-white-1740.webp 1740w" sizes="100vw" alt="" aria-hidden="true" width="1740" height="1046" loading="lazy" decoding="async">
+          <img class="bloco__polida" src="/img/pedras/super-white-1740.webp" srcset="/img/pedras/super-white-960.webp 960w, /img/pedras/super-white-1600.webp 1600w, /img/pedras/super-white-1740.webp 1740w" sizes="100vw" alt="Chapa de Super White · mármore" width="1740" height="1046" loading="lazy" decoding="async">
+          <span class="bloco__luz" aria-hidden="true"></span>
+          <figcaption class="bloco__legenda">Super White · mármore</figcaption>
+        </figure>
+        <span class="bloco__fio" aria-hidden="true"></span>
+        <div class="bloco__texto">
+          <h3>Mármores <span class="bloco__qtd num">9 pedras</span></h3>
+          <p>Veios delicados, da pedreira Alto Gironda, em Cachoeiro de Itapemirim. Cinco deles são translúcidos.</p>
+          <a class="seta" href="/pedras.html?familia=marmores">Ver os mármores</a>
+        </div>
+      </article>
+      <article class="bloco" data-bloco="2">
+        <figure class="bloco__chapa">
+          <img class="bloco__fosca" src="/img/pedras/wild-forest-2560.webp" srcset="/img/pedras/wild-forest-960.webp 960w, /img/pedras/wild-forest-1600.webp 1600w, /img/pedras/wild-forest-2560.webp 2560w" sizes="100vw" alt="" aria-hidden="true" width="2560" height="1520" loading="lazy" decoding="async">
+          <img class="bloco__polida" src="/img/pedras/wild-forest-2560.webp" srcset="/img/pedras/wild-forest-960.webp 960w, /img/pedras/wild-forest-1600.webp 1600w, /img/pedras/wild-forest-2560.webp 2560w" sizes="100vw" alt="Chapa de Wild Forest · quartzito, pedreira exclusiva na Bahia" width="2560" height="1520" loading="lazy" decoding="async">
+          <span class="bloco__luz" aria-hidden="true"></span>
+          <figcaption class="bloco__legenda">Wild Forest · quartzito, pedreira exclusiva na Bahia</figcaption>
+        </figure>
+        <span class="bloco__fio" aria-hidden="true"></span>
+        <div class="bloco__texto">
+          <h3>Quartzitos <span class="bloco__qtd num">11 pedras</span></h3>
+          <p>Nas fichas: absorção muito baixa e abrasão muito alta. Indicados até para pavimentos de alto tráfego.</p>
+          <a class="seta" href="/pedras.html?familia=quartzitos">Ver os quartzitos</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="faixa faixa--escura romaneio" aria-labelledby="t-romaneio">
+    <div class="largo">
+      <header class="cabeca-secao">
+        <h2 id="t-romaneio">Da pedreira à obra, a mesma empresa.</h2>
+        <p class="apoio">Pioneira no segmento, com 5 pedreiras exclusivas no Espírito Santo e na Bahia, e venda em todos os continentes.</p>
+      </header>
+      <ol class="romaneio__lista">
+      <li class="romaneio__linha surge">
+        <span class="romaneio__n num">01</span>
+        <h3>Pedreira</h3>
+        <p>A Marbrasa extrai mármores, granitos e quartzitos de pedreiras exclusivas, com equipamentos de grande porte e mão de obra qualificada e treinada.<br><a class="seta" href="/pedreiras.html">Conhecer as pedreiras</a></p>
+        <img class="" src="/img/cenas/frente-lavra-1280.webp" srcset="/img/cenas/frente-lavra-640.webp 640w, /img/cenas/frente-lavra-1280.webp 1280w, /img/cenas/frente-lavra-2000.webp 2000w" sizes="(max-width:860px) 100vw, 34vw" alt="Frente de lavra de pedreira da Marbrasa" width="2731" height="1536" loading="lazy" decoding="async">
+      </li>
+      <li class="romaneio__linha surge">
+        <span class="romaneio__n num">02</span>
+        <h3>Pátio de blocos</h3>
+        <p>Com sede em Cachoeiro de Itapemirim, no Espírito Santo, a Marbrasa é referência em seu polo industrial. Daqui, a pedra vai para todos os continentes.<br><a class="seta" href="/a-marbrasa.html">A Marbrasa</a></p>
+        <img class="" src="/img/cenas/patio-blocos-1280.webp" srcset="/img/cenas/patio-blocos-640.webp 640w, /img/cenas/patio-blocos-1280.webp 1280w, /img/cenas/patio-blocos-2000.webp 2000w" sizes="(max-width:860px) 100vw, 34vw" alt="Blocos de pedra no pátio da Marbrasa" width="2200" height="1466" loading="lazy" decoding="async">
+      </li>
+      <li class="romaneio__linha surge">
+        <span class="romaneio__n num">03</span>
+        <h3>Marmoraria</h3>
+        <p>Bancadas, pisos, painéis, soleiras e móveis em pedra, sob medida.<br><a class="seta" href="/marmoraria.html">Ver a marmoraria</a></p>
+        <img class="" src="/img/cenas/acab-polido-1024.webp" srcset="/img/cenas/acab-polido-640.webp 640w, /img/cenas/acab-polido-1024.webp 1024w" sizes="(max-width:860px) 100vw, 34vw" alt="Granito Preto São Gabriel polido numa obra" width="1024" height="768" loading="lazy" decoding="async">
+      </li>
+      <li class="romaneio__linha surge">
+        <span class="romaneio__n num">04</span>
+        <h3>Projeto</h3>
+        <p>No Loft Marbrasa, da Stone Fair 2026, a pedra aparece em mobiliário, adornos, puxadores e detalhes de arquitetura. Projeto do arquiteto Lucas Pianes.<br><a class="seta" href="/a-marbrasa.html#feira">Ver o Loft</a></p>
+        <img class="" src="/img/cenas/loft-9-1280.webp" srcset="/img/cenas/loft-9-640.webp 640w, /img/cenas/loft-9-1280.webp 1280w, /img/cenas/loft-9-2000.webp 2000w" sizes="(max-width:860px) 100vw, 34vw" alt="Loft Marbrasa na Cachoeiro Stone Fair 2026" width="6697" height="4465" loading="lazy" decoding="async">
+      </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faixa faixa--branca rua" aria-labelledby="t-rua">
+    <div class="largo rua__grade">
+      <div class="rua__texto">
+        <h2 id="t-rua">Rua de Blocos, Stone Fair 2026.</h2>
+        <p>Na Cachoeiro Stone Fair 2026, a Marbrasa levou sete materiais para a Rua de Blocos. Escolha uma chapa para ver a ficha.</p>
+      </div>
+      <ul class="cavalete"><li><a href="/pedras.html#crema-avore" class="cavalete__chapa"><img class="" src="/img/pedras/crema-avore-1600.webp" srcset="/img/pedras/crema-avore-480.webp 480w, /img/pedras/crema-avore-960.webp 960w, /img/pedras/crema-avore-1600.webp 1600w" sizes="(max-width:860px) 40vw, 14vw" alt="" width="3888" height="2313" loading="lazy" decoding="async"><span class="etiqueta"><b>Crema Avore</b><br>Quartzito</span></a></li><li><a href="/pedras.html#forest-wave" class="cavalete__chapa"><img class="" src="/img/pedras/forest-wave-1600.webp" srcset="/img/pedras/forest-wave-480.webp 480w, /img/pedras/forest-wave-960.webp 960w, /img/pedras/forest-wave-1600.webp 1600w" sizes="(max-width:860px) 40vw, 14vw" alt="" width="5072" height="3012" loading="lazy" decoding="async"><span class="etiqueta"><b>Forest Wave</b><br>Quartzito</span></a></li><li><a href="/pedras.html#gaya" class="cavalete__chapa"><img class="" src="/img/pedras/gaya-800.webp" srcset="/img/pedras/gaya-480.webp 480w, /img/pedras/gaya-800.webp 800w" sizes="(max-width:860px) 40vw, 14vw" alt="" width="800" height="509" loading="lazy" decoding="async"><span class="etiqueta"><b>Gaya</b><br>Quartzito</span></a></li><li><a href="/pedras.html#medusa" class="cavalete__chapa"><img class="" src="/img/pedras/medusa-800.webp" srcset="/img/pedras/medusa-480.webp 480w, /img/pedras/medusa-800.webp 800w" sizes="(max-width:860px) 40vw, 14vw" alt="" width="800" height="509" loading="lazy" decoding="async"><span class="etiqueta"><b>Medusa</b><br>Mármore</span></a></li><li><a href="/pedras.html#crystal-ice" class="cavalete__chapa"><img class="" src="/img/pedras/crystal-ice-800.webp" srcset="/img/pedras/crystal-ice-480.webp 480w, /img/pedras/crystal-ice-800.webp 800w" sizes="(max-width:860px) 40vw, 14vw" alt="" width="800" height="509" loading="lazy" decoding="async"><span class="etiqueta"><b>Crystal Ice</b><br>Mármore</span></a></li><li><a href="/pedras.html#branco-classico" class="cavalete__chapa"><img class="" src="/img/pedras/branco-classico-800.webp" srcset="/img/pedras/branco-classico-480.webp 480w, /img/pedras/branco-classico-800.webp 800w" sizes="(max-width:860px) 40vw, 14vw" alt="" width="800" height="509" loading="lazy" decoding="async"><span class="etiqueta"><b>Branco Clássico</b><br>Mármore</span></a></li><li><a href="/pedras.html#preto-sao-gabriel" class="cavalete__chapa"><img class="" src="/img/pedras/preto-sao-gabriel-800.webp" srcset="/img/pedras/preto-sao-gabriel-480.webp 480w, /img/pedras/preto-sao-gabriel-800.webp 800w" sizes="(max-width:860px) 40vw, 14vw" alt="" width="800" height="509" loading="lazy" decoding="async"><span class="etiqueta"><b>Preto São Gabriel</b><br>Granito</span></a></li></ul>
+    </div>
+  </section>
+
+  <section class="fecho" aria-labelledby="t-fecho">
+    <img class="fecho__fundo" src="/img/cenas/crema-close-1280.webp" srcset="/img/cenas/crema-close-640.webp 640w, /img/cenas/crema-close-1280.webp 1280w, /img/cenas/crema-close-2000.webp 2000w" sizes="100vw" alt="" width="5571" height="3315" loading="lazy" decoding="async">
+    <div class="fecho__texto">
+      <h2 id="t-fecho">Escolheu a pedra?<br>Fale com vendas.</h2>
+      <p>Mande o nome da pedra e o projeto. A equipe responde pelo WhatsApp.</p>
+      <div class="fecho__botoes">
+        <a class="botao botao--cheio" data-zap="Olá! Vim pelo site e quero falar com vendas." href="https://api.whatsapp.com/send?phone=5528999136971&amp;text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20vendas." target="_blank" rel="noopener">Falar com vendas</a>
+        <a class="botao" href="https://marbrasa.com.br/wp-content/uploads/2026/12/PT-WEB-CATALOGO-MARBRASA.pdf" target="_blank" rel="noopener">Baixar o catálogo (PDF)</a>
+      </div>
+      <p class="etiqueta">Fundo: quartzito Crema, de perto (foto da Marbrasa).</p>
+    </div>
+  </section>
+</main>
+<!--rodape-->
+</body>
+</html>

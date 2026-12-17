@@ -1,0 +1,17 @@
+computador: 0 erros, 0 arquivos que não carregaram, peso 1.3 MB
+   LCP 0.14 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+   Recusas contáveis (meta zero): 3 seções · fontes Hanken Grotesk, Marcellus, Arial
+celular: 0 erros, 0 arquivos que não carregaram, peso 1.5 MB
+   LCP 0.12 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+   !  nenhum botão de ação (pedir, orçamento, WhatsApp, comprar…) na primeira tela
+tablet: 0 erros, 0 arquivos que não carregaram, peso 1.5 MB
+   LCP 0.11 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+tela-grande: 0 erros, 0 arquivos que não carregaram, peso 1.9 MB
+   LCP 0.15 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+celular-320: 0 erros, 0 arquivos que não carregaram, peso 0.7 MB
+   LCP 0.08 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+movimento-reduzido: 0 erros, 0 arquivos que não carregaram, peso 0.7 MB
+   LCP 0.06 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+sem-javascript: 0 erros, 0 arquivos que não carregaram, peso 1.3 MB
+   LCP 0 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+Prints em projetos/marbrasa/conferencia/pedreiras. Agora olhe um por um.

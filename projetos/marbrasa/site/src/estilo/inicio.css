@@ -1,0 +1,100 @@
+/* ===== O tear: a chapa fosca, o símbolo polido nela e a mão que pole o resto ===== */
+.tear{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--preto-sao-gabriel);color:var(--giz);touch-action:pan-y}
+.tear picture,.tear img,.tear__tela{position:absolute;inset:0;width:100%;height:100%}
+.tear img{object-fit:cover}
+.tear__polido{z-index:1}
+.js .tear__polido{visibility:hidden}         /* com JS, quem mostra o polido é a tela */
+.tear__tela{z-index:2;cursor:crosshair}
+.tear__laminas{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tear__laminas i{position:absolute;top:0;will-change:transform,opacity;
+  /* Lâmina de aço do tear: aço escovado (riscos finos na vertical), luz no meio e fio claro embaixo */
+  background:
+    linear-gradient(to top,rgba(255,255,255,.95) 0,rgba(255,255,255,.95) 2px,transparent 2px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.06) 1px 3px),
+    linear-gradient(90deg,#3d4046 0%,#9da1a8 28%,#e4e6ea 48%,#b7bbc2 62%,#55585e 100%);
+  box-shadow:0 0 0 1px rgba(15,15,18,.45),0 22px 40px rgba(0,0,0,.45)}
+.tear__sombra{position:absolute;inset:auto 0 0 0;height:46%;z-index:4;pointer-events:none;background:linear-gradient(to top,rgba(15,15,18,.92) 0%,rgba(15,15,18,.66) 42%,rgba(15,15,18,0) 100%)}
+.tear__texto{position:absolute;z-index:5;left:var(--margem);right:var(--margem);bottom:clamp(28px,6vh,64px);max-width:40rem}
+.tear__texto h1{font-size:var(--t5);margin-bottom:.35em}
+.tear__texto>p{font-size:var(--t1);line-height:1.35;max-width:30rem;color:#D9D8DC}
+.tear__botoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.tear__dica{margin:14px 0 0;font-size:var(--t-1)}
+.so-dedo{display:none}
+@media (hover:none){.so-mouse{display:none}.so-dedo{display:inline}}
+.tear__etiqueta{position:absolute;z-index:5;right:var(--margem);bottom:clamp(28px,6vh,64px);display:grid;gap:4px;padding:12px 14px;border-left:3px solid var(--giz);background:rgba(15,15,18,.55);color:var(--giz);min-width:15rem}
+.tear__medidor{display:flex;align-items:center;gap:8px;margin-top:6px}
+.tear__medidor i{position:relative;display:block;width:96px;height:3px;background:rgba(236,235,238,.25)}
+.tear__medidor i::after{content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--polido));background:var(--gaya);transition:transform .25s}
+.tear.pronto .tear__medidor i::after{background:var(--giz)}
+@media (max-width:860px){
+  .tear{height:92svh}
+  .tear__etiqueta{top:84px;bottom:auto;right:var(--margem);min-width:0;font-size:12px}
+  .tear__texto>p{font-size:var(--t0)}
+}
+
+/* ===== cabeça de seção ===== */
+.cabeca-secao{max-width:46rem;margin-bottom:clamp(40px,6vw,80px)}
+.cabeca-secao h2{font-size:var(--t4)}
+.cabeca-secao h2 .apoio{font-size:.55em}
+.cabeca-secao>p{margin-top:1em;font-size:var(--t1);line-height:1.4}
+.seta{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;line-height:1.2}
+.seta::after{content:"→";transition:transform var(--rapido)}
+.seta:hover::after{transform:translateX(4px)}
+
+/* ===== famílias: chapas em largura grande, alturas diferentes ===== */
+.familia{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:end;padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--linha-claro)}
+.familia h3{font-size:var(--t4);margin:.15em 0 .4em}
+.familia p{max-width:var(--coluna-texto)}
+.familia__chapa{margin:0;justify-self:end;width:100%}
+.familia__chapa img{width:100%;max-width:800px;margin-left:auto;object-fit:cover;border-radius:var(--raio)}
+.familia--0 .familia__chapa img{aspect-ratio:16/6}
+.familia--1 .familia__chapa img{aspect-ratio:16/8;max-width:760px}
+.familia--2 .familia__chapa img{aspect-ratio:16/10;max-width:800px}
+.familia__chapa figcaption{margin-top:8px;text-align:right;color:var(--etiqueta)}
+@media (max-width:860px){.familia{grid-template-columns:1fr}.familia__chapa{order:-1}}
+
+/* ===== romaneio: as quatro paradas da pedra ===== */
+.romaneio__lista{list-style:none;margin:0;padding:0;counter-reset:x}
+.romaneio__linha{display:grid;grid-template-columns:72px minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:clamp(16px,3vw,40px);align-items:start;padding:32px 0;border-top:1px solid var(--linha-escuro)}
+.romaneio__n{font:400 var(--t2)/1 var(--letra-exibicao);color:var(--etiqueta-escuro)}
+.romaneio__linha h3{font-size:var(--t3)}
+.romaneio__linha p{color:#CFCED3;max-width:28rem}
+.romaneio__linha img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--raio)}
+.romaneio__linha:nth-child(2) img{aspect-ratio:16/9}
+.romaneio__linha:nth-child(4) img{aspect-ratio:3/4;max-height:520px}
+@media (max-width:860px){.romaneio__linha{grid-template-columns:48px 1fr}.romaneio__linha p,.romaneio__linha img{grid-column:2}}
+
+/* ===== rua de blocos: chapas em pé, como no cavalete ===== */
+.rua__grade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:end}
+.rua h2{font-size:var(--t4);margin-bottom:.4em}
+.cavalete{list-style:none;margin:0;padding:0 0 8px;display:flex;gap:12px;align-items:flex-end;overflow-x:auto;scroll-snap-type:x mandatory}
+.cavalete li{flex:1 0 96px;scroll-snap-align:start}
+.cavalete__chapa{display:block;text-decoration:none}
+.cavalete__chapa img{width:100%;aspect-ratio:1/2.6;object-fit:cover;border-radius:var(--raio);transform-origin:bottom center;transition:transform var(--medio) var(--curva-saida),box-shadow var(--medio)}
+.cavalete li:nth-child(even) .cavalete__chapa img{aspect-ratio:1/2.3}
+.cavalete__chapa:hover img,.cavalete__chapa:focus-visible img{transform:translateY(-10px);box-shadow:0 16px 30px rgba(15,15,18,.25)}
+.cavalete .etiqueta{display:block;margin-top:10px}
+@media (max-width:860px){.rua__grade{grid-template-columns:1fr}.cavalete li{flex-basis:38vw}}
+
+/* ===== fecho sobre o quartzito Crema ===== */
+.fecho{position:relative;min-height:80vh;display:grid;align-items:center;padding:clamp(64px,10vw,140px) var(--margem);color:var(--grafite);overflow:hidden}
+.fecho__fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fecho__texto{position:relative;max-width:36rem;background:rgba(247,247,248,.86);padding:clamp(24px,4vw,48px);border-left:3px solid var(--grafite)}
+.fecho h2{font-size:var(--t4);margin-bottom:.4em}
+.fecho__botoes{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.fecho .botao--cheio{background:var(--grafite);color:var(--giz);border-color:var(--grafite)}
+/* O botão de polir e a dica guardam o lugar desde o começo: o título não pula quando eles aparecem */
+.js .tear__texto [data-polir-tudo][hidden]{display:inline-flex!important;visibility:hidden}
+.js .tear__texto [data-dica][hidden]{display:block!important;visibility:hidden}
+
+/* As três famílias não repetem a mesma composição */
+@media (min-width:861px){
+  .familia--1{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+  .familia--1 .familia__chapa{order:-1;justify-self:start}
+  .familia--1 .familia__chapa img{margin-left:0}
+  .familia--1 .familia__chapa figcaption{text-align:left}
+  .familia--2{grid-template-columns:1fr;gap:0}
+  .familia--2 .familia__chapa img{aspect-ratio:21/8;max-width:none}
+  .familia--2 .familia__texto{max-width:var(--coluna-texto);margin-top:clamp(24px,3vw,40px)}
+}
+@media (min-width:861px){.familia--2 .familia__chapa{order:-1}.familia--2 .familia__chapa figcaption{text-align:left}}

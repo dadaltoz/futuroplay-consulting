@@ -1,0 +1,787 @@
+[
+ {
+  "texto": "Pular para o conteúdo (#conteudo)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Marbrasa, página inicial (/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Pedras (/pedras.html)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Pedreiras (/pedreiras.html)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Marmoraria (/marmoraria.html)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "A Marbrasa (/a-marbrasa.html)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Contato (/contato.html)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20vendas.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "1º semestre de 2024 (https://marbrasa.com.br/wp-content/uploads/2024/04/Relatorio-de-Transparencia-e-Igualdade-Salarial-de-Mulheres-e-Homens-1o-Semestre-2024.zip)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "2º semestre de 2024 (https://marbrasa.com.br/wp-content/uploads/2024/12/RELATORIO-TRANSPARENCIA-E-IGUALDADE-SALARIAL-2o-SEMESTRE-2024-MARBRASA.pdf)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "2025 (https://marbrasa.com.br/wp-content/uploads/2025/03/Relatorio-Marbrasa-Igualdade.pdf)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "2º semestre de 2025 (https://marbrasa.com.br/wp-content/uploads/2025/09/2o-Semestre-2025.-Lei-14.6112023.pdf)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "1º semestre de 2026 (https://marbrasa.com.br/wp-content/uploads/2026/03/Marbrasa-Relatorio-de-igualdade-salarial-do-1o-semestre-de-2026.pdf)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "2º semestre de 2026 (https://marbrasa.com.br/wp-content/uploads/2026/09/Marbrasa-Relatorio-de-igualdade-salarial-do-2o-semestre-de-2026.pdf)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Quartzito Crema Avore (/pedras.html#crema-avore)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Quartzito Forest Wave (/pedras.html#forest-wave)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Quartzito Gaya (/pedras.html#gaya)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Mármore Medusa (/pedras.html#medusa)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Mármore Crystal Ice (/pedras.html#crystal-ice)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Mármore Branco Clássico (/pedras.html#branco-classico)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Granito Preto São Gabriel (/pedras.html#preto-sao-gabriel)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Ver as oportunidades abertas (https://marbrasa.com.br/trabalhe-conosco/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Granito, mármore e quartzito: características e usos (https://marbrasa.com.br/granito-marmore-e-quartzito-caracteristicas-e-usos-das-rochas-ornamentais/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Acabamentos de superfícies (https://marbrasa.com.br/acabamentos-de-superficies/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Entenda a diferença entre granito, mármore e quartzito (https://marbrasa.com.br/entenda-a-diferenca-entre-granito-marmore-e-quartzito/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Impermeabilizantes e hidrofugantes (https://marbrasa.com.br/impermeabilizantes-e-hidrofugantes/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Marbrasa na Cachoeiro Stone Fair 2026 (https://marbrasa.com.br/marbrasa-na-cachoeiro-stone-fair-2026/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Outubro Rosa: prevenção e autocuidado (https://marbrasa.com.br/outubro-rosa-marbrasa-reforca-a-importancia-da-prevencao-e-do-autocuidado/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Dia das Crianças com sessão de cinema para os filhos dos col (https://marbrasa.com.br/marbrasa-celebra-o-dia-das-criancas-com-sessao-especial-de-cinema-para-colaboradores-e-seus-filhos/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "+55 (28) 2101-5255 (tel:+552821015255)",
+  "ok": true,
+  "nota": "contato (não testado ao vivo)"
+ },
+ {
+  "texto": "marbrasa@marbrasa.com.br (mailto:marbrasa@marbrasa.com.br)",
+  "ok": true,
+  "nota": "contato (não testado ao vivo)"
+ },
+ {
+  "texto": "Instagram @marbrasaoficial (https://www.instagram.com/marbrasaoficial/)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "LinkedIn (https://br.linkedin.com/company/marbrasa)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "YouTube (https://www.youtube.com/@marbrasa9146)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Facebook (https://www.facebook.com/marbrasa)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Falar com vendas no WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20falar%20com%20vendas.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Abrir no mapa (https://www.google.com/maps/search/?api=1&query=Avenida%20Francisco%20Mardegan%2C%20631%2C%20Cachoeiro%20de%20Itapemirim%2C%20ES)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Português (https://marbrasa.com.br/wp-content/uploads/2026/12/PT-WEB-CATALOGO-MARBRASA.pdf)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "English (https://marbrasa.com.br/wp-content/uploads/2026/12/EN-WEB-CATALOG-MARBRASA.pdf)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Español (https://marbrasa.com.br/wp-content/uploads/2026/12/ES-WEB-CATALOGO-MARBRASA.pdf)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Pasta de downloads da Marbrasa (https://www.dropbox.com/scl/fo/42w84rzgza910eywmaqtk/APlhjYeD9PMw-zB9oeYfhls?rlkey=ynygexiukfhlyb7qtrqgukoan&e=1&st=uavvyxph&dl=0)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Banco de talentos e vagas (https://marbrasa.com.br/trabalhe-conosco/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Instagram (https://www.instagram.com/marbrasaoficial/)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ver os granitos (/pedras.html?familia=granitos)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Ver os mármores (/pedras.html?familia=marmores)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Ver os quartzitos (/pedras.html?familia=quartzitos)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Ver o Loft (/a-marbrasa.html#feira)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Crema Avore Quartzito (/pedras.html#crema-avore)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Forest Wave Quartzito (/pedras.html#forest-wave)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Gaya Quartzito (/pedras.html#gaya)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Medusa Mármore (/pedras.html#medusa)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Crystal Ice Mármore (/pedras.html#crystal-ice)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Branco Clássico Mármore (/pedras.html#branco-classico)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Preto São Gabriel Granito (/pedras.html#preto-sao-gabriel)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Baixar o catálogo (PDF) (https://marbrasa.com.br/wp-content/uploads/2026/12/PT-WEB-CATALOGO-MARBRASA.pdf)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Enviar meu projeto (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20enviar%20um%20projeto%20para%20a%20Marmoraria%20Marbrasa.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Baixar imagens das pedras em alta (https://www.dropbox.com/scl/fo/42w84rzgza910eywmaqtk/APlhjYeD9PMw-zB9oeYfhls?rlkey=ynygexiukfhlyb7qtrqgukoan&e=1&st=uavvyxph&dl=0)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Preto São Gabriel Granito Pedreira Itagraúna · Colatina/ES (#preto-sao-gabriel)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Branco Desiree Granito Pedreira Itanorte · São Domingo do No (#branco-desiree)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Verde Labrador Granito Pedreira Itaguandú · Baixo Guandú/ES (#verde-labrador)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Marrom Grafite Granito Origem: [confirmar com a empresa] (#marrom-grafite)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Cinza Corumbá Granito Origem: [confirmar com a empresa] (#cinza-corumba)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Via Lactea Granito Origem: [confirmar com a empresa] (#via-lactea)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Cinza Castelo Granito Origem: [confirmar com a empresa] (#cinza-castelo)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Branco Clássico Mármore Pedreira Alto Gironda · Cachoeiro de (#branco-classico)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Branco Cachoeiro Mármore Pedreira Alto Gironda · Cachoeiro d (#branco-cachoeiro)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Portinari Mármore Pedreira Alto Gironda · Cachoeiro de Itape (#portinari)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Chocorosa Mármore Pedreira Alto Gironda · Cachoeiro de Itape (#chocorosa)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Medusa Mármore Pedreira Alto Gironda · Cachoeiro de Itapemir (#medusa)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Crystal Panda Mármore Pedreira Alto Gironda · Cachoeiro de I (#crystal-panda)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Crystal Ice Mármore Pedreira Alto Gironda · Cachoeiro de Ita (#crystal-ice)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Cintilante Mármore Pedreira Alto Gironda · Cachoeiro de Itap (#cintilante)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Super White Mármore Origem: [confirmar com a empresa] (#super-white)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Gaya Quartzito Pedreira Itagaya · Campo Formoso/BA (#gaya)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Gaya Bourdeaux Quartzito Pedreira Itagaya · Campo Formoso/BA (#gaya-bourdeaux)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Crema Avore Quartzito Pedreira Itaouro · Gentio do Ouro/BA (#crema-avore)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Vênus Quartzito Pedreira Itaouro · Gentio do Ouro/BA (#venus)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Forest Wave Quartzito Pedreira exclusiva · BA (#forest-wave)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Wild Forest Quartzito Pedreira exclusiva · BA (#wild-forest)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Gaya White Quartzito Origem: [confirmar com a empresa] (#gaya-white)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Emerald Green Quartzito Origem: [confirmar com a empresa] (#emerald-green)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Belvedere Quartzito Origem: [confirmar com a empresa] (#belvedere)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Avohai Quartzito Origem: [confirmar com a empresa] (#avohai)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Green Borealis Quartzito Pedreira exclusiva · BA (#green-borealis)",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Granito%20Preto%20S%C3%A3o%20Gabriel.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Baixar imagens em alta (https://www.dropbox.com/scl/fo/42w84rzgza910eywmaqtk/APlhjYeD9PMw-zB9oeYfhls?rlkey=ynygexiukfhlyb7qtrqgukoan&e=1&st=uavvyxph&dl=0)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ver a pedreira Itagraúna (/pedreiras.html#itagrauna)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-preto-sao-gabriel/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Granito%20Branco%20Desiree.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-branco-desiree/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Granito%20Verde%20Labrador.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ver a pedreira Itaguandú (/pedreiras.html#itaguandu)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-verde-labrador/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Granito%20Marrom%20Grafite.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-marrom-grafiti/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Granito%20Cinza%20Corumb%C3%A1.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-cinza-corumba/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Granito%20Via%20Lactea.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-via-lactea/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Granito%20Cinza%20Castelo.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-cinza-castelo/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20M%C3%A1rmore%20Branco%20Cl%C3%A1ssico.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ver a pedreira Alto Gironda (/pedreiras.html#alto-gironda)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-branco-classico/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20M%C3%A1rmore%20Branco%20Cachoeiro.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-branco-cachoeiro/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20M%C3%A1rmore%20Portinari.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-portinari/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20M%C3%A1rmore%20Chocorosa.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-chocorosa/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20M%C3%A1rmore%20Medusa.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-medusa/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20M%C3%A1rmore%20Crystal%20Panda.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-crystal-panda/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20M%C3%A1rmore%20Crystal%20Ice.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-crystal-ice/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20M%C3%A1rmore%20Cintilante.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-cintilante/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20M%C3%A1rmore%20Super%20White.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-super-white/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Quartzito%20Gaya.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ver a pedreira Itagaya (/pedreiras.html#itagaya)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-gaya/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Quartzito%20Gaya%20Bourdeaux.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-gaya-bourdeaux/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Quartzito%20Crema%20Avore.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ver a pedreira Itaouro (/pedreiras.html#itaouro)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-venus/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Quartzito%20V%C3%AAnus.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Quartzito%20Forest%20Wave.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-forest-wave/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Quartzito%20Wild%20Forest.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-wild-forest/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Quartzito%20Gaya%20White.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-gaia-white/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Quartzito%20Emerald%20Green.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-emerald-green/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Quartzito%20Belvedere.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-belvedere/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Quartzito%20Avohai.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-avohai/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas sobre esta pedra (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20Quartzito%20Green%20Borealis.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ },
+ {
+  "texto": "Ambientes no site atual (https://marbrasa.com.br/ambientes-green-borealis/)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Conhecer a reserva (/a-marbrasa.html#esg)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Preto São Gabriel (/pedras.html#preto-sao-gabriel)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Gaya (/pedras.html#gaya)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Gaya Bourdeaux (/pedras.html#gaya-bourdeaux)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Verde Labrador (/pedras.html#verde-labrador)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Branco Cachoeiro (/pedras.html#branco-cachoeiro)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Branco Clássico (/pedras.html#branco-classico)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Crystal Ice (/pedras.html#crystal-ice)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Crystal Panda (/pedras.html#crystal-panda)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Medusa (/pedras.html#medusa)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Cintilante (/pedras.html#cintilante)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Crema Avore (/pedras.html#crema-avore)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Vênus (/pedras.html#venus)",
+  "ok": true,
+  "nota": "status 200"
+ },
+ {
+  "texto": "Falar com vendas no WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20blocos%20e%20chapas%20das%20pedreiras%20da%20Marbrasa.)",
+  "ok": false,
+  "nota": "não testável daqui: a rede desta sessão bloqueia o endereço (copiado do site atual da Marbrasa)"
+ }
+]

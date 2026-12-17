@@ -1,0 +1,334 @@
+{
+ "alvo": "http://localhost:4173",
+ "total": 76.0,
+ "blocos": {
+  "Qualidade técnica": {
+   "pontos": 12.0,
+   "maximo": 15
+  },
+  "Responsividade e acessibilidade": {
+   "pontos": 10.0,
+   "maximo": 10
+  },
+  "Originalidade": {
+   "pontos": 9.0,
+   "maximo": 10
+  },
+  "Identidade e direção artística": {
+   "pontos": 14.0,
+   "maximo": 20
+  },
+  "Adequação ao segmento": {
+   "pontos": 10.0,
+   "maximo": 15
+  },
+  "Experiência do usuário": {
+   "pontos": 10.0,
+   "maximo": 15
+  },
+  "Estratégia comercial": {
+   "pontos": 11.0,
+   "maximo": 15
+  }
+ },
+ "itens": [
+  {
+   "bloco": "Qualidade técnica",
+   "criterio": "Zero erro de console e zero arquivo que não carrega",
+   "pontos": 4,
+   "maximo": 4,
+   "evidencia": "0 erros, 0 falhas de carregamento"
+  },
+  {
+   "bloco": "Qualidade técnica",
+   "criterio": "LCP até 2,5 s e CLS até 0,1 no celular",
+   "pontos": 4,
+   "maximo": 4,
+   "evidencia": "LCP 0.07 s · CLS 0.003"
+  },
+  {
+   "bloco": "Qualidade técnica",
+   "criterio": "Links respondendo",
+   "pontos": 0,
+   "maximo": 3,
+   "evidencia": "157 testados, 40 quebrados"
+  },
+  {
+   "bloco": "Qualidade técnica",
+   "criterio": "Peso da primeira tela até 3 MB",
+   "pontos": 2,
+   "maximo": 2,
+   "evidencia": "0.38 MB na primeira tela, 0.6 MB no total"
+  },
+  {
+   "bloco": "Qualidade técnica",
+   "criterio": "lang, um h1, título, descrição e imagens com medida",
+   "pontos": 2.0,
+   "maximo": 2,
+   "evidencia": "lang 'pt-BR', 1 h1, descrição sim, 0 imagens sem medida"
+  },
+  {
+   "bloco": "Responsividade e acessibilidade",
+   "criterio": "Nada mais largo que a tela de 320 a 1920 px",
+   "pontos": 2,
+   "maximo": 2,
+   "evidencia": "sem estouro"
+  },
+  {
+   "bloco": "Responsividade e acessibilidade",
+   "criterio": "Contraste ≥ 4,5:1 (3:1 em texto grande)",
+   "pontos": 2,
+   "maximo": 2,
+   "evidencia": "76 textos medidos, 0 abaixo do mínimo, 0 sobre imagem (conferir no print)"
+  },
+  {
+   "bloco": "Responsividade e acessibilidade",
+   "criterio": "Teclado alcança tudo e o foco aparece",
+   "pontos": 2,
+   "maximo": 2,
+   "evidencia": "34 de 34 alcançados com Tab, 0 sem foco visível"
+  },
+  {
+   "bloco": "Responsividade e acessibilidade",
+   "criterio": "Campos com rótulo; botões e links com nome",
+   "pontos": 2,
+   "maximo": 2,
+   "evidencia": "0 campos sem rótulo, 0 botões/links sem nome"
+  },
+  {
+   "bloco": "Responsividade e acessibilidade",
+   "criterio": "Movimento reduzido e sem JavaScript mostram o conteúdo; zoom livre",
+   "pontos": 2.0,
+   "maximo": 2,
+   "evidencia": "reduzido 2650 caracteres, sem JS 2568, zoom livre"
+  },
+  {
+   "bloco": "Originalidade",
+   "criterio": "Zero sinais contáveis de página de IA (ou justificados no livro de decisões)",
+   "pontos": 4,
+   "maximo": 4,
+   "evidencia": "nenhum"
+  },
+  {
+   "bloco": "Identidade e direção artística",
+   "criterio": "A primeira tela cumpre o contrato",
+   "pontos": 4.0,
+   "maximo": 5,
+   "evidencia": "cego/versao-B-computador.jpg e prints/x-tear-2-simbolo-polido.png: fundo escuro, chapa Forest Wave fosca em tela cheia, 17 barras grandes no centro, 'Do bloco ao projeto.' em Marcellus, botão 'Ver as pedras' = contrato item 4. Perde 1: entram um segundo botão ('Polir a chapa inteira'), a caixa de etiqueta e a linha 'transformando rochas naturais em possibilidades' (DNA, Tom: 'adjetivo sem dado' proibido); o foco divide entre barras e etiqueta."
+  },
+  {
+   "bloco": "Identidade e direção artística",
+   "criterio": "Logo, cores e letras do DNA, nada fora do plano",
+   "pontos": 3.0,
+   "maximo": 4,
+   "evidencia": "Medido no navegador (getComputedStyle em todas as abas): só Marcellus e Hanken Grotesk (Arial apenas nos input de rádio escondidos); foco #7E9697 (Gaya) só no estado ativo; fundos #0F0F12/#ECEBEE; logo oficial branco/preto (logo-branco.png 900 px). Perde 1: faixa 'Bordas e testeiras' num cinza mais claro fora do plano (prints/marmoraria-computador-06.jpg)."
+  },
+  {
+   "bloco": "Identidade e direção artística",
+   "criterio": "Um conceito fotográfico só",
+   "pontos": 2.0,
+   "maximo": 4,
+   "evidencia": "Chapas de frente (prints/pedras-computador-04.jpg) e aéreas de pedreira (pedreiras-computador-02/04) conversam; mas entram render de ambiente com montanha (inicio-computador-02), fotos de celular de cozinha e fachada (marmoraria-computador-04), peças em fundo preto de catálogo 3D (marmoraria-computador-02) e foto de placa da reserva (a-marbrasa-computador-04). Não parecem uma sessão; a ordem chapa→ambiente→pedreira do DNA não é um conceito fotográfico."
+  },
+  {
+   "bloco": "Identidade e direção artística",
+   "criterio": "Cada seção com forma própria do mundo do cliente",
+   "pontos": 2.0,
+   "maximo": 4,
+   "evidencia": "Próprias do ofício: etiqueta de chapa com fio à esquerda (pedras-computador-02), romaneio pedreira→pedras (pedreiras-computador-04), perfis de borda (marmoraria-computador-06). Repetidas/genéricas: 'Três famílias' é o mesmo bloco texto-esquerda/foto-direita 3 vezes (inicio-computador-02 a 04); acabamentos e valores em grade de 3 colunas iguais (marmoraria-computador-04, a-marbrasa-computador-02). A microexperiência do roteiro 'acabamentos sobre o Preto São Gabriel, mesma foto tratada' não foi feita."
+  },
+  {
+   "bloco": "Identidade e direção artística",
+   "criterio": "Teste da troca de logo",
+   "pontos": 3.0,
+   "maximo": 3,
+   "evidencia": "Com o logo de um concorrente quebram: o símbolo de 17 barras que pole a chapa (o gesto é o logo), Forest Wave 'Pedreira exclusiva · Bahia', as pedreiras Itagraúna/Itagaya/Itaguandú com as pedras de cada uma, a Reserva Camilo Cola e o Preto São Gabriel como pedra da casa."
+  },
+  {
+   "bloco": "Adequação ao segmento",
+   "criterio": "Arquitetura de acordo com o modelo de negócio",
+   "pontos": 3.0,
+   "maximo": 4,
+   "evidencia": "Mapa = roteiro: Início, Pedras (catálogo + ficha + simulador), Pedreiras, Marmoraria (B2C), A Marbrasa, Contato; sem carrinho nem preço (DNA, Modelo). Perde 1: o comprador de fora (DNA, Público: 'lê em inglês depois') só tem o catálogo PDF EN/ES na aba Contato; nenhuma página em inglês."
+  },
+  {
+   "bloco": "Adequação ao segmento",
+   "criterio": "A informação que esse mercado procura está à mão",
+   "pontos": 3.0,
+   "maximo": 4,
+   "evidencia": "Ficha com absorção, abrasão, manchas, acabamentos e uso (prints/x-ficha-celular.png), origem em cada etiqueta, imagens em alta (Dropbox) e endereço/telefone (contato-computador-01). Faltam estoque/lote, prazo e onde entregam (descoberta 9 e 12): honestamente marcados para confirmar, mas o visitante não acha nada sobre isso."
+  },
+  {
+   "bloco": "Adequação ao segmento",
+   "criterio": "Nível de movimento igual ao do DNA",
+   "pontos": 2.0,
+   "maximo": 3,
+   "evidencia": "Início: tear uma vez + polir com mouse/dedo (testado: varredura de mouse 16%→49%; 4 arrastos no celular 16%→29%) = nível 3 do DNA. Abas: cada etiqueta de chapa tem a classe 'surge' (opacity 0 até entrar na tela) = 'surge e sobe' em lista, acima do nível 1 do DNA e sinal 13 do anti-genérico. A abertura mostra retângulos brancos chapados descendo por cima do menu (prints/x-tear-1-abertura.png), lidos como bloco de interface, não lâmina."
+  },
+  {
+   "bloco": "Adequação ao segmento",
+   "criterio": "Tom e vocabulário do ofício",
+   "pontos": 2.0,
+   "maximo": 4,
+   "evidencia": "Do ofício: 'Extração: Granito Preto São Gabriel e Black Marbrasa.', 'A ficha indica pavimentos de muito baixo tráfego.', 'Pátio de blocos', 'Rua de Blocos' (batem com descoberta 3, 5 e DNA Tom). De agência/vazio: '57 anos transformando rochas naturais em possibilidades' (primeira tela), 'A uniformidade dessas rochas proporciona harmonia e versatilidade', 'Tecnologia de ponta e habilidade artesanal', 'Nosso time de especialistas', valores com 'excelência'/'compromisso'/'qualidade' (checklist manda cortar)."
+  },
+  {
+   "bloco": "Experiência do usuário",
+   "criterio": "Da primeira tela à ação em até 3 toques no celular",
+   "pontos": 4.0,
+   "maximo": 4,
+   "evidencia": "Celular 390x844, testado: toque 1 'Ver as pedras' (Início) → rolar → toque 2 na chapa Gaya → toque 3 'Falar com vendas sobre esta pedra' (fixo embaixo da ficha) = api.whatsapp.com/send?phone=5528999136971 com 'Olá! Vim pelo site e quero saber sobre o Quartzito Gaya.' Atalho de 1 toque: 'WhatsApp' no topo (mensagem genérica)."
+  },
+  {
+   "bloco": "Experiência do usuário",
+   "criterio": "Heurísticas de Nielsen (média 0-4 × 1,5)",
+   "pontos": 4.0,
+   "maximo": 6,
+   "evidencia": "Média 2,7 × 1,5 = 4,05 → 4 (tabela 'nielsen' abaixo)."
+  },
+  {
+   "bloco": "Experiência do usuário",
+   "criterio": "Primeira vez, testa limites, celular com uma mão",
+   "pontos": 1.0,
+   "maximo": 3,
+   "evidencia": "Primeira vez: entende o polir em segundos e acha a ficha. Testa limites: voltar do navegador com a ficha aberta sai de Pedras (a ficha usa replaceState, history.length não muda); Granitos+Só translúcidos dá 'Mostrando 0 pedras.' sem saída; 'Só translúcidos' some ao recarregar (não vai para o endereço). Uma mão: WhatsApp e 'Abas' no canto superior direito, sem barra embaixo (o roteiro prometia a régua embaixo); só dentro da ficha o botão fica no polegar."
+  },
+  {
+   "bloco": "Experiência do usuário",
+   "criterio": "Estados de erro, vazio e carregando",
+   "pontos": 1.0,
+   "maximo": 2,
+   "evidencia": "Escrito e bom: pedra sem ficha ('Sem ficha publicada. Confirmar com a empresa.') e motivo de cada pedra apagada. Vazio ruim: 'Mostrando 0 pedras.' sem dizer por quê nem oferecer limpar filtro (Granitos + Só translúcidos, testado). Sem formulário, não há erro a testar."
+  },
+  {
+   "bloco": "Estratégia comercial",
+   "criterio": "A ação está na primeira tela na forma em que funciona",
+   "pontos": 3.0,
+   "maximo": 4,
+   "evidencia": "Primeira tela (cego/versao-B-celular.jpg): 'Ver as pedras' leva ao catálogo e 'WhatsApp' no topo abre conversa real com mensagem. Perde 1: a ação do DNA (WhatsApp com a pedra escrita) só existe dentro da ficha, a 3 toques; na primeira tela o WhatsApp é genérico e pequeno."
+  },
+  {
+   "bloco": "Estratégia comercial",
+   "criterio": "Objeções respondidas perto da ação, só com fatos",
+   "pontos": 3.0,
+   "maximo": 4,
+   "evidencia": "'Aguenta área externa?' e 'piso de muito tráfego': simulador apaga 8 e diz 'A ficha indica uso em interiores' (testado). 'Mancha / bancada?': ordena por resistência e escreve 'Resistência a manchas: baixa' nos mármores. Perde 1: não aponta a alternativa (roteiro: 'aponta os quartzitos'); 'tem lote?' e 'entregam onde?' sem nenhuma linha perto da ação."
+  },
+  {
+   "bloco": "Estratégia comercial",
+   "criterio": "Prova real e nenhuma inventada",
+   "pontos": 3.0,
+   "maximo": 4,
+   "evidencia": "Reais e com fonte na descoberta: 57 anos, Camilo Cola, Reserva 270 ha, 1º lugar Biguá 2023, Loft Stone Fair 2026, fotos das pedreiras (a-marbrasa-computador-05, pedreiras-computador-02). Nada inventado achado. Perde 1: foto da Itagaya com legenda '[confirmar com a empresa qual pedreira]' (pedreiras-computador-04) e 'milhões de metros quadrados' sem número."
+  },
+  {
+   "bloco": "Estratégia comercial",
+   "criterio": "Uma ação com um nome só; contatos reais",
+   "pontos": 2.0,
+   "maximo": 3,
+   "evidencia": "Contato real (5528999136971, igual à descoberta 7). Rótulos medidos: 'WhatsApp', 'Falar com vendas no WhatsApp', 'WhatsApp de vendas', 'Falar com vendas sobre esta pedra', 'Enviar meu projeto' = cinco nomes para a mesma ação."
+  },
+  {
+   "bloco": "Originalidade",
+   "criterio": "Não repete o projeto anterior",
+   "pontos": 2.0,
+   "maximo": 3,
+   "evidencia": "Muda em relação à Camocim (registro-de-projetos): paleta (preto/branco + cor da chapa x creme/vermelho), letra (Marcellus x Bodoni), forma (catálogo de etiquetas x uma tela por café), momento (polir x olho do jacu). Repete o menu: logo à esquerda, links no meio, botão à direita no topo (prints/pedras-computador-01.jpg), padrão 14 do anti-genérico, mesmo com as barras."
+  },
+  {
+   "bloco": "Originalidade",
+   "criterio": "Um momento que só esse negócio teria",
+   "pontos": 3.0,
+   "maximo": 3,
+   "evidencia": "x-tear-2-simbolo-polido.png → x-tear-3-polida.png e teste: as 17 barras do logo deixam faixas polidas na Forest Wave e a mão pole o resto até 100%, quando aparece 'Polida. Ver a ficha do Forest Wave' (/pedras.html#forest-wave). Só a Marbrasa (símbolo + pedra própria + polimento real) teria isso."
+  }
+ ],
+ "medidas": {
+  "larguras": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1440": 0,
+   "1920": 0
+  },
+  "erros": [],
+  "falhas": [],
+  "lcp_s": 0.07,
+  "peso_primeira_tela_mb": 0.38,
+  "cls": 0.003,
+  "peso_total_mb": 0.6,
+  "medidas": {
+   "contraste": {
+    "medidos": 76,
+    "falhas": [],
+    "total_falhas": 0,
+    "sobre_imagem_nao_medidos": 0
+   },
+   "campos": 0,
+   "campos_sem_rotulo": 0,
+   "botoes_links_sem_nome": 0,
+   "formularios": [],
+   "generico": {
+    "grades_de_cartoes": 0,
+    "vidro_fosco": 0,
+    "degrade_roxo_azul": 0,
+    "texto_em_degrade": 0,
+    "raio_dominante_pct": 0,
+    "elementos_arredondados": 0,
+    "rotulo_caixa_alta_sobre_titulo": 0,
+    "emoji_em_botao_ou_titulo": 0,
+    "icones_pequenos": 0,
+    "familias": [
+     "Hanken Grotesk",
+     "Marcellus"
+    ],
+    "familias_padrao_de_gerador": [],
+    "cores_distintas": 12,
+    "titulos_dois_fragmentos": 1,
+    "frases_nao_x_mas_y": 0
+   },
+   "rotulos_de_botao": [
+    "pular para o conteúdo",
+    "abas",
+    "falar com vendas",
+    "ver as pedras",
+    "polir a chapa inteira",
+    "ver os granitos",
+    "ver os mármores",
+    "ver os quartzitos",
+    "conhecer as pedreiras",
+    "a marbrasa",
+    "ver a marmoraria",
+    "ver o loft",
+    "crema avore\nquartzito",
+    "forest wave\nquartzito",
+    "gaya\nquartzito",
+    "medusa\nmármore",
+    "crystal ice\nmármore",
+    "branco clássico\nmármore",
+    "preto são gabriel\ngranito",
+    "baixar o catálogo (pdf)",
+    "+55 (28) 2101-5255",
+    "marbrasa@marbrasa.com.br",
+    "falar com vendas (whatsapp)",
+    "instagram @marbrasaoficial",
+    "linkedin",
+    "youtube",
+    "facebook"
+   ],
+   "lang": "pt-BR",
+   "h1": 1,
+   "titulo": "Marbrasa · Do bloco ao projeto",
+   "descricao": true,
+   "imagens_sem_medida": 0,
+   "zoom_bloqueado": false
+  },
+  "teclado": {
+   "focaveis": 34,
+   "alcancados": 34,
+   "sem_foco_visivel": 0
+  },
+  "movimento_reduzido_caracteres": 2650,
+  "sem_js_caracteres": 2568
+ }
+}

@@ -1,0 +1,29 @@
+/* Tokens da Marbrasa. Cada cor tem nome de pedra e um papel só.
+   A cor viva nunca é pintada: vem das fotos das chapas. */
+:root{
+  --preto-sao-gabriel:#0F0F12;   /* fundo do Início e do rodapé (a pedra da casa) */
+  --branco-classico:#ECEBEE;     /* fundo das abas */
+  --grafite:#141416;             /* texto sobre fundo claro */
+  --giz:#ECEBEE;                 /* texto sobre fundo escuro */
+  --etiqueta:#5C5C63;            /* dado secundário sobre claro */
+  --etiqueta-escuro:#9C9CA3;     /* dado secundário sobre escuro */
+  --papel-da-ficha:#F7F7F8;      /* faixas de dado técnico: o papel da ficha técnica impressa */
+  --gaya:#7E9697;                /* SÓ estado ativo: barra acesa, filtro escolhido */
+  --linha-claro:rgba(20,20,22,.16);
+  --linha-escuro:rgba(236,235,238,.18);
+
+  --letra-exibicao:"Marcellus", "Times New Roman", serif;
+  --letra-texto:"Hanken Grotesk", system-ui, sans-serif;
+
+  /* escala: cada degrau 1,333 (quarta justa) */
+  --t-1:.8125rem; --t0:1rem; --t1:1.333rem; --t2:1.777rem; --t3:2.369rem; --t4:3.157rem; --t5:clamp(2.6rem,5.6vw,4.209rem);
+
+  --margem:clamp(20px,5vw,72px);
+  --coluna-texto:34rem;
+
+  /* curvas da casa: a lâmina desce pesada e para seca */
+  --curva-lamina:cubic-bezier(.7,0,.2,1);
+  --curva-saida:cubic-bezier(.2,.7,.1,1);
+  --rapido:180ms; --medio:420ms;
+  --raio:0; /* chapa tem canto vivo: nada arredondado */
+}

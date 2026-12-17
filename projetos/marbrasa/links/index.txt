@@ -1,0 +1,134 @@
+[
+  {
+    "texto": "Pular para o conteúdo (#conteudo)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "Marbrasa, página inicial (/)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Pedras (/pedras.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Pedreiras (/pedreiras.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Marmoraria (/marmoraria.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "A Marbrasa (/a-marbrasa.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Contato (/contato.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20vendas.)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Ver os granitos (/pedras.html?familia=granitos)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Ver os mármores (/pedras.html?familia=marmores)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Ver os quartzitos (/pedras.html?familia=quartzitos)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Ver o Loft (/a-marbrasa.html#feira)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Crema Avore Quartzito (/pedras.html#crema-avore)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Forest Wave Quartzito (/pedras.html#forest-wave)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Gaya Quartzito (/pedras.html#gaya)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Medusa Mármore (/pedras.html#medusa)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Crystal Ice Mármore (/pedras.html#crystal-ice)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Branco Clássico Mármore (/pedras.html#branco-classico)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Preto São Gabriel Granito (/pedras.html#preto-sao-gabriel)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Baixar o catálogo (PDF) (https://marbrasa.com.br/wp-content/uploads/2026/12/PT-WEB-CATALOGO-MARBRASA.pdf)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "+55 (28) 2101-5255 (tel:+552821015255)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "marbrasa@marbrasa.com.br (mailto:marbrasa@marbrasa.com.br)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "Instagram @marbrasaoficial (https://www.instagram.com/marbrasaoficial/)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "LinkedIn (https://br.linkedin.com/company/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "YouTube (https://www.youtube.com/@marbrasa9146)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Facebook (https://www.facebook.com/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  }
+]
+
+26 links testados, 22 com problema.

@@ -1,0 +1,169 @@
+{
+ "revisor": "subagente de olho fresco",
+ "data": "2026-12-17",
+ "prints": "/tmp/claude-0/s/445550524274/scratchpad/rev2/",
+ "soma": 58,
+ "maximo_revisor": 71,
+ "criterios": {
+  "i_contrato": {
+   "nota": 4,
+   "evidencia": "pc-inicio-dobra.png e cel-inicio-dobra.png: chapa de Forest Wave fosca em tela cheia, as 17 barras polidas grandes, 'Do bloco ao projeto.' em Marcellus e o botão 'Ver as pedras' (contrato, item 4). pc-tear-700ms.png e pc-tear-1300ms.png: as lâminas descem uma vez e deixam as faixas polidas. Perde 1 ponto: há um segundo botão ('Polir a chapa inteira') mais o 'Falar com vendas' do topo e a etiqueta, então o foco não é só as barras; e de perto o fosco parece foto desfocada, não pedra levigada (pc-tear-perto.png), o risco que o próprio contrato admite.",
+   "maximo": 5,
+   "o_que_e": "A primeira tela cumpre o contrato"
+  },
+  "i_marca_dna": {
+   "nota": 3,
+   "evidencia": "Medido no navegador (r2.js), em todas as abas: só Marcellus e Hanken Grotesk. Cores do texto: #ECEBEE, #0F0F12, #141416 e Gaya #7E9697 só no filtro ativo, como pede o DNA. Logo oficial em PNG, sem distorção, no topo e no rodapé. Perde 1 ponto: entram #FFFFFF, #000000 e quatro cinzas que o plano não prevê (#9C9CA3, #5C5C63, #D9D8DC, #CFCED3), e o cinza de etiqueta do roteiro (#8A8A90) não aparece.",
+   "maximo": 4,
+   "o_que_e": "Logo, cores e letras do DNA, nada fora do plano"
+  },
+  "i_foto_unica": {
+   "nota": 2,
+   "evidencia": "pc-inicio-c860.png: em Granitos entra um render de terraço de luxo (a legenda diz Preto São Gabriel, mas a pedra mal aparece), ao lado de chapas de estúdio. pc-marmoraria-inteira.png: fotos de celular de cozinha e de fachada. pc-pedreiras-inteira.png: topo aéreo em preto e branco e o resto colorido. As chapas e as fotos aéreas seguem o conceito do DNA (chapa de frente, depois ambiente, depois pedreira); as fotos de ambiente e de obra não parecem da mesma sessão.",
+   "maximo": 4,
+   "o_que_e": "Um conceito fotográfico só"
+  },
+  "i_secoes_proprias": {
+   "nota": 3,
+   "evidencia": "pc-inicio-inteira.png: o tear, as três famílias alternadas, a sequência escura pedreira → pátio → marmoraria → projeto e a Rua de Blocos com as chapas em pé (forma do pátio). pc-pedras-inteira.png: etiquetas de chapa com fio lateral. pc-marmoraria-inteira.png: perfis de borda e índice de obras. Perde 1 ponto: famílias, pedreiras e acabamentos repetem o mesmo bloco de imagem com texto, e o catálogo é uma grade de 4 colunas de cartões quase iguais.",
+   "maximo": 4,
+   "o_que_e": "Cada seção com forma própria do mundo do cliente"
+  },
+  "i_troca_logo": {
+   "nota": 2,
+   "evidencia": "Com o logo de um concorrente de Cachoeiro, quebrariam: as lâminas do tear (são as 17 barras do símbolo da Marbrasa), a régua do menu, as pedreiras com nome (Itagraúna, Itagaya, Alto Gironda) e o Loft da Stone Fair. Continuariam servindo a qualquer marmorista: o gesto de polir, o catálogo com filtro e o simulador por uso.",
+   "maximo": 3,
+   "o_que_e": "Teste da troca de logo"
+  },
+  "s_arquitetura": {
+   "nota": 3,
+   "evidencia": "Mapa ao vivo: Início, Pedras (catálogo, ficha e comparação), Pedreiras, Marmoraria (B2C), A Marbrasa e Contato. Sem carrinho e sem preço, como pede o DNA para B2B com exportação. Perde 1 ponto: o comprador de fora, público secundário do DNA, só tem o catálogo em PDF (EN/ES na aba Contato), sem nenhuma página ou ficha em inglês.",
+   "maximo": 4,
+   "o_que_e": "Arquitetura de acordo com o modelo de negócio"
+  },
+  "s_info_a_mao": {
+   "nota": 4,
+   "evidencia": "pc-ficha-branco-classico.png e cel-ficha-forest.png: absorção, abrasão, manchas, acabamentos, uso recomendado, pedreira de origem, 'Baixar imagens em alta' (Dropbox da empresa) e WhatsApp, tudo na mesma ficha. pc-pedras-comparar.png: tabela comparando as fichas. O catálogo em PT/EN/ES está na aba Contato. Estoque e prazo ficaram em [confirmar com a empresa], o que está certo.",
+   "maximo": 4,
+   "o_que_e": "A informação que esse mercado procura está à mão"
+  },
+  "s_movimento": {
+   "nota": 3,
+   "evidencia": "Início com um momento orquestrado (pc-tear-200ms … 2200ms) e o polimento pelo gesto, o nível 3 do DNA. Nas abas (dobras pc-*-dobra.png, tiradas sem rolar), o conteúdo aparece parado, sem 'surge e sobe'; o único movimento é a foto que muda ao passar o mouse nas obras. Com movimento reduzido (pc-reduzido-0s.png, cel-reduzido-0s.png), as barras já aparecem polidas e a história continua inteira.",
+   "maximo": 3,
+   "o_que_e": "Nível de movimento igual ao do DNA"
+  },
+  "s_vocabulario": {
+   "nota": 3,
+   "evidencia": "Do ofício: 'Acabamento: levigado → polido', 'Extração: Granito Preto São Gabriel', 'Resistência a manchas: baixa', 'Rua de Blocos', 'Pátio de blocos', 'frente de lavra' (descoberta: fichas, Stone Fair, /pedreiras). Perde 1 ponto: entram palavras de virtude que o DNA proíbe, como 'padrões únicos e marcantes' (Quartzitos na Início) e Valores com 'excelência' e 'compromisso' (A Marbrasa), mais 'transformando rochas naturais em possibilidades' em todo rodapé. É texto da própria empresa, mas o DNA pede para cortar adjetivo sem dado.",
+   "maximo": 4,
+   "o_que_e": "Tom e vocabulário do ofício"
+  },
+  "u_tres_toques": {
+   "nota": 4,
+   "evidencia": "Celular 390x844 (r5.js): toque 1 em 'Ver as pedras' leva a /pedras.html; toque 2 na chapa Forest Wave abre a ficha; toque 3 em 'Falar com vendas sobre esta pedra' abre wa.me 5528999136971 com 'quero saber sobre o Quartzito Forest Wave'. A barra do polegar ('Falar com vendas', 240x56 px) faz o mesmo em 1 toque.",
+   "maximo": 4,
+   "o_que_e": "Da primeira tela à ação em até 3 toques no celular"
+  },
+  "u_nielsen": {
+   "nota": 5,
+   "evidencia": "Média das 10 heurísticas = 3,4, vezes 1,5 = 5,1, arredondado para 5. Detalhe na seção nielsen.",
+   "maximo": 6,
+   "o_que_e": "Heurísticas de Nielsen (média 0-4 × 1,5)"
+  },
+  "u_tres_pessoas": {
+   "nota": 2,
+   "evidencia": "Primeira vez: a dica 'Passe o mouse na chapa para polir' e o medidor de % ensinam o gesto sozinhos. Testa limites: filtro vazio com mensagem, recarregar mantém o filtro (?familia=granitos&translucido=sim), voltar e Esc fecham a ficha e devolvem o foco, link direto #forest-wave abre a ficha, dois dedos no meio do arrasto não travam nada. Celular com uma mão: o 'Fechar' da ficha fica no canto de cima à direita (y=12); o botão 'Falar com vendas' da gaveta fica atrás da barra do polegar (cel-gaveta.png); e a aba Pedras chega sem nenhuma pedra na primeira tela (cel-pedras-chegada.png).",
+   "maximo": 3,
+   "o_que_e": "Primeira vez, testa limites, celular com uma mão"
+  },
+  "u_estados": {
+   "nota": 1,
+   "evidencia": "O vazio está escrito e testado (pc-pedras-vazio2.png: 'Nenhuma pedra com esses filtros. Desmarque \"Só translúcidos\"…'). A pedra sem ficha também (pc-ficha-avohai-sem-ficha.png: 'Ficha técnica: consulte vendas.'). Faltam o estado de carregando (a chapa da Início não tem quadro de espera visto) e o de erro: o hash inválido (#nao-existe) não mostra nada, nem um aviso.",
+   "maximo": 2,
+   "o_que_e": "Estados de erro, vazio e carregando"
+  },
+  "c_acao_funciona": {
+   "nota": 4,
+   "evidencia": "pc-inicio-dobra.png: 'Falar com vendas' no topo abre api.whatsapp.com/send?phone=5528999136971 com texto, e 'Ver as pedras' leva ao catálogo. cel-inicio-dobra.png: a mesma ação fica presa embaixo, na barra do polegar. Também funciona sem JS (pc-semjs-inicio.png).",
+   "maximo": 4,
+   "o_que_e": "A ação está na primeira tela na forma em que funciona"
+  },
+  "c_objecoes": {
+   "nota": 3,
+   "evidencia": "'Serve para bancada?', 'aguenta área externa?' e 'mancha?' respondem no simulador, colados nas chapas (pc-pedras-bancada.png: 'Para bancada, a ficha recomenda 18 das 27… Menos risco de mancha: granitos e quartzitos'; mármores em área externa: 'recomenda 0 das 9'), e de novo na ficha, ao lado do botão. 'Tem lote?' e 'Entregam onde?' não têm resposta (falta dado da empresa) e nem um aviso perto do botão do tipo 'pergunte a vendas sobre lote e entrega'.",
+   "maximo": 4,
+   "o_que_e": "Objeções respondidas perto da ação, só com fatos"
+  },
+  "c_prova_real": {
+   "nota": 4,
+   "evidencia": "Conferido no raio-x (textos.md): 57 anos; 270 ha com 74 % de proteção integral; 1º lugar no Prêmio Biguá 2023; Prêmio Gazeta 2024 (imagem real); 'milhões de metros quadrados' nos últimos 10 anos; Loft do arquiteto Lucas Pianes com obras de Matias Brotas; 15 obras com nome; relatórios de igualdade salarial com link para os PDFs da empresa. Não achei número inventado.",
+   "maximo": 4,
+   "o_que_e": "Prova real e nenhuma inventada"
+  },
+  "c_acao_um_nome": {
+   "nota": 3,
+   "evidencia": "Rótulos lidos ao vivo: 'Falar com vendas' (topo, polegar, gaveta, Contato), 'Falar com vendas sobre esta pedra' (ficha), 'Falar com vendas sobre meu projeto' (Marmoraria) e 'Falar com vendas (WhatsApp)' (rodapé). Mesmo verbo do começo ao fim. Contatos iguais aos da descoberta: +55 28 99913-6971, (28) 2101-5255 e marbrasa@marbrasa.com.br. Nenhum href='#'.",
+   "maximo": 3,
+   "o_que_e": "Uma ação com um nome só; contatos reais"
+  },
+  "o_nao_repete": {
+   "nota": 2,
+   "evidencia": "A Camocim (registro) tinha creme, Bodoni Moda, uma tela por produto e menu discreto no topo. Aqui: preto, cinza e a chapa, Marcellus e catálogo em grade, e o momento é outro. Perde 1 ponto: o menu continua no mesmo lugar e no mesmo esquema 'logo à esquerda, abas no meio, botão à direita' (sinal 14 do anti-genérico), ainda que desenhado como régua.",
+   "maximo": 3,
+   "o_que_e": "Não repete o projeto anterior"
+  },
+  "o_momento_unico": {
+   "nota": 3,
+   "evidencia": "pc-tear-1300ms.png, pc-tear-polido-mouse.png, cel-tear-dedo.png e pc-tear-inteira-polida.png: as 17 barras do símbolo descem como lâminas sobre a chapa levigada de Forest Wave. A pessoa termina o polimento (medidor de 16 % a 100 %), e a recompensa é 'Polida. Ver a ficha do Forest Wave'. Só a Marbrasa tem esse símbolo e essa pedra.",
+   "maximo": 3,
+   "o_que_e": "Um momento que só esse negócio teria"
+  }
+ },
+ "sinais_justificados": {
+  "numeração 01/02/03": "Livro de decisões e contrato, item 3 (história 'do bloco ao projeto'): na Início, a numeração 01–04 é uma sequência real (pedreira → pátio de blocos → marmoraria → projeto). Não vale para a gaveta do celular (01–06), que é só índice de abas.",
+  "fundo quase preto": "Livro de decisões: 'Preto São Gabriel de fundo | /preto-sao-gabriel | fundo nomeado | a pedra da casa como material'."
+ },
+ "nielsen": {
+  "visibilidade do estado": {
+   "nota": 4,
+   "achado": "Medidor 'x % polida' com o acabamento 'levigado → polido'; resposta do filtro em aria-live; filtro guardado na URL; barra acesa na aba atual."
+  },
+  "linguagem do mundo real": {
+   "nota": 3,
+   "achado": "Vocabulário de pátio e de ficha. Mas 'das rochas clássicas às exóticas' (repetido) e 'padrões únicos e marcantes' soam como catálogo de decoração."
+  },
+  "controle e liberdade": {
+   "nota": 4,
+   "achado": "Voltar do navegador e Esc fecham a ficha e devolvem o foco à chapa; recarregar mantém o filtro; o 'Abas' abre e fecha a gaveta; Esc fecha a gaveta."
+  },
+  "consistência": {
+   "nota": 3,
+   "achado": "A ação tem o mesmo nome em tudo. Mas 'Baixo Guandu/ES' (Pedreiras) aparece como 'Baixo Guandú/ES' (Pedras); a gaveta numera as abas 01–06 enquanto o menu do computador é a régua; e o topo muda entre escuro e claro conforme a aba."
+  },
+  "prevenção de erro": {
+   "nota": 3,
+   "achado": "O simulador avisa as pedras sem ficha e diz não para mármore em área externa. Para 'Bancada', recomenda mármores com 'manchas: baixa' sem separar cozinha de lavatório, que era a dúvida principal da descoberta."
+  },
+  "reconhecer em vez de lembrar": {
+   "nota": 4,
+   "achado": "Os filtros mostram a contagem, cada etiqueta traz família e pedreira, e cada chapa leva ao motivo do simulador."
+  },
+  "flexibilidade": {
+   "nota": 4,
+   "achado": "Link direto por ficha (#forest-wave), visão 'Comparar fichas', teclado com foco visível (outline de 2 px), tudo funcionando sem JS (pc-semjs-clique-pedra.png)."
+  },
+  "estética e minimalismo": {
+   "nota": 3,
+   "achado": "A primeira tela tem uns 10 elementos (o checklist pede no máximo 7) e dois botões; o h1 da aba A Marbrasa quebra com hífen ('seg-mento'); Valores é uma lista de 9 linhas de texto institucional."
+  },
+  "recuperar de erro": {
+   "nota": 3,
+   "achado": "O vazio explica como sair, mas não tem um botão 'Limpar filtros'; o hash inválido falha calado."
+  },
+  "ajuda": {
+   "nota": 3,
+   "achado": "Dica do gesto, nota de fonte do simulador e 'Cortes esquemáticos' nas bordas. Sobre lote e prazo, nada orienta a pessoa."
+  }
+ }
+}

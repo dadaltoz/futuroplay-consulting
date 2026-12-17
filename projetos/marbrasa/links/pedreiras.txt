@@ -1,0 +1,144 @@
+[
+  {
+    "texto": "Pular para o conteúdo (#conteudo)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "Marbrasa, página inicial (/)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Pedras (/pedras.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Pedreiras (/pedreiras.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Marmoraria (/marmoraria.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "A Marbrasa (/a-marbrasa.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Contato (/contato.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20vendas.)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Conhecer a reserva (/a-marbrasa.html#esg)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Preto São Gabriel (/pedras.html#preto-sao-gabriel)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Gaya (/pedras.html#gaya)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Gaya Bourdeaux (/pedras.html#gaya-bourdeaux)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Verde Labrador (/pedras.html#verde-labrador)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Branco Cachoeiro (/pedras.html#branco-cachoeiro)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Branco Clássico (/pedras.html#branco-classico)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Crystal Ice (/pedras.html#crystal-ice)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Crystal Panda (/pedras.html#crystal-panda)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Medusa (/pedras.html#medusa)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Cintilante (/pedras.html#cintilante)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Crema Avore (/pedras.html#crema-avore)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Vênus (/pedras.html#venus)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Falar com vendas no WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20blocos%20e%20chapas%20das%20pedreiras%20da%20Marbrasa.)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "+55 (28) 2101-5255 (tel:+552821015255)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "marbrasa@marbrasa.com.br (mailto:marbrasa@marbrasa.com.br)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "Instagram @marbrasaoficial (https://www.instagram.com/marbrasaoficial/)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "LinkedIn (https://br.linkedin.com/company/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "YouTube (https://www.youtube.com/@marbrasa9146)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Facebook (https://www.facebook.com/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  }
+]
+
+28 links testados, 25 com problema.

@@ -1,0 +1,49 @@
+# Marbrasa · proposta de site novo · Real Forte Lab
+
+> Proposta interna. **Não é o site oficial** e não foi publicada em nenhum endereço. Feita com o Pixel 2.0 como teste da skill.
+
+## Em cinco linhas
+1. A Marbrasa extrai e beneficia mármores, granitos e quartzitos em pedreiras próprias. Está em Cachoeiro de Itapemirim/ES há 57 anos e tem também marmoraria e um compromisso ambiental real (Reserva Camilo Cola).
+2. O gesto do ofício é **polir**: a chapa sai do tear fosca, o polimento revela a cor e o veio. É isso que o comprador quer ver.
+3. A primeira tela é a chapa Forest Wave fosca. As 17 barras do símbolo da Marbrasa descem como lâminas de tear e deixam faixas polidas. O resto a pessoa pole com o mouse ou o dedo.
+4. O catálogo responde "onde vai a pedra?" só com a ficha técnica da própria empresa. Ele apaga o que a ficha não recomenda e aponta a alternativa.
+5. Toda ficha termina em "Falar com vendas sobre esta pedra", com o nome da pedra já escrito na mensagem do WhatsApp: 3 toques no celular.
+
+## Antes e depois
+- Comparação por aba (computador e celular): `antes-depois/antes-depois.html`. Os prints estão em `antes-depois/prints/`.
+- Julgamento às cegas do revisor, com notas de 0 a 10 dadas sem saber qual era o site novo:
+
+| Critério | Site atual | Proposta |
+|---|---|---|
+| Vontade em 3 s | 2 | 7 |
+| Acabamento de perto | 4 | 6 |
+| Serve só para a Marbrasa | 3 | 8 |
+
+- Índice de Qualidade (Pixel Quality Index): ver `indice/pqi.md`. A 1ª rodada está em `indice/rodada-1/`.
+
+## Peças ilustrativas
+**Nenhuma imagem gerada por IA no site.** Todas as fotos são reais, da Marbrasa.
+- A chapa "fosca" do tear e da serraria é a mesma foto real, tratada em código. Pedido à empresa: fotografar a mesma chapa levigada e polida, para trocar o tratamento pela foto real.
+- Os cortes de borda da Marmoraria são desenhos esquemáticos em SVG, avisados na página.
+- Próximo passo (regra nova: IA só em cima do produto real): `cenas-ia/prompts-chatgpt.md` tem três prompts que põem as chapas reais (Forest Wave, Via Láctea, Super White) em ambientes que dão vontade de comprar. Cada resultado tem de ser conferido contra a chapa original.
+
+## Pedidos à empresa
+**Urgente: segurança do site atual**
+- A página inicial de marbrasa.com.br tem texto de apostas injetado (cassino, "Paripesa"), visto em 17/12/2026. É sinal de invasão no WordPress. Quem responde: quem cuida do site e da TI.
+
+**Conteúdo** (quem responde: qualidade/produto)
+- Ficha técnica das 9 pedras sem ficha: Super White, Marrom Grafite, Cinza Corumbá, Via Láctea, Cinza Castelo, Gaya White, Emerald Green, Belvedere e Avohai. Enquanto não chegam, a página diz "consulte vendas".
+- De qual pedreira são três fotos da página de pedreiras (Itagaya, Alto Gironda, Itaouro).
+- A correspondência entre fotos e obras. Foi deduzida pela ordem da página e precisa ser conferida.
+- A área da reserva: o site atual diz "inserida em uma área de 270 ha" num trecho e "a área total possui 258 ha" em outro. Qual número vale? A proposta usa 270 ha.
+- A descrição dos acabamentos Jateado e Apicoado.
+- O endereço do tour virtual.
+
+**Comercial** (quem responde: o comercial)
+- Estoque e lotes: dá para mostrar no site? Hoje a página não fala disso.
+- Prazos e onde entregam (por estado e por país).
+- Para "Falar com vendas sobre meu projeto" na Marmoraria: o que a pessoa precisa mandar (planta, medidas, fotos)?
+- Idiomas: o site atual anuncia 4 bandeiras. Quais mercados justificam versão em inglês ou espanhol?
+
+## Como abrir
+Na pasta `site/`, rode `npm install`, depois `npm run build` e `npx vite preview`. As instruções de design estão em `site/CLAUDE.md`.

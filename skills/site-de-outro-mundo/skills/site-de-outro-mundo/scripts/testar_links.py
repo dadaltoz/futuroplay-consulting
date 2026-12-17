@@ -11,6 +11,7 @@ Links externos: pede o cabeçalho (HEAD/GET) e anota o status. Nada é enviado a
 """
 import asyncio, json, sys, urllib.request
 from pathlib import Path
+from urllib.parse import urljoin, urlparse
 from playwright.async_api import async_playwright
 
 
@@ -61,7 +62,25 @@ async def main(alvo, saida):
                 resultado.append({'texto': f"{l['texto']} ({h})", 'ok': True, 'nota': 'contato (não testado ao vivo)'})
             elif h.startswith(('http://', 'https://')):
                 st, erro = status_externo(h)
+                # Proxy da sessão recusou o túnel: o link não foi testado, não está quebrado
+                if not st and 'Tunnel connection failed' in str(erro):
+                    erro = 'não testável daqui: a rede desta sessão bloqueia o endereço'
                 resultado.append({'texto': f"{l['texto']} ({h})", 'ok': 200 <= st < 400, 'nota': f'status {st}' if st else erro})
+            elif url.startswith(('http://', 'https://')):
+                # site com várias páginas (/pedras.html#gaya): abre o endereço e confere o destino
+                destino = urljoin(pg.url, h)
+                pg2 = await nav.new_page()
+                try:
+                    resp = await pg2.goto(destino, wait_until='load')
+                    st = resp.status if resp else 0
+                    frag = urlparse(destino).fragment
+                    tem = True if not frag else await pg2.evaluate("(id) => !!document.getElementById(id)", frag)
+                    ok = 200 <= st < 400 and tem
+                    nota = f'status {st}' + ('' if tem else f' · o destino #{frag} não existe')
+                except Exception as e:
+                    ok, nota = False, str(e)[:120]
+                await pg2.close()
+                resultado.append({'texto': f"{l['texto']} ({h})", 'ok': ok, 'nota': nota})
             else:
                 resultado.append({'texto': f"{l['texto']} ({h})", 'ok': False, 'nota': 'link relativo: confira se o arquivo existe'})
         if erros:

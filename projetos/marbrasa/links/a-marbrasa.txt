@@ -1,0 +1,179 @@
+[
+  {
+    "texto": "Pular para o conteúdo (#conteudo)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "Marbrasa, página inicial (/)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Pedras (/pedras.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Pedreiras (/pedreiras.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Marmoraria (/marmoraria.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "A Marbrasa (/a-marbrasa.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Contato (/contato.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20vendas.)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "1º semestre de 2024 (https://marbrasa.com.br/wp-content/uploads/2024/04/Relatorio-de-Transparencia-e-Igualdade-Salarial-de-Mulheres-e-Homens-1o-Semestre-2024.zip)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "2º semestre de 2024 (https://marbrasa.com.br/wp-content/uploads/2024/12/RELATORIO-TRANSPARENCIA-E-IGUALDADE-SALARIAL-2o-SEMESTRE-2024-MARBRASA.pdf)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "2025 (https://marbrasa.com.br/wp-content/uploads/2025/03/Relatorio-Marbrasa-Igualdade.pdf)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "2º semestre de 2025 (https://marbrasa.com.br/wp-content/uploads/2025/09/2o-Semestre-2025.-Lei-14.6112023.pdf)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "1º semestre de 2026 (https://marbrasa.com.br/wp-content/uploads/2026/03/Marbrasa-Relatorio-de-igualdade-salarial-do-1o-semestre-de-2026.pdf)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "2º semestre de 2026 (https://marbrasa.com.br/wp-content/uploads/2026/09/Marbrasa-Relatorio-de-igualdade-salarial-do-2o-semestre-de-2026.pdf)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Quartzito Crema Avore (/pedras.html#crema-avore)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Quartzito Forest Wave (/pedras.html#forest-wave)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Quartzito Gaya (/pedras.html#gaya)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Mármore Medusa (/pedras.html#medusa)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Mármore Crystal Ice (/pedras.html#crystal-ice)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Mármore Branco Clássico (/pedras.html#branco-classico)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Granito Preto São Gabriel (/pedras.html#preto-sao-gabriel)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Ver as oportunidades abertas (https://marbrasa.com.br/trabalhe-conosco/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Granito, mármore e quartzito: características e usos (https://marbrasa.com.br/granito-marmore-e-quartzito-caracteristicas-e-usos-das-rochas-ornamentais/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Acabamentos de superfícies (https://marbrasa.com.br/acabamentos-de-superficies/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Entenda a diferença entre granito, mármore e quartzito (https://marbrasa.com.br/entenda-a-diferenca-entre-granito-marmore-e-quartzito/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Impermeabilizantes e hidrofugantes (https://marbrasa.com.br/impermeabilizantes-e-hidrofugantes/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Marbrasa na Cachoeiro Stone Fair 2026 (https://marbrasa.com.br/marbrasa-na-cachoeiro-stone-fair-2026/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Outubro Rosa: prevenção e autocuidado (https://marbrasa.com.br/outubro-rosa-marbrasa-reforca-a-importancia-da-prevencao-e-do-autocuidado/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Dia das Crianças com sessão de cinema para os filhos dos col (https://marbrasa.com.br/marbrasa-celebra-o-dia-das-criancas-com-sessao-especial-de-cinema-para-colaboradores-e-seus-filhos/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "+55 (28) 2101-5255 (tel:+552821015255)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "marbrasa@marbrasa.com.br (mailto:marbrasa@marbrasa.com.br)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "Instagram @marbrasaoficial (https://www.instagram.com/marbrasaoficial/)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "LinkedIn (https://br.linkedin.com/company/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "YouTube (https://www.youtube.com/@marbrasa9146)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Facebook (https://www.facebook.com/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  }
+]
+
+35 links testados, 18 com problema.

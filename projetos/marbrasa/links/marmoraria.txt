@@ -1,0 +1,84 @@
+[
+  {
+    "texto": "Pular para o conteúdo (#conteudo)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "Marbrasa, página inicial (/)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Pedras (/pedras.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Pedreiras (/pedreiras.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Marmoraria (/marmoraria.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "A Marbrasa (/a-marbrasa.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "Contato (/contato.html)",
+    "ok": false,
+    "nota": "link relativo: confira se o arquivo existe"
+  },
+  {
+    "texto": "WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20vendas.)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Enviar meu projeto (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20enviar%20um%20projeto%20para%20a%20Marmoraria%20Marbrasa.)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Baixar imagens das pedras em alta (https://www.dropbox.com/scl/fo/42w84rzgza910eywmaqtk/APlhjYeD9PMw-zB9oeYfhls?rlkey=ynygexiukfhlyb7qtrqgukoan&e=1&st=uavvyxph&dl=0)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "+55 (28) 2101-5255 (tel:+552821015255)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "marbrasa@marbrasa.com.br (mailto:marbrasa@marbrasa.com.br)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "Instagram @marbrasaoficial (https://www.instagram.com/marbrasaoficial/)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "LinkedIn (https://br.linkedin.com/company/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "YouTube (https://www.youtube.com/@marbrasa9146)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Facebook (https://www.facebook.com/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  }
+]
+
+16 links testados, 13 com problema.

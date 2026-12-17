@@ -1,0 +1,117 @@
+/* ===== capas das abas ===== */
+.capa{position:relative;overflow:hidden}
+.capa--escura{min-height:78vh;display:grid;align-items:end;background:var(--preto-sao-gabriel);color:var(--giz);padding:120px var(--margem) clamp(40px,7vw,88px)}
+.capa__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.capa--escura::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,15,18,.9),rgba(15,15,18,.1) 60%)}
+.capa__texto{position:relative;z-index:1;max-width:44rem}
+.capa__texto h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:.98;margin:.15em 0 .35em}
+.capa__texto p{font-size:var(--t1);line-height:1.4;max-width:36rem}
+.capa--clara{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:end;background:var(--branco-classico);padding:120px var(--margem) clamp(48px,7vw,96px)}
+.capa__texto--claro .botao{margin-top:8px}
+.capa__lado{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--raio)}
+@media (max-width:860px){.capa--clara{grid-template-columns:1fr}}
+.sob-topo{padding-top:120px}
+.lide{font-size:var(--t1);line-height:1.4;max-width:40rem;margin-bottom:48px}
+
+/* lista com régua: cada item começa com um traço, como as barras do símbolo */
+.lista-regua{list-style:none;margin:16px 0 0;padding:0}
+.lista-regua li{position:relative;padding:12px 0 12px 20px;border-bottom:1px solid var(--linha-claro)}
+.faixa--escura .lista-regua li{border-color:var(--linha-escuro)}
+.lista-regua li::before{content:"";position:absolute;left:0;top:14px;width:2px;height:16px;background:currentColor}
+.lista-regua li:nth-child(even)::before{top:19px}
+
+/* ===== pedreiras ===== */
+.pedreira{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:clamp(20px,3vw,48px);padding:40px 0;border-top:1px solid var(--linha-claro);scroll-margin-top:90px}
+.pedreira h2{font-size:var(--t3);margin:.2em 0}
+.pedreira__chapas{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mini{display:grid;gap:6px;width:96px;text-decoration:none;font-size:12px;line-height:1.2}
+.mini img{width:96px;height:64px;object-fit:cover;border-radius:var(--raio);transition:transform var(--rapido)}
+.mini:hover img{transform:translateY(-3px)}
+.pedreira__foto{margin:0}
+.pedreira__foto img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--raio)}
+.pedreira__foto figcaption{margin-top:6px}
+.pedreiras__nota{margin-top:32px;max-width:48rem}
+@media (max-width:860px){.pedreira{grid-template-columns:1fr}}
+.chamada__grade{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between}
+.chamada h2{font-size:var(--t3);max-width:30rem}
+.chamada__botoes{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ===== marmoraria ===== */
+.servicos__grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
+.servicos h2{font-size:var(--t4)}
+.servicos__pecas{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end}
+.servicos__pecas figure{margin:0}
+.servicos__pecas figure:first-child{grid-column:1/-1}
+.servicos__pecas img{width:100%;height:auto}
+@media (max-width:860px){.servicos__grade{grid-template-columns:1fr}}
+.acabamentos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.acab{padding:24px 0;border-top:1px solid var(--linha-claro)}
+.acab h3{font-size:var(--t2);margin-bottom:.35em}
+.acab p{font-size:var(--t-1);max-width:28rem}
+.acab img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--raio);margin-top:12px}
+.acab--foto{grid-row:span 2}
+@media (max-width:980px){.acabamentos{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.acabamentos{grid-template-columns:1fr}.acab--foto{grid-row:auto}}
+.perfis{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:28px 20px}
+.perfis li{display:grid;gap:8px;font-size:var(--t-1)}
+.perfis svg{width:100%;height:auto;background:var(--branco-classico);border-radius:var(--raio)}
+.perfis path{fill:#2a2a2e;stroke:none}
+.obras{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.obras__lista{list-style:none;margin:0;padding:0}
+.obra{display:flex;gap:16px;align-items:baseline;width:100%;min-height:48px;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--linha-escuro);color:var(--etiqueta-escuro);font:400 var(--t1)/1.2 var(--letra-exibicao);text-align:left;cursor:pointer;transition:color var(--rapido),padding var(--rapido)}
+.obra .num{font:500 12px/1 var(--letra-texto)}
+.obra[aria-pressed="true"],.obra:hover{color:var(--giz);padding-left:10px;border-color:var(--giz)}
+.obra__foto{margin:8px 0 16px}
+.obra__foto img{width:100%;border-radius:var(--raio)}
+.obras__vitrine{display:none}
+@media (min-width:861px){
+  .js .obra__foto{display:none}
+  .js .obras__vitrine{display:block;position:sticky;top:100px}
+  .obras__vitrine img{width:100%;max-height:78vh;object-fit:cover;border-radius:var(--raio);animation:vitrine .4s var(--curva-saida)}
+}
+@keyframes vitrine{from{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.obras__vitrine img{animation:none}}
+@media (max-width:860px){.obras{grid-template-columns:1fr}}
+
+/* ===== a marbrasa ===== */
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
+.dupla h2{font-size:var(--t3);margin-bottom:.5em}
+.dupla p{max-width:var(--coluna-texto)}
+.dupla__largo{grid-column:1/-1}
+/* Valores em lista corrida, como as linhas de uma ficha técnica: nome à esquerda, texto à direita */
+.valores{display:grid;grid-template-columns:1fr;margin:0}
+.valores div{display:grid;grid-template-columns:minmax(9rem,1fr) 3fr;gap:24px;align-items:baseline;padding:14px 0;border-top:1px solid var(--linha-claro)}
+@media (max-width:560px){.valores div{grid-template-columns:1fr;gap:2px}}
+.valores dt{font:400 var(--t1)/1.2 var(--letra-exibicao);margin-bottom:4px}
+.valores dd{margin:0;font-size:var(--t0);color:var(--grafite)}
+@media (max-width:860px){.dupla{grid-template-columns:1fr}.valores{grid-template-columns:1fr}}
+.esg__reserva{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:56px}
+.esg__reserva img{width:100%;border-radius:var(--raio)}
+.esg__reserva h3{font-size:var(--t3);margin-bottom:.4em}
+.esg__reserva p{color:#CFCED3}
+.esg__colunas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.esg__colunas h3{font-size:var(--t2)}
+.esg__colunas a{color:var(--giz)}
+.premio{margin:48px 0 0;display:flex;gap:20px;align-items:center}
+.premio img{width:240px;height:auto}
+@media (max-width:860px){.esg__reserva,.esg__colunas{grid-template-columns:1fr}.premio{flex-direction:column;align-items:flex-start}}
+.loft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;align-items:end}
+.loft img{width:100%;border-radius:var(--raio);object-fit:cover}
+.loft img:first-child{aspect-ratio:3/2}
+.loft img:not(:first-child){aspect-ratio:2/3}
+.loft__rua{margin-top:24px;max-width:52rem}
+@media (max-width:860px){.loft{grid-template-columns:1fr 1fr 1fr}.loft img:first-child{grid-column:1/-1}}
+
+/* ===== contato ===== */
+.contato__grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:start}
+.contato h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:.4em}
+.contato__lista{margin:0}
+.contato__lista div{display:grid;grid-template-columns:10rem 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--linha-claro)}
+.contato__lista dt{color:var(--etiqueta);font-size:var(--t-1)}
+.contato__lista dd{margin:0;font-size:var(--t1);line-height:1.35}
+.contato__lista dd a{text-decoration:none;border-bottom:1px solid var(--linha-claro)}
+.contato__lista dd a:hover{border-color:currentColor}
+.contato__foto img{width:100%;max-height:70vh;object-fit:cover}
+@media (max-width:860px){.contato__grade{grid-template-columns:1fr}.contato__lista div{grid-template-columns:1fr;gap:4px}}
+.contato__foto img{object-position:center 80%}
+.pedreira__n{display:block;font:500 12px/1 var(--letra-texto);margin-bottom:10px}

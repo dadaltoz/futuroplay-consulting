@@ -1,0 +1,63 @@
+@import "@fontsource/marcellus/400.css";
+@import "@fontsource/hanken-grotesk/400.css";
+@import "@fontsource/hanken-grotesk/500.css";
+@import "@fontsource/hanken-grotesk/600.css";
+@import "./tokens.css";
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--letra-texto);font-size:var(--t0);line-height:1.55;color:var(--grafite);background:var(--branco-classico);text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--letra-exibicao);font-weight:400;line-height:1.08;margin:0;letter-spacing:.005em;overflow-wrap:break-word;hyphens:manual}
+p{margin:0 0 1em}
+.num{font-variant-numeric:tabular-nums}
+.pular{position:absolute;left:-999px;top:8px;background:var(--grafite);color:var(--giz);padding:8px 12px;z-index:100}
+.pular:focus{left:8px}
+:focus-visible{outline:2px solid var(--gaya);outline-offset:3px}
+
+/* faixas: cada seção diz o fundo que é */
+.faixa{padding:clamp(64px,10vw,140px) var(--margem)}
+.faixa--escura{background:var(--preto-sao-gabriel);color:var(--giz)}
+.faixa--clara{background:var(--branco-classico);color:var(--grafite)}
+.faixa--branca{background:var(--papel-da-ficha);color:var(--grafite)}
+.faixa--escura .apoio{color:var(--etiqueta-escuro)}
+.apoio{color:var(--etiqueta)}
+.largo{max-width:1320px;margin:0 auto}
+
+/* botões: o principal é sólido; o secundário é só linha */
+.botao{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:0 1.4em;border:1px solid currentColor;border-radius:var(--raio);font:500 var(--t0)/1 var(--letra-texto);text-decoration:none;cursor:pointer;background:transparent;color:inherit;transition:background var(--rapido),color var(--rapido),transform var(--rapido)}
+.botao--cheio{background:var(--giz);color:var(--preto-sao-gabriel);border-color:var(--giz)}
+.faixa--clara .botao--cheio,.faixa--branca .botao--cheio,.sobre-claro .botao--cheio{background:var(--grafite);color:var(--giz);border-color:var(--grafite)}
+.botao:hover{transform:translateY(-1px)}
+.botao--cheio:hover{background:var(--gaya);border-color:var(--gaya);color:var(--preto-sao-gabriel)}
+.botao:active{transform:translateY(1px)}
+.botao svg{width:18px;height:18px;flex:none}
+
+/* etiqueta de chapa: o documento do ofício */
+.etiqueta{font:500 var(--t-1)/1.35 var(--letra-texto);letter-spacing:.02em}
+.etiqueta b{font-weight:600}
+
+/* imagens que aparecem ao entrar (sem JS ficam visíveis) */
+.js .surge{opacity:0;transform:translateY(18px);transition:opacity .8s var(--curva-saida),transform .8s var(--curva-saida)}
+.js .surge.dentro{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .surge{opacity:1;transform:none;transition:none}}
+
+/* rodapé */
+.rodape{background:var(--preto-sao-gabriel);color:var(--giz);padding:72px var(--margem) 120px}
+.rodape__grade{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px;max-width:1320px;margin:0 auto}
+.rodape img{width:150px;height:auto}
+.rodape h2{font-size:var(--t1);margin-bottom:.6em}
+.rodape ul{list-style:none;margin:0;padding:0}
+.rodape li{margin:.3em 0}
+.rodape a{text-decoration:none;border-bottom:1px solid transparent}
+.rodape a:hover{border-color:currentColor}
+.rodape__fim{max-width:1320px;margin:56px auto 0;padding-top:20px;border-top:1px solid var(--linha-escuro);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--etiqueta-escuro);font-size:var(--t-1)}
+@media (max-width:860px){.rodape__grade{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.rodape__grade{grid-template-columns:1fr}}
+
+/* Botão cheio sobre capa clara: escuro, para não sumir no fundo */
+.capa--clara .botao--cheio{background:var(--grafite);color:var(--giz);border-color:var(--grafite)}
+button,input,select,textarea{font:inherit}
+.pular{min-height:44px;display:inline-flex;align-items:center}

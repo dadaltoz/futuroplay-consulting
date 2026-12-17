@@ -5,7 +5,8 @@ Uso:
     python antes_depois.py <link-do-site-antigo> <arquivo-ou-url-da-previa> <pasta-de-saida> [--abas inicio,cardapio,...]
 
 Gera <pasta>/antes-depois.html (arquivo único, imagens embutidas) e os prints em <pasta>/prints/.
---abas: hashes da prévia a fotografar além do início (ex.: cardapio,contato). O site antigo é fotografado só na página inicial,
+--abas: hashes da prévia a fotografar além do início (ex.: cardapio,contato), ou páginas, num site com
+       várias páginas (ex.: pedras.html,contato.html). O site antigo é fotografado só na página inicial,
 a menos que você passe --paginas-antigas com links separados por vírgula.
 """
 import argparse, asyncio, base64, html
@@ -13,6 +14,16 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 TELAS = {'computador': {'width': 1366, 'height': 860}, 'celular': {'width': 390, 'height': 844}}
+
+
+def destino_da_aba(nova, aba):
+    """Aba de página única vira #aba; em site com várias páginas, 'pedras.html' vira o endereço dessa página."""
+    if not aba:
+        return nova
+    if aba.endswith('.html') or aba.startswith('/'):
+        from urllib.parse import urljoin
+        return urljoin(nova if nova.endswith('/') or nova.endswith('.html') else nova + '/', aba)
+    return nova + '#' + aba
 
 
 async def fotografar(pg, url, arquivo):
@@ -39,14 +50,14 @@ async def main(a):
                     print('não abriu o site antigo:', url, e)
                     f = None
                 g = saida / 'prints' / f'depois-{tela}-{i}.jpg'
-                destino = nova + ('#' + abas[i] if i < len(abas) and abas[i] else '')
+                destino = destino_da_aba(nova, abas[i] if i < len(abas) else '')
                 await fotografar(pg, destino, g)
                 pares.append((tela, url, f, destino, g))
             # abas da prévia que não têm par antigo
             for j in range(len(antigas), len(abas)):
                 g = saida / 'prints' / f'depois-{tela}-{j}.jpg'
-                await fotografar(pg, nova + '#' + abas[j], g)
-                pares.append((tela, '', None, nova + '#' + abas[j], g))
+                await fotografar(pg, destino_da_aba(nova, abas[j]), g)
+                pares.append((tela, '', None, destino_da_aba(nova, abas[j]), g))
             await pg.close()
         await nav.close()
 

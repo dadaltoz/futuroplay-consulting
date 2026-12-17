@@ -253,3 +253,18 @@ Quatro varreduras, feitas a pedido do Lucas: os 48 exemplos do Claude CMS, as 92
 
 ## O que entrou em 17/12/2026 (Pixel 2.0, por acréscimo)
 Pedido do Lucas: "aperfeiçoar e agregar, não apagar". Tudo acima continua valendo. Entraram a descoberta do negócio, o DNA digital, a direção criativa com três caminhos e matriz, a arquitetura por modelo de negócio, a biblioteca criativa (18 linguagens e os sites feitos com IA), o anti-genérico, a arquitetura técnica, o registro de projetos contra repetição, o Índice de Qualidade Pixel (mínimo 90) e a evolução com aprovação: **regra nova vira proposta e só entra depois que o Lucas aprova** (`references/evolucao-da-skill.md`). O histórico fica em `CHANGELOG.md`, na pasta do plugin.
+
+## Lições do teste da Marbrasa e pedidos do Lucas (17/12/2026), para TODA empresa
+Pedidos do Lucas, com as palavras dele: "mantenha o mesmo nível" depois da primeira tela; "quero que os clientes batam o olho e vejam DIFERENCIAL, e não um site genérico mais arrumadinho"; e "eu não quero que o Nim crie nada além dos produtos... senão vão pensar 'nossa, isso a gente não tem, foi criado'... quero que aumente o nível e que desperte no cliente a vontade de comprar". Vale para qualquer segmento.
+- **O nível não cai depois da primeira tela.** Toda seção que apresenta produto, linha ou processo tem o seu momento premium, ligado ao ofício. Na Marbrasa, a primeira tela é o tear (o símbolo pole a chapa) e as três famílias são a serraria: cada bloco é cortado pelo fio e polido na rolagem, um por vez, com o palco preso (`projetos/marbrasa/site/src/secoes/serraria/`). No café, seria o grão caindo na água a cada origem. Bloco de texto mais foto repetido três vezes é reprovado.
+- **A IA só cria em cima do produto real da empresa, para dar vontade de comprar.** Em toda empresa, o Nim ou o ChatGPT (prompt completo em inglês, em 4K, entregue ao Lucas) põe o PRODUTO REAL do cliente onde ele fica irresistível: a chapa dela como bancada numa cozinha desejável, o café dela na xícara sob luz de manhã, o tênis dele no pé em movimento. A foto real do produto entra como referência, e o resultado é conferido contra o original (veio, cor, rótulo, forma). Se mudou, refaz.
+- **Nunca invente o que a empresa não tem:** máquina, fábrica, prédio, frota, equipe, estrutura ou lugar. O cliente olharia e pensaria "isso a gente não tem". Na Marbrasa, a primeira cena gerada (um bloco no tear de fio diamantado) saiu do site por isso.
+- **O "uau" do processo vem do código sobre as fotos reais**, como a serraria (corte e polimento feitos em código sobre a foto real de cada chapa) e o tear da primeira tela.
+- **Diferencial contra o concorrente vem antes do código.** Abra os sites dos concorrentes da região e o líder do segmento, anote o que todos fazem igual e escreva o que só esse cliente terá. A pesquisa diária faz isso todo dia, por segmento.
+- **O revisor de olho fresco pega o que os scripts não pegam:**
+  - o voltar do navegador saindo da ficha;
+  - botão claro sobre fundo claro;
+  - a mesma ação com cinco nomes;
+  - texto provisório à vista do público.
+
+  Use as duas rodadas.

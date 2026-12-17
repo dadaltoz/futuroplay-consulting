@@ -1,0 +1,107 @@
+[
+  {
+    "texto": "Pular para o conteúdo (#conteudo)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "Marbrasa, página inicial (/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Pedras (/pedras.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Pedreiras (/pedreiras.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Marmoraria (/marmoraria.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "A Marbrasa (/a-marbrasa.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Contato (/contato.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20vendas.)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Falar com vendas no WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20falar%20com%20vendas.)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "+55 (28) 2101-5255 (tel:+552821015255)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "marbrasa@marbrasa.com.br (mailto:marbrasa@marbrasa.com.br)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "Abrir no mapa (https://www.google.com/maps/search/?api=1&query=Avenida%20Francisco%20Mardegan%2C%20631%2C%20Cachoeiro%20de%20Itapemirim%2C%20ES)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Português (https://marbrasa.com.br/wp-content/uploads/2026/12/PT-WEB-CATALOGO-MARBRASA.pdf)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "English (https://marbrasa.com.br/wp-content/uploads/2026/12/EN-WEB-CATALOG-MARBRASA.pdf)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Español (https://marbrasa.com.br/wp-content/uploads/2026/12/ES-WEB-CATALOGO-MARBRASA.pdf)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Pasta de downloads da Marbrasa (https://www.dropbox.com/scl/fo/42w84rzgza910eywmaqtk/APlhjYeD9PMw-zB9oeYfhls?rlkey=ynygexiukfhlyb7qtrqgukoan&e=1&st=uavvyxph&dl=0)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Banco de talentos e vagas (https://marbrasa.com.br/trabalhe-conosco/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Instagram (https://www.instagram.com/marbrasaoficial/)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "LinkedIn (https://br.linkedin.com/company/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "YouTube (https://www.youtube.com/@marbrasa9146)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Facebook (https://www.facebook.com/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  }
+]

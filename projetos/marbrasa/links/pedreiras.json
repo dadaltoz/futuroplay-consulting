@@ -1,0 +1,142 @@
+[
+  {
+    "texto": "Pular para o conteúdo (#conteudo)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "Marbrasa, página inicial (/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Pedras (/pedras.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Pedreiras (/pedreiras.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Marmoraria (/marmoraria.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "A Marbrasa (/a-marbrasa.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Contato (/contato.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20vendas.)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Conhecer a reserva (/a-marbrasa.html#esg)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Preto São Gabriel (/pedras.html#preto-sao-gabriel)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Gaya (/pedras.html#gaya)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Gaya Bourdeaux (/pedras.html#gaya-bourdeaux)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Verde Labrador (/pedras.html#verde-labrador)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Branco Cachoeiro (/pedras.html#branco-cachoeiro)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Branco Clássico (/pedras.html#branco-classico)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Crystal Ice (/pedras.html#crystal-ice)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Crystal Panda (/pedras.html#crystal-panda)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Medusa (/pedras.html#medusa)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Cintilante (/pedras.html#cintilante)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Crema Avore (/pedras.html#crema-avore)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Vênus (/pedras.html#venus)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Falar com vendas no WhatsApp (https://api.whatsapp.com/send?phone=5528999136971&text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20blocos%20e%20chapas%20das%20pedreiras%20da%20Marbrasa.)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "+55 (28) 2101-5255 (tel:+552821015255)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "marbrasa@marbrasa.com.br (mailto:marbrasa@marbrasa.com.br)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "Instagram @marbrasaoficial (https://www.instagram.com/marbrasaoficial/)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "LinkedIn (https://br.linkedin.com/company/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "YouTube (https://www.youtube.com/@marbrasa9146)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+    "texto": "Facebook (https://www.facebook.com/marbrasa)",
+    "ok": false,
+    "nota": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  }
+]

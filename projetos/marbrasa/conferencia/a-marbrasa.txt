@@ -1,0 +1,21 @@
+/home/user/futuroplay-consulting/skills/site-de-outro-mundo/skills/site-de-outro-mundo/scripts/conferir.py:43: SyntaxWarning: invalid escape sequence '\.'
+  botao_na_primeira_tela: [...document.querySelectorAll('a[href],button')].some(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 0 && (/pedi|or[cç]ament|whats|comprar|montar|ligar|agendar|visit|reserv|falar|fale com|vendas/i.test(e.textContent) || /whatsapp\.com|wa\.me|^tel:|^mailto:/i.test(e.getAttribute('href') || '')); }) })""")
+/home/user/futuroplay-consulting/skills/site-de-outro-mundo/skills/site-de-outro-mundo/scripts/conferir.py:62: SyntaxWarning: invalid escape sequence '\.'
+  botao_na_primeira_tela: [...document.querySelectorAll('a[href],button')].some(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 0 && (/pedi|or[cç]ament|whats|comprar|montar|ligar|agendar|visit|reserv|falar|fale com|vendas/i.test(e.textContent) || /whatsapp\.com|wa\.me|^tel:|^mailto:/i.test(e.getAttribute('href') || '')); }),
+computador: 0 erros, 0 arquivos que não carregaram, peso 1.0 MB
+   LCP 0.15 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+   Recusas contáveis (meta zero): 5 seções · fontes Hanken Grotesk, Marcellus
+celular: 0 erros, 0 arquivos que não carregaram, peso 0.9 MB
+   LCP 0.11 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+   !  1 alvos de toque menores que 44 px
+tablet: 0 erros, 0 arquivos que não carregaram, peso 0.9 MB
+   LCP 0.09 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+tela-grande: 0 erros, 0 arquivos que não carregaram, peso 1.0 MB
+   LCP 0.12 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+celular-320: 0 erros, 0 arquivos que não carregaram, peso 0.5 MB
+   LCP 0.07 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+movimento-reduzido: 0 erros, 0 arquivos que não carregaram, peso 0.5 MB
+   LCP 0.06 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+sem-javascript: 0 erros, 0 arquivos que não carregaram, peso 1.0 MB
+   LCP 0 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+Prints em projetos/marbrasa/conferencia/a-marbrasa. Agora olhe um por um.

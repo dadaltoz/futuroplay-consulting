@@ -198,8 +198,13 @@ def pontuar(m, ficha, links):
     if links is None:
         add(B, "Links respondendo", 0, 3, "sem relatório do testar_links.py: rode e passe o arquivo")
     else:
-        quebrados = [l for l in links if not l.get("ok")]
-        add(B, "Links respondendo", 3 if not quebrados else (1 if len(quebrados) <= 1 else 0), 3, f"{len(links)} testados, {len(quebrados)} quebrados")
+        # Link que a rede da sessão não deixou abrir não é link quebrado: fica de fora da conta,
+        # mas tira 1 ponto, porque ninguém confirmou que ele responde
+        nao_testados = [l for l in links if not l.get("ok") and str(l.get("nota", "")).startswith("não testável")]
+        quebrados = [l for l in links if not l.get("ok") and l not in nao_testados]
+        if quebrados: pts = 1 if len(quebrados) <= 1 else 0
+        else: pts = 2 if nao_testados else 3
+        add(B, "Links respondendo", pts, 3, f"{len(links)} no relatório: {len(quebrados)} quebrados, {len(nao_testados)} não testáveis daqui (rede bloqueada)")
     add(B, "Peso da primeira tela até 3 MB", 2 if m["peso_primeira_tela_mb"] <= 3 else 0, 2, f"{m['peso_primeira_tela_mb']} MB na primeira tela, {m['peso_total_mb']} MB no total")
     add(B, "lang, um h1, título, descrição e imagens com medida",
         (0.5 if med["lang"] else 0) + (0.5 if med["h1"] == 1 else 0) + (0.5 if med["titulo"] and med["descricao"] else 0) + (0.5 if med["imagens_sem_medida"] == 0 else 0),

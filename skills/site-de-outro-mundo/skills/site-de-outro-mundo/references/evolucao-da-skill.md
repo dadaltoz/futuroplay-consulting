@@ -31,7 +31,7 @@ Se uma lição se repetir em dois projetos, ela vira proposta.
 ## Versões
 - `CHANGELOG.md` na pasta do plugin: data, versão e o que entrou, em linguagem de gente.
 - A versão fica em `.claude-plugin/plugin.json` (campo `version`): o número do meio sobe quando entra etapa ou módulo novo; o último, quando entra exemplo, receita ou correção.
-- Antes de uma mudança grande, marque o estado anterior com uma etiqueta no git (`pixel-v1-antes` marca a skill antes de 17/12/2026). Assim dá para comparar e voltar.
+- Antes de uma mudança grande, marque o estado anterior com uma etiqueta no git (`pixel-v1-antes`, local, e o commit `ba5a4f1` no histórico marcam a skill antes de 17/12/2026; o servidor recusou enviar etiquetas). Assim dá para comparar e voltar.
 
 ## Skill de terceiros: checklist antes de usar ou copiar algo
 1. **Licença:** MIT ou Apache 2.0 permitem adaptar citando a fonte. Sem licença = só estudo, nenhum trecho copiado.

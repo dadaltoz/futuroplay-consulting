@@ -1,0 +1,54 @@
+/* Cabeçalho com a régua de 17 barras (o símbolo da Marbrasa vira o menu) */
+.topo{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--margem);transition:background var(--medio),color var(--medio),transform var(--medio) var(--curva-saida)}
+.topo--escuro{background:var(--preto-sao-gabriel);color:var(--giz)}
+.topo--claro{background:var(--branco-classico);color:var(--grafite);border-bottom:1px solid var(--linha-claro)}
+.topo--claro .topo__marca img{filter:invert(1)}
+.topo.transparente{background:linear-gradient(to bottom,rgba(15,15,18,.6),rgba(15,15,18,0));border-color:transparent}
+.topo.escondido{transform:translateY(-100%)}
+.topo__marca img{width:112px;height:auto}
+
+.regua{display:flex;align-items:flex-start;gap:0;height:46px}
+.regua__barra{position:relative;display:block;width:31px;height:100%;text-decoration:none}
+.regua__barra::before{content:"";position:absolute;left:50%;top:10px;width:2px;height:20px;background:currentColor;opacity:.32;transition:height var(--rapido) var(--curva-lamina),opacity var(--rapido),background var(--rapido)}
+.regua__barra.alta::before{top:2px}
+.regua__barra--aba::before{opacity:.95}
+.regua__barra--aba:hover::before,.regua__barra--aba:focus-visible::before{height:28px}
+.regua__barra.atual::before{background:var(--gaya);height:30px;width:3px;opacity:1}
+.regua__nome{position:absolute;top:34px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12.5px/1 var(--letra-texto);letter-spacing:.01em}
+.regua__barra.atual .regua__nome{font-weight:600}
+.regua__barra--aba{width:31px}
+/* garante espaço para os nomes nas pontas */
+.regua{padding:0 30px}
+
+.topo__abrir{display:none;align-items:center;gap:10px;min-height:44px;padding:0 4px;background:none;border:0;color:inherit;font:500 15px/1 var(--letra-texto);cursor:pointer}
+.topo__icone{display:flex;gap:3px;align-items:flex-start;height:18px}
+.topo__icone i{display:block;width:2px;height:12px;background:currentColor}
+.topo__icone i:nth-child(odd){margin-top:6px}
+
+.gaveta{position:fixed;inset:0;z-index:49;background:var(--preto-sao-gabriel);color:var(--giz);padding:96px var(--margem) 32px;display:flex;flex-direction:column;justify-content:space-between}
+.gaveta[hidden]{display:none}
+.gaveta ol{list-style:none;margin:0;padding:0}
+.gaveta li a{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--linha-escuro);text-decoration:none;font:400 clamp(28px,8vw,40px)/1.1 var(--letra-exibicao)}
+.gaveta li a .num{font:500 13px/1 var(--letra-texto);color:var(--etiqueta-escuro)}
+.gaveta li a[aria-current]{color:#fff}
+.gaveta li a[aria-current]::after{content:"";width:3px;height:26px;background:var(--gaya);margin-left:auto}
+
+@media (max-width:980px){
+  .regua{display:none}
+  .topo__abrir{display:inline-flex}
+}
+.topo__zap{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid currentColor;border-radius:var(--raio);font:500 14px/1 var(--letra-texto);text-decoration:none;margin-left:auto;transition:background var(--rapido),color var(--rapido)}
+.topo__zap:hover{background:var(--gaya);border-color:var(--gaya);color:var(--preto-sao-gabriel)}
+@media (max-width:980px){.topo__zap{margin-right:4px}}
+@media (min-width:981px){.topo{gap:28px}.regua{margin-left:auto}.topo__zap{margin-left:0}}
+
+/* Barra do polegar: no celular, Abas e Falar com vendas ficam presos embaixo */
+.polegar{display:none}
+@media (max-width:980px){
+  .topo__zap,.topo__abrir{display:none!important}
+  .polegar{display:grid;grid-template-columns:1fr 1.6fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--preto-sao-gabriel);border-top:1px solid var(--linha-escuro);padding-bottom:env(safe-area-inset-bottom)}
+  .polegar>*{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:0;background:none;color:var(--giz);font:500 15px/1 var(--letra-texto);text-decoration:none;cursor:pointer}
+  .polegar__vendas{background:var(--giz);color:var(--preto-sao-gabriel)!important}
+  body{padding-bottom:56px}
+}
+@media (max-width:980px){.gaveta{padding-bottom:calc(56px + 28px + env(safe-area-inset-bottom))}}

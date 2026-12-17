@@ -1,0 +1,276 @@
+{
+"heroi": {
+"arq": "cenas/forest-wave",
+"larguras": [
+960,
+1600,
+2400
+],
+"w": 5072,
+"h": 3012
+},
+"heroi_fosco": {
+"arq": "cenas/forest-wave-fosco",
+"larguras": [
+960,
+1600,
+2400
+],
+"w": 5072,
+"h": 3012
+},
+"heroi_cel": {
+"arq": "cenas/forest-wave-cel",
+"larguras": [
+600,
+1000
+],
+"w": 1700,
+"h": 3012
+},
+"heroi_cel_fosco": {
+"arq": "cenas/forest-wave-cel-fosco",
+"larguras": [
+600,
+1000
+],
+"w": 1700,
+"h": 3012
+},
+"crema-close": {
+"arq": "cenas/crema-close",
+"larguras": [
+640,
+1280,
+2000
+],
+"w": 5571,
+"h": 3315
+},
+"green-borealis": {
+"arq": "cenas/green-borealis",
+"larguras": [
+640,
+1280,
+2000
+],
+"w": 5072,
+"h": 3012
+},
+"wild-forest": {
+"arq": "cenas/wild-forest",
+"larguras": [
+640,
+1280,
+2000
+],
+"w": 5072,
+"h": 3012
+},
+"patio-blocos": {
+"arq": "cenas/patio-blocos",
+"larguras": [
+640,
+1280,
+2000
+],
+"w": 2200,
+"h": 1466
+},
+"sede": {
+"arq": "cenas/sede",
+"larguras": [
+640,
+1280,
+1676
+],
+"w": 1676,
+"h": 995
+},
+"frente-lavra": {
+"arq": "cenas/frente-lavra",
+"larguras": [
+640,
+1280,
+2000
+],
+"w": 2731,
+"h": 1536
+},
+"pedreira-aerea": {
+"arq": "cenas/pedreira-aerea",
+"larguras": [
+640,
+1280,
+2000
+],
+"w": 4012,
+"h": 3424
+},
+"itagrauna": {
+"arq": "cenas/itagrauna",
+"larguras": [
+640,
+1280,
+1429
+],
+"w": 1429,
+"h": 1072
+},
+"alto-gironda": {
+"arq": "cenas/alto-gironda",
+"larguras": [
+640,
+1280,
+1513
+],
+"w": 1513,
+"h": 1134
+},
+"itaguandu": {
+"arq": "cenas/itaguandu",
+"larguras": [
+640,
+800
+],
+"w": 800,
+"h": 600
+},
+"itagaya": {
+"arq": "cenas/itagaya",
+"larguras": [
+600
+],
+"w": 600,
+"h": 450
+},
+"loft-9": {
+"arq": "cenas/loft-9",
+"larguras": [
+640,
+1280,
+2000
+],
+"w": 6697,
+"h": 4465
+},
+"loft-15": {
+"arq": "cenas/loft-15",
+"larguras": [
+640,
+1280,
+2000
+],
+"w": 4471,
+"h": 6706
+},
+"loft-16": {
+"arq": "cenas/loft-16",
+"larguras": [
+640,
+1280,
+2000
+],
+"w": 4466,
+"h": 6699
+},
+"loft-18": {
+"arq": "cenas/loft-18",
+"larguras": [
+640,
+1280,
+2000
+],
+"w": 4473,
+"h": 6709
+},
+"feira-chapas": {
+"arq": "cenas/feira-chapas",
+"larguras": [
+640,
+1280,
+2000
+],
+"w": 3105,
+"h": 3881
+},
+"reserva": {
+"arq": "cenas/reserva",
+"larguras": [
+640,
+1280,
+1680
+],
+"w": 1680,
+"h": 1120
+},
+"mundo": {
+"arq": "cenas/mundo",
+"larguras": [
+585
+],
+"w": 585,
+"h": 814
+},
+"acab-polido": {
+"arq": "cenas/acab-polido",
+"larguras": [
+640,
+1024
+],
+"w": 1024,
+"h": 768
+},
+"acab-escovado": {
+"arq": "cenas/acab-escovado",
+"larguras": [
+640,
+1024
+],
+"w": 1024,
+"h": 766
+},
+"acab-flameado": {
+"arq": "cenas/acab-flameado",
+"larguras": [
+640,
+819
+],
+"w": 819,
+"h": 1024
+},
+"serv-soleiras": {
+"arq": "cenas/serv-soleiras",
+"larguras": [
+640,
+776
+],
+"w": 776,
+"h": 333
+},
+"serv-bancadas": {
+"arq": "cenas/serv-bancadas",
+"larguras": [
+640,
+764
+],
+"w": 764,
+"h": 380
+},
+"serv-pisos": {
+"arq": "cenas/serv-pisos",
+"larguras": [
+314
+],
+"w": 314,
+"h": 316
+},
+"premio-gazeta": {
+"arq": "cenas/premio-gazeta",
+"larguras": [
+600
+],
+"w": 600,
+"h": 192
+}
+}

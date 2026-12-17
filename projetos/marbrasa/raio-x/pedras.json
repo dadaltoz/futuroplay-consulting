@@ -1,0 +1,619 @@
+[
+ {
+  "nome": "Preto São Gabriel",
+  "tipo": "Granito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2022/11/pretosgr.jpg",
+  "ficha": "\nCor predominante\n: Preto\n\nAcabamento\n: Polido, escovado, acetinado, levigado, jateado, flameado, apicoado, grafitado e ripado\n\nTipo de material\n: Granito\n\nOrigem\n: Pedreira Itagraúna – Colatina/ES\n\nAbsorção de água\n: Baixa\n\nResistência a abrasão\n: Média\n\nResistência as manchas\n: Alta\n\nUtilização recomendada\n: Uso externo ou interno. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, nichos, entre outras superfícies. Seja na cozinha, banheiro ou área externa, é um material super versátil.",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-preto-sao-gabriel/",
+  "dados": {
+   "Cor predominante": "Preto",
+   "Acabamento": "Polido, escovado, acetinado, levigado, jateado, flameado, apicoado, grafitado e ripado",
+   "Tipo de material": "Granito",
+   "Origem": "Pedreira Itagraúna – Colatina/ES",
+   "Absorção de água": "Baixa",
+   "Resistência a abrasão": "Média",
+   "Resistência as manchas": "Alta",
+   "Utilização recomendada": "Uso externo ou interno. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, nichos, entre outras superfícies. Seja na cozinha, banheiro ou área externa, é um material super versátil."
+  },
+  "slug": "preto-sao-gabriel",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/AMB02_PretoSaoGabriel_HD.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/AMB10_RoofTop_HD.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/AMB19_SALAOGOURMET_HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Ambiente13_SalaodeJogos-HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/162747555_2786132314985255_4862989445647564885_n.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/AMB06_LAREIRA_HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/AMB09_HALL_HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/AMB10_RoofTop_HD.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/AMB19_SALAOGOURMET_HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/Ambiente13_SalaodeJogos-HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/Ambiente15_Sala_HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/Lavabo-Preto-Sao-Gabriel.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/MARBRASA-PRETAO-S-GABRI-CAM-01-FIX-01-.png",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/MARBRASA-PRETAO-S-GABRI-CAM-02-FIX-01-.png",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/MARBRASA-PRETAO-S-GABRI-CAM-03-FIX-01.png",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/PISCINA-SILLAS-NICKEL.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/Rooftop-Preto-Sao-Gabriel.jpeg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/Salao-de-Jogos-SAN-GABRIEL-BLACK.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Branco Desiree",
+  "tipo": "Granito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2023/03/desiree.jpg",
+  "ficha": "\nCor predominante\n: Branco\n\nAcabamento\n: Polido, escovado, acetinado, levigado, jateado, flameado, apicoado, grafitado e ripado\n\nTipo de material\n: Granito\n\nOrigem\n: Pedreira Itanorte – São Domingo do Norte/ES\n\nAbsorção de água\n: Baixa\n\nResistência a abrasão\n: Média\n\nResistência as manchas\n: Alta\nUtilização recomendada: Uso externo ou interno. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, nichos, entre outras superfícies. Seja na cozinha, banheiro ou área externa, é um material super versátil.",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-branco-desiree/",
+  "dados": {
+   "Cor predominante": "Branco",
+   "Acabamento": "Polido, escovado, acetinado, levigado, jateado, flameado, apicoado, grafitado e ripado",
+   "Tipo de material": "Granito",
+   "Origem": "Pedreira Itanorte – São Domingo do Norte/ES",
+   "Absorção de água": "Baixa",
+   "Resistência a abrasão": "Média",
+   "Resistência as manchas": "Alta",
+   "Utilização recomendada": "Uso externo ou interno. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, nichos, entre outras superfícies. Seja na cozinha, banheiro ou área externa, é um material super versátil."
+  },
+  "slug": "branco-desiree",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/1.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/2.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/4.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/5.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/AMBIENTE16-LAVANDERIA-HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Verde Labrador",
+  "tipo": "Granito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2024/03/LABRADOR-GREEN-1.png",
+  "ficha": "\nCor predominante\n: Verde\n\nAcabamento\n: Polido, escovado, acetinado, levigado, jateado, flameado, apicoado, grafitado e ripado\n\nTipo de material\n: Granito\n\nOrigem\n: Pedreira Itaguandú – Baixo Guandú/ES\n\nAbsorção de água\n: Baixa\n\nResistência a abrasão\n: Média\n\nResistência as manchas\n: Alta\n\nUtilização recomendada\n: Uso externo ou interno. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, nichos, entre outras superfícies. Seja na cozinha, banheiro ou área externa, é um material super versátil.",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-verde-labrador/",
+  "dados": {
+   "Cor predominante": "Verde",
+   "Acabamento": "Polido, escovado, acetinado, levigado, jateado, flameado, apicoado, grafitado e ripado",
+   "Tipo de material": "Granito",
+   "Origem": "Pedreira Itaguandú – Baixo Guandú/ES",
+   "Absorção de água": "Baixa",
+   "Resistência a abrasão": "Média",
+   "Resistência as manchas": "Alta",
+   "Utilização recomendada": "Uso externo ou interno. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, nichos, entre outras superfícies. Seja na cozinha, banheiro ou área externa, é um material super versátil."
+  },
+  "slug": "verde-labrador",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/verde-labrador-1-1.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Marrom Grafite",
+  "tipo": "Granito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/11/MARROM-GRAFITI.jpg",
+  "ficha": "",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-marrom-grafiti/",
+  "dados": {},
+  "slug": "marrom-grafite",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/AMBIENTE-MARROM-GRAFITE.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Cinza Corumbá",
+  "tipo": "Granito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/12/CINZA-CORUMBA.jpg",
+  "ficha": "",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-cinza-corumba/",
+  "dados": {},
+  "slug": "cinza-corumba",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/AMBIENTE-CINZA-CORUMBA.jpg.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Via Lactea",
+  "tipo": "Granito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/12/VIA-LACTEA.jpg",
+  "ficha": "",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-via-lactea/",
+  "dados": {},
+  "slug": "via-lactea",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/AMBIENTE-VIA-LACTEA.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Cinza Castelo",
+  "tipo": "Granito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/12/Captura-de-Tela-2026-12-08-as-23.29.13.png",
+  "ficha": "",
+  "dados": {},
+  "slug": "cinza-castelo",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-cinza-castelo/",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/AMBIENTE-CINZA-CASTELO.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Branco Clássico",
+  "tipo": "Mármore",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2024/03/brancoo-marbrasa.png",
+  "ficha": "\nCor predominante\n: Branco\n\nAcabamento\n: Polido, escovado, acetinado, grafitado e ripado\n\nTipo de material\n: Mármore\n\nOrigem\n: Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES\n\nAbsorção de água\n: Baixa\n\nResistência a abrasão\n: Baixa\n\nResistência as manchas\n: Baixa\n\nUtilização recomendada\n: Revestimentos interiores, escadas e pavimentos de muito baixo tráfego e bancadas.",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-branco-classico/",
+  "dados": {
+   "Cor predominante": "Branco",
+   "Acabamento": "Polido, escovado, acetinado, grafitado e ripado",
+   "Tipo de material": "Mármore",
+   "Origem": "Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES",
+   "Absorção de água": "Baixa",
+   "Resistência a abrasão": "Baixa",
+   "Resistência as manchas": "Baixa",
+   "Utilização recomendada": "Revestimentos interiores, escadas e pavimentos de muito baixo tráfego e bancadas."
+  },
+  "slug": "branco-classico",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Ambiente12_Zen_HD.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Branco-Classico-_-ambiente.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/Marmore-Classico-Gaya.jpeg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/Ambiente15_Sala_HR-1.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/Ambiente12_Zen_HD.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/AMB03_CONSULTORIO_HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Branco Cachoeiro",
+  "tipo": "Mármore",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2022/11/brancocachoeiror.jpg",
+  "ficha": "\nCor predominante\n: Branco\n\nAcabamento\n: Polido, escovado, acetinado, grafitado e ripado\n\nTipo de material\n: Mármore\n\nOrigem\n: Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES\n\nAbsorção de água\n: Baixa\n\nResistência a abrasão\n: Baixa\n\nResistência as manchas\n: Baixa\n\nUtilização recomendada\n: Revestimentos interiores, escadas e pavimentos de muito baixo tráfego e bancadas.",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-branco-cachoeiro/",
+  "dados": {
+   "Cor predominante": "Branco",
+   "Acabamento": "Polido, escovado, acetinado, grafitado e ripado",
+   "Tipo de material": "Mármore",
+   "Origem": "Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES",
+   "Absorção de água": "Baixa",
+   "Resistência a abrasão": "Baixa",
+   "Resistência as manchas": "Baixa",
+   "Utilização recomendada": "Revestimentos interiores, escadas e pavimentos de muito baixo tráfego e bancadas."
+  },
+  "slug": "branco-cachoeiro",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Ambiente-Branco-Cachoeiro.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Ambiente-Marmore-Cachoeiro.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Ambiente14_Barista_-HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Projeto-Marina-Aqr-Vitor-Souza.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Projeto-Marina-2.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/Ambiente-Barista-Marmore-Cachoeiro.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/Ambiente14_Barista_-HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/MARBRASA-CACHOEIO-CAM-02-alt04.png",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/MARBRASA-CACHOEIO-CAM-03-alt04.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Portinari",
+  "tipo": "Mármore",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2025/03/imagem_2025-03-24_182741028-e1742851755580.png",
+  "ficha": "\nCor predominante\n: Marrom\n\nAcabamento\n: Polido, escovado, acetinado, grafitado e ripado\n\nTipo de material\n: Mármore\n\nOrigem\n: Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES\n\nAbsorção de água\n: Baixa\n\nResistência a abrasão\n: Baixa\n\nResistência as manchas\n: Baixa\n\nMaterial Translúcido\n\n\nUtilização recomendada\n: Revestimentos interiores, escadas e pavimentos de muito baixo tráfego e bancadas.",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-portinari/",
+  "dados": {
+   "Cor predominante": "Marrom",
+   "Acabamento": "Polido, escovado, acetinado, grafitado e ripado",
+   "Tipo de material": "Mármore",
+   "Origem": "Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES",
+   "Absorção de água": "Baixa",
+   "Resistência a abrasão": "Baixa",
+   "Resistência as manchas": "Baixa",
+   "Translúcido": "sim",
+   "Utilização recomendada": "Revestimentos interiores, escadas e pavimentos de muito baixo tráfego e bancadas."
+  },
+  "slug": "portinari",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2025/03/Ambiente-Portinari.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Chocorosa",
+  "tipo": "Mármore",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2025/03/imagem_2025-03-24_183114803.png",
+  "ficha": "\nCor predominante\n: Marrom e Rosa\n\nAcabamento\n: Polido, escovado e acetinado\n\nTipo de material\n: Mármore\n\nOrigem\n: Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES\n\nAbsorção de água\n: Baixa\n\nResistência a abrasão\n: Baixa\n\nResistência as manchas\n: Baixa\n\nUtilização recomendada\n: Revestimentos interiores, escadas e pavimentos de muito baixo tráfego e bancadas.",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-chocorosa/",
+  "dados": {
+   "Cor predominante": "Marrom e Rosa",
+   "Acabamento": "Polido, escovado e acetinado",
+   "Tipo de material": "Mármore",
+   "Origem": "Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES",
+   "Absorção de água": "Baixa",
+   "Resistência a abrasão": "Baixa",
+   "Resistência as manchas": "Baixa",
+   "Utilização recomendada": "Revestimentos interiores, escadas e pavimentos de muito baixo tráfego e bancadas."
+  },
+  "slug": "chocorosa",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2025/03/Ambiente-Chocorosa-2.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Medusa",
+  "tipo": "Mármore",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2024/03/medusa-ok-1.png",
+  "ficha": "\nCor predominante\n: Branco\n\nAcabamento\n: Polido, escovado, acetinado, grafitado e ripado\n\nTipo de material\n: Mármore com Calcita\n\nOrigem\n: Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES\n\nAbsorção de água\n: Baixa\n\nResistência a abrasão\n: Baixa\n\nResistência as manchas\n: Baixa\n\nMaterial Translúcido\n\n\nUtilização recomendada\n: Revestimentos interiores, escadas e pavimentos de muito baixo tráfego e bancadas.",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-medusa/",
+  "dados": {
+   "Cor predominante": "Branco",
+   "Acabamento": "Polido, escovado, acetinado, grafitado e ripado",
+   "Tipo de material": "Mármore com Calcita",
+   "Origem": "Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES",
+   "Absorção de água": "Baixa",
+   "Resistência a abrasão": "Baixa",
+   "Resistência as manchas": "Baixa",
+   "Translúcido": "sim",
+   "Utilização recomendada": "Revestimentos interiores, escadas e pavimentos de muito baixo tráfego e bancadas."
+  },
+  "slug": "medusa",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/AMB04_Gaya_Medusa_HD.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/AMB06_Suite_01.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/AMB06_Suite_02.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/AMB06_Suite_HD.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Medusa-Closet.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/AMB05_HALL_HR-1.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Crystal Panda",
+  "tipo": "Mármore",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2023/04/CRYSTAL-ICE-2cm-Block-M246846-Bundle-117583-Slab-044-1-2-1.jpg",
+  "ficha": "\nCor predominante\n: Branco\n\nAcabamento\n: Polido, escovado e acetinado\n\nTipo de material\n: Mármore com Calcita\n\nOrigem\n: Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES\n\nAbsorção de água\n: Baixa\n\nResistência a abrasão\n: Baixa\n\nResistência as manchas\n: Baixa\n\nMaterial Translúcido\n\n\nUtilização recomendada\n: Revestimentos interiores, bancadas",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-crystal-panda/",
+  "dados": {
+   "Cor predominante": "Branco",
+   "Acabamento": "Polido, escovado e acetinado",
+   "Tipo de material": "Mármore com Calcita",
+   "Origem": "Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES",
+   "Absorção de água": "Baixa",
+   "Resistência a abrasão": "Baixa",
+   "Resistência as manchas": "Baixa",
+   "Translúcido": "sim",
+   "Utilização recomendada": "Revestimentos interiores, bancadas"
+  },
+  "slug": "crystal-panda",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/04/cam-03-1-1.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/04/cam-02.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/04/cam-01.png",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/AMB01_ESCADA_HR-3.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Crystal Ice",
+  "tipo": "Mármore",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2022/11/crystalicer.jpg",
+  "ficha": "\nCor predominante\n: Branco\n\nAcabamento\n: Polido, escovado e acetinado\n\nTipo de material\n: Calcita\n\nOrigem\n: Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES\n\nAbsorção de água\n: Baixa\n\nResistência a abrasão\n: Baixa\n\nResistência as manchas\n: Baixa\n\nMaterial Translúcido\n\n\nUtilização recomendada\n: Revestimentos interiores, bancadas.",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-crystal-ice/",
+  "dados": {
+   "Cor predominante": "Branco",
+   "Acabamento": "Polido, escovado e acetinado",
+   "Tipo de material": "Calcita",
+   "Origem": "Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES",
+   "Absorção de água": "Baixa",
+   "Resistência a abrasão": "Baixa",
+   "Resistência as manchas": "Baixa",
+   "Translúcido": "sim",
+   "Utilização recomendada": "Revestimentos interiores, bancadas."
+  },
+  "slug": "crystal-ice",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/3.jpeg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/16.jpeg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/18.jpeg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/19.jpeg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/20.jpeg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/21.jpeg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/22.jpeg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Crystal-Ice.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/e6BX0uSg.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/AMB10_ESCADA-CRISTAL_HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Cintilante",
+  "tipo": "Mármore",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2025/03/CINTILANTE.jpg",
+  "ficha": "\nCor predominante\n: Branco\n\nAcabamento\n: Polido, escovado e acetinado\n\nTipo de material\n: Mármore com Calcita\n\nOrigem\n: Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES\n\nAbsorção de água\n: Baixa\n\nResistência a abrasão\n: Baixa\n\nResistência as manchas\n: Baixa\n\nMaterial Translúcido\n\n\nUtilização recomendada\n: Revestimentos interiores, bancadas.",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-cintilante/",
+  "dados": {
+   "Cor predominante": "Branco",
+   "Acabamento": "Polido, escovado e acetinado",
+   "Tipo de material": "Mármore com Calcita",
+   "Origem": "Pedreira Alto Gironda – Cachoeiro de Itapemirim/ES",
+   "Absorção de água": "Baixa",
+   "Resistência a abrasão": "Baixa",
+   "Resistência as manchas": "Baixa",
+   "Translúcido": "sim",
+   "Utilização recomendada": "Revestimentos interiores, bancadas."
+  },
+  "slug": "cintilante",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2025/03/8_176t.png",
+   "https://marbrasa.com.br/wp-content/uploads/2025/03/1_154t.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Super White",
+  "tipo": "Mármore",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/12/Marmore-Super-White-2-CM-T133855-154905-First-e1796783499170.jpeg",
+  "ficha": "",
+  "dados": {},
+  "slug": "super-white",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-super-white/",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/ADEGA-SUPER-WHITE.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/ADEGA-SUPER-WHITE-1.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Gaya",
+  "tipo": "Quartzito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2024/03/gaya-1.png",
+  "ficha": "\nCor predominante\n: Verde\n\nAcabamento\n: Polido, escovado, acetinado, levigado, grafitado e ripado\n\nTipo de material\n: Quartzito\n\nOrigem\n: Pedreira Itagaya – Campo Formoso/BA\n\nAbsorção de água\n: Muito Baixa\n\nResistência a abrasão\n: Muito Alta\n\nResistência as manchas\n: Alta\n\nUtilização recomendada\n: Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-gaya/",
+  "dados": {
+   "Cor predominante": "Verde",
+   "Acabamento": "Polido, escovado, acetinado, levigado, grafitado e ripado",
+   "Tipo de material": "Quartzito",
+   "Origem": "Pedreira Itagaya – Campo Formoso/BA",
+   "Absorção de água": "Muito Baixa",
+   "Resistência a abrasão": "Muito Alta",
+   "Resistência as manchas": "Alta",
+   "Utilização recomendada": "Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)"
+  },
+  "slug": "gaya",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/01-Ambiente-cam1_fix.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/01-Ambiente-cam2.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/01-Ambiente-cam3_fix.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/01_AMBIENTE_GAYA.png",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/AMB04_Gaya_Medusa_HD-1.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Ambiente-Gaya-2.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Ambiente-Gaya.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Ambiente-Nara-Cunha-08.08.19.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Ambiente-Gaya..jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Ambiente11_SalaJantar_HD.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Ambiente15_Sala_HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/AMBIENTE17-VARANDA-HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/AMBIENTE18-CORREDOR-HR-ALTA.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/AMBIENTE18-CORREDOR-HR-VINHETA-BAIXA.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Gaya-ambiente.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/gaya-2.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Lounge-goumet-01.png-Casa-Cor-2016-02.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Lounge-Gourmet-02.png-Casa-Cor-2016.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2023/01/Marbrasa_AmbienteTeste.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/AMB02_BAR_HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/AMB08_PISCINA_HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2024/03/INT07_COZINHA_HR.jpg",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Gaya Bourdeaux",
+  "tipo": "Quartzito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2025/03/imagem_2025-03-24_183713390.png",
+  "ficha": "\nCor predominante\n: Verde e Roxo\n\nAcabamento\n: Polido, escovado, acetinado, levigado, grafitado e ripado\n\nTipo de material\n: Quartzito\n\nOrigem\n: Pedreira Itagaya – Campo Formoso/BA\n\nAbsorção de água\n: Muito Baixa\n\nResistência a abrasão\n: Muito Alta\n\nResistência as manchas\n: Alta\n\nUtilização recomendada\n: Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-gaya-bourdeaux/",
+  "dados": {
+   "Cor predominante": "Verde e Roxo",
+   "Acabamento": "Polido, escovado, acetinado, levigado, grafitado e ripado",
+   "Tipo de material": "Quartzito",
+   "Origem": "Pedreira Itagaya – Campo Formoso/BA",
+   "Absorção de água": "Muito Baixa",
+   "Resistência a abrasão": "Muito Alta",
+   "Resistência as manchas": "Alta",
+   "Utilização recomendada": "Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)"
+  },
+  "slug": "gaya-bourdeaux",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2025/03/Ambiente-Gaya-Bordeaux.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Crema Avore",
+  "tipo": "Quartzito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/07/CREMA-ABR-26.jpeg",
+  "ficha": "\nCor predominante\n: Creme\n\nAcabamento\n: Polido, escovado, acetinado, levigado, grafitado e ripado\n\nTipo de material\n: Quartzito\n\nOrigem\n: Pedreira Itaouro – Gentio do Ouro/BA\n\nAbsorção de água\n: Muito Baixa\n\nResistência a abrasão\n: Muito Alta\n\nResistência as manchas\n: Alta\n\nUtilização recomendada\n: Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-venus/",
+  "dados": {
+   "Cor predominante": "Creme",
+   "Acabamento": "Polido, escovado, acetinado, levigado, grafitado e ripado",
+   "Tipo de material": "Quartzito",
+   "Origem": "Pedreira Itaouro – Gentio do Ouro/BA",
+   "Absorção de água": "Muito Baixa",
+   "Resistência a abrasão": "Muito Alta",
+   "Resistência as manchas": "Alta",
+   "Utilização recomendada": "Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)"
+  },
+  "slug": "crema-avore",
+  "ambientes": []
+ },
+ {
+  "nome": "Vênus",
+  "tipo": "Quartzito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2025/01/QUARTZITO-Venus-scaled.jpg",
+  "ficha": "\nCor predominante\n: Creme e roxo\n\nAcabamento\n: Polido, escovado, acetinado, levigado, grafitado e ripado\n\nTipo de material\n: Quartzito\n\nOrigem\n: Pedreira Itaouro – Gentio do Ouro/BA\n\nAbsorção de água\n: Muito Baixa\n\nResistência a abrasão\n: Muito Alta\n\nResistência as manchas\n: Alta\n\nUtilização recomendada\n: Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-venus/",
+  "dados": {
+   "Cor predominante": "Creme e roxo",
+   "Acabamento": "Polido, escovado, acetinado, levigado, grafitado e ripado",
+   "Tipo de material": "Quartzito",
+   "Origem": "Pedreira Itaouro – Gentio do Ouro/BA",
+   "Absorção de água": "Muito Baixa",
+   "Resistência a abrasão": "Muito Alta",
+   "Resistência as manchas": "Alta",
+   "Utilização recomendada": "Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)"
+  },
+  "slug": "venus",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2025/03/20210407_1343176.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Forest Wave",
+  "tipo": "Quartzito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/07/TEXTURA-FOREST-WAVE.png",
+  "ficha": "\nCor predominante\n: Verde\n\nAcabamento\n: Polido, escovado, acetinado, levigado, grafitado e ripado.\n\nTipo de material\n: Quartzito\n\nOrigem\n: Pedreira exclusiva – BA\n\nAbsorção de água\n: Muito Baixa\n\nResistência a abrasão\n: Muito Alta\n\nResistência as manchas\n: Alta\n\nUtilização recomendada\n: Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-forest-wave/",
+  "dados": {
+   "Cor predominante": "Verde",
+   "Acabamento": "Polido, escovado, acetinado, levigado, grafitado e ripado.",
+   "Tipo de material": "Quartzito",
+   "Origem": "Pedreira exclusiva – BA",
+   "Absorção de água": "Muito Baixa",
+   "Resistência a abrasão": "Muito Alta",
+   "Resistência as manchas": "Alta",
+   "Utilização recomendada": "Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)"
+  },
+  "slug": "forest-wave",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/07/LAVABO-FOREST-WAVE.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Wild Forest",
+  "tipo": "Quartzito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/07/TEXTURA-WILD-FOREST.png",
+  "ficha": "\nCor predominante\n: Verde\n\nAcabamento\n: Polido, escovado, acetinado, levigado, grafitado e ripado.\n\nTipo de material\n: Quartzito\n\nOrigem\n: Pedreira exclusiva – BA\n\nAbsorção de água\n: Muito Baixa\n\nResistência a abrasão\n: Muito Alta\n\nResistência as manchas\n: Alta\n\nUtilização recomendada\n: Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-wild-forest/",
+  "dados": {
+   "Cor predominante": "Verde",
+   "Acabamento": "Polido, escovado, acetinado, levigado, grafitado e ripado.",
+   "Tipo de material": "Quartzito",
+   "Origem": "Pedreira exclusiva – BA",
+   "Absorção de água": "Muito Baixa",
+   "Resistência a abrasão": "Muito Alta",
+   "Resistência as manchas": "Alta",
+   "Utilização recomendada": "Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)"
+  },
+  "slug": "wild-forest",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/07/AREA-DE-PISCINA-WILD-FOREST.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Gaya White",
+  "tipo": "Quartzito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/12/Verde-Gaya-2-CM-G569224-151256-First-1-e1796784064456.jpeg",
+  "ficha": "",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-gaia-white/",
+  "dados": {},
+  "slug": "gaya-white",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/Gaya-White-AMBIENTE-.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Emerald Green",
+  "tipo": "Quartzito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/12/20261007_172243632_iOS-scaled-e1796784029461.jpg",
+  "ficha": "",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-emerald-green/",
+  "dados": {},
+  "slug": "emerald-green",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/AMBIENTE-EMERALD-GREEN.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Belvedere",
+  "tipo": "Quartzito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/12/Quartzito-Branco-Belvedere-2-CM-T013071-155575-First-scaled-e1796783994769.jpeg",
+  "ficha": "",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-belvedere/",
+  "dados": {},
+  "slug": "belvedere",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/AREA-GOURMET-BELVEDERE.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/BANHEIIRO-BELVEDERE.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Avohai",
+  "tipo": "Quartzito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/12/Branco-Avohai-2-CM-T009509-155800-First-e1796783943478.jpeg",
+  "ficha": "",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-avohai/",
+  "dados": {},
+  "slug": "avohai",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/COZINHA-AVOHAI.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/12/SALA-DE-ESTAR-AVOHAI.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ },
+ {
+  "nome": "Green Borealis",
+  "tipo": "Quartzito",
+  "textura": "https://marbrasa.com.br/wp-content/uploads/2026/07/TEXTURA-GREEN-BOREALIS.png",
+  "ficha": "\nCor predominante\n: Verde\n\nAcabamento\n: Polido, escovado, acetinado, levigado, grafitado e ripado.\n\nTipo de material\n: Quartzito\n\nOrigem\n: Pedreira exclusiva – BA\n\nAbsorção de água\n: Muito Baixa\n\nResistência a abrasão\n: Muito Alta\n\nResistência as manchas\n: Alta\n\nUtilização recomendada\n: Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)",
+  "dados": {
+   "Cor predominante": "Verde",
+   "Acabamento": "Polido, escovado, acetinado, levigado, grafitado e ripado.",
+   "Tipo de material": "Quartzito",
+   "Origem": "Pedreira exclusiva – BA",
+   "Absorção de água": "Muito Baixa",
+   "Resistência a abrasão": "Muito Alta",
+   "Resistência as manchas": "Alta",
+   "Utilização recomendada": "Revestimentos interiores e exteriores. Pode ser aplicado em bancadas, lavatórios, pisos, escadas, rodapés, rodabancas, nichos, entre outras superfícies escadas e pavimentos (um dos materiais mais indicados para pavimentos de alto tráfego)"
+  },
+  "slug": "green-borealis",
+  "ambiente_pag": "https://marbrasa.com.br/ambientes-green-borealis/",
+  "ambientes": [
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/icomarbrasa.png",
+   "https://marbrasa.com.br/wp-content/uploads/2026/07/HALL-DE-ENTRADA-GREEN-BOREALIS.png",
+   "https://marbrasa.com.br/wp-content/uploads/2022/08/premio.png"
+  ]
+ }
+]

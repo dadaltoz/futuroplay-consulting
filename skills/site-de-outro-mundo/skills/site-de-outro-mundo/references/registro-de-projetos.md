@@ -8,6 +8,7 @@ Dois projetos seguidos não repetem **nenhum** destes: paleta dominante (fundo +
 ## Tabela (uma linha por projeto, a mais nova em cima)
 | Data | Projeto | Modelo | Linguagem | Fundo / acento | Letra de exibição | Forma da página | Menu | Momento orquestrado | Nota do Lucas |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-17 | Marbrasa | B2B industrial + exportação + marmoraria (rochas) | industrial + luxo silencioso | Preto São Gabriel #0F0F12 / Branco Clássico #ECEBEE (cor só das chapas) | Marcellus (texto Hanken Grotesk) | etiqueta de chapa e romaneio, cada aba com forma própria | régua de 17 barras do símbolo; barra do polegar no celular | o tear: as barras do logo polem o símbolo na chapa e a mão pole o resto | |
 | 2026-12-16 | Fazenda Camocim | D2C + B2B (café) | editorial de origem + vitrine de produto | creme da terra / vermelho da cereja | Bodoni Moda (texto Montserrat) | uma tela por café, com simulador | discreto no topo | olho do jacu (só a cereja madura em cor) | 9/10 |
 | 2026-12 | Fioretto (2ª versão) | B2C local (sorveteria) | vitrine de produto | creme / vermelho da marca | Madurai Slab (texto Inter) | uma tela por sabor | discreto no topo | bola de sorvete pousando no copinho | 8/10 |
 | 2026-12 | Maré Alta | B2C local (hamburgueria, teste) | cartaz de lanchonete | escuro | Anton + Instrument Serif (texto DM Sans) | | | a chapa | sem nota registrada |

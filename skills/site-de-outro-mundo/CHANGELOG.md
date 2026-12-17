@@ -1,5 +1,23 @@
 # Histórico do Pixel (site-de-outro-mundo)
 
+## 2.1.0 · 17/12/2026 · pedido do Lucas: nível constante, cena criada em toda empresa, diferencial
+- `SKILL.md`, seção nova "Lições do teste da Marbrasa e pedidos do Lucas", por acréscimo e a pedido direto do Lucas:
+  - o nível não cai depois da primeira tela;
+  - em toda empresa, o Nim e o ChatGPT criam só em cima do produto real (o produto num cenário que dá vontade de comprar), nunca máquina, fábrica ou estrutura inventada;
+  - o diferencial contra os concorrentes vem antes do código.
+- `references/checklist-qualidade.md`: três itens novos para essas regras.
+- A pesquisa diária ganhou a frente E: diferencial contra os concorrentes, com ideias ousadas por segmento todo dia.
+- Exemplo de referência: a serraria da Marbrasa (`projetos/marbrasa/site/src/secoes/serraria/`).
+
+## 2.0.1 · 17/12/2026 · correções achadas no primeiro site feito com a 2.0 (Marbrasa)
+- `scripts/testar_links.py`: num site com várias páginas, os links entre abas (`/pedras.html#gaya`) eram marcados como problema sem serem abertos. Agora o script abre o endereço e confere se o destino existe.
+- `scripts/antes_depois.py`: `--abas` aceita páginas (`pedras.html`), não só `#aba`.
+- `testes/comparacao.md` e `testes/veredito-cego.md`: o juiz cego deu 8,6 à 2.0 e 7,4 à 1.x; distinção entre os sites 7/10 contra 4/10.
+- Proposta nova esperando o Lucas: `propostas/2026-12-17-variar-o-esqueleto.md`.
+- `scripts/conferir.py`: só reconhecia o botão de ação pelo texto ("pedir", "WhatsApp"...). "Falar com vendas" apontando para o WhatsApp passava como "nenhum botão na primeira tela". Agora vale também o endereço do link (WhatsApp, `tel:`, `mailto:`) e as palavras "falar", "fale com" e "vendas".
+- `scripts/testar_links.py` e `scripts/indice_de_qualidade.py`: link que a rede da sessão bloqueou era contado como quebrado. Agora sai como "não testável daqui", não conta como quebrado e tira 1 ponto (ninguém confirmou que responde).
+- `references/registro-de-projetos.md`: linha da Marbrasa (nota do Lucas em branco).
+
 ## 2.0.0 · 17/12/2026 · "Pixel mundial", por acréscimo
 Nada foi apagado: as quatro leis, a lei zero, as 38 receitas, as lições da Real Forte, da Fioretto e da varredura, os scripts e o fluxo do painel continuam. Entrou por cima:
 - **Descoberta do negócio** (`descoberta-do-negocio.md`): 12 perguntas com fonte, o modelo de negócio (B2B industrial, distribuição, serviço, local, D2C, luxo, marketplace, drop, institucional) e o site antigo como fonte de oportunidades.

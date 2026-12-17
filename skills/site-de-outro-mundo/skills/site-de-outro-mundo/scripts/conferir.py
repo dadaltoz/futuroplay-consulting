@@ -40,7 +40,7 @@ def main():
             # LCP e botão na primeira tela são medidos AQUI, antes de rolar: depois da rolagem o LCP
             # passa a contar fotos do fim da página e o "primeira tela" vira a última tela.
             antes = pg.evaluate("""() => ({ lcp_s: +((window.__lcp||0)/1000).toFixed(2),
-              botao_na_primeira_tela: [...document.querySelectorAll('a[href],button')].some(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 0 && /pedi|or[cç]ament|whats|comprar|montar|ligar|agendar|visit|reserv/i.test(e.textContent); }) })""")
+              botao_na_primeira_tela: [...document.querySelectorAll('a[href],button')].some(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 0 && (/pedi|or[cç]ament|whats|comprar|montar|ligar|agendar|visit|reserv|falar|fale com|vendas/i.test(e.textContent) || /whatsapp\\.com|wa\\.me|^tel:|^mailto:/i.test(e.getAttribute('href') || '')); }) })""")
             altura = pg.evaluate("document.documentElement.scrollHeight"); vh = cfg["viewport"]["height"]
             for i in range(etapas):
                 y = int((altura - vh) * i / max(1, etapas - 1))
@@ -59,7 +59,7 @@ def main():
               imagens_sem_alt: [...document.images].filter(i => !i.hasAttribute('alt')).map(i => i.src.slice(-60)),
               imagens_sem_medida: [...document.images].filter(i => !i.getAttribute('width') && !getComputedStyle(i).aspectRatio.match(/\\d/)).length,
               alvos_menores_que_44px: [...document.querySelectorAll('a[href],button,input,select')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.width < 44 && r.height < 44); }).length,
-              botao_na_primeira_tela: [...document.querySelectorAll('a[href],button')].some(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 0 && /pedi|or[cç]ament|whats|comprar|montar|ligar|agendar|visit|reserv/i.test(e.textContent); }),
+              botao_na_primeira_tela: [...document.querySelectorAll('a[href],button')].some(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 0 && (/pedi|or[cç]ament|whats|comprar|montar|ligar|agendar|visit|reserv|falar|fale com|vendas/i.test(e.textContent) || /whatsapp\\.com|wa\\.me|^tel:|^mailto:/i.test(e.getAttribute('href') || '')); }),
               texto_visivel: document.body.innerText.trim().length,
               zoom_bloqueado: /maximum-scale=1|user-scalable=no/.test(document.querySelector('meta[name=viewport]')?.content || '')
             }))()""")

@@ -111,3 +111,6 @@ Este checklist continua inteiro. A nota numérica (0 a 100, mínimo 90) vem do �
 - [ ] Não sobrou resto de modelo pronto: a meta description, o `name` do `manifest.json`, o `theme-color` e o favicon são do cliente.
 - [ ] `conferir.py` mede o LCP e o botão da primeira tela ANTES de rolar (corrigido em 15/12/2026: antes media depois da rolagem e acusava falso alarme).
 - [ ] Tem uma aposta ousada do segmento (`ousadia-por-segmento.md`): a matéria do ofício muda de estado com a rolagem ou o gesto, o rótulo continua sendo a foto real, e no celular e com movimento reduzido a mesma ideia aparece.
+- [ ] Depois da primeira tela, cada seção de produto, linha ou processo tem o seu momento premium ligado ao ofício (Marbrasa: a serraria). Nenhuma repete "texto de um lado, foto do outro".
+- [ ] Há pelo menos uma imagem criada (Nim, ou prompt 4K entregue para o ChatGPT) que põe o PRODUTO REAL do cliente num cenário que dá vontade de comprar, conferida contra a foto original. Nada gerado mostra máquina, fábrica, prédio, equipe ou estrutura que a empresa não tenha.
+- [ ] A lista "o que todos os concorrentes fazem igual" está no `roteiro.md`, e o site tem pelo menos um diferencial que nenhum deles tem.
