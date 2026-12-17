@@ -1,5 +1,20 @@
 # Histórico do Pixel (site-de-outro-mundo)
 
+## 2.2.0 · 17/12/2026 (pedidos do Lucas, por acréscimo)
+- SKILL.md: a seção nova "Regras do Pixel para TODA empresa", logo depois das leis, junta as 7 regras que valiam como lição de um cliente:
+  - cada aba surpreende mais;
+  - a IA só sobre o produto real, para dar vontade de comprar;
+  - conferir a cor medida e corrigir com máscara;
+  - nunca inventar estrutura;
+  - os mínimos detalhes com o verbo do ofício e a dose contra o enjoo;
+  - diferencial antes do código;
+  - revisão de fidelidade.
+- Etapa 9: a revisão de fidelidade passa a ser obrigatória (pré-triagem mais agente novo, com `revisao-de-fidelidade.md`).
+- Regra 8, as formas de descer: cardápio de 7 formas (preso com a matéria mudando, câmera recua, desliza de lado, camadas, cortina do material, contagem do dado real, respiro) com a regra de alternância.
+- `scripts/fidelidade.py` (novo): lista as frases e os números do site novo sem origem no site antigo.
+- Checklist: 4 itens novos.
+- Pesquisa diária: frente nova "vontade de comprar e detalhes que chamam atenção", partindo dos exemplos salvos.
+
 ## 2.1.0 · 17/12/2026 · pedido do Lucas: nível constante, cena criada em toda empresa, diferencial
 - `SKILL.md`, seção nova "Lições do teste da Marbrasa e pedidos do Lucas", por acréscimo e a pedido direto do Lucas:
   - o nível não cai depois da primeira tela;

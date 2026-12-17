@@ -22,7 +22,12 @@
 - Índice de Qualidade (Pixel Quality Index): ver `indice/pqi.md`. A 1ª rodada está em `indice/rodada-1/`.
 
 ## Peças ilustrativas
-**Nenhuma imagem gerada por IA no site.** Todas as fotos são reais, da Marbrasa.
+**Uma imagem gerada por IA no site, e só sobre o produto real:** a cozinha com ilha de Forest Wave, logo depois do tear (`cenas-ia/forest-wave-cozinha-cor-real.jpg`).
+- Feita no Nim (Nano Banana 3 Edit, 4K, 25 créditos) com a foto real da chapa como referência. O desenho das ondas e as manchas rosadas batem com a chapa. A cor saiu verde-oliva e foi corrigida só na pedra, com máscara, para o verde-azulado da chapa (o original do Nim fica em `cenas-ia/forest-wave-cozinha-nim-4k.jpg`).
+- Marcada no site como "Imagem ilustrativa: a chapa Forest Wave real aplicada em cena".
+- Pedido à empresa: foto de uma obra real com Forest Wave, para trocar a cena.
+- Créditos do Nim gastos neste site: 24 (a cena do tear, descartada porque mostrava máquina que não é da Marbrasa) + 25 (a cozinha) = 49.
+- As demais fotos são reais, da Marbrasa.
 - A chapa "fosca" do tear e da serraria é a mesma foto real, tratada em código. Pedido à empresa: fotografar a mesma chapa levigada e polida, para trocar o tratamento pela foto real.
 - Os cortes de borda da Marmoraria são desenhos esquemáticos em SVG, avisados na página.
 - Próximo passo (regra nova: IA só em cima do produto real): `cenas-ia/prompts-chatgpt.md` tem três prompts que põem as chapas reais (Forest Wave, Via Láctea, Super White) em ambientes que dão vontade de comprar. Cada resultado tem de ser conferido contra a chapa original.
@@ -38,6 +43,11 @@
 - A área da reserva: o site atual diz "inserida em uma área de 270 ha" num trecho e "a área total possui 258 ha" em outro. Qual número vale? A proposta usa 270 ha.
 - A descrição dos acabamentos Jateado e Apicoado.
 - O endereço do tour virtual.
+
+**Revisão de fidelidade** (quem responde: comunicação/diretoria; detalhes em `revisao-de-fidelidade.md`)
+- O que é o selo "Prêmio Gazeta Empresarial 2024 · Exemplos que inspiram" e se ele entra na parte de ESG.
+- A pasta do Dropbox com as imagens em alta é oficial? O site antigo aponta para materiais.marbrasa.com.br/marmoraria-marbrasa.
+- A grafia oficial: "São Domingo do Norte" ou "São Domingos do Norte"; "São Gabriel de Baunilha" ou "da Baunilha".
 
 **Comercial** (quem responde: o comercial)
 - Estoque e lotes: dá para mostrar no site? Hoje a página não fala disso.

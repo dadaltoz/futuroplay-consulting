@@ -61,6 +61,40 @@ Se o pedido for `/site-de-outro-mundo missao <id>` ou falar de "missão do paine
    - Foto nunca aparece maior que o tamanho original.
    - Experiência-assinatura no Início, e uma aba própria para cada assunto.
 
+## Regras do Pixel para TODA empresa (o Lucas não precisa repetir)
+Valem para qualquer segmento e qualquer cliente, desde o primeiro conceito. Vieram de pedidos do Lucas, nas palavras dele: "isso serve para todas as empresas... não era pra eu estar falando isso, era pra você já saber".
+1. **Cada aba surpreende mais que a anterior.** O nível não cai depois da primeira tela. Cada aba tem o seu momento, ligado ao ofício, e a escalada é planejada no `roteiro.md` (uma linha por aba: o momento e por que ele é maior que o da aba anterior).
+2. **A IA só cria em cima do produto real, para despertar vontade de comprar.** Olhe todos os produtos do cliente e escolha, por aba, qual produto real em qual cena faz a pessoa querer: a chapa como ilha de cozinha, o café na xícara sob luz de manhã, o tênis em movimento. A foto real entra como referência no Nim ou no prompt do ChatGPT (completo, em inglês, 4K).
+3. **Confira o resultado contra a foto original:** forma, veio ou estampa, rótulo e **cor medida**. O gerador costuma deslocar o matiz. Se a forma está certa e só a cor fugiu, corrija só a cor do produto com máscara, como na receita da Marbrasa (`projetos/marbrasa/cenas-ia/`, matiz girado para o da chapa). Se a forma mudou, refaça. A peça sai marcada como "imagem ilustrativa".
+4. **Nunca invente o que a empresa não tem:** máquina, fábrica, prédio, frota, equipe, estrutura ou lugar. O cliente pensaria "isso a gente não tem, foi criado". O "uau" do processo vem do código sobre as fotos reais.
+5. **Os mínimos detalhes também são do ofício, sem enjoar.** Botão, seta, filtro, ficha, link e a barra do celular respondem ao toque com o verbo do negócio, um verbo por tipo de elemento. Na pedra: o botão é polido (uma faixa de brilho atravessa uma vez), a seta é cortada (o fio desenha o sublinhado) e a chapa brilha onde o mouse passa. As regras de dose:
+   - o efeito acontece uma vez por gesto, nunca em loop;
+   - no máximo 3 verbos no site inteiro;
+   - nada de sombra de cartão nem pulo grande;
+   - nada no dedo que atrapalhe a rolagem;
+   - tudo desligado com movimento reduzido;
+   - teste do enjoo: fazer o mesmo gesto 10 vezes seguidas não cansa.
+
+   Receita em `projetos/marbrasa/site/src/estilo/toque.css` e `src/comum/toque.js`.
+6. **Diferencial antes do código.** Abra os concorrentes da região e o líder do segmento, liste o que todos fazem igual ("genérico arrumadinho") e escreva o que só esse cliente terá.
+7. **Revisão de fidelidade no fim de todo site** (etapa 9, obrigatória): nada no site novo pode fazer o cliente pensar "isso a gente não disse". Vale para princípio, número, ano, prêmio, promessa, serviço, prazo e virtude.
+
+8. **A página não desce crua, e também não desce sempre do mesmo jeito.** Cada trecho escolhe uma forma de descer do cardápio abaixo, com o ofício do cliente. As regras:
+   - alterne um trecho "preso e animado" com um trecho que desce normal, para respirar;
+   - nunca a mesma forma duas vezes seguidas;
+   - no máximo 3 trechos presos por aba;
+   - no celular, nada prende por mais de 2 telas de rolagem;
+   - com movimento reduzido, tudo desce normal e nada some.
+   O cardápio, com exemplos:
+   - **Preso, a matéria muda:** a tela para e a rolagem vira o relógio do ofício. Exemplo: a serraria da Marbrasa (a chapa cortada e polida); no café, o grão caindo na água.
+   - **A câmera recua:** começa no close do produto e abre até a cena inteira, com palco sticky. Exemplo: a cozinha da Marbrasa.
+   - **Desliza de lado:** a rolagem vertical vira um trilho horizontal, como chapas num cavalete, garrafas numa prateleira ou pratos num balcão.
+   - **Camadas se separam:** o texto e a imagem sobem em velocidades diferentes, como lâminas saindo do bloco ou folhas de um cardápio.
+   - **Cortina do material:** a seção seguinte entra cobrindo a anterior com a borda do material (fio de pedra, onda de café, costura de tecido).
+   - **Contagem do dado real:** um número da ficha anda conforme a rolagem, só número que a empresa declarou.
+   - **Descida normal, de respiro:** só surgir ao entrar. É obrigatória entre dois trechos presos.
+   O roteiro marca a forma de cada trecho numa linha. O revisor confere a alternância nos prints e no vídeo de prévia.
+
 ## Etapas
 Uma pasta por cliente: `projetos/<empresa>/`. Duas etapas param para aprovação do Lucas (🔒). Numa missão do painel, pare sempre nessas duas etapas. Numa conversa em que o Lucas não está, siga com a recomendação e registre isso no topo do `roteiro.md`.
 
@@ -185,6 +219,11 @@ Rode também em cada aba (`/produtos.html` etc.).
 - **Painel de ajuste escondido:** com `?ajuste` no endereço, uma caixa pequena deixa mudar ao vivo as durações, as curvas e o desfoque do movimento. O Lucas afina o ritmo olhando, em vez de pedir por texto. O painel não existe sem o parâmetro.
 - **Vídeo de prévia:** grave com o Playwright (`record_video_dir`) 20 a 30 s rolando o Início no computador e no celular, passando pelo gesto. O vídeo mostra o movimento que os prints não mostram.
 - **Índice de Qualidade Pixel (acréscimo de 17/12/2026):** `python "$PASTA_DA_SKILL"/scripts/indice_de_qualidade.py http://localhost:4173 projetos/<empresa>/indice projetos/<empresa>/indice/ficha-do-revisor.json projetos/<empresa>/links/relatorio.json`. A máquina mede técnica, acessibilidade e os sinais de IA; o revisor de olho fresco preenche a ficha (identidade, segmento, experiência, comercial e originalidade) **com evidência**, e sem evidência o critério vale zero. **Mínimo 90 de 100.** Abaixo disso, corrija em ciclos (P0 a P3, no máximo 3) como manda `references/pixel-quality-index.md`. Integração simulada (formulário sem destino) nunca conta como funcionando.
+- **Revisão de fidelidade (obrigatória, depois de tudo pronto):**
+  1. Rode a pré-triagem `python "$PASTA_DA_SKILL"/scripts/fidelidade.py projetos/<empresa>/site projetos/<empresa>/raio-x/textos.md <dados dos produtos>`. Ela lista cada frase e cada número do site novo que não existe no antigo.
+  2. Abra um agente novo, sem o histórico, que compara frase por frase com o material do raio-x e escreve `projetos/<empresa>/revisao-de-fidelidade.md` com a tabela "sem origem ou sentido mudado".
+  3. Cada linha sai com uma de três decisões: cortar, trocar pelo texto antigo ou virar pedido de confirmação à empresa.
+  4. Nenhuma linha de gravidade alta (princípio, número ou promessa inventados) chega ao Lucas.
 - Depois mostre ao Lucas.
 
 ### 10. Entrega (`apresentacao.md`)

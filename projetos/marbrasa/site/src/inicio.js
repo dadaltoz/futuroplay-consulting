@@ -4,6 +4,9 @@ import './estilo/inicio.css';
 import { iniciarTear } from './secoes/tear/tear.js';
 import { iniciarSerraria } from './secoes/serraria/serraria.js';
 import './secoes/serraria/serraria.css';
+import { iniciarAplicada } from './secoes/aplicada/aplicada.js';
+import './secoes/aplicada/aplicada.css';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
 const tear = document.querySelector('[data-tear]');
@@ -19,6 +22,10 @@ if (!movimentoReduzido) {
   const passo = (t) => { lenis.raf(t); requestAnimationFrame(passo); };
   requestAnimationFrame(passo);
   // Serraria: as famílias cortadas e polidas na rolagem (a rolagem macia avisa o ScrollTrigger)
+  lenis.on('scroll', ScrollTrigger.update);
+  // Aplicada: a chapa do tear recua até virar a ilha da cozinha
+  const aplicada = document.querySelector('[data-aplicada]');
+  if (aplicada) iniciarAplicada(aplicada);
   const serraria = document.querySelector('[data-serraria]');
-  if (serraria) { const ST = iniciarSerraria(serraria); if (ST) lenis.on('scroll', ST.update); }
+  if (serraria) iniciarSerraria(serraria);
 }

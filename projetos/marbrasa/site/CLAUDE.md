@@ -20,6 +20,7 @@ A própria pedra. Preto São Gabriel e Branco Clássico viram os fundos; a cor v
 | Grafite | #141416 | texto sobre claro |
 | Etiqueta | #5C5C63 | dado secundário sobre claro |
 | Gaya | #7E9697 | só estado ativo (aba atual, filtro escolhido) |
+| Papel da ficha | #F7F7F8 | fundo das faixas brancas (`--papel-da-ficha`) |
 
 ## Tipografia por papel
 - Marcellus: títulos e nomes de pedra (letra lapidar, parente da gravação em pedra).
@@ -34,11 +35,17 @@ A própria pedra. Preto São Gabriel e Branco Clássico viram os fundos; a cor v
 - Cor pintada que não vem de pedra, degradê, cartão com sombra, canto arredondado.
 - "Sofisticação", "exuberância", "obra de arte" e adjetivo sem dado.
 - Pedra gerada por IA no lugar de foto real.
+- IA criando máquina, tear, fábrica, pedreira ou lugar que a Marbrasa não tem. A IA só aplica a chapa REAL numa cena (ex.: a cozinha), conferida contra a foto da chapa, inclusive a cor, e marcada "imagem ilustrativa".
+- Sombra de cartão no toque; efeito em loop.
 
 ## Movimento
 - Início, nível 3: `src/secoes/tear/` (as 17 barras do símbolo descem como lâminas do tear e deixam o símbolo polido na chapa; a pessoa pole o resto com o mouse ou o dedo). `?ajuste` no endereço abre o painel de ritmo.
+- Início, depois do tear: `src/secoes/aplicada/` (a mesma chapa Forest Wave começa de perto e recua até virar a ilha da cozinha; palco preso por CSS sticky, sem empurrar a página).
+- Início, as famílias: `src/secoes/serraria/` (cada bloco é cortado pelo fio e polido na rolagem; palco preso pelo GSAP com `pinType:'transform'`, que deixa o CLS em zero).
+- Toques (todas as abas): `src/estilo/toque.css` e `src/comum/toque.js`. Três verbos do ofício e nenhum outro: o botão é POLIDO (brilho atravessa uma vez), a seta é CORTADA (o fio desenha o sublinhado), a chapa BRILHA onde o mouse passa. Desligados com movimento reduzido e no dedo.
+- Celular: barra do polegar fixa embaixo (Abas · Falar com vendas), em `src/comum/partes.js` e `src/estilo/topo.css`.
 - Abas, nível 1: surgir ao entrar, troca de lugar das chapas no filtro, vitrine das obras.
 - Movimento reduzido: a chapa já abre com o símbolo polido, sem queda nem brilho; nada some sem JavaScript.
 
 ## Seções-assinatura (trocáveis sem quebrar o resto)
-- `src/secoes/tear/tear.js` · `src/pedras.js` (filtro, simulador, janela da ficha) · `src/abas.js` (obras).
+- `src/secoes/tear/tear.js` · `src/secoes/aplicada/` · `src/secoes/serraria/` · `src/estilo/toque.css` · `src/pedras.js` (filtro, simulador, janela da ficha) · `src/abas.js` (obras).

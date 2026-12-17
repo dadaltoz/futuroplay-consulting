@@ -114,3 +114,8 @@ Este checklist continua inteiro. A nota numérica (0 a 100, mínimo 90) vem do �
 - [ ] Depois da primeira tela, cada seção de produto, linha ou processo tem o seu momento premium ligado ao ofício (Marbrasa: a serraria). Nenhuma repete "texto de um lado, foto do outro".
 - [ ] Há pelo menos uma imagem criada (Nim, ou prompt 4K entregue para o ChatGPT) que põe o PRODUTO REAL do cliente num cenário que dá vontade de comprar, conferida contra a foto original. Nada gerado mostra máquina, fábrica, prédio, equipe ou estrutura que a empresa não tenha.
 - [ ] A lista "o que todos os concorrentes fazem igual" está no `roteiro.md`, e o site tem pelo menos um diferencial que nenhum deles tem.
+- [ ] Cada aba tem um momento maior que o da anterior, escrito no roteiro (aba, momento, por que é maior).
+- [ ] Imagem de IA do produto conferida contra a foto real, inclusive a cor medida; se só a cor fugiu, corrigida com máscara só no produto.
+- [ ] Toques: no máximo 3 verbos do ofício no site, cada um uma vez por gesto, sem loop e sem sombra de cartão, desligados com movimento reduzido; o teste do enjoo (10 vezes seguidas) passa.
+- [ ] Revisão de fidelidade feita (`scripts/fidelidade.py` mais o agente novo), `revisao-de-fidelidade.md` sem nenhuma linha de gravidade alta em aberto.
+- [ ] Formas de descer: cada trecho tem a sua no roteiro, nenhuma se repete em seguida, há trecho de respiro entre dois presos, no máximo 3 presos por aba e no celular nenhum prende mais de 2 telas.

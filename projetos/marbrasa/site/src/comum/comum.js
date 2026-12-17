@@ -2,8 +2,11 @@
 // e faz as imagens surgirem ao entrar na tela. Sem JS, tudo já está visível.
 import '../estilo/base.css';
 import '../estilo/topo.css';
+import '../estilo/toque.css';
+import { iniciarToque } from './toque.js';
 
 document.documentElement.classList.add('js');
+iniciarToque();
 export const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Gaveta de abas (celular)

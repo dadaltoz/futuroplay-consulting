@@ -43,3 +43,9 @@
   repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 7px),
   radial-gradient(120% 80% at 30% 20%,#1d1d22 0%,var(--preto-sao-gabriel) 70%)}
 
+
+/* Reserva a altura final do palco desde o primeiro quadro (sem pulo de layout quando o JS prende a tela):
+   100svh do palco + 3 blocos x 1,35 tela de rolagem */
+@media (prefers-reduced-motion:no-preference){
+  .js .serraria:not(.em-palco){height:calc(100vh + 405vh);height:calc(100svh + 405svh)}
+}

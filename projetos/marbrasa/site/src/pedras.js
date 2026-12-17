@@ -31,7 +31,9 @@ function aplicar() {
     if (mostra && onde !== 'qualquer') {
       if (d.externa === '?') { apagada = true; texto = 'Sem ficha publicada. Confirmar com a empresa.'; semFicha++; }
       else if (onde === 'externa' && d.externa === 'nao') { apagada = true; texto = 'A ficha indica uso em interiores.'; interiores++; }
-      else if (onde === 'piso' && d.piso === 'nao') { apagada = true; texto = 'A ficha indica pavimentos de muito baixo tráfego.'; interiores++; }
+      else if (onde === 'piso' && d.piso === 'nao') { apagada = true; texto = 'A ficha não indica piso de muito tráfego.'; interiores++; }
+      // Só a ficha dos quartzitos fala em alto tráfego; a dos granitos diz só "pisos" (revisão de fidelidade, 17/12/2026)
+      else if (onde === 'piso' && d.familia === 'granitos') { apagada = true; texto = 'A ficha indica pisos, sem falar de tráfego. Confirmar com vendas.'; interiores++; }
       else if (onde === 'bancada' && d.manchas === 'Baixa') { texto = 'A ficha recomenda bancadas. Resistência a manchas: baixa.'; }
       else if (onde === 'bancada') { texto = `Resistência a manchas: ${d.manchas.toLowerCase()}.`; }
     }

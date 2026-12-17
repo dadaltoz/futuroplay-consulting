@@ -72,7 +72,7 @@
 .cavalete__chapa{display:block;text-decoration:none}
 .cavalete__chapa img{width:100%;aspect-ratio:1/2.6;object-fit:cover;border-radius:var(--raio);transform-origin:bottom center;transition:transform var(--medio) var(--curva-saida),box-shadow var(--medio)}
 .cavalete li:nth-child(even) .cavalete__chapa img{aspect-ratio:1/2.3}
-.cavalete__chapa:hover img,.cavalete__chapa:focus-visible img{transform:translateY(-10px);box-shadow:0 16px 30px rgba(15,15,18,.25)}
+.cavalete__chapa:hover img,.cavalete__chapa:focus-visible img{transform:translateY(-6px)}
 .cavalete .etiqueta{display:block;margin-top:10px}
 @media (max-width:860px){.rua__grade{grid-template-columns:1fr}.cavalete li{flex-basis:38vw}}
 

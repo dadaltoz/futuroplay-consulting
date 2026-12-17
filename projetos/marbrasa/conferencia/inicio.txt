@@ -1,0 +1,16 @@
+computador: 0 erros, 0 arquivos que não carregaram, peso 1.6 MB
+   LCP 0.1 s (meta até 2,5) · CLS 3.131 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+   Recusas contáveis (meta zero): 5 seções · fontes Hanken Grotesk, Marcellus
+celular: 0 erros, 0 arquivos que não carregaram, peso 1.4 MB
+   LCP 0.09 s (meta até 2,5) · CLS 3.23 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+tablet: 0 erros, 0 arquivos que não carregaram, peso 1.2 MB
+   LCP 0.13 s (meta até 2,5) · CLS 1.335 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+tela-grande: 0 erros, 0 arquivos que não carregaram, peso 2.6 MB
+   LCP 0.06 s (meta até 2,5) · CLS 1.023 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+celular-320: 0 erros, 0 arquivos que não carregaram, peso 0.8 MB
+   LCP 0.11 s (meta até 2,5) · CLS 1.797 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+movimento-reduzido: 0 erros, 0 arquivos que não carregaram, peso 0.8 MB
+   LCP 0.09 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+sem-javascript: 0 erros, 0 arquivos que não carregaram, peso 1.5 MB
+   LCP 0 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+Prints em projetos/marbrasa/conferencia/inicio. Agora olhe um por um.

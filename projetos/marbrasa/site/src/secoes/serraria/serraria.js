@@ -26,7 +26,8 @@ export function iniciarSerraria(palco) {
     defaults: { ease: 'none' },
     scrollTrigger: {
       trigger: palco, start: 'top top', end: () => `+=${innerHeight * (blocos.length * 1.35)}`,
-      pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
+      pin: true, pinType: 'transform', scrub: 0.6, // transform: prender a tela sem pulo de layout (CLS)
+      anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: (st) => {
         const total = blocos.length * 1.35 + 0.3; const pos = st.progress * total;
         const atual = Math.max(0, Math.min(blocos.length - 1, Math.floor(pos / 1.35)));
@@ -46,7 +47,7 @@ export function iniciarSerraria(palco) {
     // 1. Corte: o fio desce e o bloco abre junto com ele
     linha.set(fio, { opacity: 1 }, t)
       .fromTo(b, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power1.inOut' }, t)
-      .fromTo(fio, { top: '0%' }, { top: '100%', duration: 0.5, ease: 'power1.inOut' }, t)
+      .fromTo(fio, { y: 0 }, { y: () => b.offsetHeight, duration: 0.5, ease: 'power1.inOut' }, t) // transform, não top
       .to(fio, { opacity: 0, duration: 0.05 }, t + 0.5)
     // 2. Polimento: a cor acende
       .to(polida, { opacity: 1, duration: 0.35, ease: 'power2.out' }, t + 0.5)
