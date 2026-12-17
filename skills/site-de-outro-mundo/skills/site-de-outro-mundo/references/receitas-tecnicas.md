@@ -716,3 +716,60 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFra
 - **Teste de verdade:** amplie o print a 200% no meio do capítulo. Gota tem brilho do lado da luz e sombra do outro; se parecer bolinha branca chapada, troque a camada de gotas por foto (ChatGPT/Nim) e deixe no canvas só o rastro.
 - **Com vídeo em vez de camadas** (Nim, quadro inicial = foto real da lata): só se o rótulo continuar idêntico a 200% em todos os quadros. Na dúvida, camadas.
 - A mesma receita serve para outros estados: pão que doura (`filter: sepia() saturate()` crescendo + camada de crosta), fruta com orvalho, vidro de perfume que pega luz (camada de reflexo que corre com a rolagem), tecido que molha.
+
+## 38. Filme do processo inteiro, sem corte: quadros-chave encadeados e vídeo leve preso à rolagem
+A receita 31 faz **um** momento (quadro inicial → quadro final). Esta faz o **ofício inteiro** num filme só, que a rolagem toca para a frente e para trás: na Camocim, cereja no pé → cereja no terreiro → grão seco → grão torrado → café na xícara; no chocolate, fruto aberto → amêndoa → nibs → chocolate temperado → barra; na padaria, farinha → massa → massa crescida → pão dourado. Mecânica tirada da skill `scroll-film` (github.com/buildwithrekt/unsl0p, pasta `skills/scroll-film`), trocando a geração paga dela (fal.ai, com chave) pelo Nim e pelo ChatGPT da casa.
+1. **Roteiro de 3 a 5 quadros-chave**, um por etapa real do processo do cliente (só etapas que a empresa confirma que faz). Cada passagem A→B é um clipe; o teste literal da receita 31 vale para cada uma.
+2. **Um quadro de referência e os outros editados a partir dele.** Peça ao Lucas, na mesma conversa do ChatGPT, primeiro o quadro A (de preferência a foto real do cliente); depois "a mesma cena, mesma luz, lente e fundo #hex, agora com [etapa B]", e assim por diante. Abra todos em tamanho real antes de gastar vídeo: um detalhe diferente entre dois quadros parece outro produto, e um clipe custa umas dez fotos.
+3. **A emenda é um quadro comum.** No Nim, cada clipe vai do quadro-chave N ao N+1. Se um clipe saiu bom e o próximo precisa começar exatamente onde ele terminou, tire o último quadro dele e use como quadro inicial do próximo:
+```bash
+ffmpeg -sseof -0.05 -i clipe1.mp4 -frames:v 1 -update 1 emenda-1.png   # vira o quadro inicial do clipe 2 no Nim
+```
+4. **Junte sem repetir a emenda e codifique para rolar** (quadro-chave a cada 8 quadros, sem quadro B: o navegador acha qualquer ponto sem decodificar segundos de vídeo):
+```bash
+ffmpeg -i clipe1.mp4 -i clipe2.mp4 -i clipe3.mp4 -filter_complex \
+ "[1:v]trim=start_frame=1,setpts=PTS-STARTPTS[b];[2:v]trim=start_frame=1,setpts=PTS-STARTPTS[c];[0:v][b][c]concat=n=3:v=1:a=0[v]" \
+ -map "[v]" -an -c:v libx264 -crf 20 -preset slow -g 8 -keyint_min 8 -sc_threshold 0 -bf 0 -pix_fmt yuv420p -movflags +faststart filme.mp4
+ffmpeg -i filme.mp4 -an -c:v libx264 -crf 24 -preset slow -g 8 -keyint_min 8 -sc_threshold 0 -bf 0 -vf scale=720:-2 -pix_fmt yuv420p -movflags +faststart filme-celular.mp4
+ffprobe -v error -select_streams v -skip_frame nokey -show_entries frame=pts_time -of csv=p=0 filme.mp4 | head -3   # confira: 0, 0.333, 0.667
+```
+   Medido aqui (17/12/2026), 10 s em 1280 × 720 com duas fotos da Camocim: **4,7 MB** no vídeo assim, contra **14 MB** em 239 quadros WebP (receita 24) e 2,4 MB no vídeo comum (que trava ao rolar para trás). O Chromium achou cada ponto pedido e desenhou o quadro certo.
+5. **No site**, o vídeo é o relógio: a rolagem diz o tempo, nunca o `play()`.
+```html
+<section class="filme-processo" style="height:500vh">
+  <div class="palco"><video muted playsinline preload="auto" poster="/img/filme-inicio.webp"
+     src="/video/filme.mp4" data-celular="/video/filme-celular.mp4" aria-label="Do pé à xícara: [etapas reais]"></video>
+    <p class="etapa" data-de="0" data-ate=".25">Colhida madura, uma a uma</p> <!-- texto em HTML, nunca queimado no vídeo -->
+  </div>
+</section>
+```
+```css
+.filme-processo .palco { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.filme-processo video { width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .filme-processo { height: auto; } .filme-processo .palco { position: static; } }
+```
+```js
+const secao = document.querySelector(".filme-processo"), v = secao.querySelector("video");
+if (matchMedia("(max-width: 700px)").matches) v.src = v.dataset.celular;
+let alvo = 0, pedido = -1, buscando = false;
+function tempo() {                                   // uma busca por vez: rolagem rápida não enfileira buscas
+  if (buscando || !v.duration) return;
+  const t = Math.min(v.duration - 0.04, alvo * v.duration);
+  if (Math.abs(t - pedido) < 1 / 48) return;         // compara com o último pedido, não com currentTime (evita busca em laço)
+  buscando = true; pedido = t; v.currentTime = t;
+}
+v.addEventListener("seeked", () => { buscando = false; tempo(); });
+function rolar() {
+  const r = secao.getBoundingClientRect();
+  alvo = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  secao.style.setProperty("--p", alvo);              // as legendas leem --p
+  tempo();
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) addEventListener("scroll", () => requestAnimationFrame(rolar), { passive: true });
+```
+- **Comprimento:** cerca de 1 tela de rolagem por segundo de filme (10 s → ~1000 vh, dividido em capítulos com as legendas de cada etapa).
+- **Celular em pé:** o filme vira uma faixa larga com a legenda em cima e embaixo; nunca "vire o aparelho".
+- **Movimento reduzido:** o pôster parado (o quadro mais bonito) e as etapas em lista de texto.
+- **O servidor precisa aceitar `Range`** (Vercel, Netlify e qualquer CDN aceitam). Servidor de teste que não aceita (o `python3 -m http.server`) faz toda busca voltar a 0: teste com `npx serve`.
+- **Peso:** abertura em até 3 MB continua valendo; o filme carrega depois, com `preload="auto"` só quando a seção estiver a uma tela de distância (mesmo observador da receita 32).
+- Cada quadro e clipe gerado entra na lista de peças ilustrativas, com o pedido da filmagem real de cada etapa.

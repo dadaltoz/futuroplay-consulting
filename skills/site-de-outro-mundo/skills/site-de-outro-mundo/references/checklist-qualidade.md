@@ -84,6 +84,7 @@ Passe item por item olhando os prints da conferência. O que não passar, corrij
 - [ ] O rodapé tem "Proposta · Real Forte Lab" até a empresa aprovar.
 - [ ] Todo efeito de WebGL ou WebGPU tem uma foto ou um quadro parado no lugar quando não roda (tela preta reprova).
 - [ ] Vídeo com movimento reduzido mostra o pôster parado (o quadro final), não toca.
+- [ ] Filme preso à rolagem (receita 38): rolar rápido para a frente e para trás não trava nem volta a 0; o vídeo tem quadro-chave a cada 8 quadros (`ffprobe`) e o servidor aceita `Range`.
 - [ ] Todas as fotos e vídeos são servidos do próprio projeto, nunca de um host de terceiros: se ele cair, a loja fica vazia.
 
 ## Os três testes do revisor de olho fresco
