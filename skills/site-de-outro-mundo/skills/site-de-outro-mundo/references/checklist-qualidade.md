@@ -1,6 +1,7 @@
 # Checklist do padrão 5 estrelas
 
 Passe item por item olhando os prints da conferência. O que não passar, corrija e confira de novo.
+Este checklist continua inteiro. A nota numérica (0 a 100, mínimo 90) vem do Índice de Qualidade Pixel (`pixel-quality-index.md`), que usa estes mesmos itens como evidência: cada item que falha aqui tira ponto lá.
 
 ## Interface premium (lei zero: vem antes de tudo)
 - [ ] No teste lado a lado (`scripts/lado_a_lado.py`), o revisor às cegas não achou nenhuma referência da régua mais cara que o nosso, no computador e no celular.

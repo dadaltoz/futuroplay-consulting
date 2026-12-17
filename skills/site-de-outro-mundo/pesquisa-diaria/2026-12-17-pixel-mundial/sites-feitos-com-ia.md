@@ -1,0 +1,101 @@
+# Sites reais feitos com IA: pesquisa para o Pixel
+
+**Como a pesquisa foi feita.** A sessão bloqueou o WebFetch e o curl para todos os domínios fora do GitHub (lovable.dev, dev.to, webdesignawards.io, tympanus.net e outros). Por isso trabalhei só com o WebSearch, que devolve trechos indexados das páginas, e com git clone no GitHub. **Não abri nenhum site ao vivo nem vi nenhuma tela.** As colunas "fora da curva" e "parece IA genérica?" saem da descrição que o próprio autor ou o estudo de caso faz, não do meu olho. Para conferir visualmente, é preciso liberar pelo menos estes domínios na rede da sessão: tympanus.net, webdesignawards.io, awwwards.com, lovable.dev, v0.app e bolt.new.
+
+## A. Candidatos (28)
+
+**Grau de certeza:**
+- **comprovado**: o autor ou a empresa diz qual ferramenta usou e descreve o processo.
+- **parcial**: a IA fez só uma parte, como uma migração, um efeito ou um protótipo.
+- **não confirmado**: falta prova primária, ou a ferramenta não aparece no trecho que consegui ler.
+
+### A1. Perfil estúdio ou autoral (os mais úteis como referência)
+
+| # | Site | URL ao vivo | Ferramenta | Prova | Certeza | Segmento | Fora da curva (1 frase) | IA genérica? |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 6G Studio | Não achei; o link está no artigo | Claude Code (com MCP do Figma e Blender por linha de comando), ChatGPT, Meshy | [Codrops, 04/12/2026](https://tympanus.net/codrops/2026/12/04/6g-studio-portfolio/) | comprovado: o autor diz que nunca abriu um editor de código | Estúdio de design gráfico (Seul/Paris) | Avatar 3D de vidro, galeria em hélice, botão "Zero gravity" que inverte a página e faz os cards flutuarem, e um jogo em pixel escondido | Não |
+| 2 | Harry Design Studio | Pela [página no Awwwards](https://www.awwwards.com/sites/harry-design-studio) | Cursor: o autor escreveu uma "Design Constitution" num arquivo .cursorrules e diz que o fluxo foi 95% IA | [Codrops, 23/12/2025](https://tympanus.net/codrops/2025/12/23/building-a-nostalgic-8-bit-universe-with-modern-tech-a-vibe-coding-journey/) e menção honrosa no Awwwards em 19/12/2025 | comprovado | Design de produto | Universo 8-bit com UX moderna, transição "Pixel Mask" e sons 8-bit sintetizados. A IA era proibida de usar cor ou medida fora dos tokens do design | Não |
+| 3 | Orchestrated (Joris van Raaij) | Não achei | "IA" sem nome no trecho lido. Ela criou as ferramentas internas: sintetizador FM, editor de timeline do GSAP e CMS em JSON | [Codrops, 15/12/2026](https://tympanus.net/codrops/2026/12/15/orchestrated/) | parcial; ferramenta não confirmada | Portfólio de designer | Som feito por um sintetizador FM próprio e transições ajustadas à mão num editor de timeline | Não |
+| 4 | bleibtgleich'26 | Provavelmente bleibtgleich.com (não verificado) | Webflow, GSAP e WebGL com "IA". Na versão '25 o autor cita ChatGPT, Grok-3 e Krea | [Codrops, 23/09/2026](https://tympanus.net/codrops/2026/09/23/bleibtgleich26-a-180-turn-from-brutalism-to-minimalism/) e [estudo de caso no Awwwards ('25)](https://www.awwwards.com/bleibtgleich-code-from-hatred-design-from-pain.html) | não confirmado para a '26 | Portfólio | Refeito todo ano; desta vez saiu do brutalismo para o minimalismo | Não |
+| 5 | Maxima Therapy | Não confirmada | Claude Code gerou o efeito de ondulação de água; o resto é React, GSAP, Matter.js, Lottie e Sanity | [Codrops, 06/04/2026](https://tympanus.net/codrops/2026/04/06/building-the-maxima-therapy-website-react-gsap-and-dabbling-with-ai/). O [Communication Arts](https://www.commarts.com/webpicks/maxima-therapy) cita a KOKI-KIKO, mas sem confirmar que o estúdio fez o site | parcial | Saúde, terapia (Califórnia) | Física com Matter.js e ondulação seguindo o mouse; lúdico para um setor normalmente sóbrio | Não |
+| 6 | Fern | buildwithfern.com | Claude Code, claude.ai/design e Devin | [Post da Fern](https://buildwithfern.com/post/building-fern-site): 2 designers, 5 semanas, cerca de US$ 4.225 em Claude Code, hero refeito do zero 4 vezes | comprovado | Ferramenta para devs (SDKs e docs) | Os designers implementaram toda interação e animação, e o código virou a fonte da verdade em vez do Figma | Não vi. É dev tool e pode ter a estética escura padrão do setor |
+| 7 | Cursor | cursor.com | Agentes do Cursor fizeram a migração. O design consta no portfólio da basement.studio | [Evento da Cursor no Luma](https://luma.com/bcxuzh4x): migração do CMS em 3 dias, US$ 260, 344 pedidos ao agente. Também [leerob.com/agents](https://leerob.com/agents) e o [portfólio da basement](https://basement.studio/showcase/cursor-ai-powered-growth) | parcial: design de estúdio, código migrado e mantido pela IA | Ferramenta para devs | Bom modelo de divisão de trabalho: o estúdio dá a direção de arte e o agente mantém | Não, pelo histórico do estúdio |
+| 8 | Rangle | rangle.io | Claude Code | [Blog da Rangle](https://rangle.io/blog/we-rebuilt-rangle-io-for-agentic-search): 1 engenheiro, 5 semanas, 850 conteúdos tirados do Sanity para MDX | comprovado | Consultoria e estúdio digital | Site refeito para ser lido por assistentes de IA, com Claude Code gerindo o conteúdo | Não verificado |
+| 9 | Very Good Ventures | verygood.ventures | Claude Code | [Blog da VGV, 26/03/2026](https://verygood.ventures/blog/migrating-vgv-from-webflow-to-astro/): 204 posts, 1.189 imagens, 291 URLs | comprovado | Estúdio de software | Usaram o Claude Code para comparar o site novo com o antigo do Webflow e achar diferenças | Não verificado; é migração, o design já existia |
+| 10 | NetForemost | netforemost.com | Claude Design e Claude Code | [Estudo de caso, 30/05/2026](https://netforemost.com/resources/ai-native-marketing-site-rebuild): site inteiro em 2 semanas | comprovado, mas autodeclarado | Agência de software | Sistema de design rígido e IA em todas as etapas | Não verificado |
+| 11 | Gautam Khorana | [gautamkhorana.com/claude-code-agency](https://gautamkhorana.com/claude-code-agency/) | Claude Code (Astro, Supabase, Vercel) | A própria página se apresenta como estudo de caso | comprovado, mas é peça de venda | Agência | Tem um rastreador de citações em modelos de linguagem funcionando | Não verificado |
+| 12 | ryOS (Ryo Lu, chefe de design da Cursor) | os.ryo.lu | Cursor | README do repositório: "made with Cursor" (li via git clone) | comprovado | Produto experimental (sistema operacional na web) | Área de trabalho no estilo Mac e Windows clássicos, com janelas, Finder, player de iPod e terminal com IA | Não. É o oposto do padrão |
+
+### A2. Sites de marketing de empresas (credibilidade alta, design menos ousado)
+
+| # | Site | URL ao vivo | Ferramenta | Prova | Certeza | Segmento | Fora da curva (1 frase) | IA genérica? |
+|---|---|---|---|---|---|---|---|---|
+| 13 | Sentry | sentry.io | Claude Code | [Blog da Sentry](https://blog.sentry.io/cut-build-times-delete-cms) e [Matt Henderson, jun/2026](https://hendersonmatthew.substack.com/p/why-we-migrated-our-marketing-site): cerca de 2.500 páginas, build caiu de 14 para menos de 4 minutos | comprovado, mas é migração | Ferramenta para devs | A identidade ilustrada da Sentry continuou; a IA fez a migração | Não |
+| 14 | Warp | warp.dev | "Agentes", sem nome de ferramenta | [Blog da Warp, 2026](https://warp.dev/blog/why-we-tore-down-our-no-code-site-and-went-back-to-code) | não confirmado quanto à ferramenta | Ferramenta para devs | Refeito para que os agentes alcancem 100% do código | Não verificado |
+| 15 | Prefect | prefect.io | Claude Code. Um resumo de terceiros cita também Cursor Composer e Gemini 3 Pro nas animações | [Post](https://scour.ing/@matmat/p/https://www.prefect.io/blog/rebuilding-our-website-for-the-agent-era) e [Plushcap](https://www.plushcap.com/content/prefect/blog/prefect-rebuilding-our-website-for-the-agent-era) | comprovado só para o Claude Code | Dados e infraestrutura | Site refeito do zero para ser editado por agentes | Não verificado |
+| 16 | ZenML | zenml.io | Claude Code com Opus 4.6 e RepoPrompt | [Blog da ZenML](https://www.zenml.io/blog/how-i-rebuilt-zenml-io-in-a-week-with-claude-code): 2.224 páginas, hackathon em fev/2026 | comprovado | MLOps | O Claude refez o visual a partir de "compreensão visual" do site antigo, não copiando o HTML exportado | Não verificado |
+| 17 | Vellum | vellum.ai | Claude Code (Next.js, Sanity, Postgres) | [Blog da Vellum, 12/05/2026](https://www.vellum.ai/blog/how-i-migrated-off-webflow-with-coding-agents) | comprovado | IA / B2B | O próprio autor diz que o difícil foi igualar o design, não migrar os dados | Não verificado |
+| 18 | Yuma AI | yuma.ai | Claude Code | [Substack do líder de crescimento](https://thegtmengineer.substack.com/p/how-one-person-ships-marketing-pages) | comprovado | Atendimento ao cliente para e-commerce | Habilidades do Claude Code que checam SEO e AEO a cada página nova | Não verificado |
+| 19 | StackOne | stackone.com | Claude Code (Astro e Cloudflare) | [Blog da StackOne](https://stackone.com/blog/rebuilding-marketing-site-claude-code-cloudflare) | comprovado | Integrações / API | Quatro revisores Claude em cada PR e uma skill de diretrizes de design | Não verificado |
+| 20 | Frigade | frigade.com | Claude Code, comandado só por voz | [Blog da Frigade](https://frigade.com/blog/migrating-off-framer-to-code): 267 commits em cerca de 1 semana | comprovado | Onboarding SaaS | Hero animado em Rive. A primeira cópia feita pela IA saiu um "SaaS genérico" e precisou ser corrigida em várias rodadas | Foi genérica e corrigiram. Lição útil |
+| 21 | Nimbalyst | nimbalyst.com | Claude Code | [Blog da Nimbalyst](https://nimbalyst.com/blog/how-we-built-our-website-with-nimbalyst-and-claude-code/): saiu do HubSpot para Astro | comprovado | Ferramenta para devs | — | Não verificado |
+| 22 | Tailor | tailorhq.ai | Primeiro Lovable, depois Claude Code | [Blog, 09/03/2026](https://tailorhq.ai/blog/built-marketing-site-with-ai) | comprovado | Testes A/B | Saíram do Lovable por limitações de SEO | Não verificado |
+| 23 | Base44 | base44.com | Agentes da própria Base44 | [Blog da Base44](https://base44.com/blog/building-marketing-site-with-agents) | comprovado | Construtor de apps com IA | Um "contrato de componentes" diz ao agente o que ele pode escrever | Não verificado |
+| 24 | Hopsworks (contraexemplo) | hopsworks.ai | Claude Code | [Post, fev/2026](https://www.hopsworks.ai/post/vibe-migrating-1k-pages-and-losing-80-percent-of-our-traffic) | comprovado | Dados e ML | Migraram mais de 1.000 páginas e **perderam 80% do tráfego**. Serve de alerta de SEO para o Pixel | — |
+| 25 | Vercel Ship | vercel.com/ship | v0 para protótipos; Flux, Veo 2, Runway e Ideogram para cerca de 15 mil imagens e vídeos | [Blog da Vercel](https://vercel.com/blog/designing-and-building-the-vercel-ship-conference-platform) | parcial | Evento | Visuais 3D inspirados em ferrofluido, gerados por IA | Não |
+| 26 | skills.sh | skills.sh | v0 | Guillermo Rauch no [podcast do Lenny](https://www.lennysnewsletter.com/p/guillermo-rauch) | comprovado pela fala do CEO | Marketplace de skills | — | Não verificado |
+| 27 | MenuGen (Karpathy) | menugen.app | Cursor e Claude | [Blog do Karpathy](https://karpathy.bearblog.dev/vibe-coding-menugen/) | comprovado | App de consumo | Prova de autoria forte; design simples | Provavelmente sim (é app, não vitrine) |
+| 28 | Rádio retrô (@jmnoel95), vencedor do Bolt $5k Design Challenge | Não obtida | Bolt | [Blog do Bolt, 26/08/2025](https://bolt.new/blog/bolt-5k-design-challenge-winners) | comprovado pela galeria oficial | Projeto criativo | Rádio retrô "como a que você lembra" | Provavelmente não |
+
+**Ficaram de fora da tabela por falta de prova ou de nome:**
+- **Lovable:** a [SiteBuilderReport](https://www.sitebuilderreport.com/inspiration/lovable-websites) lista empresas reais como Jukebox Burgers, AfterImage Film Festival, Rivonix Studio e Shay & Blue, mas a autoria parece vir de detecção técnica, não de declaração do dono. Mais casos: o [blog da Lovable](https://lovable.dev/blog/2025-01-23-how-a-venture-capitalist-rebuilt-his-website-and-internal-data-platform-with-lovable) com um investidor de risco e a agência Mathias Media no Contra.
+- **Codex:** só achei as demos oficiais em [developers.openai.com/showcase](https://developers.openai.com/showcase/coffee-house-landing-page) (Cold Brew House, Watchmaker, Arcade Bar, Forged in Silence). Não são empresas reais. Nenhuma empresa declarou ter refeito o site com Codex.
+- **v0:** a [Fair Price Index](https://dev.to/milan_charvat_117977f5137/how-we-launched-a-fintech-landing-page-in-one-afternoon-with-v0-and-vercel-4h6j) (fintech) e um [site de terapeuta](https://community.vercel.com/t/a-small-v0-project-that-turned-into-a-real-success/28538) são autodeclarados e com cara de template.
+- **Empresa sem nome:** uma imobiliária global com cerca de 80 mil funcionários refez o site com Claude Code e Claude Cowork, segundo [entrevista na Sacra](https://sacra.com/research/ux-lead-real-estate-website-redesign-claude-cowork/). Não tem nome nem URL.
+
+**Ferramentas sem nenhum caso de empresa comprovado:**
+- **Google Antigravity:** só portfólios pessoais do desafio do DEV ("New Year, New You"). Nenhuma empresa achada.
+- **Windsurf:** nada além de portfólios pessoais.
+- **"Fable":** é o modelo **Claude Fable 5** da Anthropic (lançado em 09/06/2026, fonte [MacRumors](https://www.macrumors.com/2026/06/09/anthropic-fable-5/)), não um construtor de sites. Não achei nenhum site ao vivo que cite o Fable como autor.
+
+## B. Sinais recorrentes de "site feito por IA"
+
+1. **Roxo e índigo.** Botões `bg-indigo-500` e gradiente `from-indigo-500 to-purple-600`. A origem provável é o padrão do Tailwind UI. Fonte: o "pedido de desculpas" em tom de piada de Adam Wathan, 07/08/2025 ([aibase](https://news.aibase.com/news/20365), [DEV](https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p)).
+2. **Inter, Roboto, Arial ou fonte do sistema; gradiente roxo sobre fundo branco; layout previsível; quase nenhuma animação.** Fonte: Anthropic, ["Improving frontend design through Skills"](https://claude.com/blog/improving-frontend-design-through-skills), 2025.
+3. **Hero centralizado com título vago, três cards arredondados com raio uniforme de 16px e gradiente azul-roxo.** Fonte: 925 Studios, [guia de "AI slop"](https://www.925studios.co/blog/ai-slop-web-design-guide), 2026.
+4. **Cards de vidro (glassmorphism), título centralizado em Inter e cards com borda colorida à esquerda.** Fonte: Adrian Krebs analisou 500 páginas do Show HN e deu nota de "padrão de IA" a cada uma; cobertura da [GIGAZINE em 23/04/2026](https://www.gigazine.net/gsc_news/en/20260423-design-slop) e da [wikidocs](https://wikidocs.net/blog/@jaehong/12209/). O próprio autor estima 5 a 10% de falsos positivos.
+5. **Borda grossa de um lado só em card arredondado, raio exagerado e selos "Live".** Fonte: [noqta.tn, 2026](https://noqta.tn/blog/ai-design-slop-overused-ui-patterns-fix-2026).
+6. **Ciano sobre fundo escuro, gradiente roxo-azul, easing com quique ou elástico, tudo dentro de card.** Fonte: Impeccable, de Paul Bakaus ([anti-padrões](https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns)).
+7. **Emoji no lugar de ícones, blobs 3D e produto flutuando sobre gradiente.** Fonte: [Towards AI](https://pub.towardsai.net/10-signs-of-ai-generated-design-and-how-to-make-yours-not-look-like-it-482ff7da81fc). **Depoimentos e logos de enfeite.** Fonte: [lista de proibições Laith0003](https://github.com/Laith0003/ux-skill/wiki/Anti-AI-slop-ban-list).
+8. **Sinais técnicos:** falta OpenGraph, renderização só no navegador (sem SSR), botões com `href="#"`. Fontes: [kaplich, 100 sites no DEV](https://dev.to/kaplich/i-analyzed-100-vibe-coded-websites-and-found-these-common-mistakes-5275) e [hustletoai, ago/2026](https://www.hustletoai.com/blog/programming-7/how-to-tell-if-a-website-is-vibe-coded-120).
+9. **Causa de fundo:** quem cria tende a aceitar o resultado padrão do modelo. A recomendação é colocar "atrito produtivo" no processo. Fonte: [arXiv 2603.13036](https://arxiv.org/abs/2603.13036), 13/03/2026.
+10. **"Slop é design sem autor", não falta de acabamento.** Fontes: Kosta Canatselis, [23/07/2026](https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c), e Jim Nielsen, ["The AI Aesthetic", 2026](https://blog.jim-nielsen.com/2026/ai-aesthetic/). A Frigade confirma na prática: a primeira cópia feita pelo Claude Code saiu um "SaaS genérico".
+
+## C. Galerias e fontes
+
+- **[Codrops](https://tympanus.net/codrops/tag/case-study/), estudos de caso: a melhor fonte.** O autor descreve a direção de arte e as ferramentas de IA (6G Studio, Harry Design Studio, Orchestrated, Maxima). Não tem filtro por ferramenta; é preciso ler artigo por artigo.
+- **webdesignawards.io, páginas por tecnologia:** [Claude Code](https://www.webdesignawards.io/technology/claude-code), [Cursor](https://www.webdesignawards.io/technology/cursor-ai) e [Claude](https://www.webdesignawards.io/technology/claude). São 10, 10 e 4 sites indicados a prêmio que declararam essa ferramenta no stack. **Não consegui abrir (domínio bloqueado).** É a lista mais promissora para buscar candidatos de nível estúdio.
+- **Awwwards:** dá a menção honrosa (caso Harry Design Studio), mas não filtra por ferramenta de IA.
+- **Galerias oficiais das ferramentas:**
+  - Lovable: launched.lovable.dev e [lovable.dev/projects/featured](https://lovable.dev/projects/featured). Uma fonte secundária diz que após um incidente em abril de 2026 muitos projetos públicos viraram privados (não verificado).
+  - v0: comunidade em v0.app, com número de forks, e a [área de Showcase da comunidade Vercel](https://community.vercel.com/c/showcase/41). Muito template.
+  - Bolt: [bolt.new/gallery](https://bolt.new/gallery) (Staff Picks) e os posts de vencedores no blog do Bolt.
+  - OpenAI: [developers.openai.com/showcase](https://developers.openai.com/showcase/arcade-landing-page). Demos oficiais do Codex, não clientes.
+- **Galerias de terceiros:**
+  - madewithlovable.com: 400 a 500 projetos em mais de 25 categorias, com área de destaques.
+  - [SiteBuilderReport](https://www.sitebuilderreport.com/inspiration/lovable-websites): listas de sites, portfólios e lojas feitos com Lovable, com prints, atualizada em nov/2026.
+  - [Wappalyzer](https://www.wappalyzer.com/technologies/page-builders/lovable/): 52 mil sites com Lovable, ordenados por tráfego. Bom para achar negócios reais, mas não tem curadoria.
+  - [aiwebsitedetector.com](https://aiwebsitedetector.com/blog/how-to-tell-if-website-uses-ai): detecta o construtor por heurística (tem páginas como /build-like/cursor/dsk.is). Indício, não prova.
+- **Galerias de vários construtores (qualidade baixa):** Vibe Coding Gallery (Kai Hosoya, Product Hunt), vibecodingshowcase.com, vibecoding.engineer, madewithvibe, [claude-directory](https://github.com/pulkitxm/claude-directory), e o "[Site in One](https://discourse.threejs.org/t/site-in-one-32-website-demos-running-live-in-webgl-each-built-by-a-coding-agent-from-a-written-spec/98106)" no fórum do Three.js (32 demos WebGL feitas por agente).
+- **O gênero "saímos do Webflow ou Framer":** posts de empresas como Sentry, Vellum, VGV, ZenML, Frigade e StackOne. É a fonte mais rica de autoria comprovada, mas o design costuma ser sóbrio.
+- **vibemode.site:** não aparece em nenhum índice de busca. Não sei se existe.
+
+## D. O que NÃO consegui verificar
+
+- Nenhum site foi aberto. Não confirmei que está no ar nem avaliei o visual. A coluna "IA genérica?" vem de texto, não de tela.
+- Não achei a URL ao vivo de: 6G Studio, Harry Design Studio, Orchestrated, bleibtgleich'26, Maxima Therapy (provável, mas não confirmada) e os vencedores do Bolt.
+- Não li as listas do webdesignawards.io, a lovable.dev/launched, a comunidade do v0 nem a galeria do Bolt.
+- Os números de tempo e custo dos posts de empresa são autodeclarados.
+- Nos Codrops do bleibtgleich'26 e do Orchestrated, o trecho lido não nomeia a ferramenta de IA.
+- Não achei nenhum caso comprovado de empresa com Antigravity, Windsurf, Codex ou "Fable".
+- **Para fechar as lacunas:** liberar na rede da sessão tympanus.net, webdesignawards.io, awwwards.com, lovable.dev, v0.app e bolt.new, e então abrir os sites 1 a 5 e as duas listas do webdesignawards.io.

@@ -83,6 +83,14 @@ Três conceitos **diferentes de verdade** (não variações de cor): `{id:"c1", 
 }
 ```
 
+## Onde as etapas novas cabem nos campos do painel (acréscimo de 17/12/2026)
+O painel não mudou: os mesmos campos, as mesmas etapas, o mesmo comando. As saídas novas do Pixel cabem neles assim:
+- **Modelo de negócio** (`descoberta.md`): a primeira linha de `diagnostico.hipoteses` (ou de `fontes`, se a empresa declarou), no formato `Modelo de negócio: B2B distribuição`. As oportunidades que o site antigo não aproveita vão como itens de `lacunas`, começando por "Oportunidade:".
+- **Os três caminhos** (`direcao-criativa.md`) são os três `conceitos`. `ideia` leva a tese do cartão de 9 linhas; `porque` leva a nota da matriz e o critério que decidiu ("74/90; ganhou em lembrança e em ação"); `referencia` leva o "vem de". O caminho "o de sempre, bem feito" nunca é o recomendado.
+- **DNA e contrato** ficam em `projetos/<empresa>/dna.md` e `contrato.md`. No painel, cite-os na primeira linha do `log` da etapa `construcao`.
+- **Índice de Qualidade Pixel**: a `previa.nota` começa com `Índice Pixel: N/100`. Cada critério que perdeu ponto vira um item de `previa.pendencias`, começando por "Índice:". Abaixo de 90, a missão não vai para `previa`: fica em `conferencia` com o motivo no `log`.
+- Campos novos (`dna`, `indiceQualidade`) só depois que o painel souber mostrá-los. Até lá, o que não cabe nos campos acima fica nos arquivos do projeto.
+
 ## Prévia privada
 - Publique como artefato privado do Lucas (ferramenta de publicar artefato, se houver). Ou deixe em `projetos/<empresa>/site/dist/` e informe o caminho em `previa.local`.
 - Na prévia: `<meta name="robots" content="noindex">` e o selo "Proposta · Real Forte Lab" no rodapé.

@@ -17,12 +17,14 @@ PASTA_DA_SKILL="$(dirname "$(find / -path '*site-de-outro-mundo/SKILL.md' 2>/dev
 | Etapa | Leia agora | Não precisa ler ainda |
 |---|---|---|
 | Missão do painel | `references/missao-do-painel.md` | o resto até a etapa certa |
-| 1 a 3 (raio-x, marca, diagnóstico) | `references/marca-e-inventario.md` | receitas, checklist |
+| 1 a 3 (raio-x, marca, diagnóstico) | `references/marca-e-inventario.md`, `references/descoberta-do-negocio.md` | receitas, checklist |
+| 3b (DNA digital) | `references/dna-digital.md`, `references/registro-de-projetos.md` | receitas |
 | 4 (pesquisa) | `references/pesquisa-de-mercado.md`, `references/padrao-internacional.md` | receitas |
-| 5 (conceitos) | `references/ousadia-por-segmento.md` (a aposta ousada do segmento), `references/cena-por-segmento.md`, `references/biblioteca-de-gestos.md`, `references/fazer-desejar.md`, `references/padrao-internacional.md` | receitas, SEO |
-| 6 (roteiro) | `references/interface-premium.md` (e os prints de `references/regua/`), `references/direcao-de-arte.md` | receitas |
-| 7 e 8 (imagens e construção) | `references/fazer-desejar.md` (acabamento e "código ou Nim"), `references/receitas-tecnicas.md`, `references/seo-e-publicacao.md` | pesquisa |
-| 9 (conferência) | `references/interface-premium.md` (teste lado a lado), `references/checklist-qualidade.md`, `references/direcao-de-arte.md` (autocrítica) | — |
+| 5 (conceitos) | `references/direcao-criativa.md` (três caminhos com matriz), `references/biblioteca-criativa/_indice.md` (e só as linguagens que o negócio pede), `references/anti-generico.md`, `references/ousadia-por-segmento.md` (a aposta ousada do segmento), `references/cena-por-segmento.md`, `references/biblioteca-de-gestos.md`, `references/fazer-desejar.md`, `references/padrao-internacional.md` | receitas, SEO |
+| 6 (roteiro) | `references/interface-premium.md` (e os prints de `references/regua/`), `references/direcao-de-arte.md`, `references/arquitetura-da-informacao.md` | receitas |
+| 7 e 8 (imagens e construção) | `references/fazer-desejar.md` (acabamento e "código ou Nim"), `references/receitas-tecnicas.md`, `references/seo-e-publicacao.md`, `references/arquitetura-tecnica.md` | pesquisa |
+| 9 (conferência) | `references/interface-premium.md` (teste lado a lado), `references/checklist-qualidade.md`, `references/direcao-de-arte.md` (autocrítica), `references/pixel-quality-index.md` | — |
+| 10 (entrega) e depois | `references/evolucao-da-skill.md` (aprendizados e propostas) | — |
 
 ## Quando vem do painel (missão "Refazer site a partir de um link")
 Se o pedido for `/site-de-outro-mundo missao <id>` ou falar de "missão do painel", leia antes `references/missao-do-painel.md`. Quem constrói é você, o Claude Code. O painel só abre a missão, mostra o andamento e guarda as aprovações.
@@ -39,11 +41,11 @@ Se o pedido for `/site-de-outro-mundo missao <id>` ou falar de "missão do paine
 - Leia `references/cena-por-segmento.md`: cada segmento pede um site diferente. Escreva a frase de cada conceito no formato "[segmento]: [o produto] faz [movimento] quando a pessoa [rola/passa o mouse/clica]" e prepare a pasta de peças (produto recortado, vídeo, 3D) ANTES de codar.
 - Leia `references/padrao-internacional.md`: o simulador do ofício (o que o concorrente jamais terá), o jeito de falar de cada segmento e a lista do que não entra.
 - Leia `references/fazer-desejar.md`: o site tem que fazer a pessoa QUERER em 3 segundos, com produto real (foto do cliente ou gerada realista no Higgsfield, se estiver conectado), nunca desenho ou 3D de código.
-- **Reprovado na hora:** site numa página só sem abas, fotos do site antigo jogadas fora, tudo concentrado num lugar. O site novo tem uma aba para cada assunto do site antigo e usa TODAS as fotos, logos e depoimentos que ele tinha.
+- **Reprovado na hora:** site numa página só sem abas, fotos do site antigo jogadas fora, tudo concentrado num lugar. O site novo tem uma aba para cada assunto do site antigo e usa TODAS as fotos, logos e depoimentos que ele tinha. Única exceção à página só: drop, evento ou negócio local muito simples, escrita e justificada no DNA (`references/arquitetura-da-informacao.md`, regra 8).
 - Quem você é: o Pixel, do Real Forte Lab. Fale com o Lucas em português, informal e direto.
 
 ## As quatro leis (e a lei zero, que vem antes delas)
-0. **A interface parada já parece cara.** É essencial e primordial, palavra do Lucas: antes de qualquer efeito, o print da tela parada tem de estar no nível dos prints de `references/regua/`. Isso significa poucos elementos por tela, dois tamanhos de letra com um abismo entre eles, menu discreto, nenhuma caixa ou cartão, respiro largo, um botão só por tela e fotos de uma luz só (`references/interface-premium.md`). As receitas entram **depois**, para dar vida a uma interface que já é premium; nunca para disfarçar uma que não é. O teste lado a lado (`scripts/lado_a_lado.py`) decide: se o revisor, às cegas, achar qualquer referência mais cara que o nosso, ele não vai para o Lucas.
+0. **A interface parada já parece cara.** É essencial e primordial, palavra do Lucas: antes de qualquer efeito, o print da tela parada tem de estar no nível dos prints de `references/regua/`. Isso significa poucos elementos por tela, dois tamanhos de letra com um abismo entre eles, menu discreto, nenhuma caixa ou cartão, respiro largo, um botão só por tela e fotos de uma luz só (`references/interface-premium.md`). As receitas entram **depois**, para dar vida a uma interface que já é premium; nunca para disfarçar uma que não é. O teste lado a lado (`scripts/lado_a_lado.py`) decide: se o revisor, às cegas, achar qualquer referência mais cara que o nosso, ele não vai para o Lucas. A régua é o **piso de acabamento**, não um estilo único: a linguagem do site (editorial, industrial, luxo, brutalismo…) sai do DNA digital (`references/dna-digital.md`) e da biblioteca criativa. Quando a linguagem pedir algo que a régua evita (mais itens por tela no e-commerce, borda grossa no brutalismo), a exceção vai escrita no DNA com o porquê.
 1. **O gesto do negócio vira a interface.**
    - Todo negócio tem um gesto, que é o que o cliente faz quando compra: no prédio, escolhe o apartamento; no estádio, senta na poltrona; no restaurante, monta o prato.
    - O site vira esse gesto. A rolagem cinematográfica é uma ferramenta, não a ideia.
@@ -96,6 +98,10 @@ Siga `references/marca-e-inventario.md` e crie dois arquivos:
 - **O que o site atual erra:** 3 a 5 tópicos, olhando os prints.
 - **O gesto do ofício:** uma frase.
 - **O que falta:** pedidos à empresa, como logo em alta, fotos maiores e números que não estão no site.
+- **Descoberta do negócio (`descoberta.md`, junto com o diagnóstico):** siga `references/descoberta-do-negocio.md`. As 12 perguntas com a fonte de cada resposta, **o modelo de negócio** (B2B industrial, distribuição, serviço, local, D2C, luxo, marketplace, drop, institucional ou híbrido), a jornada de compra, as objeções e as **oportunidades que o site antigo não aproveita**. Segmento que a skill ainda não cobriu: use o método de 5 passos do mesmo arquivo, sem forçar um segmento parecido.
+
+### 3b. DNA digital (`dna.md`)
+Siga `references/dna-digital.md`. Uma tabela com cada decisão (público, tom, linguagem-base, cores por papel, letra, imagem, nível de movimento de 0 a 3, densidade, técnica…), **o porquê ligado ao negócio** e o que ela proíbe. Antes, leia `references/registro-de-projetos.md`: o projeto novo não repete a paleta, a letra de exibição, a forma da página, o menu nem o momento orquestrado do anterior, a não ser que o DNA explique.
 
 ### 4. Pesquisa de mercado e referências (`pesquisa.md`)
 Siga `references/pesquisa-de-mercado.md`. É a etapa que mais pesa no resultado: aqui o Pixel entende o negócio melhor que o próprio site dele.
@@ -119,8 +125,16 @@ Use `pesquisa.md` e `references/biblioteca-de-gestos.md`. Três ideias diferente
 
 Recomende uma, explique por quê e espere o Lucas escolher.
 
+**Como chegar aos três (acréscimo de 17/12/2026):** siga `references/direcao-criativa.md`.
+- Nomeie primeiro "o de sempre" do segmento e recuse; liste 7 coisas do mundo do público.
+- Os três caminhos diferem em pelo menos 3 de 5 eixos e cada um ganha o cartão de 9 linhas (nome, tese, fundo, letra, acento, imagem, movimento, de onde vem, sensação).
+- Dê nota na matriz de 7 critérios, com evidência. O mais fácil de programar não ganha por ser fácil.
+- O caminho escolhido recebe doações dos outros dois e vira o `contrato.md` (5 blocos e o livro de decisões).
+- **A ousadia obedece ao nível de movimento do DNA** (`dna-digital.md`): no nível 1 ela é tipográfica ou editorial, no 3 é a matéria mudando com a rolagem.
+- Os três caminhos são os três cartões do painel (`conceitos[]` em `missao-do-painel.md`).
+
 ### 6. Mapa do site e roteiro (`roteiro.md`)
-- **Mapa das abas**, ajustado ao segmento: Início (experiência-assinatura), Produtos ou Serviços (catálogo completo com busca e filtro), Sobre, Vídeos ou Galeria (se houver material) e Contato.
+- **Mapa das abas**, ajustado ao segmento: Início (experiência-assinatura), Produtos ou Serviços (catálogo completo com busca e filtro), Sobre, Vídeos ou Galeria (se houver material) e Contato. Ajuste a ordem e o peso de cada aba pelo modelo de negócio (`references/arquitetura-da-informacao.md`): na indústria a ficha técnica pesa mais, no D2C a página de produto, no serviço o caso e o método.
 - **Para cada aba:** o que aparece, o que a pessoa faz, a microexperiência daquela aba e o texto em português de gente.
 - **Plano de direção de arte antes do código** (`references/direcao-de-arte.md`): de 4 a 6 cores com nome e hex (as da marca primeiro), as fontes e o papel de cada uma, o rascunho em texto de cada aba e o alinhamento, e três princípios. Depois revise o plano contra os sinais de página de IA e anote o que mudou e por quê. Textura e som (opcional, desligado até a pessoa ligar).
 - **Um botão principal por aba**, com verbo e o que a pessoa leva ("Montar meu pedido"), e no máximo um secundário com outra cara. O principal volta depois do simulador, depois da prova e no fim da aba.
@@ -143,6 +157,7 @@ bash "$PASTA_DA_SKILL"/scripts/fatiar_video.sh video.mp4 projetos/<empresa>/site
 ```
 
 ### 8. Construção
+A pilha padrão continua sendo o Vite com várias páginas. Saia dela só pela tabela de `references/arquitetura-tecnica.md` (Astro para muito conteúdo, a plataforma que a empresa já usa, Next.js só com quem vá manter), com o porquê no DNA. As cores, letras, raios e tempos do DNA viram `src/estilo/tokens.css` e nenhum componente foge deles.
 Leia `references/receitas-tecnicas.md` e `references/seo-e-publicacao.md`. Se estiverem instaladas, use também:
 - a skill `frontend-design` (contra o visual genérico);
 - as skills de GSAP (animação certa e que respeita o movimento reduzido).
@@ -169,6 +184,7 @@ Rode também em cada aba (`/produtos.html` etc.).
 - Passe o `references/checklist-qualidade.md` inteiro e corrija até passar. As **recusas contáveis** do `conferir.py` (3 seções seguidas com o mesmo fundo, rótulo em caixa-alta acima de título, fonte do padrão de gerador, parágrafo com mais de 45 palavras…) precisam estar zeradas.
 - **Painel de ajuste escondido:** com `?ajuste` no endereço, uma caixa pequena deixa mudar ao vivo as durações, as curvas e o desfoque do movimento. O Lucas afina o ritmo olhando, em vez de pedir por texto. O painel não existe sem o parâmetro.
 - **Vídeo de prévia:** grave com o Playwright (`record_video_dir`) 20 a 30 s rolando o Início no computador e no celular, passando pelo gesto. O vídeo mostra o movimento que os prints não mostram.
+- **Índice de Qualidade Pixel (acréscimo de 17/12/2026):** `python "$PASTA_DA_SKILL"/scripts/indice_de_qualidade.py http://localhost:4173 projetos/<empresa>/indice projetos/<empresa>/indice/ficha-do-revisor.json projetos/<empresa>/links/relatorio.json`. A máquina mede técnica, acessibilidade e os sinais de IA; o revisor de olho fresco preenche a ficha (identidade, segmento, experiência, comercial e originalidade) **com evidência**, e sem evidência o critério vale zero. **Mínimo 90 de 100.** Abaixo disso, corrija em ciclos (P0 a P3, no máximo 3) como manda `references/pixel-quality-index.md`. Integração simulada (formulário sem destino) nunca conta como funcionando.
 - Depois mostre ao Lucas.
 
 ### 10. Entrega (`apresentacao.md`)
@@ -176,6 +192,8 @@ Rode também em cada aba (`/produtos.html` etc.).
 - Lado a lado: o site novo, os concorrentes da região e as referências internacionais.
 - Prints de antes e depois, lado a lado, por aba.
 - O link de visualização.
+- **O Índice Pixel (N/100)** com as pendências que ainda tiram ponto, o `dna.md` e o `contrato.md`.
+- A linha nova em `references/registro-de-projetos.md` e o `aprendizados.md` do projeto (`references/evolucao-da-skill.md`).
 - A lista de pedidos à empresa (da etapa 3).
 - **A lista das peças ilustrativas:** cada imagem ou vídeo gerado por IA numa linha, com o arquivo e o pedido à empresa ("trocar pela foto real do copinho verde", "filmar a calda no balcão"). É o que separa a entrega do 10.
 - O `CLAUDE.md` do projeto no formato de DESIGN.md (`references/cena-por-segmento.md`): materiais, cores por papel, tipografia por papel, Faça/Evite e Movimento. Cada seção-assinatura numa pasta própria (`src/secoes/<nome>/`), para ser trocada ou reaproveitada sem quebrar o resto.
@@ -233,3 +251,5 @@ Quatro varreduras, feitas a pedido do Lucas: os 48 exemplos do Claude CMS, as 92
 - **Acabamento invisível das demos** (receitas 18 a 30): palavra medida pela tinta, um gesto igual a um passo, curvas da casa, movimento reduzido que mantém a história e quadros carregados do grosso para o fino.
 - **Peso da pasta por mecânica:** 3D leve ou código até 7 MB; filme preso à rolagem de 25 a 45 MB, com a primeira tela sempre em até 3 MB.
 
+## O que entrou em 17/12/2026 (Pixel 2.0, por acréscimo)
+Pedido do Lucas: "aperfeiçoar e agregar, não apagar". Tudo acima continua valendo. Entraram a descoberta do negócio, o DNA digital, a direção criativa com três caminhos e matriz, a arquitetura por modelo de negócio, a biblioteca criativa (18 linguagens e os sites feitos com IA), o anti-genérico, a arquitetura técnica, o registro de projetos contra repetição, o Índice de Qualidade Pixel (mínimo 90) e a evolução com aprovação: **regra nova vira proposta e só entra depois que o Lucas aprova** (`references/evolucao-da-skill.md`). O histórico fica em `CHANGELOG.md`, na pasta do plugin.

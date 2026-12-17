@@ -1,8 +1,8 @@
 # Arquitetura da informação: o esqueleto sai do modelo de negócio
 
-Leia na etapa 5 (roteiro). Antes desta versão a skill mandava sempre o mesmo mapa (Início, Produtos, Sobre, Galeria, Contato) e reprovava site de uma página. Isso fazia a usinagem e a hamburgueria saírem com o mesmo esqueleto. Agora o mapa sai do modelo (`descoberta-do-negocio.md` §2) e da jornada de compra.
+Leia na etapa 6 (roteiro). Este arquivo **acrescenta** ao mapa padrão da skill (Início, Produtos ou Serviços, Sobre, Vídeos ou Galeria, Contato), que continua sendo o ponto de partida e a regra "uma aba para cada assunto do site antigo" continua valendo. O que entra: o mapa se ajusta ao modelo de negócio (`descoberta-do-negocio.md` §2) e à jornada de compra, para a usinagem e a hamburgueria não saírem com o mesmo esqueleto. A página única segue reprovada como regra; a única exceção é a da regra 8, escrita no DNA.
 
-Continua valendo, para qualquer modelo: **nada do site antigo se perde.** Cada página, produto, foto e texto do inventário tem um destino no mapa novo (uma aba, uma seção, uma linha de ficha ou, com justificativa, "fora"). O que muda é que o destino não precisa ser sempre uma aba.
+Continua valendo, para qualquer modelo: **nada do site antigo se perde.** Cada página, produto, foto e texto do inventário tem um destino no mapa novo (uma aba, uma seção, uma linha de ficha ou, com justificativa, "fora"). Na maioria dos casos o destino é uma aba própria, como manda a lei 4; seção ou linha de ficha só quando o assunto é pequeno demais para uma aba e o DNA explica.
 
 ## Esqueletos por modelo (ponto de partida, não forma fixa)
 | Modelo | Mapa típico | A página que mais pesa | O que vai na primeira tela |

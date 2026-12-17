@@ -1,1 +1,5 @@
-{"name": "site-de-outro-mundo", "description": "Use quando mandarem o link do site atual de uma empresa e pedirem um site novo, de nova gera\u00e7\u00e3o, feito sob medida para o segmento dela (o \"site de outro mundo\" do Pixel, no Real Forte Lab). L\u00ea o site atual inteiro, monta o dossi\u00ea da marca e o invent\u00e1rio, pesquisa o segmento, os concorrentes da regi\u00e3o e as refer\u00eancias internacionais, inventa a intera\u00e7\u00e3o certa para aquele neg\u00f3cio, gera as imagens e constr\u00f3i um site com v\u00e1rias abas."}
+{
+  "name": "site-de-outro-mundo",
+  "description": "Use quando mandarem o link do site atual de uma empresa e pedirem um site novo, de nova geração, feito sob medida para o segmento dela (o \"site de outro mundo\" do Pixel, no Real Forte Lab). Lê o site atual inteiro, monta o dossiê da marca e o inventário, pesquisa o segmento, os concorrentes da região e as referências internacionais, inventa a interação certa para aquele negócio, gera as imagens e constrói um site com várias abas.",
+  "version": "2.0.0"
+}
