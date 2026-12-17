@@ -773,3 +773,71 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) addEventListener("s
 - **O servidor precisa aceitar `Range`** (Vercel, Netlify e qualquer CDN aceitam). Servidor de teste que não aceita (o `python3 -m http.server`) faz toda busca voltar a 0: teste com `npx serve`.
 - **Peso:** abertura em até 3 MB continua valendo; o filme carrega depois, com `preload="auto"` só quando a seção estiver a uma tela de distância (mesmo observador da receita 32).
 - Cada quadro e clipe gerado entra na lista de peças ilustrativas, com o pedido da filmagem real de cada etapa.
+
+## 39. O produto conduz a descida: ele viaja pela página e muda de estado a cada seção
+O pedido do Lucas (17/12/2026), com a gravação de quatro sites: "quando eu falei da interface descer mais dinâmica, era dessa maneira". O produto real é o protagonista da página inteira. Ele não fica preso dentro de uma seção: sai da abertura, atravessa as seções e, em cada uma, chega num estado novo. O texto fica ao lado, pequeno.
+
+**Os quatro sites da gravação** (só a mecânica):
+- **Kebab:**
+  - abertura: o pão flutua;
+  - rolando: o pão dobra e vira um anel, e os ingredientes voam para dentro em espiral, com respingo de molho;
+  - o pão se enrola e pousa já como kebab, na seção seguinte, ao lado do texto;
+  - o fim leva ao cardápio.
+- **Hambúrguer:**
+  - abertura: o lanche inteiro;
+  - rolando: ele se abre em camadas na vertical ("a pilha"), com o nome de cada camada ao lado;
+  - depois entra na caixa do combo, com batata e bebida, e a caixa fecha com a marca;
+  - no fim, a fileira do cardápio com o preço.
+- **Lata de bebida:**
+  - as latas ficam em arco sobre um pedestal com luz;
+  - a rolagem gira o arco, e a lata da frente mostra o nome do sabor;
+  - a lata escolhida cresce até ocupar a tela, e o fundo inteiro ganha a cor daquele sabor.
+- **Ovos:**
+  - a ave da marca bota os dois ovos;
+  - os ovos rolam para a seção seguinte, que entra com borda de papel rasgado;
+  - lá aparecem as legendas com seta desenhada à mão, uma para cada ovo;
+  - no fim, "escolha a sua caixa".
+
+**O que os quatro têm em comum** (é isto que se leva):
+1. **Um produto só, do começo ao fim.** Ele não some entre as seções: passa de uma para a outra.
+2. **Cada seção é um estado do produto**, em ordem de compra:
+   - inteiro (desejo);
+   - aberto ou explodido (prova do que tem dentro);
+   - montado ou embalado (o que a pessoa recebe);
+   - a fileira para escolher (o pedido).
+3. **A vista explodida com legenda é a prova.** Cada camada ou ingrediente tem o nome real ao lado, ligado por um fio fino. Só entra o que o produto tem de verdade: a ficha, o cardápio ou a composição declarada pela empresa.
+4. **A variante repinta a página.** Na troca de sabor, linha ou cor, o fundo muda junto (receita 34).
+5. **O fim é sempre a escolha**: cardápio, "escolha a sua caixa", a fileira com preço. Nunca termina num efeito.
+
+**Como montar** (do mais barato para o mais caro):
+- **A. Camadas recortadas + GSAP.** Serve para comida montável, kit, peça com partes ou produto com embalagem.
+  - Cada estado e cada camada é uma imagem recortada, com a mesma luz e a mesma lente.
+  - Origem: foto real do cliente; na falta, gerada no Nim ou no ChatGPT a partir da foto real, com o prompt "same light, same lens, same background #hex, isolated layer".
+  - O produto fica numa camada `position: fixed` (ou num palco sticky que cobre várias seções). Uma linha do tempo do ScrollTrigger leva o produto de um ponto de pouso a outro, cada pouso marcado no HTML de cada seção com `data-pouso`.
+- **B. Filme de transformação preso à rolagem** (receita 38). Serve quando a matéria se deforma (o pão que dobra, a massa que cresce, a chapa que é cortada). Cada passagem de estado é um clipe do Nim, com o quadro inicial e o final tirados do estado real.
+- **C. Fileira em arco** (latas, frascos, tênis, chapas). Lista horizontal num arco 3D com CSS (`rotateY` por item, `translateZ`). A rolagem ou o arrasto gira o arco. A peça da frente cresce, mostra o nome e troca a `--cor` da página.
+
+```html
+<img class="protagonista" src="/img/estado-inteiro.webp" alt="[produto real]" aria-hidden="true">
+<section class="estado" data-pouso="direita" data-estado="/img/estado-inteiro.webp">…texto…</section>
+<section class="estado" data-pouso="centro"  data-estado="/img/estado-explodido.webp">…legendas…</section>
+<section class="estado" data-pouso="esquerda" data-estado="/img/estado-montado.webp">…texto…</section>
+```
+```js
+// O produto viaja até o ponto de pouso de cada seção e troca de estado no meio do caminho
+const peca = document.querySelector(".protagonista");
+const pousos = { direita: { x: "22vw", y: 0, s: 1 }, centro: { x: 0, y: 0, s: 1.15 }, esquerda: { x: "-22vw", y: 0, s: .9 } };
+document.querySelectorAll(".estado").forEach((secao) => {
+  const p = pousos[secao.dataset.pouso];
+  gsap.timeline({ scrollTrigger: { trigger: secao, start: "top bottom", end: "top top", scrub: .6 } })
+    .to(peca, { x: p.x, y: p.y, scale: p.s, rotate: gsap.utils.random(-8, 8), ease: "power2.inOut" }, 0)
+    .add(() => { peca.src = secao.dataset.estado; }, .5);   // troca o estado na metade da viagem
+});
+```
+- **Camadas explodidas:** cada camada é um `<img>` próprio dentro do palco, e a rolagem afasta as camadas em `y` (`gsap.to(camada, { y: i * 70 })`). A legenda de cada uma entra com o fio desenhado (`stroke-dashoffset` de 100% a 0, uma vez).
+- **Troca de estado sem piscar:** dois `<img>` sobrepostos, com `opacity` cruzada, e as imagens carregadas antes de a seção chegar (receita 24).
+- **Borda entre seções no material da marca:** papel rasgado, onda de molho, fio da pedra, feita com `mask-image` de um SVG da borda. Vale como forma "cortina", então não repita em seguida.
+- **Celular:** o protagonista fica no centro, acima do texto, e só sobe e desce, sem ir para os lados. No máximo 4 estados por aba.
+- **Movimento reduzido:** cada seção mostra a foto parada do seu estado, e nada viaja.
+- **Fidelidade:** só os estados e as camadas que o produto tem de verdade. Nada de ingrediente, peça ou embalagem que a empresa não vende. Cada estado gerado por IA entra na lista de peças ilustrativas.
+- **Dose:** é a forma principal de UMA aba, normalmente o Início ou a aba do carro-chefe. Nas outras abas ela entra no máximo em um trecho, com respiro antes e depois.

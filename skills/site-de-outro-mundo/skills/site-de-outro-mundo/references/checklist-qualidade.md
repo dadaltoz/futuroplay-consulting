@@ -119,3 +119,5 @@ Este checklist continua inteiro. A nota numérica (0 a 100, mínimo 90) vem do �
 - [ ] Toques: no máximo 3 verbos do ofício no site, cada um uma vez por gesto, sem loop e sem sombra de cartão, desligados com movimento reduzido; o teste do enjoo (10 vezes seguidas) passa.
 - [ ] Revisão de fidelidade feita (`scripts/fidelidade.py` mais o agente novo), `revisao-de-fidelidade.md` sem nenhuma linha de gravidade alta em aberto.
 - [ ] Formas de descer: cada trecho tem a sua no roteiro, nenhuma se repete em seguida, há trecho de respiro entre dois presos, no máximo 3 presos por aba e no celular nenhum prende mais de 2 telas.
+- [ ] O produto conduz a descida (regra 9, receita 39): na aba do carro-chefe ou no Início, o produto real atravessa as seções nos estados de compra (inteiro, aberto com legenda real, montado ou embalado, fileira para escolher), e o fim é a escolha.
+- [ ] Escolhas para esta empresa (regra 10): o roteiro tem a tabela com o que foi escolhido do cardápio, por que serve a este ofício e o que foi descartado; a combinação não é cópia do último site.

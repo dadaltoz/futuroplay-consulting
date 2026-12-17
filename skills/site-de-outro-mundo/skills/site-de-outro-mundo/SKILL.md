@@ -20,8 +20,8 @@ PASTA_DA_SKILL="$(dirname "$(find / -path '*site-de-outro-mundo/SKILL.md' 2>/dev
 | 1 a 3 (raio-x, marca, diagnóstico) | `references/marca-e-inventario.md`, `references/descoberta-do-negocio.md` | receitas, checklist |
 | 3b (DNA digital) | `references/dna-digital.md`, `references/registro-de-projetos.md` | receitas |
 | 4 (pesquisa) | `references/pesquisa-de-mercado.md`, `references/padrao-internacional.md` | receitas |
-| 5 (conceitos) | `references/direcao-criativa.md` (três caminhos com matriz), `references/biblioteca-criativa/_indice.md` (e só as linguagens que o negócio pede), `references/anti-generico.md`, `references/ousadia-por-segmento.md` (a aposta ousada do segmento), `references/cena-por-segmento.md`, `references/biblioteca-de-gestos.md`, `references/fazer-desejar.md`, `references/padrao-internacional.md` | receitas, SEO |
-| 6 (roteiro) | `references/interface-premium.md` (e os prints de `references/regua/`), `references/direcao-de-arte.md`, `references/arquitetura-da-informacao.md` | receitas |
+| 5 (conceitos) | `references/direcao-criativa.md` (três caminhos com matriz), `references/biblioteca-criativa/_indice.md` (e só as linguagens que o negócio pede), `references/anti-generico.md`, `references/ousadia-por-segmento.md` (a aposta ousada do segmento), `references/cena-por-segmento.md`, `references/biblioteca-de-gestos.md`, `references/fazer-desejar.md`, `references/padrao-internacional.md`, `references/formas-de-descer-e-detalhes.md` | receitas, SEO |
+| 6 (roteiro) | `references/interface-premium.md` (e os prints de `references/regua/`), `references/direcao-de-arte.md`, `references/arquitetura-da-informacao.md`, `references/formas-de-descer-e-detalhes.md` (a forma de cada trecho) | receitas |
 | 7 e 8 (imagens e construção) | `references/fazer-desejar.md` (acabamento e "código ou Nim"), `references/receitas-tecnicas.md`, `references/seo-e-publicacao.md`, `references/arquitetura-tecnica.md` | pesquisa |
 | 9 (conferência) | `references/interface-premium.md` (teste lado a lado), `references/checklist-qualidade.md`, `references/direcao-de-arte.md` (autocrítica), `references/pixel-quality-index.md` | — |
 | 10 (entrega) e depois | `references/evolucao-da-skill.md` (aprendizados e propostas) | — |
@@ -95,6 +95,41 @@ Valem para qualquer segmento e qualquer cliente, desde o primeiro conceito. Vier
    - **Descida normal, de respiro:** só surgir ao entrar. É obrigatória entre dois trechos presos.
    O roteiro marca a forma de cada trecho numa linha. O revisor confere a alternância nos prints e no vídeo de prévia.
 
+   **O cardápio ampliado está em `references/formas-de-descer-e-detalhes.md`.** Ele foi tirado da varredura de 17/12/2026: 95 sites da Profitize em vídeo e 604 itens do Integra testados ao vivo. Tem três partes:
+   - mais 11 formas de descer: câmera avança, fecho em anel, a luz atravessa o tempo, o fio do processo acende, encaixe, janela com a forma do ofício, fundo por recortes, trilho com linha de passagem, percurso com paradas, a roda, contagem no instrumento;
+   - as regras de vontade de comprar: botão no clímax, a escolha vai até o fim, "um como este", saída para o indeciso, formulário-frase do WhatsApp, legenda de prova;
+   - os verbos de toque por segmento.
+
+   Leia esse arquivo nas etapas 5 e 6.
+
+9. **O produto conduz a descida.** Isto é o que o Lucas quer dizer com "rolagem dinâmica e ousada" (ele mandou uma gravação de quatro sites em 17/12/2026).
+   - O produto real sai da abertura e atravessa a página. Em cada seção, chega num estado novo, na ordem da compra:
+     - inteiro, para dar desejo;
+     - aberto ou explodido, com o nome real de cada parte, como prova;
+     - montado ou embalado, que é o que a pessoa recebe;
+     - a fileira para escolher, com o botão.
+   - O texto fica pequeno, ao lado.
+   - A troca de variante repinta o fundo.
+   - O fim é sempre a escolha.
+   - Em todo site, a aba do carro-chefe (ou o Início) tem esse trecho, planejado no `roteiro.md` como a forma principal daquela aba.
+   - Só entram os estados e as partes que o produto tem de verdade.
+   - Exemplos por ofício:
+     - **Pedra:** o bloco se abre nas chapas; a chapa polida vira bancada; a fileira das pedras.
+     - **Lanchonete:** o lanche se abre em camadas e entra na caixa do combo.
+     - **Bebida:** a fileira de latas gira e a cor muda com o sabor.
+     - **Distribuidora:** a caixa se abre nos produtos das indústrias que ela representa; o pedido montado.
+   - Receita técnica: `references/receitas-tecnicas.md` §39.
+
+10. **Cada empresa é uma empresa: nada se aplica igual em todo cliente.** O Lucas, em 17/12/2026: "cada vez que eu te mandar uma empresa nova, você faz todo aquele passo a passo e vê qual se encaixa melhor".
+    - Sempre o passo a passo inteiro: raio-x, marca, diagnóstico, pesquisa, conceitos e roteiro.
+    - Do cardápio, escolha só o que o produto e o ofício daquela empresa pedem:
+      - qual estado do produto conduz a descida;
+      - quais formas de descer vão em volta;
+      - quais verbos de toque;
+      - onde a IA entra, sempre sobre o produto real.
+    - O `roteiro.md` traz uma tabela "Escolhas para esta empresa", com uma linha por escolha: o que foi escolhido, por que serve a ESTA empresa, e o que foi descartado do cardápio e por quê.
+    - O revisor reprova o roteiro se a mesma combinação do último site aparecer sem justificativa do ofício.
+
 ## Etapas
 Uma pasta por cliente: `projetos/<empresa>/`. Duas etapas param para aprovação do Lucas (🔒). Numa missão do painel, pare sempre nessas duas etapas. Numa conversa em que o Lucas não está, siga com a recomendação e registre isso no topo do `roteiro.md`.
 
@@ -124,6 +159,7 @@ Siga `references/marca-e-inventario.md` e crie dois arquivos:
   - o tom de voz com 3 frases reais;
   - os slogans e hashtags, exatos.
 - **`inventario.md`:** tabela com a contagem de páginas, produtos, fotos, vídeos, textos, números e contatos, e o destino de cada um no site novo.
+- **Medição e cookies do site antigo** (acréscimo de 17/12/2026, lição da aba Tools da Profitize Build): procure no HTML do site antigo o Meta Pixel (`fbq`, `pixelIds`, PixelYourSite), o Google Analytics e o Tag Manager (`gtag`, `GTM-`), outras tags (Clarity, Hotjar) e o aviso de cookies da LGPD. Anote tudo no inventário. A proposta não instala nenhuma tag; na apresentação, entra o pedido "levar as mesmas tags e o aviso de cookies na publicação oficial", senão o cliente perde os dados dos anúncios.
 
 ### 3. Diagnóstico (`diagnostico.md`, uma página)
 - **Quem é:** o que vende, para quem, onde atua. Só o que está no site ou numa fonte citada.

@@ -49,6 +49,9 @@
 - A pasta do Dropbox com as imagens em alta é oficial? O site antigo aponta para materiais.marbrasa.com.br/marmoraria-marbrasa.
 - A grafia oficial: "São Domingo do Norte" ou "São Domingos do Norte"; "São Gabriel de Baunilha" ou "da Baunilha".
 
+**Medição e cookies** (quem responde: marketing e TI)
+- O site antigo tem o Meta Pixel (anúncios do Facebook e do Instagram, instalado pelo plugin PixelYourSite) e um aviso de cookies da LGPD (CookieYes). A proposta não tem nenhum dos dois, de propósito: ela não mede nada antes da aprovação. Na publicação oficial, os dois precisam ir junto, com a mesma conta de pixel, senão as campanhas perdem os dados.
+
 **Comercial** (quem responde: o comercial)
 - Estoque e lotes: dá para mostrar no site? Hoje a página não fala disso.
 - Prazos e onde entregam (por estado e por país).

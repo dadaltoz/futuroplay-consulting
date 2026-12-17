@@ -13,6 +13,7 @@
 - Regra 8, as formas de descer: cardápio de 7 formas (preso com a matéria mudando, câmera recua, desliza de lado, camadas, cortina do material, contagem do dado real, respiro) com a regra de alternância.
 - `scripts/fidelidade.py` (novo): lista as frases e os números do site novo sem origem no site antigo.
 - Checklist: 4 itens novos.
+- Etapa 2: o inventário anota as tags de medição (Meta Pixel, Analytics, Tag Manager) e o aviso de cookies do site antigo, para não se perderem na publicação. Lição da aba Tools da Profitize Build; na Marbrasa, havia um Meta Pixel e o aviso da CookieYes.
 - Pesquisa diária: frente nova "vontade de comprar e detalhes que chamam atenção", partindo dos exemplos salvos.
 
 ## 2.1.0 · 17/12/2026 · pedido do Lucas: nível constante, cena criada em toda empresa, diferencial
