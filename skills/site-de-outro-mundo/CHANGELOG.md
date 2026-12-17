@@ -1,5 +1,25 @@
 # Histórico do Pixel (site-de-outro-mundo)
 
+## 2.3.0 · 17/12/2026 (pedidos do Lucas, por acréscimo)
+- SKILL.md, regra 9 "o produto conduz a descida", da gravação de quatro sites que o Lucas mandou ("era dessa maneira"):
+  - o produto real atravessa a página em estados (inteiro, aberto com legenda, montado ou embalado, fileira para escolher);
+  - a variante repinta a página;
+  - o fim é a escolha.
+- SKILL.md, regra 10 "cada empresa é uma empresa": o roteiro traz a tabela "Escolhas para esta empresa", com o que foi escolhido do cardápio, por que serve e o que foi descartado.
+- SKILL.md, regra 8: aponta para o cardápio ampliado. A tabela de leitura das etapas 5 e 6 inclui o arquivo novo.
+- references/formas-de-descer-e-detalhes.md (novo):
+  - 11 formas de descer a mais, tiradas de 95 sites da Profitize em vídeo;
+  - regras de vontade de comprar;
+  - verbos de toque;
+  - as peças de cada estado do produto que conduz;
+  - botões e formulários (escolher antes de se expor, os 4 estados do envio);
+  - teclado e celular;
+  - doses contra o enjoo confirmadas em 776 itens (Profitize: 61 componentes e 10 motions; Integra: 604 itens testados ao vivo).
+- references/receitas-tecnicas.md: receita 39, o produto viaja pela página e muda de estado (camadas recortadas com GSAP, filme da receita 38 ou fileira em arco).
+- references/checklist-qualidade.md: itens "o produto conduz a descida" e "escolhas para esta empresa".
+- pesquisa-diaria/2026-12-17-gravacao-do-lucas/, pesquisa-diaria/2026-12-17-profitize-por-segmento/ (grupos A a E) e pesquisa-diaria/2026-12-17-integra/ (grupos 1 a 6): os relatórios de onde tudo saiu.
+- A pesquisa diária passa a visitar todo dia a Profitize Build e o Integra (frente G).
+
 ## 2.2.0 · 17/12/2026 (pedidos do Lucas, por acréscimo)
 - SKILL.md: a seção nova "Regras do Pixel para TODA empresa", logo depois das leis, junta as 7 regras que valiam como lição de um cliente:
   - cada aba surpreende mais;

@@ -68,3 +68,76 @@ Entram no limite de no máximo 3 verbos por site. Escolha os do ofício do clien
 | **Grifar** | Um marca-texto passa uma vez na frase da promessa, e a prova surge ao lado | distribuidora ("entrega em 24 h"), serviço com prazo | Pelu, mypet (Profitize) |
 | **Assinar** | A assinatura do responsável real se desenha no fim do parágrafo de compromisso | indústria (o responsável técnico), clínica, advocacia | Prudente (Profitize) |
 | **Contar** | O menu mostra o capítulo e quanto já foi lido, sem loop | página longa com trechos presos | Hook (Profitize) |
+
+## 4. O que entrou da varredura de componentes (Profitize: 61 componentes e 10 motions; Integra: 604 itens testados ao vivo)
+Os relatórios completos estão em `pesquisa-diaria/2026-12-17-profitize-por-segmento/grupo-E-detalhes.md` e em `pesquisa-diaria/2026-12-17-integra/grupo-1` a `grupo-6`. Aqui entra só o que apareceu em mais de um grupo, ou o que foi testado e é muito forte.
+
+### 4.1 Peças para o produto que conduz a descida (regra 9)
+Cada estado tem uma peça já vista funcionando. Monte sempre com foto real recortada.
+
+| Estado | Peça | Origem |
+|---|---|---|
+| Inteiro | O produto passa por cima da palavra gigante, e o texto troca de lado a cada vista | Integra: Vetor R1, especime-tipografico |
+| Aberto ou explodido | **Descascar até o núcleo:** palco preso, cada parte sai com a legenda numa linha fina, e tudo se fecha ao subir. Só com as partes que o cliente fotografou | Integra: Cobalto 75, Prumo, Élio, hero-visor-wireframe, aneis-e-esfera, pilha-cards-3d; Profitize: glass-folder |
+| Por dentro | **Lente ou raio-x:** sob o cursor, mostra a camada de baixo (a cozinha pronta mostra a chapa crua com a ficha) | Integra: cartao-lupa-raio-x, card-lente-zoom; Profitize: lente |
+| Dois estados | **Antes e depois no gesto:** arrastar, acender ou passar o mouse troca bruto por polido, dia por noite. O botão só fica cheio no "depois" | Integra: slider-comparar, interruptor-luz, card-clima, hero-cortina-dividida; Profitize: beaded-reveal |
+| Montado ou embalado | **O pedido aparece montado:** a quantidade escolhida aparece em recortes reais ao lado do preço (4, 12 ou 24 latas empilhadas) | Integra: Viola; Profitize: delivery-order-button |
+| Fileira para escolher | **O arco que gira com a rolagem:** a peça da frente acende, e a ficha e a cor da página viram as dela. Solta no último item | Integra: Trisco, Pomar do Vale, esfera-de-fotos-3d, carrossel-centro-ampliado, secao-colecao-em-onda; Profitize: clothing-rail, sushi-conveyor |
+| Variante | **A página veste a variante:** o fundo vai para a cor medida da embalagem real, passando por um meio-termo em uns 0,6 s | Integra: Trisco, card-produto-ecommerce; Profitize: day-night-toggle, mascot-card-stack |
+
+**Formas de descer novas que vieram junto:**
+- **O produto cai e assenta:** grãos ou peças recortados caem uma vez por visita e formam um monte ao lado da embalagem. Com movimento reduzido e no celular, o monte já aparece pronto. Origem: Integra, fundo-chuva-de-bolas.
+- **Entrar no anel:** a câmera sai de fora de um anel de fotos reais (obras, rótulos) e termina dentro dele. Origem: Integra, cilindro-de-fotos-na-rolagem.
+- **Capítulos por recorte:** cada capítulo (um por pedra, um por lanche) entra cortando pela direita, com o produto desfocado ao fundo. Origem: Integra, secoes-recorte-horizontal.
+- **Leitura guiada:** um manifesto real preso por no máximo 1 tela, com as palavras acendendo no ritmo da rolagem. Origem: Integra, texto-varredura.
+
+### 4.2 Verbos de toque novos (entram no limite de 3 por site)
+| Verbo | O que faz | Serve para | Origem |
+|---|---|---|---|
+| **Ver por dentro** | lente 2x ou camada de baixo sob o cursor; some ao sair, nunca passeia sozinha | pedra (veio), café (rótulo e torra), ótica, joia, tecido | Integra, Profitize |
+| **Escolher** | a peça apontada vira de frente; as outras apagam (opacidade 0,5 e desfoque de até 2 px) | grade de chapas, linha de pacotes, cardápio | Integra: galeria-produto-interativa, cards-foco |
+| **Acender** | a foto apagada ganha a cor real do produto, 700 ms, uma vez (também no foco do teclado) | catálogo, índice de linhas | Integra: colunas-indice-miniaturas |
+| **Encher** | a cor do produto enche o botão ou a palavra em contorno, de 300 a 500 ms, uma vez | café (enche de café), tinta, bebida | Integra: botao-liquido sem a onda, texto-contorno-preenchido |
+| **Segurar** | segurar faz o produto agir (dar corda, moer, ligar); funciona no celular | relógio, café, máquina | Integra: Prumo |
+| **Virar a lâmina** | a foto real é fatiada em lâminas que giram só perto do cursor; paradas no celular | persiana, painel ripado, marcenaria | Integra: fundo-persianas-coloridas |
+| **Inspecionar** | o cursor vira o instrumento do ofício: a lente que foca (ótica), o conta-fios (gráfica), o brilho do hot stamping (rótulo) | quem prova a qualidade no detalhe | Integra: lente-borrada, esfera-de-reticula |
+| **Grifar ou circular** | marca-texto ou laço de caneta sobre UMA frase declarada, uma vez | prazo, preço, "corte sob medida" | Integra: texto-marca-texto, laco-de-caneta |
+
+### 4.3 Botões e formulários (o que faz a pessoa terminar o pedido)
+1. **Escolher antes de se expor:** o orçamento tem até 3 etapas, nesta ordem: o quê, depois quanto e o prazo, e por último o contato. Cada etapa barra só o que falta, com uma frase curta, e "Voltar" guarda o que já foi escolhido. Preço só com a tabela do cliente. Origem: Integra, form-etapas.
+2. **Os 4 estados de todo envio:**
+   - parado;
+   - trabalhando, com o verbo do ofício: "Separando…";
+   - feito, com ✓ e o próximo passo: "✓ Separado para sábado";
+   - erro, com um exemplo em português: "como nome@empresa.com.".
+
+   Nunca o balão do navegador em inglês. O e-mail precisa ter ponto depois do @. Nenhum formulário fica mudo depois do clique. Até o ✓, no máximo 3 s. Origem: Integra (botao-carregando, form-newsletter) e Profitize (delivery, slide-confirm).
+3. **Dado real no lugar do enfeite:**
+   - "Aberto agora, fecha às 18h" calculado do horário declarado;
+   - a economia em reais;
+   - "Copiado" escrito e anunciado ao leitor de tela.
+
+   Origem: Integra, rodape-relogio-local e botao-comando-copiar.
+4. **O botão principal volta de 4 a 5 vezes na aba**, cada vez com um verbo diferente do mesmo pedido. Origem: Integra, Miolo.
+5. **O carregador é o produto:** o nome do cliente se enche com a textura real, e as etapas acendem com os verbos do ofício ("serrando, polindo"). Até 1,8 s, com botão para pular. Origem: Integra, preloader-mestres-antigos.
+
+### 4.4 Teclado e celular (vale em todo site)
+- Anel de foco de 2 px, com 2 px de folga, numa cor do produto, em tudo que é clicável.
+- Esc fecha e devolve o foco a quem abriu.
+- O que abre no hover também abre no foco do teclado, e no celular já aparece aberto.
+- Origem: Integra, faq-acordeao e menu-capsula.
+
+### 4.5 Doses contra o enjoo (confirmadas em 776 itens)
+1. **Nada se mexe sozinho em repetição.** O efeito reage a um gesto (rolagem, mouse, clique) e para. Foram recusados:
+   - uns 110 dos 133 fundos do Integra;
+   - 24 dos 102 botões e detalhes;
+   - a demonstração que troca sozinha (moeda, mensal/anual);
+   - o carrossel que volta a andar 3 s depois de parado.
+2. **No máximo 4 durações no site** (150, 300, 500 e 700 ms) **e uma curva só.**
+3. **Texto:** com 1 s de página, a frase está inteira, parada e com contraste cheio. Ficam fora:
+   - letras que se digitam ou embaralham;
+   - texto que treme;
+   - texto em degradê de baixo contraste.
+4. **Todo trecho preso troca a cor de fundo ao entrar e ao sair.** Três trechos presos no mesmo fundo cansam na terceira tela (vimos isso em Bronze, Estepes e Kage).
+5. **Loop só como fundo de uma faixa, e parando no hover.** Reflexo em loop, só em 1 botão por página.
+6. **3D só do produto real** (fotos de vários ângulos ou fotogrametria). Todo objeto 3D desenhado em código do Integra (óculos, moeda, livro, rocha) não serve.
