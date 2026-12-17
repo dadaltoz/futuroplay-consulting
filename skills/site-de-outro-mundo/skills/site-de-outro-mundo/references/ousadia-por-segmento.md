@@ -11,6 +11,10 @@ Os melhores sites premiados repetem três padrões:
 
 4. **A rolagem é o relógio do momento** (o princípio do Lucas, 16/12/2026): a pessoa rola e o momento físico acontece; para de rolar e ele congela no ar; sobe a página e ele volta. Café caindo na água e o respingo; cerveja e a espuma subindo; chocolate partindo; concreto sendo despejado; caixa caindo no palete; farinha levantando na bancada. Vale para todos os segmentos.
 
+## Postura (pedido do Lucas, 17/12/2026)
+Qualquer empresa pode chegar: indústria, distribuidora, serviço, e também marca de consumo (perfume, hamburgueria, pizzaria, tênis, roupa, ótica, joia, cosmético, bebida, pet). Nenhum segmento fica de fora e a lista desta página é exemplo, não limite. A pesquisa é contínua, sem esperar pedido: achar sites fora da curva de todo tipo, abrir, rolar, e trazer a mecânica para cá.
+Achado de 17/12 nas marcas de consumo: os premiados do Awwwards em hambúrguer, pizza, perfume, tênis e moda são **editoriais** (foto, letra gigante, cor da marca, personagem), quase nunca a matéria mudando com a rolagem. Crav Burgers (cravburgers.shop), Rahasya (rahasyafragrances.com: a nota do perfume vestida na modelo) e Nueno (nuenofashion.com) são régua de acabamento. A ousadia em consumo é onde o cliente pode ser o primeiro: o lanche se montando com o queijo derretendo, a nota do perfume se espalhando, o tecido caindo e dobrando, o tênis abrindo nas camadas.
+
 ## Exemplos conferidos (abertos e rolados em 16/12/2026)
 O Lucas viu esta lista e confirmou: "entendeu certo". É a régua do que é ousado. Prints na ordem da rolagem em `pesquisa-diaria/ousadia-2026-12-16/` (página `index.html`).
 | Site | Segmento | O que a rolagem faz (visto nos prints) |
