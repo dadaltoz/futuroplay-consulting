@@ -4,50 +4,11 @@
 // - Rolar a página faz os pedaços pularem; no computador, o mouse empurra os pedaços.
 // - Movimento reduzido: os pedaços aparecem já pousados, parados (a conta roda escondida antes de desenhar).
 // Os pedaços são recortes da foto real da embalagem (public/img/pecas/), nunca desenho de código.
-// Antes de derramar, o pacote se ABRE: a faixa de cima da foto real (acima do zíper, na linha do "abre fácil")
-// rasga e sai voando. É a mesma foto em duas camadas recortadas (clip-path); o rótulo não é redesenhado.
+// O pacote do herói já está ABERTO: a boca vem da foto do ChatGPT (ilustrativa) e o rótulo inteiro
+// vem da embalagem real (ferramentas/montar_pacote_aberto.py). A granola sai pela boca.
 
-// Altura da linha do rasgo, em fração da foto do pacote: logo acima do zíper, levando a tesoura do "abre fácil"
-const LINHA_DO_RASGO = 0.112;
-
-// Linha serrilhada do rasgo, de 0 a 100% da largura (sorteada uma vez por visita)
-function linhaRasgada() {
-  const pontos = [];
-  for (let x = 0; x <= 100; x += 2.5) {
-    const y = LINHA_DO_RASGO * 100 + (Math.random() - 0.5) * 1.3 + (x / 100) * 0.4;
-    pontos.push([x, y]);
-  }
-  return pontos;
-}
-
-// Monta a camada da faixa (cópia da mesma foto) e corta as duas pela linha do rasgo
-function prepararRasgo(botaoPacote) {
-  const corpo = botaoPacote.querySelector('img');
-  const faixa = corpo.cloneNode();
-  faixa.removeAttribute('fetchpriority');
-  faixa.className = 'heroi__faixa';
-  faixa.alt = '';
-  faixa.setAttribute('aria-hidden', 'true');
-  botaoPacote.append(faixa);
-  const linha = linhaRasgada();
-  const txt = (pts) => pts.map(([x, y]) => `${x}% ${y}%`).join(', ');
-  // Corpo: da linha do rasgo para baixo. Faixa: da linha para cima.
-  // (o corpo passa da borda da foto para a sombra do pacote não ser cortada)
-  const y0 = linha[0][1], y1 = linha[linha.length - 1][1];
-  const cortarCorpo = `polygon(-30% -30%, 0% -30%, 0% ${y0}%, ${txt(linha)}, 100% ${y1}%, 100% -30%, 130% -30%, 130% 150%, -30% 150%)`;
-  const cortarFaixa = `polygon(0% 0%, 100% 0%, ${txt([...linha].reverse())})`;
-  return {
-    abrir(imediato) {
-      corpo.style.clipPath = cortarCorpo;
-      faixa.style.clipPath = cortarFaixa;
-      botaoPacote.classList.add('aberto');
-      botaoPacote.style.setProperty('--rasgo', `${LINHA_DO_RASGO * 100}%`);
-      if (imediato) { faixa.remove(); return Promise.resolve(); }
-      faixa.classList.add('voando');
-      return new Promise((ok) => setTimeout(() => { faixa.remove(); ok(); }, 900));
-    },
-  };
-}
+// Onde fica a boca na foto do pacote aberto (fração da imagem)
+const BOCA = { x: 0.5, y: 0.085, largura: 0.78 };
 
 // Cada tipo de pedaço: arquivo, tamanho na tela (px no computador; o celular encolhe) e quanto aparece no sorteio
 const PECAS = [
@@ -69,7 +30,6 @@ const PORCAO_INICIAL = 24;    // pedaços do derrame ao abrir
 const PUNHADO = 10;           // pedaços a cada sacudida
 
 export function iniciarDerrame({ heroi, palavra, botaoPacote, dica, parado }) {
-  const rasgo = prepararRasgo(botaoPacote);
   const tela = document.createElement('canvas');
   tela.className = 'heroi__granola';
   tela.setAttribute('aria-hidden', 'true');
@@ -103,7 +63,7 @@ export function iniciarDerrame({ heroi, palavra, botaoPacote, dica, parado }) {
     tela.style.width = largura + 'px'; tela.style.height = altura + 'px';
     medirChao(r);
     const p = botaoPacote.getBoundingClientRect();
-    boca = { x: p.left - r.left + p.width * 0.62, y: p.top - r.top + p.height * (LINHA_DO_RASGO + 0.01), largura: p.width * 0.6 };
+    boca = { x: p.left - r.left + p.width * BOCA.x, y: p.top - r.top + p.height * BOCA.y, largura: p.width * BOCA.largura };
   }
 
   // O chão é a palavra GRANOLA de verdade: ela é escrita escondida com a mesma fonte, e cada coluna
@@ -256,7 +216,7 @@ export function iniciarDerrame({ heroi, palavra, botaoPacote, dica, parado }) {
   // ---------------------------------------------------------------- gestos
   // Toque no pacote: sacode e derrama um punhado para os dois lados
   botaoPacote.addEventListener('click', () => {
-    if (parado || !botaoPacote.classList.contains('aberto')) return;
+    if (parado) return;
     botaoPacote.classList.remove('sacudindo'); void botaoPacote.offsetWidth; botaoPacote.classList.add('sacudindo');
     soltar(Math.ceil(PUNHADO / 2), { forca: 1.25, lado: 1 });
     soltar(Math.floor(PUNHADO / 2), { forca: 1.25, lado: -1 });
@@ -326,20 +286,17 @@ export function iniciarDerrame({ heroi, palavra, botaoPacote, dica, parado }) {
   return Promise.all([document.fonts.ready, ...figuras.map((f) => f.pronta)]).then(() => {
     medir();
     if (parado) {
-      rasgo.abrir(true);
       soltar(PORCAO_INICIAL, { forca: 1, lado: 1 });
       for (const p of pecas) p.nasce = 0;
       assentarParado();
       return;
     }
     // O pacote inclina e derrama uma porção para a direita, depois volta
-    // 1) rasga a faixa de cima  2) inclina e derrama pela boca aberta  3) volta e mostra a dica
+    // O pacote inclina e derrama pela boca aberta, para os dois lados; depois volta e mostra a dica
     const porcao = saiPelosLados ? 16 : PORCAO_INICIAL;
-    return rasgo.abrir(false).then(() => {
-      botaoPacote.classList.add('derramando');
-      setTimeout(() => soltar(Math.round(porcao * 0.6), { forca: 1, lado: 1 }), 300);
-      setTimeout(() => soltar(Math.round(porcao * 0.4), { forca: 1, lado: -1 }), 750);
-      setTimeout(() => { botaoPacote.classList.remove('derramando'); dica?.classList.add('aparece'); }, 1500);
-    });
+    botaoPacote.classList.add('derramando');
+    setTimeout(() => soltar(Math.round(porcao * 0.6), { forca: 1, lado: 1 }), 300);
+    setTimeout(() => soltar(Math.round(porcao * 0.4), { forca: 1, lado: -1 }), 750);
+    setTimeout(() => { botaoPacote.classList.remove('derramando'); dica?.classList.add('aparece'); }, 1500);
   });
 }

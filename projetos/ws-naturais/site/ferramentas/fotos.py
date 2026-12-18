@@ -130,7 +130,10 @@ def main():
     if os.path.isdir(ILU):
         for f in sorted(os.listdir(ILU)):
             if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
-                salvar(Image.open(os.path.join(ILU, f)).convert('RGB'), 'ilustrativa-' + re.sub(r'\.\w+$', '', f), [640, 1280, 1920, 2560], 80, info)
+                im = Image.open(os.path.join(ILU, f))
+                # PNG com fundo transparente (o pacote aberto do herói) mantém a transparência
+                im = im.convert('RGBA') if f.lower().endswith('.png') else im.convert('RGB')
+                salvar(im, 'ilustrativa-' + re.sub(r'\.\w+$', '', f), [640, 1280, 1920, 2560], 80, info)
     # Selo e logo oficiais
     for nome, c in [('logo', f'{BIB}/logo.png'), ('logo-claro', f'{BIB}/logo_alt.png'), ('selo-ws', f'{BIB}/ico.png')]:
         im = Image.open(c).convert('RGBA'); im = im.crop(im.getchannel('A').getbbox())

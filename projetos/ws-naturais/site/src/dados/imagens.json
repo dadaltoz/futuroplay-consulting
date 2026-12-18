@@ -353,11 +353,13 @@
  },
  "janela-tradicional-800g": {
   "arq": "janela-tradicional-800g",
-  "w": 1887,
-  "h": 2447,
+  "w": 3498,
+  "h": 4534,
   "larguras": [
    720,
-   1400
+   1400,
+   2400,
+   3200
   ]
  },
  "janela-acucar-mascavo": {
@@ -742,36 +744,55 @@
  },
  "ilustrativa-chips-de-coco-cacau-e-canela": {
   "arq": "ilustrativa-chips-de-coco-cacau-e-canela",
-  "w": 1536,
-  "h": 1024,
+  "w": 3840,
+  "h": 2560,
   "larguras": [
    640,
-   1280
+   1280,
+   1920,
+   2560
   ]
  },
  "ilustrativa-mix-na-mao": {
   "arq": "ilustrativa-mix-na-mao",
-  "w": 1122,
-  "h": 1402,
+  "w": 3072,
+  "h": 3839,
   "larguras": [
-   640
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "ilustrativa-pacote-aberto-granola-tradicional": {
+  "arq": "ilustrativa-pacote-aberto-granola-tradicional",
+  "w": 1542,
+  "h": 2081,
+  "larguras": [
+   640,
+   1280
   ]
  },
  "ilustrativa-queda-granola-tradicional": {
   "arq": "ilustrativa-queda-granola-tradicional",
-  "w": 1122,
-  "h": 1402,
+  "w": 3072,
+  "h": 3839,
   "larguras": [
-   640
+   640,
+   1280,
+   1920,
+   2560
   ]
  },
  "ilustrativa-tigela-granola-tradicional": {
   "arq": "ilustrativa-tigela-granola-tradicional",
-  "w": 1536,
-  "h": 1024,
+  "w": 3840,
+  "h": 2560,
   "larguras": [
    640,
-   1280
+   1280,
+   1920,
+   2560
   ]
  },
  "logo": {
