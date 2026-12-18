@@ -1,0 +1,40 @@
+/* ===== O bloco: a abertura do Início (regra 9: o produto conduz a descida) =====
+   O bloco bruto de Forest Wave → o fio corta → as chapas se abrem → a chapa da frente
+   cresce até virar a chapa do tear, que vem logo abaixo (a mesma foto, sem emenda).
+   Sem JS ou com movimento reduzido: só o bloco aberto, parado, com o título. */
+.bloco-abre{position:relative;background:var(--preto-sao-gabriel);color:var(--giz)}
+.bloco-abre__palco{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.bloco-abre__camada{position:absolute;inset:0}
+.bloco-abre__camada img{width:100%;height:100%;object-fit:cover;object-position:var(--foco,62% 55%)}
+.bloco-abre__inteiro{opacity:0}                    /* sem JS: só o aberto aparece */
+.js .bloco-abre__inteiro{opacity:1}
+.js .bloco-abre__aberto{opacity:0}
+.bloco-abre__chapa{opacity:0}
+/* os fios de corte: linhas claras que descem sobre a face do bloco */
+.bloco-abre__fios{position:absolute;left:var(--face-x0);width:calc(var(--face-x1) - var(--face-x0));top:var(--face-y0);height:calc(var(--face-y1) - var(--face-y0));pointer-events:none}
+.bloco-abre__fios i{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,rgba(255,255,255,.95),rgba(255,255,255,.35));
+  box-shadow:0 0 6px rgba(255,255,255,.6);transform-origin:top;transform:scaleY(0)}
+.bloco-abre__sombra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,15,18,.82) 0%,rgba(15,15,18,.35) 38%,rgba(15,15,18,0) 60%)}
+.bloco-abre__texto{position:absolute;z-index:3;left:var(--margem);top:50%;transform:translateY(-50%);max-width:30rem}
+.bloco-abre__texto h1{font-size:var(--t5);margin:0 0 .35em}
+.bloco-abre__texto p{font-size:var(--t1);line-height:1.35;color:#D9D8DC;margin:0}
+/* legendas de prova, em linha fina, como na vista explodida */
+.bloco-abre__legenda{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;margin:0;opacity:0;white-space:nowrap}
+.bloco-abre__legenda::before{content:"";width:48px;height:1px;background:currentColor;opacity:.7}
+.bloco-abre__legenda--1{left:var(--leg1-x,58%);top:var(--leg1-y,20%)}
+.bloco-abre__legenda--2{left:var(--leg2-x,58%);top:var(--leg2-y,80%)}
+.bloco-abre__nota{position:absolute;z-index:3;right:var(--margem);bottom:24px;margin:0;color:var(--etiqueta-escuro)}
+@media (max-width:699px){
+  .bloco-abre__camada img{object-position:var(--foco-cel,66% 55%)}
+  .bloco-abre__sombra{background:linear-gradient(to top,rgba(15,15,18,.9) 0%,rgba(15,15,18,.4) 45%,rgba(15,15,18,0) 70%)}
+  .bloco-abre__texto{top:auto;bottom:clamp(28px,8vh,64px);transform:none}
+  .bloco-abre__legenda{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .bloco-abre{height:210vh;height:210svh}
+  .js .bloco-abre__palco{position:sticky;top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .bloco-abre__inteiro{opacity:0}
+  .js .bloco-abre__aberto{opacity:1}
+}

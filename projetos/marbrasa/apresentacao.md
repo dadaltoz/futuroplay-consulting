@@ -31,6 +31,10 @@
 - A chapa "fosca" do tear e da serraria é a mesma foto real, tratada em código. Pedido à empresa: fotografar a mesma chapa levigada e polida, para trocar o tratamento pela foto real.
 - Os cortes de borda da Marmoraria são desenhos esquemáticos em SVG, avisados na página.
 - Próximo passo (regra nova: IA só em cima do produto real): `cenas-ia/prompts-chatgpt.md` tem três prompts que põem as chapas reais (Forest Wave, Via Láctea, Super White) em ambientes que dão vontade de comprar. Cada resultado tem de ser conferido contra a chapa original.
+- **Aguardando as fotos do Lucas (ChatGPT, 18/12/2026):** `forest-wave-bloco.jpg` e `forest-wave-bloco-aberto.jpg`, a abertura do Início (o bloco inteiro que se abre em chapas). São imagens ilustrativas feitas a partir da chapa real, e no site sai a nota "Imagens ilustrativas, feitas a partir da chapa real.". Pedido à empresa: foto de um bloco real de Forest Wave no pátio e das chapas recém-serradas, para trocar as duas.
+- Depois delas: Cintilante apagada e acesa (Pedras) e Crema Avore na escada (Marmoraria). Os prompts e os anexos estão em `cenas-ia/prompts-chatgpt.md` e `cenas-ia/anexar/`.
+- O Contato não leva IA: usa uma das 18 fotos reais de ambientes em Preto São Gabriel.
+- O fundo do arco "Escolha a sua pedra" é a cor medida de cada chapa real (`site/ferramentas/escolher.py`), escurecida até o texto passar no contraste. Não é imagem gerada.
 
 ## Pedidos à empresa
 **Urgente: segurança do site atual**

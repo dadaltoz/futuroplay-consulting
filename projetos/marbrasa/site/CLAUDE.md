@@ -41,11 +41,13 @@ A própria pedra. Preto São Gabriel e Branco Clássico viram os fundos; a cor v
 ## Movimento
 - Início, nível 3: `src/secoes/tear/` (as 17 barras do símbolo descem como lâminas do tear e deixam o símbolo polido na chapa; a pessoa pole o resto com o mouse ou o dedo). `?ajuste` no endereço abre o painel de ritmo.
 - Início, depois do tear: `src/secoes/aplicada/` (a mesma chapa Forest Wave começa de perto e recua até virar a ilha da cozinha; palco preso por CSS sticky, sem empurrar a página).
-- Início, as famílias: `src/secoes/serraria/` (cada bloco é cortado pelo fio e polido na rolagem; palco preso pelo GSAP com `pinType:'transform'`, que deixa o CLS em zero).
+- Início, abertura (quando as 2 fotos do bloco chegarem): `src/secoes/bloco/`, montada por `ferramentas/bloco.py`. O bloco de Forest Wave inteiro, o fio corta em código, o bloco aberto em chapas assenta e a chapa da frente cresce até virar a chapa do tear. Palco sticky.
+- Início, o fim: `src/secoes/escolher/` (o arco das 27 chapas reais; a do centro pinta a página com a cor medida dela, de `cores.json`, gerado por `ferramentas/escolher.py`). No celular, uma fileira de lado, sem prender.
+- Guardada, fora do Início: `src/secoes/serraria/` (as famílias cortadas e polidas na rolagem), trocável.
 - Toques (todas as abas): `src/estilo/toque.css` e `src/comum/toque.js`. Três verbos do ofício e nenhum outro: o botão é POLIDO (brilho atravessa uma vez), a seta é CORTADA (o fio desenha o sublinhado), a chapa BRILHA onde o mouse passa. Desligados com movimento reduzido e no dedo.
 - Celular: barra do polegar fixa embaixo (Abas · Falar com vendas), em `src/comum/partes.js` e `src/estilo/topo.css`.
 - Abas, nível 1: surgir ao entrar, troca de lugar das chapas no filtro, vitrine das obras.
 - Movimento reduzido: a chapa já abre com o símbolo polido, sem queda nem brilho; nada some sem JavaScript.
 
 ## Seções-assinatura (trocáveis sem quebrar o resto)
-- `src/secoes/tear/tear.js` · `src/secoes/aplicada/` · `src/secoes/serraria/` · `src/estilo/toque.css` · `src/pedras.js` (filtro, simulador, janela da ficha) · `src/abas.js` (obras).
+- `src/secoes/bloco/` · `src/secoes/tear/tear.js` · `src/secoes/aplicada/` · `src/secoes/escolher/` · `src/secoes/serraria/` (guardada) · `src/estilo/toque.css` · `src/pedras.js` (filtro, simulador, janela da ficha) · `src/abas.js` (obras).

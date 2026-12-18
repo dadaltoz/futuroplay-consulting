@@ -1,0 +1,137 @@
+{
+ "preto-sao-gabriel": {
+  "cor": "#0f0f12",
+  "fundo": "#0f0f12",
+  "clara": false
+ },
+ "branco-desiree": {
+  "cor": "#c4c3c4",
+  "fundo": "#c4c3c4",
+  "clara": true
+ },
+ "verde-labrador": {
+  "cor": "#181916",
+  "fundo": "#181916",
+  "clara": false
+ },
+ "marrom-grafite": {
+  "cor": "#363636",
+  "fundo": "#363636",
+  "clara": false
+ },
+ "cinza-corumba": {
+  "cor": "#8b8d8d",
+  "fundo": "#666768",
+  "clara": false
+ },
+ "via-lactea": {
+  "cor": "#08080a",
+  "fundo": "#08080a",
+  "clara": false
+ },
+ "cinza-castelo": {
+  "cor": "#626463",
+  "fundo": "#626463",
+  "clara": false
+ },
+ "branco-classico": {
+  "cor": "#e0dfe1",
+  "fundo": "#e0dfe1",
+  "clara": true
+ },
+ "branco-cachoeiro": {
+  "cor": "#e1e1e5",
+  "fundo": "#e1e1e5",
+  "clara": true
+ },
+ "portinari": {
+  "cor": "#685546",
+  "fundo": "#685546",
+  "clara": false
+ },
+ "chocorosa": {
+  "cor": "#796b66",
+  "fundo": "#746662",
+  "clara": false
+ },
+ "medusa": {
+  "cor": "#c3c1bf",
+  "fundo": "#c3c1bf",
+  "clara": true
+ },
+ "crystal-panda": {
+  "cor": "#d2d6d4",
+  "fundo": "#d2d6d4",
+  "clara": true
+ },
+ "crystal-ice": {
+  "cor": "#b4b7c1",
+  "fundo": "#b4b7c1",
+  "clara": true
+ },
+ "cintilante": {
+  "cor": "#cacaca",
+  "fundo": "#cacaca",
+  "clara": true
+ },
+ "super-white": {
+  "cor": "#b5b7c0",
+  "fundo": "#b5b7c0",
+  "clara": true
+ },
+ "gaya": {
+  "cor": "#799594",
+  "fundo": "#596d6d",
+  "clara": false
+ },
+ "gaya-bourdeaux": {
+  "cor": "#5c574c",
+  "fundo": "#5c574c",
+  "clara": false
+ },
+ "crema-avore": {
+  "cor": "#dfdcd7",
+  "fundo": "#dfdcd7",
+  "clara": true
+ },
+ "venus": {
+  "cor": "#7e7b79",
+  "fundo": "#686564",
+  "clara": false
+ },
+ "forest-wave": {
+  "cor": "#28686e",
+  "fundo": "#28686e",
+  "clara": false
+ },
+ "wild-forest": {
+  "cor": "#888580",
+  "fundo": "#6a6864",
+  "clara": false
+ },
+ "gaya-white": {
+  "cor": "#c7d3ce",
+  "fundo": "#c7d3ce",
+  "clara": true
+ },
+ "emerald-green": {
+  "cor": "#485051",
+  "fundo": "#485051",
+  "clara": false
+ },
+ "belvedere": {
+  "cor": "#a09f9a",
+  "fundo": "#a09f9a",
+  "clara": true
+ },
+ "avohai": {
+  "cor": "#9c9495",
+  "fundo": "#9c9495",
+  "clara": true
+ },
+ "green-borealis": {
+  "cor": "#969993",
+  "fundo": "#969993",
+  "clara": true
+ }
+}

@@ -29,3 +29,28 @@ Lucas não está na conversa durante a construção: segui a recomendação (cam
 - O tear desce igual; polir com o dedo (arrastar), e o botão "Polir a chapa inteira" fica no alcance do polegar.
 - O menu-régua vira uma barra embaixo com as 17 barras, e o nome da aba aparece ao tocar.
 - As fichas abrem em tela cheia, com o botão de WhatsApp fixo embaixo.
+
+## Início v3: o produto conduz a descida (18/12/2026, skill 2.3.0, regras 9 e 10)
+A Forest Wave é o produto que atravessa o Início, na ordem da compra.
+
+| Trecho | Estado do produto | Forma de descer | Preso? | Fundo |
+|---|---|---|---|---|
+| O bloco (aguarda as 2 fotos do ChatGPT) | inteiro → o fio corta → aberto em chapas | preso, a matéria muda; a câmera avança na chapa da frente | sim, 1 tela de rolagem | estúdio escuro |
+| O tear | a chapa da frente, polida pelo símbolo e pela pessoa | interação, sem prender | não | a própria chapa |
+| A cozinha | aplicada | a câmera recua | sim | a foto |
+| Rua de Blocos | as chapas da feira (prova real) | respiro | não | branco |
+| Da pedreira à obra | o processo, com fotos reais | respiro | não | escuro |
+| Escolha a sua pedra | as 27 chapas reais para escolher | o arco: a fileira corre e a chapa do centro pinta a página com a cor dela | sim, ~3 telas no computador; no celular, fileira de lado, sem prender | a cor medida da chapa |
+| Fecho | "Escolheu a pedra? Fale com vendas." | respiro | não | Crema de perto |
+
+Fica sempre um trecho de respiro entre dois presos. Com o bloco, serão 3 presos (o máximo).
+
+### Escolhas para esta empresa (regra 10)
+| Escolha | Por que serve à Marbrasa | O que ficou de fora e por quê |
+|---|---|---|
+| O bloco que vira chapa | é o título da própria empresa, "Do bloco ao projeto", e o site antigo diz que ela atua no beneficiamento | o filme do processo inteiro no Nim: faltam créditos, e as duas fotos com o corte em código resolvem |
+| A chapa da frente vira a chapa do tear | a mesma pedra nas três primeiras telas: o produto conduz sem trocar de assunto | — |
+| O arco das 27 chapas, com o fundo na cor da pedra | quem compra pedra escolhe pela cor e pelo veio; a página vestir a cor da chapa é o que nenhuma marmoraria da região faz | o 3D desenhado em código e o arco que gira sozinho (regra contra o enjoo) |
+| A serraria das três famílias saiu do Início | repetia o corte e o polimento do bloco e do tear; o texto das famílias continua no arco | a pasta `src/secoes/serraria/` fica guardada, trocável (pode ir para a aba Pedras) |
+| A Rua de Blocos foi para antes do processo | três fundos escuros seguidos cansavam (o conferir.py acusou) | — |
+| O Contato fica sem IA | a Marbrasa tem 18 fotos reais de ambientes em Preto São Gabriel | o prompt da área gourmet ficou só no registro |

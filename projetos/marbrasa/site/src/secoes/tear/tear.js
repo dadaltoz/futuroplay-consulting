@@ -205,7 +205,12 @@ export function iniciarTear(secao) {
 
   // Começa quando a foto polida estiver pronta
   const comecar = () => { medir(); abertura(); requestAnimationFrame(desenhar); };
-  (imgPolida.decode ? imgPolida.decode() : Promise.resolve()).then(comecar, comecar);
+  const quandoPronta = () => (imgPolida.decode ? imgPolida.decode() : Promise.resolve()).then(comecar, comecar);
+  // Se o tear não é a primeira seção (o bloco vem antes), as lâminas só descem quando ele aparece
+  if (secao.previousElementSibling) {
+    const olho = new IntersectionObserver(([v]) => { if (v.isIntersecting) { olho.disconnect(); quandoPronta(); } }, { threshold: 0.45 });
+    olho.observe(secao);
+  } else quandoPronta();
 
   // Painel ?ajuste: o Lucas afina o ritmo olhando
   if (new URLSearchParams(location.search).has('ajuste')) painelDeAjuste(() => { pronto = false; liberado = false; secao.classList.remove('pronto'); abertura(); });
