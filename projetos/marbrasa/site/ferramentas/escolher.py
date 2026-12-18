@@ -15,8 +15,8 @@ pedras = json.loads((SITE / 'src/dados/pedras.json').read_text())
 # Ordem das famílias e o texto de cada uma: os mesmos do site (vêm do site antigo)
 FAMILIAS = [
     ('Granito', 'granitos', 'Granitos', 'Os granitos da Marbrasa se destacam pela alta resistência, sendo ideais para aplicações que exigem durabilidade sem abrir mão da elegância.'),
-    ('Mármore', 'marmores', 'Mármores', 'Veios delicados. Oito deles vêm da pedreira Alto Gironda, em Cachoeiro de Itapemirim. Cinco deles são translúcidos.'),
-    ('Quartzito', 'quartzitos', 'Quartzitos', 'Nas fichas publicadas (7 de 11): absorção muito baixa e abrasão muito alta. Indicados até para pavimentos de alto tráfego.'),
+    ('Mármore', 'marmores', 'Mármores', 'Veios delicados. Segundo as fichas, oito deles vêm da pedreira Alto Gironda, em Cachoeiro de Itapemirim, e cinco são translúcidos.'),
+    ('Quartzito', 'quartzitos', 'Quartzitos', 'Nas fichas publicadas (7 de 11): absorção de água muito baixa e resistência à abrasão muito alta. Indicados até para pavimentos de alto tráfego.'),
 ]
 
 def cor_medida(caminho):
@@ -84,7 +84,7 @@ secao = f'''<!--escolher-->
     <div class="escolher__palco">
       <header class="escolher__cabeca">
         <h2 id="t-escolher">Escolha a sua pedra.</h2>
-        <p class="apoio">Três famílias, 27 materiais, das rochas clássicas às exóticas.</p>
+        <p class="apoio">Três famílias, das rochas clássicas às exóticas.</p>
         <p class="escolher__dica apoio" data-dica-arco hidden>Role para girar as chapas. Clique numa para ver a ficha.</p>
       </header>
       <ol class="escolher__familias">

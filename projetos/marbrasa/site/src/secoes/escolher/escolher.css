@@ -7,12 +7,14 @@
 .escolher__cabeca{padding:0 var(--margem);max-width:46rem;margin-bottom:clamp(32px,5vw,64px)}
 .escolher__cabeca h2{font-size:var(--t4)}
 .escolher__cabeca .apoio{margin-top:.6em;font-size:var(--t1)}
-.escolher__dica{margin-top:1.2em;font-size:var(--t-1);opacity:.75}
+/* o texto de apoio segue a tinta da pedra (o cinza das abas sumia no fundo escuro e no fundo médio) */
+.escolher .apoio{color:inherit}
+.escolher__dica{margin-top:1.2em;font-size:var(--t-1)}
 .escolher__familias{list-style:none;margin:0;padding:0;display:grid;gap:clamp(40px,6vw,72px)}
 .escolher__familia{min-width:0}
 .escolher__familia>h3,.escolher__familia>p{padding:0 var(--margem);max-width:40rem}
 .escolher__familia>h3{font-size:var(--t2);margin-bottom:.3em}
-.escolher__familia>h3 .num{font:500 var(--t-1)/1 var(--letra-texto);margin-left:.6em;opacity:.75}
+.escolher__familia>h3 .num{font:500 var(--t-1)/1 var(--letra-texto);margin-left:.6em}
 .escolher__chapas{list-style:none;margin:20px 0 0;padding:0 var(--margem);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .escolher__chapas::-webkit-scrollbar{display:none}
 .escolher__chapa{flex:0 0 min(70vw,320px);scroll-snap-align:center}
@@ -20,8 +22,8 @@
 .escolher__chapa img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover}
 .escolher__nome{display:block;margin-top:10px;font-family:var(--letra-exibicao);font-size:var(--t1)}
 .escolher__nome b{font-weight:400}
-.escolher__nome span{font:500 var(--t-1)/1 var(--letra-texto);opacity:.75;margin-left:.4em}
-.escolher__origem{display:block;margin-top:4px;opacity:.75}
+.escolher__nome span{font:500 var(--t-1)/1 var(--letra-texto);margin-left:.4em}
+.escolher__origem{display:block;margin-top:4px}
 .escolher__origem:empty{display:none}
 .escolher__frente{display:none}
 
@@ -45,13 +47,13 @@
 .escolher--arco .escolher__nome,.escolher--arco .escolher__origem{display:none}
 .escolher--arco .escolher__chapa img{box-shadow:none}
 .escolher--arco .escolher__frente{display:block;position:absolute;z-index:2;left:var(--margem);bottom:clamp(40px,9vh,96px);width:min(26rem,34vw)}
-.escolher__frente .frente__familia{font:500 var(--t-1)/1.35 var(--letra-texto);opacity:.8;margin:0 0 .8em;max-width:24rem}
+.escolher__frente .frente__familia{font:500 var(--t-1)/1.35 var(--letra-texto);margin:0 0 .8em;max-width:24rem}
 .escolher__frente h3{font-size:var(--t3);line-height:1.05;margin:0 0 .25em}
-.escolher__frente .dado{font:500 var(--t-1)/1.4 var(--letra-texto);opacity:.85;margin:0 0 1.4em}
+.escolher__frente .dado{font:500 var(--t-1)/1.4 var(--letra-texto);margin:0 0 1.4em}
 .escolher__frente .botoes{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 /* botão cheio acompanha a tinta da página (claro sobre pedra escura, escuro sobre pedra clara) */
 .escolher .botao--cheio{background:var(--tinta,var(--giz));color:var(--fundo,var(--preto-sao-gabriel));border-color:var(--tinta,var(--giz))}
 .escolher__indice{display:flex;gap:18px;margin:18px 0 0;padding:0;list-style:none}
-.escolher__indice button{all:unset;cursor:pointer;font:500 var(--t-1)/1 var(--letra-texto);padding:10px 0;border-bottom:1px solid transparent;opacity:.7}
-.escolher__indice button[aria-current="true"]{opacity:1;border-bottom-color:currentColor}
+.escolher__indice button{all:unset;cursor:pointer;font:500 var(--t-1)/1 var(--letra-texto);padding:10px 0;border-bottom:1px solid transparent}
+.escolher__indice button[aria-current="true"]{font-weight:700;border-bottom-color:currentColor}
 .escolher__indice button:focus-visible{outline:2px solid currentColor;outline-offset:2px}

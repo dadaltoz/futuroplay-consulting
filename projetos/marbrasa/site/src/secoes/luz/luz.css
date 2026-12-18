@@ -1,0 +1,25 @@
+/* ===== Pedras · a luz atravessa a pedra =====
+   A mesma bancada de Cintilante, apagada e acesa por trás. A rolagem acende a luz (palco preso).
+   Sem JS ou com movimento reduzido: só a bancada acesa, parada. */
+.luz{position:relative;background:var(--preto-sao-gabriel);color:var(--giz)}
+.luz__palco{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.luz__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.luz__apagada{opacity:0}
+.js .luz__apagada{opacity:1}
+.js .luz__acesa{opacity:var(--p-luz,0)}
+.luz__veu{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(15,15,18,.88) 0%,rgba(15,15,18,.55) 26%,rgba(15,15,18,0) 48%)}
+.luz__texto{position:absolute;z-index:2;left:var(--margem);right:var(--margem);top:clamp(88px,13vh,140px);max-width:34rem}
+.luz__texto h2{font-size:var(--t4);margin:0 0 .3em}
+.luz__texto p{font-size:var(--t0);line-height:1.45;margin:0 0 1.1em;text-shadow:0 0 2px rgba(15,15,18,.9),0 1px 12px rgba(15,15,18,.85)}
+.luz .botao--cheio{background:var(--giz);color:var(--preto-sao-gabriel);border-color:var(--giz)}
+.luz__nota{position:absolute;z-index:2;right:var(--margem);bottom:20px;margin:0;color:var(--giz);text-shadow:0 0 2px rgba(15,15,18,.9),0 1px 12px rgba(15,15,18,.85)}
+@media (max-width:699px){
+  .luz__foto{object-position:30% 70%}
+  .luz__veu{background:linear-gradient(to bottom,rgba(15,15,18,.94) 0%,rgba(15,15,18,.8) 42%,rgba(15,15,18,0) 66%),linear-gradient(to top,rgba(15,15,18,.85) 0,rgba(15,15,18,0) 26%)}
+  .luz__nota{left:var(--margem);right:auto;bottom:78px;background:rgba(15,15,18,.62);padding:4px 8px}   /* no celular a legenda fica sobre a pedra acesa */
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .luz{height:190vh;height:190svh}
+  .js .luz__palco{position:sticky;top:0}
+}
+@media (prefers-reduced-motion:reduce){ .js .luz__apagada{opacity:0} .js .luz__acesa{opacity:1} }

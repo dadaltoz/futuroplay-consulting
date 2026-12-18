@@ -18,10 +18,11 @@ SITE = Path(__file__).resolve().parent.parent
 FOTOS = Path(sys.argv[1]) if len(sys.argv) > 1 else SITE.parent / 'cenas-ia'
 
 # ---- medidas na foto (em %), conferidas no print ----
-FACE = dict(x0='52%', x1='86%', y0='30%', y1='74%')   # a face serrada do bloco, onde os fios descem
-FRENTE = '66% 52%'                                     # centro da chapa da frente na foto aberta
-LEG1 = ('56%', '18%')                                  # legenda do bloco (x, y)
-LEG2 = ('56%', '82%')                                  # legenda das chapas
+# medidas na foto do ChatGPT de 18/12/2026 (1672 x 941): face da frente de x 600 a 1450 e y 245 a 815
+FACE = dict(x0='36%', x1='87%', y0='26%', y1='87%')   # a face serrada do bloco, onde os fios descem
+FRENTE = '63% 56%'                                     # centro da chapa da frente na foto aberta
+LEG1 = ('58%', '9%')                                   # legenda do bloco (x, y), acima do bloco
+LEG2 = ('36%', '91%')                                  # legenda das chapas, embaixo delas
 
 def webp(origem, nome):
     im = Image.open(origem).convert('RGB')
@@ -56,14 +57,17 @@ secao = f'''<!--bloco-->
           <img src="/img/cenas/forest-wave-fosco-1600.webp" srcset="/img/cenas/forest-wave-fosco-960.webp 960w, /img/cenas/forest-wave-fosco-1600.webp 1600w, /img/cenas/forest-wave-fosco-2400.webp 2400w" sizes="100vw" alt="" width="5072" height="3012" decoding="async">
         </picture>
       </div>
-      <div class="bloco-abre__fios" aria-hidden="true"></div>
       <div class="bloco-abre__sombra" aria-hidden="true"></div>
+      <!-- o mapa tem o mesmo tamanho e corte da foto na tela: o que vai nele usa medidas da foto -->
+      <div class="bloco-abre__mapa" style="--proporcao:{W / H:.4f}">
+        <div class="bloco-abre__fios" aria-hidden="true"></div>
+        <p class="bloco-abre__legenda bloco-abre__legenda--1 etiqueta">Bloco de quartzito Forest Wave · pedreira exclusiva, Bahia</p>
+        <p class="bloco-abre__legenda bloco-abre__legenda--2 etiqueta">Beneficiamento: o bloco vira chapas</p>
+      </div>
       <div class="bloco-abre__texto">
         <h1 id="titulo-inicio">Do bloco ao projeto.</h1>
         <p>Mármores, granitos e quartzitos de pedreiras exclusivas, há 57 anos.</p>
       </div>
-      <p class="bloco-abre__legenda bloco-abre__legenda--1 etiqueta">Bloco de quartzito Forest Wave · pedreira exclusiva, Bahia</p>
-      <p class="bloco-abre__legenda bloco-abre__legenda--2 etiqueta">Beneficiamento: o bloco vira chapas</p>
       <p class="bloco-abre__nota etiqueta">Imagens ilustrativas, feitas a partir da chapa real.</p>
     </div>
   </section>

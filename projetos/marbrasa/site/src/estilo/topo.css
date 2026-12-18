@@ -16,6 +16,7 @@
 .regua__barra.atual::before{background:var(--gaya);height:30px;width:3px;opacity:1}
 .regua__nome{position:absolute;top:34px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12.5px/1 var(--letra-texto);letter-spacing:.01em}
 .regua__barra.atual .regua__nome{font-weight:600}
+.topo.transparente .regua__nome{text-shadow:0 1px 3px rgba(15,15,18,.85)}
 .regua__barra--aba{width:31px}
 /* garante espaço para os nomes nas pontas */
 .regua{padding:0 30px}

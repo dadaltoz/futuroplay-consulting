@@ -18,7 +18,7 @@ A própria pedra. Preto São Gabriel e Branco Clássico viram os fundos; a cor v
 | Preto São Gabriel | #0F0F12 | fundo do Início, das faixas escuras e do rodapé |
 | Branco Clássico | #ECEBEE | fundo das abas e texto sobre escuro |
 | Grafite | #141416 | texto sobre claro |
-| Etiqueta | #5C5C63 | dado secundário sobre claro |
+| Etiqueta | #4F4F56 | dado secundário sobre claro |
 | Gaya | #7E9697 | só estado ativo (aba atual, filtro escolhido) |
 | Papel da ficha | #F7F7F8 | fundo das faixas brancas (`--papel-da-ficha`) |
 
@@ -41,8 +41,11 @@ A própria pedra. Preto São Gabriel e Branco Clássico viram os fundos; a cor v
 ## Movimento
 - Início, nível 3: `src/secoes/tear/` (as 17 barras do símbolo descem como lâminas do tear e deixam o símbolo polido na chapa; a pessoa pole o resto com o mouse ou o dedo). `?ajuste` no endereço abre o painel de ritmo.
 - Início, depois do tear: `src/secoes/aplicada/` (a mesma chapa Forest Wave começa de perto e recua até virar a ilha da cozinha; palco preso por CSS sticky, sem empurrar a página).
-- Início, abertura (quando as 2 fotos do bloco chegarem): `src/secoes/bloco/`, montada por `ferramentas/bloco.py`. O bloco de Forest Wave inteiro, o fio corta em código, o bloco aberto em chapas assenta e a chapa da frente cresce até virar a chapa do tear. Palco sticky.
+- Início, abertura: `src/secoes/bloco/`, montada por `ferramentas/bloco.py` com as 2 fotos do bloco (`cenas-ia/`). Se trocar a foto, ajuste as medidas no topo do script (face, chapa da frente, legendas) e rode de novo. O bloco de Forest Wave inteiro, o fio corta em código, o bloco aberto em chapas assenta e a chapa da frente cresce até virar a chapa do tear. Palco sticky.
 - Início, o fim: `src/secoes/escolher/` (o arco das 27 chapas reais; a do centro pinta a página com a cor medida dela, de `cores.json`, gerado por `ferramentas/escolher.py`). No celular, uma fileira de lado, sem prender.
+- Pedras, entre o catálogo e as fichas: `src/secoes/luz/` (a mesma bancada de Cintilante, apagada e acesa por trás; a rolagem acende a luz; o botão "Ver os translúcidos" liga o filtro). Palco sticky.
+- Marmoraria, antes de "Envie seu projeto": `src/secoes/escada/` (a escada de Crema Avore se monta de baixo para cima, uma faixa da foto por degrau; as quinas medidas na foto ficam em `QUINAS`, no topo do JS). Palco sticky.
+- Fotos das cenas: `ferramentas/cenas.py nome` gera os WebP (nunca maiores que o original).
 - Guardada, fora do Início: `src/secoes/serraria/` (as famílias cortadas e polidas na rolagem), trocável.
 - Toques (todas as abas): `src/estilo/toque.css` e `src/comum/toque.js`. Três verbos do ofício e nenhum outro: o botão é POLIDO (brilho atravessa uma vez), a seta é CORTADA (o fio desenha o sublinhado), a chapa BRILHA onde o mouse passa. Desligados com movimento reduzido e no dedo.
 - Celular: barra do polegar fixa embaixo (Abas · Falar com vendas), em `src/comum/partes.js` e `src/estilo/topo.css`.
@@ -50,4 +53,4 @@ A própria pedra. Preto São Gabriel e Branco Clássico viram os fundos; a cor v
 - Movimento reduzido: a chapa já abre com o símbolo polido, sem queda nem brilho; nada some sem JavaScript.
 
 ## Seções-assinatura (trocáveis sem quebrar o resto)
-- `src/secoes/bloco/` · `src/secoes/tear/tear.js` · `src/secoes/aplicada/` · `src/secoes/escolher/` · `src/secoes/serraria/` (guardada) · `src/estilo/toque.css` · `src/pedras.js` (filtro, simulador, janela da ficha) · `src/abas.js` (obras).
+- `src/secoes/bloco/` · `src/secoes/tear/tear.js` · `src/secoes/aplicada/` · `src/secoes/escolher/` · `src/secoes/luz/` · `src/secoes/escada/` · `src/secoes/serraria/` (guardada) · `src/estilo/toque.css` · `src/pedras.js` (filtro, simulador, janela da ficha) · `src/abas.js` (obras).

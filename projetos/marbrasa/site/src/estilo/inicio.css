@@ -1,5 +1,7 @@
 /* ===== O tear: a chapa fosca, o símbolo polido nela e a mão que pole o resto ===== */
-.tear{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--preto-sao-gabriel);color:var(--giz);touch-action:pan-y}
+/* o fundo do tear é a própria Forest Wave escurecida (mediana da chapa, 40%, sobre o Preto São Gabriel):
+   entre o estúdio preto do bloco e a cozinha, o material muda */
+.tear{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#193337;color:var(--giz);touch-action:pan-y}
 .tear picture,.tear img,.tear__tela{position:absolute;inset:0;width:100%;height:100%}
 .tear img{object-fit:cover}
 .tear__polido{z-index:1}
@@ -37,7 +39,7 @@
 .cabeca-secao h2{font-size:var(--t4)}
 .cabeca-secao h2 .apoio{font-size:.55em}
 .cabeca-secao>p{margin-top:1em;font-size:var(--t1);line-height:1.4}
-.seta{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;line-height:1.2}
+.seta{color:inherit;background-color:transparent;display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;line-height:1.2}
 .seta::after{content:"→";transition:transform var(--rapido)}
 .seta:hover::after{transform:translateX(4px)}
 

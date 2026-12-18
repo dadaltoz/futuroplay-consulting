@@ -1,5 +1,12 @@
 # Histórico do Pixel (site-de-outro-mundo)
 
+## 2.3.1 · 18/12/2026 (pedido do Lucas, por acréscimo)
+- scripts/legibilidade.py (novo): mede o contraste de cada letra contra os pixels reais atrás dela (prints com e sem texto), em todas as abas, no computador e no celular, e salva o relatório com os recortes. A meta é zero.
+- SKILL.md, etapa 9: a legibilidade da letra passa a ser revisada SEMPRE, a cada mudança de cor, fundo ou foto e antes de mostrar ao Lucas.
+- references/checklist-qualidade.md: item "toda letra legível sobre o fundo real".
+- scripts/ampliar.py (novo): amplia foto com IA aqui mesmo, sem crédito (Real-ESRGAN x4plus em ONNX, em pedaços, reduzida até a largura final). Usado nas 2 fotos da Cintilante da Marbrasa (1.672 → 3.344 px, cor média igual). SKILL.md, etapa 7: foto do ChatGPT também é ampliada antes de entrar no site.
+- Achado na Marbrasa que originou o script: o texto de apoio cinza sumia no arco das pedras e o botão "Polir a chapa inteira" ficava preto sobre a chapa escura.
+
 ## 2.3.0 · 17/12/2026 (pedidos do Lucas, por acréscimo)
 - SKILL.md, regra 9 "o produto conduz a descida", da gravação de quatro sites que o Lucas mandou ("era dessa maneira"):
   - o produto real atravessa a página em estados (inteiro, aberto com legenda, montado ou embalado, fileira para escolher);

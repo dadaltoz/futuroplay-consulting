@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pedras · Marbrasa</title>
 <meta property="og:title" content="Pedras · Marbrasa">
-<meta property="og:description" content="Os 27 mármores, granitos e quartzitos da Marbrasa, com a ficha técnica, a pedreira de origem e onde cada pedra pode ir.">
+<meta property="og:description" content="Os mármores, granitos e quartzitos da Marbrasa, com a ficha técnica, a pedreira de origem e onde cada pedra pode ir.">
 <meta property="og:image" content="/img/pedras/preto-sao-gabriel-480.webp">
-<meta name="description" content="Os 27 mármores, granitos e quartzitos da Marbrasa, com a ficha técnica, a pedreira de origem e onde cada pedra pode ir.">
+<meta name="description" content="Os mármores, granitos e quartzitos da Marbrasa, com a ficha técnica, a pedreira de origem e onde cada pedra pode ir.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff2">
@@ -16,7 +16,7 @@
 <body class="pagina-clara">
 <!--cabecalho:pedras:claro-->
 <main id="conteudo" class="sob-topo">
-  <section class="faixa faixa--clara catalogo">
+  <section class="faixa faixa--clara catalogo" id="catalogo">
     <div class="largo">
       <header class="catalogo__cabeca">
         <h1>Pedras</h1>
@@ -222,9 +222,25 @@
     </div>
   </section>
 
+  <!-- A luz atravessa a pedra (src/secoes/luz/): a mesma bancada de Cintilante, apagada e acesa por trás.
+       Imagens ilustrativas, geradas a partir da foto real da chapa. Os cinco translúcidos são os das fichas. -->
+  <section class="luz" data-luz aria-labelledby="t-luz">
+    <div class="luz__palco">
+      <img class="luz__foto luz__apagada" src="/img/cenas/cintilante-bancada-apagada-1600.webp" srcset="/img/cenas/cintilante-bancada-apagada-960.webp 960w, /img/cenas/cintilante-bancada-apagada-1600.webp 1600w, /img/cenas/cintilante-bancada-apagada-2560.webp 2560w" sizes="100vw" alt="Bancada de mármore Cintilante iluminada pela frente" width="3344" height="1882" loading="lazy" decoding="async">
+      <img class="luz__foto luz__acesa" src="/img/cenas/cintilante-bancada-acesa-1600.webp" srcset="/img/cenas/cintilante-bancada-acesa-960.webp 960w, /img/cenas/cintilante-bancada-acesa-1600.webp 1600w, /img/cenas/cintilante-bancada-acesa-2560.webp 2560w" sizes="100vw" alt="A mesma bancada de Cintilante com luz por trás: a pedra deixa a luz passar" width="3344" height="1882" loading="lazy" decoding="async">
+      <div class="luz__veu" aria-hidden="true"></div>
+      <div class="luz__texto">
+        <h2 id="t-luz">Cinco mármores deixam a luz passar.</h2>
+        <p>Cintilante, Portinari, Medusa, Crystal Panda e Crystal Ice aparecem nas fichas como material translúcido.</p>
+        <a class="botao botao--cheio" href="#catalogo" data-ver-translucidos>Ver os translúcidos</a>
+      </div>
+      <p class="luz__nota etiqueta">Imagem ilustrativa: a chapa Cintilante real aplicada em cena.</p>
+    </div>
+  </section>
+
   <section class="faixa faixa--branca fichas" data-fichas aria-labelledby="t-fichas">
     <div class="largo">
-      <h2 id="t-fichas" class="fichas__titulo">Fichas das 27 pedras</h2>
+      <h2 id="t-fichas" class="fichas__titulo">Fichas das pedras</h2>
       <article class="ficha" id="preto-sao-gabriel" aria-labelledby="f-preto-sao-gabriel">
   <div class="ficha__chapa"><img src="/img/pedras/preto-sao-gabriel-800.webp" srcset="/img/pedras/preto-sao-gabriel-480.webp 480w, /img/pedras/preto-sao-gabriel-800.webp 800w" sizes="(max-width:900px) 100vw, 55vw" alt="Chapa de Granito Preto São Gabriel" width="800" height="509" loading=lazy decoding=async></div>
   <div class="ficha__dados">

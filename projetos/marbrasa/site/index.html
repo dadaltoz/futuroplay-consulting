@@ -13,15 +13,47 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff2">
 <link rel="icon" href="/marca/simbolo.png">
-<link rel="preload" as="image" href="/img/cenas/forest-wave-fosco-1600.webp" imagesrcset="/img/cenas/forest-wave-fosco-960.webp 960w, /img/cenas/forest-wave-fosco-1600.webp 1600w, /img/cenas/forest-wave-fosco-2400.webp 2400w" imagesizes="100vw" media="(min-width:700px)">
-<link rel="preload" as="image" href="/img/cenas/forest-wave-cel-fosco-1000.webp" imagesrcset="/img/cenas/forest-wave-cel-fosco-600.webp 600w, /img/cenas/forest-wave-cel-fosco-1000.webp 1000w" imagesizes="100vw" media="(max-width:699px)">
+<link rel="preload" as="image" href="/img/cenas/forest-wave-bloco-1600.webp" imagesrcset="/img/cenas/forest-wave-bloco-960.webp 960w, /img/cenas/forest-wave-bloco-1600.webp 1600w, /img/cenas/forest-wave-bloco-2560.webp 2560w" imagesizes="100vw">
 <script type="module" src="/src/inicio.js"></script>
 </head>
 <body class="pagina-inicio">
 <!--cabecalho:inicio:escuro-->
 <main id="conteudo">
-<!--bloco--><!--/bloco-->
-  <section class="tear" data-tear aria-labelledby="titulo-inicio">
+<!--bloco-->
+  <!-- O bloco: a Forest Wave conduz a descida (regra 9). Inteiro → o fio corta → aberto em
+       chapas → a chapa da frente cresce e vira a chapa do tear, logo abaixo.
+       As duas fotos do bloco são ilustrativas: geradas a partir da foto real da chapa. -->
+  <section class="bloco-abre" data-bloco-abre data-frente="63% 56%" aria-labelledby="titulo-inicio"
+    style="--face-x0:36%;--face-x1:87%;--face-y0:26%;--face-y1:87%;--leg1-x:58%;--leg1-y:9%;--leg2-x:36%;--leg2-y:91%">
+    <div class="bloco-abre__palco">
+      <div class="bloco-abre__camada bloco-abre__inteiro">
+        <img src="/img/cenas/forest-wave-bloco-1600.webp" srcset="/img/cenas/forest-wave-bloco-960.webp 960w, /img/cenas/forest-wave-bloco-1600.webp 1600w, /img/cenas/forest-wave-bloco-2560.webp 2560w" sizes="100vw" alt="Bloco bruto de quartzito Forest Wave" width="3360" height="1888" fetchpriority="high">
+      </div>
+      <div class="bloco-abre__camada bloco-abre__aberto">
+        <img src="/img/cenas/forest-wave-bloco-aberto-1600.webp" srcset="/img/cenas/forest-wave-bloco-aberto-960.webp 960w, /img/cenas/forest-wave-bloco-aberto-1600.webp 1600w, /img/cenas/forest-wave-bloco-aberto-2560.webp 2560w" sizes="100vw" alt="O mesmo bloco de Forest Wave aberto em chapas" width="3360" height="1888" decoding="async">
+      </div>
+      <div class="bloco-abre__camada bloco-abre__chapa" aria-hidden="true">
+        <picture>
+          <source media="(max-width:699px)" srcset="/img/cenas/forest-wave-cel-fosco-600.webp 600w, /img/cenas/forest-wave-cel-fosco-1000.webp 1000w" sizes="100vw">
+          <img src="/img/cenas/forest-wave-fosco-1600.webp" srcset="/img/cenas/forest-wave-fosco-960.webp 960w, /img/cenas/forest-wave-fosco-1600.webp 1600w, /img/cenas/forest-wave-fosco-2400.webp 2400w" sizes="100vw" alt="" width="5072" height="3012" decoding="async">
+        </picture>
+      </div>
+      <div class="bloco-abre__sombra" aria-hidden="true"></div>
+      <!-- o mapa tem o mesmo tamanho e corte da foto na tela: o que vai nele usa medidas da foto -->
+      <div class="bloco-abre__mapa" style="--proporcao:1.7797">
+        <div class="bloco-abre__fios" aria-hidden="true"></div>
+        <p class="bloco-abre__legenda bloco-abre__legenda--1 etiqueta">Bloco de quartzito Forest Wave · pedreira exclusiva, Bahia</p>
+        <p class="bloco-abre__legenda bloco-abre__legenda--2 etiqueta">Beneficiamento: o bloco vira chapas</p>
+      </div>
+      <div class="bloco-abre__texto">
+        <h1 id="titulo-inicio">Do bloco ao projeto.</h1>
+        <p>Mármores, granitos e quartzitos de pedreiras exclusivas, há 57 anos.</p>
+      </div>
+      <p class="bloco-abre__nota etiqueta">Imagens ilustrativas, feitas a partir da chapa real.</p>
+    </div>
+  </section>
+<!--/bloco-->
+  <section class="tear" data-tear aria-labelledby="t-tear">
     <picture class="tear__fosco">
       <source media="(max-width:699px)" srcset="/img/cenas/forest-wave-cel-fosco-600.webp 600w, /img/cenas/forest-wave-cel-fosco-1000.webp 1000w" sizes="100vw">
       <img src="/img/cenas/forest-wave-fosco-1600.webp" srcset="/img/cenas/forest-wave-fosco-960.webp 960w, /img/cenas/forest-wave-fosco-1600.webp 1600w, /img/cenas/forest-wave-fosco-2400.webp 2400w" sizes="100vw" alt="" width="5072" height="3012" fetchpriority="high">
@@ -42,8 +74,8 @@
     </p>
 
     <div class="tear__texto">
-      <h1 id="titulo-inicio">Do bloco ao projeto.</h1>
-      <p>Mármores, granitos e quartzitos de pedreiras exclusivas, há 57 anos.</p>
+      <h2 id="t-tear">A chapa da frente.</h2>
+      <p>O símbolo da Marbrasa já está polido nela. O resto é com você.</p>
       <div class="tear__botoes">
         <a class="botao botao--cheio" href="/pedras.html">Ver as pedras</a>
         <button class="seta tear__polir" type="button" data-polir-tudo hidden>Polir a chapa inteira</button>
@@ -123,7 +155,7 @@
     <div class="escolher__palco">
       <header class="escolher__cabeca">
         <h2 id="t-escolher">Escolha a sua pedra.</h2>
-        <p class="apoio">Três famílias, 27 materiais, das rochas clássicas às exóticas.</p>
+        <p class="apoio">Três famílias, das rochas clássicas às exóticas.</p>
         <p class="escolher__dica apoio" data-dica-arco hidden>Role para girar as chapas. Clique numa para ver a ficha.</p>
       </header>
       <ol class="escolher__familias">
@@ -184,7 +216,7 @@
       </li>
       <li class="escolher__familia" data-familia="marmores">
         <h3>Mármores <span class="num">9 pedras</span></h3>
-        <p>Veios delicados. Oito deles vêm da pedreira Alto Gironda, em Cachoeiro de Itapemirim. Cinco deles são translúcidos.</p>
+        <p>Veios delicados. Segundo as fichas, oito deles vêm da pedreira Alto Gironda, em Cachoeiro de Itapemirim, e cinco são translúcidos.</p>
         <ul class="escolher__chapas">
           <li class="escolher__chapa" data-slug="branco-classico" data-n="7" style="--cor:#e0dfe1">
             <a href="/pedras.html#branco-classico">
@@ -253,7 +285,7 @@
       </li>
       <li class="escolher__familia" data-familia="quartzitos">
         <h3>Quartzitos <span class="num">11 pedras</span></h3>
-        <p>Nas fichas publicadas (7 de 11): absorção muito baixa e abrasão muito alta. Indicados até para pavimentos de alto tráfego.</p>
+        <p>Nas fichas publicadas (7 de 11): absorção de água muito baixa e resistência à abrasão muito alta. Indicados até para pavimentos de alto tráfego.</p>
         <ul class="escolher__chapas">
           <li class="escolher__chapa" data-slug="gaya" data-n="16" style="--cor:#799594">
             <a href="/pedras.html#gaya">

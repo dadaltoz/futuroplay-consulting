@@ -10,10 +10,10 @@
 .aplicada__texto{position:absolute;z-index:2;left:var(--margem);right:var(--margem);bottom:clamp(40px,8vh,88px);max-width:38rem}
 .aplicada__texto h2{font-size:clamp(2.1rem,5vw,4.2rem);line-height:1.02;margin:0 0 .5em}
 .aplicada__texto p{margin:0 0 1.6em;max-width:30rem}
-.aplicada__nota{position:absolute;z-index:2;right:var(--margem);bottom:clamp(40px,8vh,88px);max-width:16rem;text-align:right;color:var(--etiqueta-escuro)}
+.aplicada__nota{position:absolute;z-index:2;right:var(--margem);bottom:clamp(40px,8vh,88px);max-width:16rem;text-align:right;color:var(--giz);text-shadow:0 0 2px rgba(15,15,18,.9),0 1px 12px rgba(15,15,18,.85)}
 @media (max-width:699px){
   .aplicada__foto img{transform-origin:36% 82%}
-  .aplicada__nota{left:var(--margem);right:auto;top:96px;bottom:auto;text-align:left;color:var(--giz);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .aplicada__nota{left:var(--margem);right:auto;top:96px;bottom:auto;text-align:left;color:var(--giz);background:rgba(15,15,18,.62);padding:4px 8px;text-shadow:0 0 2px rgba(15,15,18,.9),0 1px 12px rgba(15,15,18,.85)}
 }
 /* Com movimento: a seção ganha altura e o palco fica preso (sticky, sem empurrar nada) enquanto a foto recua */
 @media (prefers-reduced-motion:no-preference){

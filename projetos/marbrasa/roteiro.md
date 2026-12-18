@@ -35,7 +35,7 @@ A Forest Wave é o produto que atravessa o Início, na ordem da compra.
 
 | Trecho | Estado do produto | Forma de descer | Preso? | Fundo |
 |---|---|---|---|---|
-| O bloco (aguarda as 2 fotos do ChatGPT) | inteiro → o fio corta → aberto em chapas | preso, a matéria muda; a câmera avança na chapa da frente | sim, 1 tela de rolagem | estúdio escuro |
+| O bloco (fotos do ChatGPT, 18/12) | inteiro → o fio corta → aberto em chapas | preso, a matéria muda; a câmera avança na chapa da frente | sim, 1 tela de rolagem | estúdio escuro |
 | O tear | a chapa da frente, polida pelo símbolo e pela pessoa | interação, sem prender | não | a própria chapa |
 | A cozinha | aplicada | a câmera recua | sim | a foto |
 | Rua de Blocos | as chapas da feira (prova real) | respiro | não | branco |
@@ -52,5 +52,8 @@ Fica sempre um trecho de respiro entre dois presos. Com o bloco, serão 3 presos
 | A chapa da frente vira a chapa do tear | a mesma pedra nas três primeiras telas: o produto conduz sem trocar de assunto | — |
 | O arco das 27 chapas, com o fundo na cor da pedra | quem compra pedra escolhe pela cor e pelo veio; a página vestir a cor da chapa é o que nenhuma marmoraria da região faz | o 3D desenhado em código e o arco que gira sozinho (regra contra o enjoo) |
 | A serraria das três famílias saiu do Início | repetia o corte e o polimento do bloco e do tear; o texto das famílias continua no arco | a pasta `src/secoes/serraria/` fica guardada, trocável (pode ir para a aba Pedras) |
+| O fundo do tear é a Forest Wave escurecida (#193337) | bloco, tear e cozinha são três escuros seguidos; o tear ganha a cor da própria chapa, e o material muda entre o estúdio e a cozinha | quebrar a sequência com uma seção clara no meio (cortaria o produto que conduz) |
 | A Rua de Blocos foi para antes do processo | três fundos escuros seguidos cansavam (o conferir.py acusou) | — |
+| Pedras: a luz atravessa a pedra (bancada de Cintilante) | só esta aba tem translúcidos para mostrar; a ficha diz quais são (5) | o 3D de código e o "acender" no mouse (a rolagem já faz, uma vez) |
+| Marmoraria: degrau por degrau (escada de Crema Avore) | a marmoraria corta e monta peça por peça; a ficha do Crema Avore indica escadas | prender mais de uma seção na aba (fica uma presa só) |
 | O Contato fica sem IA | a Marbrasa tem 18 fotos reais de ambientes em Preto São Gabriel | o prompt da área gourmet ficou só no registro |

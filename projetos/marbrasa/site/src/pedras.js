@@ -3,6 +3,8 @@
 // Nenhuma regra nova foi inventada aqui. Quem responde por mudar isso: a área técnica/comercial da Marbrasa.
 import { movimentoReduzido } from './comum/comum.js';
 import './estilo/pedras.css';
+import './secoes/luz/luz.css';
+import { iniciarLuz, ligarBotaoTranslucidos } from './secoes/luz/luz.js';
 
 const form = document.querySelector('[data-filtros]');
 const lista = document.querySelector('[data-chapas]');
@@ -139,3 +141,10 @@ addEventListener('popstate', () => {
   else if (janela.open) { fechouPeloVoltar = true; janela.close(); }
 });
 if (location.hash.length > 1) abrir(location.hash.slice(1), false);
+
+// A luz atravessa a pedra: a rolagem acende a bancada de Cintilante; o botão liga o filtro dos translúcidos
+const luz = document.querySelector('[data-luz]');
+if (luz) {
+  if (!movimentoReduzido) iniciarLuz(luz);
+  ligarBotaoTranslucidos(luz.querySelector('[data-ver-translucidos]'), form);
+}

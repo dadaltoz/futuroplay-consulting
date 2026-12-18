@@ -47,6 +47,7 @@ Este checklist continua inteiro. A nota numérica (0 a 100, mínimo 90) vem do �
 - [ ] Tudo que se mexe sozinho por mais de 5 s tem pausa e para fora da tela.
 
 ## Qualidade visual
+- [ ] **Toda letra legível sobre o fundo real** (`scripts/legibilidade.py`, todas as abas, computador e celular): zero trechos abaixo de 4,5:1, ou 3:1 no texto grande. Inclui texto sobre foto, sobre vídeo, sobre fundo que muda com a rolagem, botões, menu e legendas. Rodado de novo depois da última mudança de cor ou de foto.
 - [ ] Nenhuma foto está borrada ou ampliada além do tamanho original.
 - [ ] Os recortes de fundo estão limpos (ampliar e conferir a borda).
 - [ ] Toda foto grande está em HD (de 2K a 4K, ampliada no SeedVR2 se veio pequena), nenhuma esticada pelo navegador, e o rótulo ampliado foi conferido a 200%.

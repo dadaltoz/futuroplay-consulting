@@ -2,8 +2,8 @@
 .capa{position:relative;overflow:hidden}
 .capa--escura{min-height:78vh;display:grid;align-items:end;background:var(--preto-sao-gabriel);color:var(--giz);padding:120px var(--margem) clamp(40px,7vw,88px)}
 .capa__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
-.capa--escura::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,15,18,.9),rgba(15,15,18,.1) 60%)}
-.capa__texto{position:relative;z-index:1;max-width:44rem}
+.capa--escura::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,15,18,.92),rgba(15,15,18,.55) 55%,rgba(15,15,18,.3))}
+.capa__texto{position:relative;z-index:1;max-width:44rem;text-shadow:0 1px 14px rgba(15,15,18,.55)}
 .capa__texto h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:.98;margin:.15em 0 .35em}
 .capa__texto p{font-size:var(--t1);line-height:1.4;max-width:36rem}
 .capa--clara{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:end;background:var(--branco-classico);padding:120px var(--margem) clamp(48px,7vw,96px)}
