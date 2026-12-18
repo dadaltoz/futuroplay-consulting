@@ -1,0 +1,257 @@
+{
+ "alvo": "http://localhost:4173/noticias.html",
+ "telas": {
+  "computador": {
+   "altura_px": 3941,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.6,
+   "auditoria": {
+    "lcp_s": 0.07,
+    "cls": 0.001,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 2,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 1937,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 4,
+    "mesmo_fundo_seguidas": 4,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Golos Text",
+     "Bricolage Grotesque Variable",
+     "Caveat"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 327
+   }
+  },
+  "celular": {
+   "altura_px": 3863,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 1.1,
+   "auditoria": {
+    "lcp_s": 0.07,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 2,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 1896,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 4,
+    "mesmo_fundo_seguidas": 4,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Golos Text",
+     "Bricolage Grotesque Variable",
+     "Caveat"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 319
+   }
+  },
+  "tablet": {
+   "altura_px": 3400,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.5,
+   "auditoria": {
+    "lcp_s": 0.06,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 2,
+    "botao_na_primeira_tela": false,
+    "texto_visivel": 1896,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 4,
+    "mesmo_fundo_seguidas": 4,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Golos Text",
+     "Bricolage Grotesque Variable",
+     "Caveat"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 319
+   }
+  },
+  "tela-grande": {
+   "altura_px": 4141,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.6,
+   "auditoria": {
+    "lcp_s": 0.06,
+    "cls": 0.001,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 2,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 1937,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 4,
+    "mesmo_fundo_seguidas": 4,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Golos Text",
+     "Bricolage Grotesque Variable",
+     "Caveat"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 327
+   }
+  },
+  "celular-320": {
+   "altura_px": 4132,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.5,
+   "auditoria": {
+    "lcp_s": 0.05,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 10,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 2,
+    "botao_na_primeira_tela": false,
+    "texto_visivel": 1896,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 4,
+    "mesmo_fundo_seguidas": 4,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Golos Text",
+     "Bricolage Grotesque Variable",
+     "Caveat"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 319
+   }
+  },
+  "movimento-reduzido": {
+   "altura_px": 3863,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.5,
+   "auditoria": {
+    "lcp_s": 0.04,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 2,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 1896,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 4,
+    "mesmo_fundo_seguidas": 4,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Golos Text",
+     "Bricolage Grotesque Variable",
+     "Caveat"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 319
+   }
+  },
+  "sem-javascript": {
+   "altura_px": 3941,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.6,
+   "auditoria": {
+    "lcp_s": 0,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 2,
+    "botao_na_primeira_tela": true,
+    "texto_visivel": 1937,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 4,
+    "mesmo_fundo_seguidas": 4,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Golos Text",
+     "Bricolage Grotesque Variable",
+     "Caveat"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 327
+   }
+  }
+ }
+}

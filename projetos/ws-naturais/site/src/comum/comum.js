@@ -61,10 +61,28 @@ export function letraSobre(hex) {
   const comAzul = (L + 0.05) / (luminancia('001A7D') + 0.05);
   return comCreme >= comAzul ? 'var(--creme)' : 'var(--azul)';
 }
-// REPINTAR: a página (ou um trecho) toma a cor do pacote
+// FUNDO LEGÍVEL: a cor do pacote vira fundo, mas a letra tem de passar (contraste 5,2 ou mais: folga para a transição e a textura do fundo).
+// Se não passa, o fundo escurece (letra creme) ou clareia (letra azul) aos poucos até passar.
+// A letra nunca muda para caber no fundo; quem se ajusta é o fundo.
+export function fundoLegivel(hex) {
+  let [r, g, b] = hex.replace('#', '').match(/\w\w/g).map((x) => parseInt(x, 16));
+  const creme = letraSobre(hex.replace('#', '')) === 'var(--creme)';
+  const alvo = creme ? 0 : 255;
+  const contraste = (h) => {
+    const L = luminancia(h);
+    return creme ? (luminancia('F6FBEF') + 0.05) / (L + 0.05) : (L + 0.05) / (luminancia('001A7D') + 0.05);
+  };
+  const paraHex = () => [r, g, b].map((c) => Math.round(c).toString(16).padStart(2, '0')).join('');
+  for (let i = 0; i < 30 && contraste(paraHex()) < 5.2; i++) {
+    r += (alvo - r) * 0.05; g += (alvo - g) * 0.05; b += (alvo - b) * 0.05;
+  }
+  return '#' + paraHex().toUpperCase();
+}
+// REPINTAR: a página (ou um trecho) toma a cor do pacote, ajustada para a letra passar
 export function repintar(el, hex) {
-  el.style.setProperty('--pacote', hex);
-  el.style.setProperty('--sobre-pacote', letraSobre(hex.replace('#', '')));
+  const cor = fundoLegivel(hex);
+  el.style.setProperty('--pacote', cor);
+  el.style.setProperty('--sobre-pacote', letraSobre(cor.replace('#', '')));
 }
 
 // Progresso de um trecho preso (0 no começo, 1 no fim)

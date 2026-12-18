@@ -9,6 +9,7 @@
 | "seja mais ousado nas animações... as granolas caindo da sacola... seja divertido atacando o cliente e suas estratégias de marketing" | Herói: a granola sai do pacote e pousa na palavra GRANOLA; um toque sacode o pacote e derrama mais. Tom brincalhão só nos títulos curtos e gestos. |
 | "a tela principal é o lugar onde a pessoa vai abrir primeiro, tem que ser o lugar onde chama mais a atenção" | Skill 2.3.3: a primeira tela é a mais forte do site, em todo cliente. |
 | "que tudo o que conversamos esteja gravado para eu não precisar pedir das próximas vezes" | Este arquivo, o `CLAUDE.md` do projeto e a skill 2.3.3, com commit e push. |
+| "verifica também se o site está bastante colorido sem ficar criança e repetitivo e enjoativo" | Medição da cor dominante de cada trecho: o site era quase só azul e creme fora da fileira. Cada aba ganhou a cor de uma embalagem (tom clarinho na abertura, faixa escura no comparador, tom do pacote nas receitas da ficha). Regra gravada na skill e no `CLAUDE.md`. |
 
 ## O que funcionou
 - Pedaços que se mexem recortados da foto real da embalagem (rembg `isnet-general-use`, maior região, erosão de 1 px, borda com desfoque de 0,8 px). Caju, castanha-do-Pará, amêndoa, flocos de milho e aveia passaram; a amêndoa cortada pela borda da janela não passou e ficou fora.
@@ -19,3 +20,5 @@
 - A fileira começava no sabor errado porque escolhia o item mais perto do centro; passou a centralizar pelo progresso da rolagem.
 - Etiquetas da janela se amontoavam no celular; zoom maior (2,4×), etiqueta menor e lado trocado automaticamente.
 - Vídeo institucional com tarja preta; recortado para 1440 × 540.
+- A regra de largura (`html { overflow-x: clip }`) entrou antes dos `@import` do CSS e o navegador ignorou as letras e as cores: a legibilidade acusou 162 trechos. Regra movida para depois das importações.
+- A tigela em cor de cacau deixou emenda suja com o fundo azul da foto; voltou para o azul da foto.

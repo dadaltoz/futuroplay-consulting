@@ -18,6 +18,9 @@ Proposta, não é o site oficial. Nunca publicar no domínio da empresa. As pág
 - Azul-marinho da embalagem Tradicional `#002150`: fundo do herói e dos trechos escuros.
 - Ciano da marca `#02D7F8`: logo claro e destaques sobre o escuro.
 - Cada produto repinta o fundo com a cor medida da sua embalagem (`site/ferramentas/paginas.py`, `CORES`).
+- Cada aba tem a cor de uma embalagem, bem clarinha na abertura (`tokens.css`, CORES DAS ABAS): Produtos = Coco, Receitas = Select, Notícias = Zero Açúcar, A WS = Cacau, Contato = Active. O comparador é a faixa escura da Active.
+- Contra o infantil: cor forte só em faixa inteira escura com letra creme; nos trechos claros, o tom clarinho do mesmo matiz (OKLCH) com letra azul; nunca a mesma cor em trechos seguidos.
+- A tigela fica no azul `#011262` porque é o fundo da própria foto.
 
 ## Tipografia por papel
 - A palavra gigante do produto em caixa-alta; a variante em letra manuscrita (Caveat), uma vez por aba.

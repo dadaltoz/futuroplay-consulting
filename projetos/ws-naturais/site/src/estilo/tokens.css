@@ -9,6 +9,16 @@
   --amarelo: #FFCF03;        /* campanha das granolas */
   --laranja: #F96E46;
   --branco: #FFFFFF;
+  /* CORES DAS ABAS: cada aba tem a cor de uma embalagem real (CORES em ferramentas/paginas.py).
+     Regra contra o "infantil": cor forte só em faixa inteira e escura, com letra creme;
+     nos trechos claros, o tom da embalagem bem clarinho (mesmo matiz, medido em OKLCH), com letra azul.
+     Nunca duas faixas seguidas com a mesma cor. */
+  --cor-active: #00393A;     /* Granola Active: faixa escura do comparador */
+  --tinta-coco: #D9EFC9;     /* Granola Coco, clarinha: aba Produtos */
+  --tinta-select: #F5E5BD;   /* Granola Select, clarinha: aba Receitas e a missão */
+  --tinta-zero: #C1EEFF;     /* Granola Zero Açúcar, clarinha: aba Notícias */
+  --tinta-cacau: #F7E1D6;    /* Granola Cacau, clarinha: aba A WS */
+  --tinta-active: #BCF2F3;   /* Granola Active, clarinha: aba Contato */
   /* Cor do pacote em cena (o JS troca) */
   --pacote: var(--azul);
   --sobre-pacote: var(--creme);

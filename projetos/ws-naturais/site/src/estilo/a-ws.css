@@ -13,7 +13,9 @@
 .movimento .recua { height: 300svh; }
 .movimento .recua__palco { position: sticky; top: 0; height: 100svh; }
 .movimento .recua__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
-.movimento .recua__palco::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #001A7DE0 0%, #001A7D00 55%); pointer-events: none; }
+.movimento .recua__palco::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #001A7DF2 0%, #001A7DE0 42%, #001A7D99 62%, #001A7D00 85%); pointer-events: none; }
+/* o véu escuro atrás do texto garante a leitura mesmo sobre o telhado branco da fábrica */
+.movimento .recua__texto h2, .movimento .recua__texto p { text-shadow: 0 2px 14px #000A; }
 .movimento .recua__texto { position: absolute; z-index: 1; left: 0; bottom: 64px; opacity: 0; }
 .movimento .recua__legenda { position: absolute; z-index: 1; right: 0; bottom: 24px; opacity: 0; text-align: right; }
 
@@ -66,3 +68,8 @@
   .esporte__item { flex-basis: 84vw; }
   .raizes, .governanca { grid-template-columns: 1fr; }
 }
+
+/* a cor da aba: o tom clarinho da Granola Cacau na abertura; a missão no da Select; as raízes no da Coco */
+.pagina-aws .cabeca { background: var(--tinta-cacau); }
+.mvv { background: var(--tinta-select); padding-top: clamp(56px, 8vw, 112px); }
+.raizes { background: var(--tinta-coco); }

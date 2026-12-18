@@ -138,7 +138,7 @@ def main():
                         x0, y0, x1, y1 = caixa
                         r = im.crop((max(0, x0 - 60), max(0, y0 - 40), min(im.width, x1 + 60), min(im.height, y1 + 40)))
                         ImageDraw.Draw(r).rectangle([x0 - max(0, x0 - 60), y0 - max(0, y0 - 40), x1 - max(0, x0 - 60), y1 - max(0, y0 - 40)], outline='red', width=2)
-                        arq = f"{nome_tela}-{aba}-{len(achados):03d}.png"; r.save(saida / 'recortes' / arq)
+                        arq = f"{nome_tela}-{aba}-{len(achados):03d}.png"; (saida / 'recortes' / arq).parent.mkdir(parents=True, exist_ok=True); r.save(saida / 'recortes' / arq)
                         achados[chave] = dict(cr=round(cr, 2), minimo=minimo, el=f"{c['tag']}.{c['cls']}", cor=c['cor'],
                                               opac=round(c['opac'], 2), tam=c['tam'], rolagem=y, recorte=arq)
                 pg.close()

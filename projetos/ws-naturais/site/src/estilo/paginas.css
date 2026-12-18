@@ -20,7 +20,7 @@
 .vitrine__filtros { position: sticky; top: 0; z-index: 5; display: grid; gap: 10px; padding: 14px 0; background: var(--creme); }
 .vitrine__grupo { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .vitrine__grupo::-webkit-scrollbar { display: none; }
-.filtro { flex: none; min-height: 42px; padding: 8px 16px; border-radius: var(--raio-pilula); border: 1.5px solid var(--azul); background: transparent; color: var(--azul); font-weight: 600; font-size: .92rem; cursor: pointer; }
+.filtro { flex: none; min-height: 44px; padding: 8px 16px; border-radius: var(--raio-pilula); border: 1.5px solid var(--azul); background: transparent; color: var(--azul); font-weight: 600; font-size: .92rem; cursor: pointer; }
 .filtro[aria-pressed='true'] { background: var(--azul); color: var(--creme); }
 .filtro--selo { border-style: dashed; }
 .filtro--selo[aria-pressed='true'] { background: transparent; color: var(--azul); border-style: solid; }
@@ -44,7 +44,7 @@
 .link { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; font-weight: 600; }
 
 /* ---------------------------------------------------------------- comparador */
-.comparar { background: var(--azul); color: var(--creme); padding: clamp(64px, 9vw, 128px) 0; }
+.comparar { background: var(--cor-active); color: var(--creme); padding: clamp(64px, 9vw, 128px) 0; }
 .comparar__titulo { font-size: clamp(2.4rem, 6vw, 5rem); text-transform: uppercase; }
 .comparar__titulo .variante { display: block; text-transform: none; color: var(--verde); font-size: .8em; }
 .comparar__texto { margin: 18px 0 28px; max-width: 46ch; }
@@ -186,3 +186,12 @@
   .vizinho img { height: 84px; }
   .comparar__escolha, .comparar__pacotes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+
+/* ---------------------------------------------------------------- a cor de cada aba (tokens.css, CORES DAS ABAS) */
+.pagina-produtos .cabeca { background: var(--tinta-coco); }
+.pagina-receitas .cabeca { background: var(--tinta-select); }
+.pagina-noticias .cabeca { background: var(--tinta-zero); }
+.pagina-contato .cabeca { background: var(--tinta-active); }
+/* na ficha, as receitas ganham o tom clarinho do próprio pacote */
+.ficha__receitas { background: var(--creme); background: color-mix(in oklch, var(--pacote) 16%, var(--creme)); padding-top: clamp(48px, 7vw, 96px); }
+.pagina-produtos .cabeca, .pagina-receitas .cabeca, .pagina-noticias .cabeca, .pagina-contato .cabeca, .pagina-aws .cabeca { padding-bottom: clamp(40px, 6vw, 80px); margin-bottom: clamp(32px, 5vw, 64px); }

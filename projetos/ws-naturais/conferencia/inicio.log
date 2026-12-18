@@ -1,0 +1,19 @@
+computador: 0 erros, 0 arquivos que não carregaram, peso 2.7 MB
+   LCP 0.17 s (meta até 2,5) · CLS 0.032 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+   Recusas contáveis (meta zero): 8 seções · fontes Golos Text, Bricolage Grotesque Variable, Caveat
+celular: 0 erros, 0 arquivos que não carregaram, peso 2.5 MB
+   LCP 0.14 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+   !  3 alvos de toque menores que 44 px
+   !  nenhum botão de ação (pedir, orçamento, WhatsApp, comprar…) na primeira tela
+tablet: 0 erros, 0 arquivos que não carregaram, peso 2.0 MB
+   LCP 0.12 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+tela-grande: 0 erros, 0 arquivos que não carregaram, peso 2.8 MB
+   LCP 0.13 s (meta até 2,5) · CLS 0.026 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+celular-320: 0 erros, 0 arquivos que não carregaram, peso 1.6 MB
+   LCP 0.11 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+   !  página 29 px mais larga que a tela
+movimento-reduzido: 0 erros, 0 arquivos que não carregaram, peso 1.5 MB
+   LCP 0.11 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+sem-javascript: 0 erros, 0 arquivos que não carregaram, peso 2.6 MB
+   LCP 0 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+Prints em projetos/ws-naturais/conferencia/inicio. Agora olhe um por um.

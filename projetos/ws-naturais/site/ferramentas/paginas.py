@@ -122,14 +122,32 @@ def letra_sobre(hexa):
     """Creme ou azul: o que tiver mais contraste com a cor do pacote (mesma conta do comum.js)."""
     L = _lum(hexa)
     return 'var(--creme)' if (_lum('#F6FBEF') + 0.05) / (L + 0.05) >= (L + 0.05) / (_lum('#001A7D') + 0.05) else 'var(--azul)'
+def fundo_legivel(hexa):
+    """A cor do pacote como fundo, ajustada para a letra passar (contraste 5,2+, com folga): escurece sob letra creme,
+    clareia sob letra azul. Mesma conta do comum.js (fundoLegivel)."""
+    creme = letra_sobre(hexa) == 'var(--creme)'
+    alvo = 0 if creme else 255
+    r, g, b = (int(hexa.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
+    def contraste(h):
+        L = _lum(h)
+        return (_lum('#F6FBEF') + 0.05) / (L + 0.05) if creme else (L + 0.05) / (_lum('#001A7D') + 0.05)
+    def em_hex():
+        return '#' + ''.join(f'{round(c):02X}' for c in (r, g, b))
+    for _ in range(30):
+        if contraste(em_hex()) >= 5.2: break
+        r, g, b = (c + (alvo - c) * 0.05 for c in (r, g, b))
+    return em_hex()
+
 def fundo(hexa):
     """Atributos de um trecho pintado com a cor do pacote: as duas cores e se é fundo escuro (o topo troca o logo)."""
+    hexa = fundo_legivel(hexa)
     escuro = letra_sobre(hexa) == 'var(--creme)'
     return f'style="--pacote:{hexa};--sobre-pacote:{letra_sobre(hexa)}"' + (' data-fundo="escuro"' if escuro else '')
 
 # ---------------------------------------------------------------- páginas
 def pagina(titulo, descricao, aba, corpo, js, cor=None, classe=''):
     """Casca de toda página. O vite.config.js troca <!--cabecalho:aba-->, <!--rodape--> e os data-foto."""
+    if cor: cor = fundo_legivel(cor)
     estilo = f' style="--pacote:{cor};--sobre-pacote:{letra_sobre(cor)}"' if cor else ''
     return f'''<!doctype html>
 <html lang="pt-BR">

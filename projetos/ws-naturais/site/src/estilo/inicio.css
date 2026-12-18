@@ -27,7 +27,7 @@
 .heroi__variante { position: absolute; z-index: 1; top: 60%; right: var(--margem); margin: 0; font-size: clamp(2.6rem, 6vw, 5.6rem); color: var(--laranja); rotate: -6deg; text-shadow: 0 2px 0 var(--pacote); }
 .heroi__rodape { grid-row: 2; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .heroi__frase { max-width: 30ch; margin: 0; font-size: clamp(1rem, 1.3vw, 1.15rem); }
-.heroi__frase sup a { text-decoration: none; padding: 0 2px; }
+.heroi__frase sup a { text-decoration: none; display: inline-block; padding: 14px 12px; margin: -14px -8px; }
 .heroi__fonte { position: absolute; left: var(--margem); bottom: 6px; margin: 0; opacity: .75; font-size: .72rem; }
 
 /* ---------------------------------------------------------------- 2 · a janela */
@@ -60,10 +60,14 @@
 .movimento .janela__fim.visto { opacity: 1; transform: none; }
 .movimento .janela__sombra { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #1B2B78F2 0%, #1B2B78D9 30%, #1B2B7800 58%), linear-gradient(0deg, #1B2B78E6 0%, #1B2B7800 30%); opacity: 0; transition: opacity .6s var(--curva); }
 .movimento .janela__sombra.visto { opacity: 1; }
+/* véu fixo à esquerda: o título nunca fica sobre a arte do pacote sem fundo */
+.movimento .janela__palco::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 52%; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #1B2B78F5 0%, #1B2B78E0 55%, #1B2B7800 100%); }
+.movimento .janela__texto h2 { text-shadow: 0 2px 18px #0008; }
 .janela__conta, .janela__nomes li { text-shadow: none; }
 .movimento .janela__conta { text-shadow: 0 2px 18px #0009; }
 
 /* ---------------------------------------------------------------- 3 · a tigela */
+/* o fundo é o azul da própria foto: outra cor aqui deixa uma emenda suja */
 .tigela { background: #011262; color: var(--creme); display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 100svh; }
 .tigela__foto { margin: 0; height: 100%; }
 .tigela__foto img { width: 100%; height: 100%; max-height: 110svh; object-fit: cover; -webkit-mask: linear-gradient(90deg, #000 70%, #0000); mask: linear-gradient(90deg, #000 70%, #0000); }
@@ -91,7 +95,7 @@
 .fileira__apresentacao { margin: 0; font-weight: 600; }
 .fileira .botao--claro { --cor-botao: var(--sobre-pacote); --cor-letra: var(--pacote); }
 .fileira .selos img { background: var(--creme); border-radius: 50%; }
-.fileira__todas { display: inline-block; margin: 24px var(--margem) 0; font-weight: 600; }
+.fileira__todas { display: inline-block; margin: 24px var(--margem) 0; padding: 10px 0; font-weight: 600; }
 /* Com movimento, no computador: a rolagem vertical vira o trilho (1 tela por 2 pacotes) */
 @media (min-width: 861px) {
   .movimento .fileira { height: 420svh; }
@@ -126,7 +130,7 @@
 .mar__texto p { margin: 0 0 8px; max-width: 46ch; }
 
 /* ---------------------------------------------------------------- últimas receitas */
-.ultimas { padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px); display: grid; gap: 28px; justify-items: start; }
+.ultimas { background: var(--tinta-zero); padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px); display: grid; gap: 28px; justify-items: start; }
 .ultimas h2 { font-size: clamp(2.4rem, 6vw, 5.4rem); text-transform: uppercase; }
 .ultimas__lista { list-style: none; padding: 0; margin: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
 .ultimas__lista a { display: grid; gap: 12px; text-decoration: none; font: 800 clamp(1.2rem, 1.8vw, 1.6rem)/1.05 var(--titulo); text-transform: uppercase; }
@@ -152,7 +156,8 @@
   .movimento .janela__texto h2 { font-size: 2.1rem; }
   .movimento .janela__sombra { background: linear-gradient(0deg, #1B2B78F7 0%, #1B2B78D9 26%, #1B2B7800 46%); }
   .movimento .janela__fim { max-width: none; right: var(--margem); bottom: 96px; }
-  .movimento .janela__conta { bottom: auto; top: 96px; }
+  .movimento .janela__conta { bottom: auto; top: 96px; background: #1B2B78F0; padding: 10px 16px 12px; border-radius: 18px; }
+  .movimento .janela__palco::before { width: 100%; height: 46%; inset: 0 0 auto 0; background: linear-gradient(180deg, #1B2B78F0 0%, #1B2B78D0 60%, #1B2B7800 100%); }
   .movimento .janela__gramas { font-size: 3.4rem; }
   .movimento .janela__nomes li { font-size: .78rem; padding: 5px 10px; }
   .movimento .janela__nomes li::before { width: 10px; height: 10px; left: -5px; bottom: -18px; box-shadow: 0 0 0 4px #F6FBEF55; }

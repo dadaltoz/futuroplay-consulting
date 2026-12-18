@@ -1,0 +1,177 @@
+[
+  {
+    "texto": "Pular para o conteúdo (#conteudo)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "WS Naturais, página inicial (/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Produtos (/produtos.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Receitas (/receitas.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "A WS (/a-ws.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Notícias (/noticias.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Fale com a gente (/contato.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Quero revender (/contato.html#revender)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "1 (#fonte-1)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "Escolher minha granola (#fileira)",
+    "ok": true,
+    "nota": ""
+  },
+  {
+    "texto": "Ver a Granola Tradicional (/produtos/granola-tradicional.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Ver a Granola Zero Açúcar (/produtos/granola-zero-acucar.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Ver a Granola Premium (/produtos/granola-premium.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Ver a Granola Cacau (/produtos/granola-cacau.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Ver a Granola Coco (/produtos/granola-com-coco.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Ver a Granola Active (/produtos/granola-active.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Ver a Granola + Açaí (/produtos/granola-acai.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Ver a Granola Sem Glúten (/produtos/granola-sem-gluten.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Ver a Granola Select Tradicional (/produtos/granola-select-tradicional.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Ver as 9 granolas lado a lado (/produtos.html?linha=granolas)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "imagem ilustrativa COCO Extremamente versátil, o coco faz p (/produtos.html?linha=coco)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "imagem ilustrativa AMÊNDOAS Além de deliciosas, as amêndoas (/produtos.html?linha=amendoas)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "CEREAIS E FARINHAS Confira o que há de melhor nesse grupo d (/produtos.html?linha=cereais-e-farinhas)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "SEM GLÚTEN Conheça nossos produtos da linha sem glúten. (/produtos.html?linha=sem-gluten)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "AÇÚCAR MASCAVO Sem aditivos químicos e livre do processo de (/produtos.html?linha=acucar-mascavo)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "CESTINHAS DE AVEIA COM IOGURTE, CHIPS DE COCO E CEREJA (/receitas/bolo-de-banana-com-aveia-2.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "PIZZA FIT DE FRIGIDEIRA COM MASSA DE FRANGO E FARINHA DE AVE (/receitas/pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "BOLO DE BANANA COM AVEIA (/receitas/bolo-de-banana-com-aveia.html)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "sac@wsnaturais.com.br (mailto:sac@wsnaturais.com.br)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "(27) 3373-5705 (tel:+552733735705)",
+    "ok": true,
+    "nota": "contato (não testado ao vivo)"
+  },
+  {
+    "texto": "Política de Privacidade (https://wsnaturais.com.br/politica-de-privacidade/)",
+    "ok": true,
+    "nota": "status 200"
+  },
+  {
+    "texto": "Instagram (https://www.instagram.com/wsnaturais/)",
+    "ok": false,
+    "nota": "não testável daqui: a rede desta sessão bloqueia o endereço"
+  },
+  {
+    "texto": "Facebook (https://www.facebook.com/people/WSnaturais/100069487419407/)",
+    "ok": false,
+    "nota": "não testável daqui: a rede desta sessão bloqueia o endereço"
+  },
+  {
+    "texto": "LinkedIn (https://www.linkedin.com/company/ws-naturais/)",
+    "ok": false,
+    "nota": "não testável daqui: a rede desta sessão bloqueia o endereço"
+  },
+  {
+    "texto": "YouTube (https://www.youtube.com/@wsnaturais)",
+    "ok": false,
+    "nota": "não testável daqui: a rede desta sessão bloqueia o endereço"
+  }
+]

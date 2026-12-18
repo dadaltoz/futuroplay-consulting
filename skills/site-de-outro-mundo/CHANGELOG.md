@@ -1,5 +1,11 @@
 # Histórico do Pixel (site-de-outro-mundo)
 
+## 2.3.4 · 18/12/2026 (pedidos do Lucas, por acréscimo)
+- references/efeitos-realistas.md (novo): um efeito-assinatura novo por segmento, tirado da matéria do produto (cair, escorrer, deslizar, surgir, reluzir), com a tabela matéria → verbo, o checklist do realismo (profundidade, desfoque de movimento, sombra de contato, peso, luz, partículas, fim parado), a rota código → ChatGPT → Nim → 4K e as mecânicas que viraram padrão a partir do derrame da WS.
+- SKILL.md: os dois pedidos no bloco da WS ("efeitos realistas, um novo por segmento" e "bastante colorido sem ficar infantil, repetitivo ou enjoativo") e o arquivo novo na tabela de leitura das etapas 7 e 8.
+- scripts/legibilidade.py: cria a subpasta do recorte das abas em subpastas (antes quebrava em `produtos/...`).
+- Nada foi apagado.
+
 ## 2.3.3 · 18/12/2026 (pedido do Lucas, por acréscimo)
 - SKILL.md: bloco "Pedidos do Lucas no site da WS Naturais". A primeira tela é a mais forte do site, com o produto real fazendo o gesto mais divertido dele (a granola derrama do pacote), um brinquedo de toque com física de verdade, pedaços recortados da foto real e conferidos a 200%, títulos curtos brincalhões sem inventar número ou promessa, estado final parado com movimento reduzido, e todo pedido do Lucas gravado na skill e no projeto no mesmo dia.
 - Nada foi apagado.

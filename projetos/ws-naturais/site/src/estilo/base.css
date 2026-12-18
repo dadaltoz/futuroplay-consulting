@@ -4,6 +4,9 @@
 @import '@fontsource/golos-text/600.css';
 @import './tokens.css';
 
+/* as importações têm de vir antes de qualquer regra, senão o navegador ignora as letras e as cores */
+html { overflow-x: clip; }   /* nada passa da largura da tela, sem quebrar os trechos presos (sticky) */
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
 body { margin: 0; background: var(--creme); color: var(--azul); font: 400 1.0625rem/1.6 var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }
@@ -46,7 +49,7 @@ button { font: inherit; color: inherit; }
 .rodape { background: var(--azul); color: var(--creme); padding: clamp(48px, 8vw, 96px) var(--margem) 120px; display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; }
 .rodape h2 { font: 600 .95rem/1.2 var(--texto); margin-bottom: 12px; letter-spacing: 0; }
 .rodape p { font-size: .95rem; }
-.rodape a { text-decoration: none; }
+.rodape a { text-decoration: none; display: inline-block; padding: 12px 0; margin: -12px 0; }   /* alvo de toque de 44 px sem mudar o desenho */
 .rodape a:hover { text-decoration: underline; }
 .rodape__slogan { font-family: var(--variante); font-size: 2rem; line-height: 1; margin-top: 16px; }
 .rodape__fim { grid-column: 1 / -1; font-size: .8rem; border-top: 1px solid #FFFFFF55; padding-top: 20px; margin: 0; }
