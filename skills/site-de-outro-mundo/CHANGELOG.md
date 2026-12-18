@@ -1,5 +1,11 @@
 # Histórico do Pixel (site-de-outro-mundo)
 
+## 2.4.0 · 18/12/2026 (pedido do Lucas: "Dê vida ao produto", por acréscimo)
+- references/direcao-cinematografica.md (novo módulo): o efeito nasce do produto (5 perguntas), registro grandioso, delicado ou silêncio, método para inventar o efeito de um segmento nunca atendido, ficha de plano de cada cena (quadros, câmera, lente, luz, física, profundidade, ritmo, peso, alternativas), papéis de ChatGPT, Nim, código e Pixel com o catálogo e o preço do Nim conferidos em 18/12, modelo de prompt visual e de vídeo, continuidade entre quadros, fidelidade absoluta ao produto real, tabela de técnicas com peso e alternativa, padrão de qualidade da cena, otimização e aprendizados de Fioretto, Camocim, Marbrasa e WS.
+- references/biblioteca-cinematografica.md (novo): referências internacionais abertas (prêmios, marcas, estúdios, experimentos com IA) e como foram construídas; só o que foi aberto.
+- SKILL.md: bloco "Direção cinematográfica: dê vida ao produto" e o módulo na tabela de leitura das etapas 5, 6, 7, 8 e 9.
+- Nada foi apagado.
+
 ## 2.3.4 · 18/12/2026 (pedidos do Lucas, por acréscimo)
 - references/efeitos-realistas.md (novo): um efeito-assinatura novo por segmento, tirado da matéria do produto (cair, escorrer, deslizar, surgir, reluzir), com a tabela matéria → verbo, o checklist do realismo (profundidade, desfoque de movimento, sombra de contato, peso, luz, partículas, fim parado), a rota código → ChatGPT → Nim → 4K e as mecânicas que viraram padrão a partir do derrame da WS.
 - SKILL.md: os dois pedidos no bloco da WS ("efeitos realistas, um novo por segmento" e "bastante colorido sem ficar infantil, repetitivo ou enjoativo") e o arquivo novo na tabela de leitura das etapas 7 e 8.
