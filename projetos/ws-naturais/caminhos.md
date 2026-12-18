@@ -9,7 +9,7 @@
 | Tese | O pacote é a vitrine: ele abre na tela, mostra o que tem dentro com o nome do rótulo e vira a escolha. |
 | Gesto | abrir o pacote e servir |
 | Abertura (3 s) | A Granola Tradicional enorme, de pé, sobre o azul-marinho do próprio pacote; "GRANOLA" de borda a borda atrás; "a mais vendida do Espírito Santo, de Minas e do Rio" em letra pequena com a fonte; botão "Escolher minha granola". |
-| Momento "caramba" | Rolando, o pacote sobe e a granola escapa em pedaços com o nome de cada ingrediente (aveia integral, açúcar mascavo, coco, extrato de malte, uva-passa, castanha-do-Pará…); um contador anda até **40 g · 1/2 xícara** (a porção do rótulo) e ela cai na tigela; a fileira dos 9 sabores entra e cada um pinta a página com a cor do pacote. |
+| Momento "caramba" | Rolando, o pacote sobe e a granola escapa em pedaços com o nome de cada ingrediente (aveia integral, açúcar mascavo, coco, extrato de malte, uva-passa, castanha-do-Pará…); um contador anda até **40 g · 2/5 xícara de chá** (a porção do rótulo da Tradicional) e ela cai na tigela; a fileira dos 9 sabores entra e cada um pinta a página com a cor do pacote. |
 | Ação final | "Ver a Granola X" (ficha) e, discreto, "Quero revender". |
 | Forma da página | **frente do pacote**: campo de cor, janela em feijão, nome grande, variante em cursiva. |
 | Simulador do ofício | "Compare duas granolas": tabela real lado a lado por 100 g e por porção. Regras: nenhuma (só dados do rótulo). |

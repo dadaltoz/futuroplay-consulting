@@ -1,0 +1,795 @@
+{
+ "pacote-granola-select-tradicional": {
+  "arq": "pacote-granola-select-tradicional",
+  "w": 1565,
+  "h": 1956,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-farelo-de-aveia": {
+  "arq": "pacote-farelo-de-aveia",
+  "w": 1475,
+  "h": 2293,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "verso-farelo-de-aveia": {
+  "arq": "verso-farelo-de-aveia",
+  "w": 1475,
+  "h": 2293,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-acucar-mascavo": {
+  "arq": "pacote-acucar-mascavo",
+  "w": 1475,
+  "h": 2293,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-chips-de-coco-zero-acucar": {
+  "arq": "pacote-chips-de-coco-zero-acucar",
+  "w": 2207,
+  "h": 3401,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "pacote-granola-cacau": {
+  "arq": "pacote-granola-cacau",
+  "w": 3149,
+  "h": 3959,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "pacote-acucar-demerara": {
+  "arq": "pacote-acucar-demerara",
+  "w": 1475,
+  "h": 2293,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-chips-de-coco-cacau": {
+  "arq": "pacote-chips-de-coco-cacau",
+  "w": 2206,
+  "h": 3401,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "pacote-chips-de-coco-canela": {
+  "arq": "pacote-chips-de-coco-canela",
+  "w": 2208,
+  "h": 3401,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "pacote-aveia-em-flocos-laminados": {
+  "arq": "pacote-aveia-em-flocos-laminados",
+  "w": 1475,
+  "h": 2293,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-mix-de-amendoas-2": {
+  "arq": "pacote-mix-de-amendoas-2",
+  "w": 1304,
+  "h": 1734,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-oleo-de-coco": {
+  "arq": "pacote-oleo-de-coco",
+  "w": 2987,
+  "h": 3933,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "pacote-coco-crocante": {
+  "arq": "pacote-coco-crocante",
+  "w": 2455,
+  "h": 3362,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "verso-coco-crocante": {
+  "arq": "verso-coco-crocante",
+  "w": 2455,
+  "h": 3362,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-mix-de-amendoas": {
+  "arq": "pacote-mix-de-amendoas",
+  "w": 1580,
+  "h": 2116,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-castanha-do-para": {
+  "arq": "pacote-castanha-do-para",
+  "w": 1252,
+  "h": 1408,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-castanha-de-caju": {
+  "arq": "pacote-castanha-de-caju",
+  "w": 1252,
+  "h": 1408,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-farinha-de-linhaca-marrom": {
+  "arq": "pacote-farinha-de-linhaca-marrom",
+  "w": 2580,
+  "h": 4077,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "pacote-farinha-de-linhaca-dourada": {
+  "arq": "pacote-farinha-de-linhaca-dourada",
+  "w": 1434,
+  "h": 2267,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-farinha-de-aveia": {
+  "arq": "pacote-farinha-de-aveia",
+  "w": 1475,
+  "h": 2293,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-semente-de-girassol": {
+  "arq": "pacote-semente-de-girassol",
+  "w": 1434,
+  "h": 2267,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-semente-de-chia": {
+  "arq": "pacote-semente-de-chia",
+  "w": 2580,
+  "h": 4077,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "pacote-proteina-de-soja": {
+  "arq": "pacote-proteina-de-soja",
+  "w": 1475,
+  "h": 2293,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-linhaca-marrom": {
+  "arq": "pacote-linhaca-marrom",
+  "w": 2580,
+  "h": 4077,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "pacote-linhaca-dourada": {
+  "arq": "pacote-linhaca-dourada",
+  "w": 2580,
+  "h": 4077,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "pacote-aveia-em-flocos-finos": {
+  "arq": "pacote-aveia-em-flocos-finos",
+  "w": 1475,
+  "h": 2293,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-granola-tradicional": {
+  "arq": "pacote-granola-tradicional",
+  "w": 1528,
+  "h": 1980,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-granola-premium": {
+  "arq": "pacote-granola-premium",
+  "w": 1522,
+  "h": 1974,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-granola-zero-acucar": {
+  "arq": "pacote-granola-zero-acucar",
+  "w": 1522,
+  "h": 1974,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-granola-com-coco": {
+  "arq": "pacote-granola-com-coco",
+  "w": 2818,
+  "h": 3657,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "pacote-granola-sem-gluten": {
+  "arq": "pacote-granola-sem-gluten",
+  "w": 3149,
+  "h": 4087,
+  "larguras": [
+   360,
+   720,
+   1200,
+   1800
+  ]
+ },
+ "verso-granola-sem-gluten": {
+  "arq": "verso-granola-sem-gluten",
+  "w": 3149,
+  "h": 4087,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-granola-active": {
+  "arq": "pacote-granola-active",
+  "w": 1522,
+  "h": 1974,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "pacote-granola-acai": {
+  "arq": "pacote-granola-acai",
+  "w": 1522,
+  "h": 1974,
+  "larguras": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "janela-tradicional-800g": {
+  "arq": "janela-tradicional-800g",
+  "w": 1887,
+  "h": 2447,
+  "larguras": [
+   720,
+   1400
+  ]
+ },
+ "janela-acucar-mascavo": {
+  "arq": "janela-acucar-mascavo",
+  "w": 545,
+  "h": 390,
+  "larguras": [
+   480
+  ]
+ },
+ "janela-aveia-em-flocos-laminados": {
+  "arq": "janela-aveia-em-flocos-laminados",
+  "w": 575,
+  "h": 413,
+  "larguras": [
+   480
+  ]
+ },
+ "janela-granola-sem-gluten": {
+  "arq": "janela-granola-sem-gluten",
+  "w": 1291,
+  "h": 981,
+  "larguras": [
+   480,
+   960
+  ]
+ },
+ "fabrica-aerea": {
+  "arq": "fabrica-aerea",
+  "w": 6954,
+  "h": 2975,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560,
+   3840
+  ]
+ },
+ "caminhao": {
+  "arq": "caminhao",
+  "w": 2392,
+  "h": 1792,
+  "larguras": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "caixa-saudavel": {
+  "arq": "caixa-saudavel",
+  "w": 2560,
+  "h": 1438,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "granolas-amarelo": {
+  "arq": "granolas-amarelo",
+  "w": 3715,
+  "h": 3489,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "copinhos-granola": {
+  "arq": "copinhos-granola",
+  "w": 6000,
+  "h": 4000,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "regencia-surfistas": {
+  "arq": "regencia-surfistas",
+  "w": 5152,
+  "h": 3435,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "regencia-podio": {
+  "arq": "regencia-podio",
+  "w": 6000,
+  "h": 4000,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "volta-lagoa-lounge": {
+  "arq": "volta-lagoa-lounge",
+  "w": 6000,
+  "h": 4000,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "volta-lagoa-yoga": {
+  "arq": "volta-lagoa-yoga",
+  "w": 6000,
+  "h": 4000,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "volta-lagoa-ciclistas": {
+  "arq": "volta-lagoa-ciclistas",
+  "w": 6000,
+  "h": 4000,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "aninha-nazare": {
+  "arq": "aninha-nazare",
+  "w": 3840,
+  "h": 2160,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "aninha-e-chumbo": {
+  "arq": "aninha-e-chumbo",
+  "w": 3840,
+  "h": 2160,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "raizes": {
+  "arq": "raizes",
+  "w": 6016,
+  "h": 4016,
+  "larguras": [
+   640,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "lider-de-mercado": {
+  "arq": "lider-de-mercado",
+  "w": 1634,
+  "h": 2560,
+  "larguras": [
+   640,
+   1280
+  ]
+ },
+ "post-a-atleta-ws-aninha-dagostini-reforca-sua-posicao-de-destaque-no-cenario-do-surfe-mundial": {
+  "arq": "post-a-atleta-ws-aninha-dagostini-reforca-sua-posicao-de-destaque-no-cenario-do-surfe-mundial",
+  "w": 2560,
+  "h": 1440,
+  "larguras": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "post-a-ws-naturais-atravessou-o-mundo-e-chegou-ao-havai": {
+  "arq": "post-a-ws-naturais-atravessou-o-mundo-e-chegou-ao-havai",
+  "w": 1280,
+  "h": 720,
+  "larguras": [
+   640,
+   1280
+  ]
+ },
+ "post-acai-proteico-com-granola-zero-acucar-ws": {
+  "arq": "post-acai-proteico-com-granola-zero-acucar-ws",
+  "w": 1522,
+  "h": 1033,
+  "larguras": [
+   640,
+   1280
+  ]
+ },
+ "post-bolinho-de-chocolate-fit-de-microondas": {
+  "arq": "post-bolinho-de-chocolate-fit-de-microondas",
+  "w": 1122,
+  "h": 1402,
+  "larguras": [
+   640
+  ]
+ },
+ "post-bolinho-fit-de-banana-na-frigideira": {
+  "arq": "post-bolinho-fit-de-banana-na-frigideira",
+  "w": 1312,
+  "h": 1199,
+  "larguras": [
+   640,
+   1280
+  ]
+ },
+ "post-bolinho-fit-de-banana": {
+  "arq": "post-bolinho-fit-de-banana",
+  "w": 2498,
+  "h": 1696,
+  "larguras": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "post-bolo-de-banana-com-aveia": {
+  "arq": "post-bolo-de-banana-com-aveia",
+  "w": 1448,
+  "h": 1086,
+  "larguras": [
+   640,
+   1280
+  ]
+ },
+ "post-dicas-essenciais-para-uma-vida-mais-saudavel": {
+  "arq": "post-dicas-essenciais-para-uma-vida-mais-saudavel",
+  "w": 1366,
+  "h": 758,
+  "larguras": [
+   640,
+   1280
+  ]
+ },
+ "post-pao-proteico-de-aveia-ws-naturais": {
+  "arq": "post-pao-proteico-de-aveia-ws-naturais",
+  "w": 970,
+  "h": 600,
+  "larguras": [
+   640
+  ]
+ },
+ "post-pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws": {
+  "arq": "post-pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+  "w": 2336,
+  "h": 1752,
+  "larguras": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "post-receita-overnight-ws-naturais": {
+  "arq": "post-receita-overnight-ws-naturais",
+  "w": 945,
+  "h": 630,
+  "larguras": [
+   640
+  ]
+ },
+ "post-relatorio-de-transparencia-e-igualdade-salarial": {
+  "arq": "post-relatorio-de-transparencia-e-igualdade-salarial",
+  "w": 2560,
+  "h": 1095,
+  "larguras": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "post-sorvete-natural-de-frutas": {
+  "arq": "post-sorvete-natural-de-frutas",
+  "w": 627,
+  "h": 433,
+  "larguras": [
+   627
+  ]
+ },
+ "post-tortinha-de-granola-ws-naturais": {
+  "arq": "post-tortinha-de-granola-ws-naturais",
+  "w": 627,
+  "h": 433,
+  "larguras": [
+   627
+  ]
+ },
+ "post-verao-e-fim-de-ano-como-manter-uma-alimentacao-equilibrada-sem-abrir-mao-das-celebracoes": {
+  "arq": "post-verao-e-fim-de-ano-como-manter-uma-alimentacao-equilibrada-sem-abrir-mao-das-celebracoes",
+  "w": 1448,
+  "h": 1086,
+  "larguras": [
+   640,
+   1280
+  ]
+ },
+ "post-ws-na-feira-naturaltech-2026-maior-evento-de-produtos-naturais-da-america-latina": {
+  "arq": "post-ws-na-feira-naturaltech-2026-maior-evento-de-produtos-naturais-da-america-latina",
+  "w": 2271,
+  "h": 1504,
+  "larguras": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "post-ws-naturais-apresenta-nova-identidade-visual-e-reforca-compromisso-com-saude-e-bem-estar-na-11a-volta-da-lagoa-juparana": {
+  "arq": "post-ws-naturais-apresenta-nova-identidade-visual-e-reforca-compromisso-com-saude-e-bem-estar-na-11a-volta-da-lagoa-juparana",
+  "w": 2560,
+  "h": 1707,
+  "larguras": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "post-ws-naturais-implanta-projeto-raizes-e-fortalece-lacos-entre-colaboradores": {
+  "arq": "post-ws-naturais-implanta-projeto-raizes-e-fortalece-lacos-entre-colaboradores",
+  "w": 2560,
+  "h": 1709,
+  "larguras": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "post-ws-naturais-inicia-parceria-com-os-apresentadores-mario-e-fabiola": {
+  "arq": "post-ws-naturais-inicia-parceria-com-os-apresentadores-mario-e-fabiola",
+  "w": 2209,
+  "h": 2560,
+  "larguras": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "post-ws-naturais-lanca-granola-select-proteica": {
+  "arq": "post-ws-naturais-lanca-granola-select-proteica",
+  "w": 2560,
+  "h": 1707,
+  "larguras": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "post-ws-naturais-lidera-vendas-de-granola-em-es-mg-e-rj": {
+  "arq": "post-ws-naturais-lidera-vendas-de-granola-em-es-mg-e-rj",
+  "w": 1600,
+  "h": 1299,
+  "larguras": [
+   640,
+   1280
+  ]
+ },
+ "post-ws-regencia-surfe-pro-surfe-de-alto-nivel-transforma-regencia-em-palco-do-esporte-brasileiro": {
+  "arq": "post-ws-regencia-surfe-pro-surfe-de-alto-nivel-transforma-regencia-em-palco-do-esporte-brasileiro",
+  "w": 2560,
+  "h": 1707,
+  "larguras": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "ilustrativa-chips-de-coco-cacau-e-canela": {
+  "arq": "ilustrativa-chips-de-coco-cacau-e-canela",
+  "w": 1536,
+  "h": 1024,
+  "larguras": [
+   640,
+   1280
+  ]
+ },
+ "ilustrativa-mix-na-mao": {
+  "arq": "ilustrativa-mix-na-mao",
+  "w": 1122,
+  "h": 1402,
+  "larguras": [
+   640
+  ]
+ },
+ "ilustrativa-queda-granola-tradicional": {
+  "arq": "ilustrativa-queda-granola-tradicional",
+  "w": 1122,
+  "h": 1402,
+  "larguras": [
+   640
+  ]
+ },
+ "ilustrativa-tigela-granola-tradicional": {
+  "arq": "ilustrativa-tigela-granola-tradicional",
+  "w": 1536,
+  "h": 1024,
+  "larguras": [
+   640,
+   1280
+  ]
+ },
+ "logo": {
+  "arq": "logo",
+  "w": 248,
+  "h": 200,
+  "png": true
+ },
+ "logo-claro": {
+  "arq": "logo-claro",
+  "w": 208,
+  "h": 166,
+  "png": true
+ },
+ "selo-ws": {
+  "arq": "selo-ws",
+  "w": 450,
+  "h": 294,
+  "png": true
+ }
+}

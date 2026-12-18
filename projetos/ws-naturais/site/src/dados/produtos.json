@@ -1,0 +1,3294 @@
+[
+ {
+  "slug": "granola-tradicional",
+  "nome": "Granola",
+  "variante": "Tradicional",
+  "nomeCompleto": "Granola Tradicional",
+  "cor": "#002150",
+  "linhas": [
+   "granolas"
+  ],
+  "selos": [
+   "Vegano",
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Pouch 250g/500g/800g",
+  "descricao": [
+   "Esta é a nossa Granola Tradicional. Um produto especialmente desenvolvido para aqueles que buscam um estilo de vida mais saudável sem abrir mão dos ingredientes e do sabor da nossa receita caseira. Deliciosa e crocante, é produzida com cereais nobres totalmente integrais. Não contém gorduras trans, conservantes e aromatizantes artificiais. Além disso, possui elevado teor de fibras, item indispensável para quem busca uma alimentação mais equilibrada."
+  ],
+  "ingredientes": "Aveia integral, açúcar mascavo, coco, extrato de malte, uva-passa, castanha-do-Pará, flocos de milho, castanha-de-caju, óleo vegetal de palma, fibra de trigo, amêndoa, gergelim, linhaça, semente de chia, sal, estabilizante maltitol e aroma natural.",
+  "alergicos": "ALÉRGICOS: CONTÉM AMÊNDOA, AVEIA, CASTANHA-DE-CAJU, CASTANHA-DO-PARÁ, DERIVADOS DE CEVADA, SOJA E TRIGO. PODE CONTER CENTEIO. CONTÉM GLÚTEN.",
+  "porcao": "40 g (2/5 xícara de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "40 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "421",
+     "168",
+     "8"
+    ],
+    [
+     "Carboidratos (g)",
+     "64",
+     "25",
+     "8"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "20",
+     "7,9",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "14",
+     "5,8",
+     "12"
+    ],
+    [
+     "Proteínas (g)",
+     "13",
+     "5,1",
+     "10"
+    ],
+    [
+     "Gorduras totais (g)",
+     "13",
+     "5,2",
+     "8"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "4,8",
+     "1,9",
+     "10"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "8,6",
+     "3,4",
+     "14"
+    ],
+    [
+     "Sódio (mg)",
+     "81",
+     "32",
+     "2"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/granola-tradicional/",
+  "imagem": "/img/pacote-granola-tradicional-720.webp"
+ },
+ {
+  "slug": "granola-zero-acucar",
+  "nome": "Granola",
+  "variante": "Zero Açúcar",
+  "nomeCompleto": "Granola Zero Açúcar",
+  "cor": "#0087B0",
+  "linhas": [
+   "granolas"
+  ],
+  "selos": [
+   "Fonte de Fibras",
+   "Vegano",
+   "Zero Adição Açúcar"
+  ],
+  "apresentacao": "Pouch 250g/500g",
+  "descricao": [
+   "Com zero adição de açúcar, foi especialmente desenvolvida para aqueles que preferem um produto menos doce ou que estão buscando reduzir sua ingestão diária de açúcar. Deliciosa e crocante, é produzida com cereais nobres totalmente integrais. Não contém gorduras trans, conservantes ou aromatizantes artificiais. Além disso, possui elevado teor de fibras, item indispensável para quem busca uma alimentação mais saudável.",
+   "*CONTÉM AÇÚCARES PRÓPRIOS DAS FRUTAS E CEREAIS. ESTE NÃO É UM PRODUTO REDUZIDO EM VALOR ENERGÉTICO."
+  ],
+  "ingredientes": "Aveia integral, coco, uva-passa, óleo vegetal de palma, castanha-do-Pará, flocos de milho, amêndoa, suco de maçã, maçã desidratada, castanha-de-caju, fibra de trigo, gergelim, linhaça, semente de chia, sal e estabilizante maltitol.",
+  "alergicos": "ALÉRGICOS: CONTÉM AMÊNDOA, AVEIA, CASTANHA-DE-CAJU, CASTANHA-DO-PARÁ, DERIVADOS DE CEVADA, SOJA E TRIGO. PODE CONTER CENTEIO. CONTÉM GLÚTEN.",
+  "porcao": "40 g (2/5 xícara de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "40 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "417",
+     "170",
+     "9"
+    ],
+    [
+     "Carboidratos (g)",
+     "62",
+     "25",
+     "8"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "5,6",
+     "2,3",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "15",
+     "5,9",
+     "12"
+    ],
+    [
+     "Gorduras totais (g)",
+     "14",
+     "5,8",
+     "9"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "4,8",
+     "1,9",
+     "10"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "10",
+     "3,8",
+     "16"
+    ],
+    [
+     "Sódio (mg)",
+     "91",
+     "37",
+     "2"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/granola-zero-acucar/",
+  "imagem": "/img/pacote-granola-zero-acucar-720.webp"
+ },
+ {
+  "slug": "granola-premium",
+  "nome": "Granola",
+  "variante": "Premium",
+  "nomeCompleto": "Granola Premium",
+  "cor": "#1A1A1A",
+  "linhas": [
+   "granolas"
+  ],
+  "selos": [
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Pouch 250g/500g",
+  "descricao": [
+   "Um produto especialmente desenvolvido para aqueles que possuem um paladar sofisticado e apreciam um mix completo de castanhas, sementes, amêndoas e frutas vermelhas. Deliciosa e crocante, é produzida com cereais nobres totalmente integrais. Não contém gorduras trans, conservantes e aromatizantes artificiais. Além disso, possui elevado teor de fibras, item indispensável para quem busca uma alimentação mais saudável."
+  ],
+  "ingredientes": "Aveia integral, açúcar mascavo, coco, extrato de malte, castanha-do-Pará, semente de abóbora, castanha-de-caju, flocos de milho, uva-passa, semente de girassol, amêndoa, cranberry, óleo vegetal de palma, gergelim, linhaça, quinoa, semente de chia, amaranto, fibra de trigo, sal, estabilizante maltitol e aroma natural.",
+  "alergicos": "ALÉRGICOS: CONTÉM AMÊNDOA, AVEIA, CASTANHA-DE-CAJU, CASTANHA-DO-PARÁ, DERIVADOS DE CEVADA, SOJA E TRIGO. PODE CONTER CENTEIO. CONTÉM GLÚTEN.",
+  "porcao": "40 g (2/5 xícara de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "40 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "419",
+     "169",
+     "8"
+    ],
+    [
+     "Carboidratos (g)",
+     "61",
+     "24",
+     "8"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "22",
+     "8,7",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "14",
+     "5,7",
+     "11"
+    ],
+    [
+     "Proteínas (g)",
+     "13",
+     "5,1",
+     "10"
+    ],
+    [
+     "Gorduras totais (g)",
+     "14",
+     "5,8",
+     "9"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "4,3",
+     "1,7",
+     "9"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "8,1",
+     "3,2",
+     "13"
+    ],
+    [
+     "Sódio (mg)",
+     "79",
+     "32",
+     "2"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/granola-premium/",
+  "imagem": "/img/pacote-granola-premium-720.webp"
+ },
+ {
+  "slug": "granola-cacau",
+  "nome": "Granola",
+  "variante": "Cacau",
+  "nomeCompleto": "Granola Cacau",
+  "cor": "#361105",
+  "linhas": [
+   "granolas"
+  ],
+  "selos": [
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Pouch 250g/500g",
+  "descricao": [
+   "Esta é a nossa granola cacau. Um produto especialmente desenvolvido para aqueles apaixonados pelo sabor do puro cacau. Contém ainda cranberry, lascas de coco e irresistíveis gotas de chocolate meio amargo. Deliciosa e crocante, é produzida com cereais integrais, não contém gorduras trans, conservantes e aromatizantes. Além disso, é fonte de fibras, item indispensável para quem busca uma alimentação mais equilibrada."
+  ],
+  "ingredientes": "Aveia integral, açúcar demerara, coco, açúcar líquido invertido, cranberry, castanha-de-caju, cacau, gotas de chocolate meio amargo, extrato de malte, amêndoa, óleo vegetal de palma, flocos de milho, nibs de cacau, fibra de trigo, gergelim e sal.",
+  "alergicos": "ALÉRGICOS: CONTÉM AMÊNDOA, AVEIA, CASTANHA-DE-CAJU, DERIVADOS DE CEVADA, SOJA E TRIGO. PODE CONTER CASTANHA-DO-PARÁ, CENTEIO. CONTÉM GLÚTEN.",
+  "porcao": "40 g (2/5 xícara de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "40 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "413",
+     "164",
+     "8"
+    ],
+    [
+     "Carboidratos (g)",
+     "63",
+     "25",
+     "8"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "27",
+     "11",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "26",
+     "10",
+     "20"
+    ],
+    [
+     "Proteínas (g)",
+     "11",
+     "4,5",
+     "9"
+    ],
+    [
+     "Gorduras totais (g)",
+     "13",
+     "5,1",
+     "8"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "5,1",
+     "2",
+     "10"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "8,1",
+     "3,2",
+     "13"
+    ],
+    [
+     "Sódio (mg)",
+     "98",
+     "39",
+     "2"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/granola-cacau/",
+  "imagem": "/img/pacote-granola-cacau-720.webp"
+ },
+ {
+  "slug": "granola-com-coco",
+  "nome": "Granola",
+  "variante": "Coco",
+  "nomeCompleto": "Granola Coco",
+  "cor": "#2D3D1F",
+  "linhas": [
+   "granolas",
+   "coco"
+  ],
+  "selos": [
+   "Vegano",
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Saco Plástico de 500g",
+  "descricao": [
+   "Esta é a nossa granola com coco, um produto especialmente desenvolvido para aqueles que apreciam em quantidade as deliciosas fatias de coco crocante presentes em toda a nossa linha. Seguindo nossa receita caseira, é produzida com cereais integrais, não contém gorduras trans nem conservantes. Além disso, possui elevado teor de fibras, item indispensável para quem busca uma alimentação saudável."
+  ],
+  "ingredientes": "Aveia integral, coco, açúcar mascavo, extrato de malte, castanha-de-caju, flocos de milho, óleo vegetal de palma, amêndoa, fibra de trigo, gergelim, linhaça, semente de chia, óleo vegetal de coco, sal e aroma natural.",
+  "alergicos": "ALÉRGICOS: CONTÉM AMÊNDOA, AVEIA, CASTANHA-DE-CAJU, DERIVADOS DE CEVADA, SOJA E TRIGO. PODE CONTER CASTANHA-DO-PARÁ E CENTEIO. CONTÉM GLÚTEN.",
+  "porcao": "40 g (2/5 xícara de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "40 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "432",
+     "171",
+     "9"
+    ],
+    [
+     "Carboidratos (g)",
+     "59",
+     "24",
+     "8"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "18",
+     "7,3",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "14",
+     "5,8",
+     "12"
+    ],
+    [
+     "Proteínas (g)",
+     "12",
+     "5",
+     "10"
+    ],
+    [
+     "Gorduras totais (g)",
+     "16",
+     "6,5",
+     "10"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "9,2",
+     "3,7",
+     "19"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "9,2",
+     "3,7",
+     "15"
+    ],
+    [
+     "Sódio (mg)",
+     "84",
+     "34",
+     "2"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/granola-com-coco/",
+  "imagem": "/img/pacote-granola-com-coco-720.webp"
+ },
+ {
+  "slug": "granola-active",
+  "nome": "Granola",
+  "variante": "Active",
+  "nomeCompleto": "Granola Active",
+  "cor": "#00393A",
+  "linhas": [
+   "granolas"
+  ],
+  "selos": [
+   "Vegano",
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Pouch 500g",
+  "descricao": [
+   "Um produto especialmente desenvolvido para aqueles que buscam nutrição, praticidade e sabor. Elaborada com frutas e cereais nobres como ameixa, mamão, linhaça, amaranto e sementes de chia, o consumo de apenas 1/2 xícara fornece até 24% das necessidades diárias de fibras. Somada à prática de exercícios físicos e a uma dieta equilibrada, pode ser uma grande aliada na conquista de uma vida mais saudável."
+  ],
+  "ingredientes": "Aveia integral, açúcar mascavo, coco, extrato de malte, frutas cristalizadas, castanha-do-Pará, flocos de milho, castanha-de-caju, óleo vegetal de palma, amêndoa, fibra de trigo, quinoa, linhaça, semente de chia, amaranto, gergelim, sal, estabilizante maltitol e aroma natural.",
+  "alergicos": "ALÉRGICOS: CONTEM AMÊNDOA, AVEIA, CASTANHA-DE-CAJU, CASTANHA-DO-PARÁ, DERIVADOS DE CEVADA, SOJA E TRIGO. PODE CONTER CENTEIO. CONTÉM GLÚTEN.",
+  "porcao": "40 g (2/5 xícara de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "40 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "415",
+     "165",
+     "8"
+    ],
+    [
+     "Carboidratos (g)",
+     "62",
+     "25",
+     "8"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "18",
+     "7,1",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "14",
+     "5,8",
+     "12"
+    ],
+    [
+     "Proteínas (g)",
+     "13",
+     "5,1",
+     "10"
+    ],
+    [
+     "Gorduras totais (g)",
+     "13",
+     "5,2",
+     "8"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "4,8",
+     "1,9",
+     "10"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "8,6",
+     "3,4",
+     "14"
+    ],
+    [
+     "Sódio (mg)",
+     "81",
+     "32",
+     "2"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/granola-active/",
+  "imagem": "/img/pacote-granola-active-720.webp"
+ },
+ {
+  "slug": "granola-acai",
+  "nome": "Granola",
+  "variante": "+ Açaí",
+  "nomeCompleto": "Granola + Açaí",
+  "cor": "#7E3F82",
+  "linhas": [
+   "granolas"
+  ],
+  "selos": [
+   "Fonte de Fibras",
+   "Vegano"
+  ],
+  "apresentacao": "Pouch 500g",
+  "descricao": [
+   "Um produto especialmente desenvolvido para aqueles que apreciam o sabor original e marcante dessa fruta típica da floresta amazônica que conquistou o Brasil.",
+   "Deliciosa e crocante, é produzida com cereais nobres totalmente integrais. Não contém gorduras trans, conservantes e aromatizantes artificiais. Além disso, é rica em fibras, item indispensável para quem busca uma alimentação mais equilibrada."
+  ],
+  "ingredientes": "Aveia integral, açúcar mascavo, açúcar líquido invertido, coco, castanha-do-Pará, flocos de açaí, uva passa, castanha-de-caju, flocos de milho, óleo vegetal de palma, amêndoa, fibra de trigo e sal.",
+  "alergicos": "ALÉRGICOS: CONTÉM AMÊNDOA, AVEIA, CASTANHA-DE-CAJU, CASTANHA-DO-PARÁ, DERIVADOS DE SOJA E TRIGO. PODE CONTER CENTEIO E CEVADA. CONTÉM GLÚTEN.",
+  "porcao": "40 g (2/5 xícara de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "40 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "418",
+     "168",
+     "8"
+    ],
+    [
+     "Carboidratos (g)",
+     "70",
+     "28",
+     "9"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "29",
+     "11",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "26",
+     "10",
+     "20"
+    ],
+    [
+     "Proteínas (g)",
+     "12",
+     "4,8",
+     "10"
+    ],
+    [
+     "Gorduras totais (g)",
+     "10",
+     "4,1",
+     "6"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "2,9",
+     "1,1",
+     "6"
+    ],
+    [
+     "Gordura trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "7,7",
+     "3,1",
+     "12"
+    ],
+    [
+     "Sódio (mg)",
+     "83",
+     "33",
+     "2"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/granola-acai/",
+  "imagem": "/img/pacote-granola-acai-720.webp"
+ },
+ {
+  "slug": "granola-sem-gluten",
+  "nome": "Granola",
+  "variante": "Sem Glúten",
+  "nomeCompleto": "Granola Sem Glúten",
+  "cor": "#540F0C",
+  "linhas": [
+   "granolas",
+   "sem-gluten"
+  ],
+  "selos": [
+   "Vegano",
+   "Sem Glúten"
+  ],
+  "apresentacao": "Pouch 350g",
+  "descricao": [
+   "Um produto especialmente desenvolvido para aqueles que são portadores de intolerância ou simplesmente desejam implementar uma dieta livre dessa proteína.",
+   "Deliciosa e crocante, é produzida a partir de ingredientes naturais, não contém gorduras trans, conservantes e aromatizantes artificiais. Além disso, possui elevado",
+   "teor de fibras, item indispensável para quem busca uma alimentação mais saudável."
+  ],
+  "ingredientes": "Proteína de soja texturizada (agrobacterium tumefaciens; arabidopsis talhiana; bacilus thuringiensis e streptomyces viridochromogene), flocos de arroz, açúcar líquido invertido, açúcar mascavo, coco, uva-passa, castanha-do-Pará, castanha-de-caju torrada e salgada, maçã desidratada, óleo vegetal de palma, flocos de milho, amêndoa torrada, canela, amaranto, gergelim branco, linhaça marrom, quinoa, chia, sal, estabilizante maltitol e aroma natural.",
+  "alergicos": "ALÉRGICOS: CONTÉM AMÊNDOA, CASTANHA-DE-CAJU, CASTANHA-DO-PARÁ E DERIVADO DE SOJA. NÃO CONTÉM GLÚTEN.",
+  "porcao": "40 g (2/3 xícara de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "40 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "337",
+     "137",
+     "7"
+    ],
+    [
+     "Carboidratos (g)",
+     "44",
+     "18",
+     "6"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "19",
+     "7,5",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "14",
+     "5,7",
+     "11"
+    ],
+    [
+     "Proteínas (g)",
+     "11",
+     "4,5",
+     "9"
+    ],
+    [
+     "Gorduras totais (g)",
+     "13",
+     "5,2",
+     "8"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "4,8",
+     "1,9",
+     "10"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "3,1",
+     "1,2",
+     "5"
+    ],
+    [
+     "Sódio (mg)",
+     "289",
+     "116",
+     "6"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais"
+  ],
+  "verso": true,
+  "link_antigo": "https://wsnaturais.com.br/produto/granola-sem-gluten/",
+  "imagem": "/img/pacote-granola-sem-gluten-720.webp"
+ },
+ {
+  "slug": "granola-select-tradicional",
+  "nome": "Granola Select",
+  "variante": "Tradicional",
+  "nomeCompleto": "Granola Select Tradicional",
+  "cor": "#9C8448",
+  "linhas": [
+   "granolas",
+   "sem-gluten"
+  ],
+  "selos": [
+   "Zero Adição Açúcar",
+   "Low Carb",
+   "Fonte de Fibras",
+   "Vegano",
+   "Sem Glúten"
+  ],
+  "apresentacao": "Pouch 200g",
+  "descricao": [
+   "Chegou uma nova forma de unir sabor, crocância e nutrição à sua rotina. A Granola Protein | Low Carb Select Tradicional WS Naturais combina cereais, castanhas, sementes, coco e cranberry em uma receita rica em ingredientes selecionados e cheia de textura.",
+   "Com 26 g de proteína a cada 100 g, é fonte de fibras, zero adição de açúcar, sem lactose, sem glúten e vegana. Além disso, não contém corantes nem conservantes, trazendo uma combinação equilibrada para quem busca praticidade e uma alimentação mais consciente sem abrir mão do sabor.",
+   "Perfeita com frutas, iogurtes ou como snack ao longo do dia. Uma granola completa, muito crocante e feita para tornar seus melhores momentos ainda mais saborosos."
+  ],
+  "ingredientes": "Proteína de ervilha, castanha-de-caju, fibra de tapioca (isomalto-oligossacarídeo), coco, amêndoa, semente de abóbora, cranberry (com suco de fruta), crispies integrais de quinoa, fibra de chicória (inulina), óleo de coco, linhaça, chia, extrato de baunilha, fava de baunilha, canela, sal e edulcorante stevia (glicosídeos de esteviol).",
+  "alergicos": "ALÉRGICOS: CONTÉM CASTANHA-DE-CAJU E AMÊNDOAS. PODE CONTER AMENDOIM, CASTANHA-DO-BRASIL E SOJA. NÃO CONTÉM GLÚTEN.",
+  "porcao": "40g (1/2 xícara)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "40 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "493",
+     "193",
+     "10"
+    ],
+    [
+     "Carboidratos (g)",
+     "33",
+     "13",
+     "4"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "9,4",
+     "3,8",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Lactose (g)",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "Galactose (g)",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "Proteínas (g)",
+     "26",
+     "10",
+     "20"
+    ],
+    [
+     "Gorduras totais (g)",
+     "28",
+     "11",
+     "17"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "9,4",
+     "3,7",
+     "19"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "8,2",
+     "3,3",
+     "13"
+    ],
+    [
+     "Sódio (mg)",
+     "268",
+     "107",
+     "5"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/granola-select-tradicional/",
+  "imagem": "/img/pacote-granola-select-tradicional-720.webp"
+ },
+ {
+  "slug": "chips-de-coco-zero-acucar",
+  "nome": "Chips de Coco",
+  "variante": "Zero Adição de Açúcar",
+  "nomeCompleto": "Chips de Coco Zero Adição de Açúcar",
+  "cor": "#008EC3",
+  "linhas": [
+   "coco"
+  ],
+  "selos": [
+   "Sem Glúten",
+   "Assado",
+   "Livre de Gordura Trans",
+   "Zero Adição Açúcar",
+   "Vegano"
+  ],
+  "apresentacao": "Pouch de 50g",
+  "descricao": [
+   "Para quem busca um estilo de vida mais saudável, o chips de coco é uma excelente opção de lanche natural. Prático, é feito com lascas de coco fresco suavemente tostadas.",
+   "Como não possui adição de açúcar, seu índice glicêmico é baixo, contribuindo assim para uma alimentação mais equilibrada. Experimente agora mesmo. É uma delícia!"
+  ],
+  "ingredientes": "Coco verde. NÃO CONTÉM GLÚTEN.",
+  "alergicos": "",
+  "porcao": "12 g (3 colheres de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "12 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "812",
+     "98",
+     "5"
+    ],
+    [
+     "Carboidratos (g)",
+     "15",
+     "1,8",
+     "1"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "8,4",
+     "1",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "8",
+     "1",
+     "2"
+    ],
+    [
+     "Gorduras totais (g)",
+     "80",
+     "9,6",
+     "15"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "71",
+     "8,6",
+     "43"
+    ],
+    [
+     "Gordura trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "22",
+     "2,6",
+     "10"
+    ],
+    [
+     "Sódio (mg)",
+     "48",
+     "5,8",
+     "0"
+    ]
+   ]
+  },
+  "receitas": [
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "sorvete-natural-de-frutas",
+   "tortinha-de-granola-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/chips-de-coco-zero-acucar/",
+  "imagem": "/img/pacote-chips-de-coco-zero-acucar-720.webp"
+ },
+ {
+  "slug": "chips-de-coco-cacau",
+  "nome": "Chips de Coco",
+  "variante": "Cacau",
+  "nomeCompleto": "Chips de Coco Cacau",
+  "cor": "#894208",
+  "linhas": [
+   "sem-gluten",
+   "coco"
+  ],
+  "selos": [
+   "Vegano",
+   "Sem Glúten",
+   "Assado"
+  ],
+  "apresentacao": "Pouch de 50g",
+  "descricao": [
+   "Para quem busca um estilo de vida mais saudável, o chips de coco é uma excelente opção de lanche natural. Prático, é feito com lascas de coco fresco suavemente tostadas com irresistível toque de cacau. Experimente agora mesmo. É uma delícia!"
+  ],
+  "ingredientes": "Coco verde, açúcar demerara e cacau em pó.",
+  "alergicos": "ALÉRGICOS: CONTÉM AVEIA. PODE CONTER TRAÇOS DE AMENDOIM, AMÊNDOA, CASTANHA DO PARÁ, MACADÂMIA, NOZ, PISTACHE, SOJA E DERIVADOS. NÃO CONTÉM GLÚTEN.",
+  "porcao": "12g (2 colher sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "12 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "730",
+     "87",
+     "4"
+    ],
+    [
+     "Carboidratos (g)",
+     "39",
+     "4,7",
+     "2"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "32",
+     "3,8",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "25",
+     "3,1",
+     "6"
+    ],
+    [
+     "Proteínas (g)",
+     "8,4",
+     "1",
+     "2"
+    ],
+    [
+     "Gorduras totais (g)",
+     "60",
+     "7,1",
+     "11"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "53",
+     "6,3",
+     "32"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "19",
+     "2,3",
+     "9"
+    ],
+    [
+     "Sódio (mg)",
+     "37",
+     "4,4",
+     "0"
+    ]
+   ]
+  },
+  "receitas": [
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "sorvete-natural-de-frutas",
+   "tortinha-de-granola-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/chips-de-coco-cacau/",
+  "imagem": "/img/pacote-chips-de-coco-cacau-720.webp"
+ },
+ {
+  "slug": "chips-de-coco-canela",
+  "nome": "Chips de Coco",
+  "variante": "Canela",
+  "nomeCompleto": "Chips de Coco Canela",
+  "cor": "#D9B500",
+  "linhas": [
+   "sem-gluten",
+   "coco"
+  ],
+  "selos": [
+   "Vegano",
+   "Sem Glúten",
+   "Assado"
+  ],
+  "apresentacao": "Pouch de 50g",
+  "descricao": [
+   "Para quem busca um estilo de vida mais saudável, o chips de coco é uma excelente opção de lanche natural. Prático, é feito com lascas de coco fresco suavemente tostadas com um toque irresistível de canela. Experimente agora mesmo. É uma delícia!"
+  ],
+  "ingredientes": "Coco verde, açúcar mascavo e canela em pó.",
+  "alergicos": "ALÉRGICOS: CONTÉM AVEIA. PODE CONTER TRAÇOS DE AMENDOIM, AMÊNDOA, CASTANHA DO PARÁ, MACADÂMIA, NOZ, PISTACHE, SOJA E DERIVADOS. NÃO CONTÉM GLÚTEN.",
+  "porcao": "12 g (2 colheres de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "12 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "721",
+     "87",
+     "4"
+    ],
+    [
+     "Carboidratos (g)",
+     "44",
+     "5,3",
+     "2"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "38",
+     "4,5",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "32",
+     "3,8",
+     "8"
+    ],
+    [
+     "Proteínas (g)",
+     "5,8",
+     "0,7",
+     "1"
+    ],
+    [
+     "Gorduras totais (g)",
+     "58",
+     "7",
+     "11"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "52",
+     "6,2",
+     "31"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "16",
+     "1,9",
+     "8"
+    ],
+    [
+     "Sódio (mg)",
+     "35",
+     "4,2",
+     "0"
+    ]
+   ]
+  },
+  "receitas": [
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "sorvete-natural-de-frutas",
+   "tortinha-de-granola-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/chips-de-coco-canela/",
+  "imagem": "/img/pacote-chips-de-coco-canela-720.webp"
+ },
+ {
+  "slug": "coco-crocante",
+  "nome": "Coco",
+  "variante": "Crocante",
+  "nomeCompleto": "Coco Crocante",
+  "cor": "#793D1D",
+  "linhas": [
+   "sem-gluten",
+   "coco"
+  ],
+  "selos": [
+   "Sem Glúten"
+  ],
+  "apresentacao": "Pote Pet de 110g",
+  "descricao": [
+   "Ingrediente muito apreciado na granola, agora o coco crocante está disponível de forma exclusiva. Simples, é feito apenas com lascas de coco fresco e açúcar mascavo, o que o torna uma excelente opção de lanche natural, sem conservantes ou aromatizantes."
+  ],
+  "ingredientes": "Coco verde, açúcar mascavo e açúcar líquido invertido.",
+  "alergicos": "ALÉRGICOS: PODE CONTER TRAÇOS DE AMÊNDOAS, CASTANHA DO PARÁ, CASTANHA DE CAJU, MACADÂMIA, NOZES, PISTACHE, SOJA E DERIVADOS. NÃO CONTÉM GLÚTEN.",
+  "porcao": "12 g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "12 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "663",
+     "79",
+     "4"
+    ],
+    [
+     "Carboidratos (g)",
+     "46",
+     "5,5",
+     "2"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "41",
+     "5",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "36",
+     "4,3",
+     "9"
+    ],
+    [
+     "Proteínas (g)",
+     "5",
+     "0,6",
+     "1"
+    ],
+    [
+     "Gorduras totais (g)",
+     "51",
+     "6,1",
+     "9"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "45",
+     "5,4",
+     "27"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "14",
+     "1,6",
+     "6"
+    ],
+    [
+     "Sódio (mg)",
+     "31",
+     "3,8",
+     "0"
+    ]
+   ]
+  },
+  "receitas": [
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "sorvete-natural-de-frutas",
+   "tortinha-de-granola-ws-naturais"
+  ],
+  "verso": true,
+  "link_antigo": "https://wsnaturais.com.br/produto/coco-crocante/",
+  "imagem": "/img/pacote-coco-crocante-720.webp"
+ },
+ {
+  "slug": "oleo-de-coco",
+  "nome": "Óleo de Coco",
+  "variante": "",
+  "nomeCompleto": "Óleo de Coco",
+  "cor": "#7E5F48",
+  "linhas": [
+   "sem-gluten",
+   "coco"
+  ],
+  "selos": [
+   "Sem Glúten"
+  ],
+  "apresentacao": "Pote Vidro de 200ml",
+  "descricao": [
+   "Extraído da polpa de frutos selecionados, este é um produto inteiramente natural, não submetido a nenhum processo de refinação ou desodorização. Como todo óleo vegetal, é livre de colesterol e gorduras trans. Além disso, contém as gorduras mono e poli-insaturadas, conhecidas como “gorduras saudáveis”."
+  ],
+  "ingredientes": "Óleo de coco extravirgem (Cocos nucifera, L.).NÃO CONTÉM GLÚTEN.",
+  "alergicos": "",
+  "porcao": "13 ml (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 ml",
+    "13 ml",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "950",
+     "125",
+     "6"
+    ],
+    [
+     "Gorduras totais (g)",
+     "106",
+     "14",
+     "22"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "76",
+     "10",
+     "50"
+    ]
+   ]
+  },
+  "receitas": [
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "sorvete-natural-de-frutas",
+   "tortinha-de-granola-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/oleo-de-coco/",
+  "imagem": "/img/pacote-oleo-de-coco-720.webp"
+ },
+ {
+  "slug": "mix-de-amendoas",
+  "nome": "Mix de Amêndoas",
+  "variante": "",
+  "nomeCompleto": "Mix de Amêndoas",
+  "cor": "#3C3C3C",
+  "linhas": [
+   "amendoas"
+  ],
+  "selos": [
+   "Sem Glúten"
+  ],
+  "apresentacao": "Pote Pet de 390g",
+  "descricao": [
+   "Elaborado com uma nobre seleção de amêndoas e frutas, contém fibras, proteínas, minerais e “gorduras boas”, que ajudam a proteger o sistema cardiovascular. Na academia, passeios ou esportes radicais, nada melhor que repor os nutrientes de forma equilibrada e saudável."
+  ],
+  "ingredientes": "Castanha de caju torrada e salgada, uva passa, amendoim torrado e salgado, castanha do Pará e amêndoa torrada e salgada.",
+  "alergicos": "ALÉRGICOS: CONTÉM AMÊNDOA, AMENDOIM, CASTANHA DE CAJU E CASTANHA DO PARÁ. PODE CONTER TRAÇOS DE MACADÂMIA, NOZES, PISTACHE, SOJA E DERIVADOS. NÃO CONTÉM GLÚTEN.",
+  "porcao": "15g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "15 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "567",
+     "85",
+     "4"
+    ],
+    [
+     "Carboidratos (g)",
+     "34",
+     "5,1",
+     "2"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "7,6",
+     "1,1",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "16",
+     "2,4",
+     "5"
+    ],
+    [
+     "Gorduras totais (g)",
+     "42",
+     "6,3",
+     "10"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "7,9",
+     "1,1",
+     "6"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "7,4",
+     "1,1",
+     "4"
+    ],
+    [
+     "Sódio (mg)",
+     "281",
+     "42",
+     "2"
+    ]
+   ]
+  },
+  "receitas": [
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "sorvete-natural-de-frutas",
+   "tortinha-de-granola-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/mix-de-amendoas/",
+  "imagem": "/img/pacote-mix-de-amendoas-720.webp"
+ },
+ {
+  "slug": "mix-de-amendoas-2",
+  "nome": "Mix de Amêndoas",
+  "variante": "com Cranberry",
+  "nomeCompleto": "Mix de Amêndoas com Cranberry",
+  "cor": "#8E2B2E",
+  "linhas": [
+   "sem-gluten",
+   "amendoas"
+  ],
+  "selos": [
+   "Sem Glúten"
+  ],
+  "apresentacao": "Pote de 150g",
+  "descricao": [
+   "Este é o nosso Mix de amêndoas com Cranberry, em embalagem zip pouch para acompanhar a sua rotina. Leve com você, é pra qualquer hora."
+  ],
+  "ingredientes": "Cranberry desidratado, amendoim torrado e salgado sem pele, castanha-do-Pará em pedaços, amêndoa torrada e salgada e castanha-de-caju torrada e salgada.NÃO CONTÉM GLÚTEN.",
+  "alergicos": "ALÉRGICOS: CONTÉM AMENDOIM, CASTANHA DE CAJU, CASTANHA DO PARÁ E AMÊNDOA.",
+  "porcao": "15 g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "15 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "565",
+     "86",
+     "4"
+    ],
+    [
+     "Carboidratos (g)",
+     "33",
+     "5",
+     "2"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "19",
+     "2,9",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "14",
+     "2,1",
+     "4"
+    ],
+    [
+     "Proteínas (g)",
+     "16",
+     "2,5",
+     "5"
+    ],
+    [
+     "Gorduras totais (g)",
+     "41",
+     "6,2",
+     "10"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "4,7",
+     "0,7",
+     "4"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "8,1",
+     "1,2",
+     "5"
+    ],
+    [
+     "Sódio (mg)",
+     "207",
+     "31",
+     "2"
+    ]
+   ]
+  },
+  "receitas": [
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "sorvete-natural-de-frutas",
+   "tortinha-de-granola-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/mix-de-amendoas-2/",
+  "imagem": "/img/pacote-mix-de-amendoas-2-720.webp"
+ },
+ {
+  "slug": "castanha-do-para",
+  "nome": "Castanha",
+  "variante": "do Pará",
+  "nomeCompleto": "Castanha do Pará",
+  "cor": "#6E5326",
+  "linhas": [
+   "sem-gluten",
+   "amendoas"
+  ],
+  "selos": [
+   "Sem Glúten"
+  ],
+  "apresentacao": "Saco Plástico de 100g",
+  "descricao": [
+   "Amêndoa típica do Brasil, a castanha-do-pará é uma ótima opção de lanche saudável. Ela é prática, gostosa e combina com tudo."
+  ],
+  "ingredientes": "Amêndoa descascada de castanha-do-Pará.NÃO CONTÉM GLÚTEN.",
+  "alergicos": "ALÉRGICOS: PODE CONTER AMÊNDOA, CASTANHA-DE-CAJU E SOJA.",
+  "porcao": "15 g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "15 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "659",
+     "99",
+     "5"
+    ],
+    [
+     "Carboidratos (g)",
+     "15",
+     "2,3",
+     "1"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "2,3",
+     "0,3",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "15",
+     "2,2",
+     "4"
+    ],
+    [
+     "Gorduras totais (g)",
+     "67",
+     "10",
+     "15"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "15",
+     "2,3",
+     "12"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "7",
+     "1,1",
+     "4"
+    ],
+    [
+     "Sódio (mg)",
+     "2",
+     "0,3",
+     "0"
+    ],
+    [
+     "Selênio (µg)",
+     "1099",
+     "165",
+     "275"
+    ]
+   ]
+  },
+  "receitas": [
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "sorvete-natural-de-frutas",
+   "tortinha-de-granola-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/castanha-do-para/",
+  "imagem": "/img/pacote-castanha-do-para-720.webp"
+ },
+ {
+  "slug": "castanha-de-caju",
+  "nome": "Castanha",
+  "variante": "de Caju",
+  "nomeCompleto": "Castanha de Caju",
+  "cor": "#8A682A",
+  "linhas": [
+   "sem-gluten",
+   "amendoas"
+  ],
+  "selos": [
+   "Vegano",
+   "Sem Glúten",
+   "Livre de Gordura Trans"
+  ],
+  "apresentacao": "Saco Plástico de 100g",
+  "descricao": [
+   "Amêndoa típica do Brasil, a castanha de caju já era consumida aqui antes mesmo da chegada dos portugueses."
+  ],
+  "ingredientes": "Amêndoa de castanha-de-caju torrada e salgada.NÃO CONTÉM GLÚTEN.",
+  "alergicos": "ALÉRGICOS: PODE CONTER AMÊNDOA, CASTANHA-DO-PARÁ E SOJA.",
+  "porcao": "15g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "15 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "566",
+     "85",
+     "4"
+    ],
+    [
+     "Carboidratos (g)",
+     "23",
+     "3,4",
+     "1"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "5",
+     "0,8",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "20",
+     "3",
+     "6"
+    ],
+    [
+     "Gorduras totais (g)",
+     "47",
+     "7",
+     "11"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "9",
+     "1,3",
+     "7"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "7",
+     "1",
+     "4"
+    ],
+    [
+     "Sódio (mg)",
+     "173",
+     "26",
+     "1"
+    ],
+    [
+     "Magnésio (mg)",
+     "260",
+     "39",
+     "9"
+    ]
+   ]
+  },
+  "receitas": [
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "sorvete-natural-de-frutas",
+   "tortinha-de-granola-ws-naturais"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/castanha-de-caju/",
+  "imagem": "/img/pacote-castanha-de-caju-720.webp"
+ },
+ {
+  "slug": "aveia-em-flocos-laminados",
+  "nome": "Aveia em Flocos",
+  "variante": "Laminados",
+  "nomeCompleto": "Aveia em Flocos Laminados",
+  "cor": "#23617E",
+  "linhas": [
+   "cereais-e-farinhas"
+  ],
+  "selos": [
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Saco Plástico de 500g",
+  "descricao": [
+   "Obtida a partir de grãos integrais, a aveia é um alimento essencial para quem busca uma nutrição equilibrada. É rica em fibras, fonte de vitamina B1 e ainda contém minerais. Experimente com frutas picadas ou amassadas. Uma opção saudável e gostosa!"
+  ],
+  "ingredientes": "Aveia integral em flocos laminados.",
+  "alergicos": "ALÉRGICOS: CONTÉM AVEIA. PODE CONTER AMÊNDOA, CASTANHA DE CAJU, CASTANHA DO PARÁ, CENTEIO, CEVADA, SOJA E TRIGO. CONTÉM GLÚTEN.",
+  "porcao": "30g (2 colheres de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "30 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "356",
+     "107",
+     "5"
+    ],
+    [
+     "Carboidratos (g)",
+     "58",
+     "17",
+     "6"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "1,5",
+     "0,5",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "14",
+     "4,1",
+     "8"
+    ],
+    [
+     "Gorduras totais (g)",
+     "7,8",
+     "2,3",
+     "4"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "1,2",
+     "0,4",
+     "2"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "8,9",
+     "2,7",
+     "11"
+    ],
+    [
+     "Sódio (mg)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Ferro (mg)",
+     "4,4",
+     "1,3",
+     "10"
+    ],
+    [
+     "Fósforo (mg)",
+     "153",
+     "46",
+     "7"
+    ],
+    [
+     "Zinco (mg)",
+     "2,6",
+     "0,8",
+     "7"
+    ],
+    [
+     "Vitamina B1 (mg)",
+     "0,6",
+     "0,2",
+     "15"
+    ],
+    [
+     "Vitamina B5 (mg)",
+     "4,5",
+     "1,3",
+     "9"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolo-de-banana-com-aveia-2",
+   "pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+   "bolo-de-banana-com-aveia",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/aveia-em-flocos-laminados/",
+  "imagem": "/img/pacote-aveia-em-flocos-laminados-720.webp"
+ },
+ {
+  "slug": "aveia-em-flocos-finos",
+  "nome": "Aveia em Flocos",
+  "variante": "Finos",
+  "nomeCompleto": "Aveia em Flocos Finos",
+  "cor": "#006F9F",
+  "linhas": [
+   "cereais-e-farinhas"
+  ],
+  "selos": [],
+  "apresentacao": "Saco Plástico de 400g",
+  "descricao": [
+   "Obtida a partir de cereal integral, a aveia é um alimento essencial para quem busca uma nutrição equilibrada. É rica em fibras, fonte de vitamina B1 e ainda contém minerais. Experimente com frutas picadas ou amassadas. Uma opção saudável e gostosa!"
+  ],
+  "ingredientes": "Aveia integral em flocos finos.",
+  "alergicos": "ALÉRGICOS: CONTÉM AVEIA. PODE CONTER AMÊNDOA, CASTANHA DE CAJU, CASTANHA DO PARÁ, CENTEIO, CEVADA, SOJA E TRIGO. CONTÉM GLÚTEN.",
+  "porcao": "30 g (3 colheres de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "30 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "356",
+     "107",
+     "5"
+    ],
+    [
+     "Carboidratos (g)",
+     "58",
+     "17",
+     "6"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "1,5",
+     "0,5",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "14",
+     "4,1",
+     "8"
+    ],
+    [
+     "Gorduras totais (g)",
+     "7,8",
+     "2,3",
+     "4"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "1,2",
+     "0,4",
+     "2"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "8,9",
+     "2,7",
+     "11"
+    ],
+    [
+     "Sódio (mg)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Ferro (mg)",
+     "4,4",
+     "1,3",
+     "10"
+    ],
+    [
+     "Fósforo (mg)",
+     "153",
+     "46",
+     "7"
+    ],
+    [
+     "Zinco (mg)",
+     "2,6",
+     "0,8",
+     "7"
+    ],
+    [
+     "Vitamina B1 (mg)",
+     "0,6",
+     "0,2",
+     "15"
+    ],
+    [
+     "Vitamina B2 (mg)",
+     "4,5",
+     "1,3",
+     "9"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolo-de-banana-com-aveia-2",
+   "pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+   "bolo-de-banana-com-aveia",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/aveia-em-flocos-finos/",
+  "imagem": "/img/pacote-aveia-em-flocos-finos-720.webp"
+ },
+ {
+  "slug": "farelo-de-aveia",
+  "nome": "Farelo de Aveia",
+  "variante": "",
+  "nomeCompleto": "Farelo de Aveia",
+  "cor": "#E58F3F",
+  "linhas": [
+   "cereais-e-farinhas"
+  ],
+  "selos": [
+   "Vegano"
+  ],
+  "apresentacao": "Saco Plástico de 400g",
+  "descricao": [
+   "O farelo de aveia é obtido pela seleção da parte externa do grão, onde está concentrada a maior parte das fibras. O consumo de uma porção do produto fornece até 7% do valor diário desse nutriente. A produção do alimento preserva também a fibra beta-glucana que é uma grande aliada na alimentação equilibrada."
+  ],
+  "ingredientes": "Farelo de aveia.",
+  "alergicos": "ALÉRGICOS: CONTÉM DERIVADO DE AVEIA. PODE CONTER AMÊNDOA, CASTANHA-DE-CAJU, CASTANHA-DO-PARÁ, CENTEIO, CEVADA, SOJA E TRIGO. CONTÉM GLÚTEN.",
+  "porcao": "10 g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "10 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "307",
+     "4,9",
+     "2"
+    ],
+    [
+     "Carboidratos (g)",
+     "49",
+     "31",
+     "10"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "1,9",
+     "0,2",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "19",
+     "1,9",
+     "4"
+    ],
+    [
+     "Gorduras totais (g)",
+     "4",
+     "0,4",
+     "1"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "0,6",
+     "0,1",
+     "0"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "17",
+     "1,7",
+     "7"
+    ],
+    [
+     "Sódio (mg)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Beta Glucana (g)",
+     "8,1",
+     "0,8",
+     ""
+    ]
+   ]
+  },
+  "receitas": [
+   "bolo-de-banana-com-aveia-2",
+   "pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+   "bolo-de-banana-com-aveia",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": true,
+  "link_antigo": "https://wsnaturais.com.br/produto/farelo-de-aveia/",
+  "imagem": "/img/pacote-farelo-de-aveia-720.webp"
+ },
+ {
+  "slug": "farinha-de-aveia",
+  "nome": "Farinha de Aveia",
+  "variante": "",
+  "nomeCompleto": "Farinha de Aveia",
+  "cor": "#264828",
+  "linhas": [
+   "cereais-e-farinhas"
+  ],
+  "selos": [
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Saco Plástico de 400g",
+  "descricao": [
+   "Obtida a partir da moagem das sementes integrais, a farinha de aveia é um alimento essencial para quem busca uma nutrição equilibrada. É rica em fibras, fósforo e vitamina B1. É fonte de ferro e ainda contém vitamina B5."
+  ],
+  "ingredientes": "Sementes moídas de aveia integral.",
+  "alergicos": "ALÉRGICOS: CONTÉM DERIVADO DE AVEIA. PODE CONTER CENTEIO, SOJA E TRIGO. CONTÉM GLÚTEN.",
+  "porcao": "50 g (1/2 xícara de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "50 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "362",
+     "181",
+     "9"
+    ],
+    [
+     "Carboidratos (g)",
+     "61",
+     "31",
+     "10"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "1,6",
+     "0,8",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "15",
+     "7,5",
+     "15"
+    ],
+    [
+     "Gorduras totais (g)",
+     "6,4",
+     "3,2",
+     "5"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "1,5",
+     "0,8",
+     "4"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "7,3",
+     "3,7",
+     "15"
+    ],
+    [
+     "Sódio (mg)",
+     "3,6",
+     "1,8",
+     "0"
+    ],
+    [
+     "Ferro (mg)",
+     "4,6",
+     "2,3",
+     "16"
+    ],
+    [
+     "Fósforo (mg)",
+     "520",
+     "260",
+     "37"
+    ],
+    [
+     "Vitamina B1 (mg)",
+     "0,6",
+     "0,3",
+     "25"
+    ],
+    [
+     "Vitamina B5 (mg)",
+     "1,2",
+     "0,6",
+     "12"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolo-de-banana-com-aveia-2",
+   "pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+   "bolo-de-banana-com-aveia",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/farinha-de-aveia/",
+  "imagem": "/img/pacote-farinha-de-aveia-720.webp"
+ },
+ {
+  "slug": "farinha-de-linhaca-dourada",
+  "nome": "Farinha de Linhaça",
+  "variante": "Dourada",
+  "nomeCompleto": "Farinha de Linhaça Dourada",
+  "cor": "#B33404",
+  "linhas": [
+   "sem-gluten",
+   "cereais-e-farinhas"
+  ],
+  "selos": [
+   "Vegano",
+   "Sem Glúten",
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Saco Plástico de 200g",
+  "descricao": [
+   "A farinha de linhaça dourada é um produto integral, obtido através da moagem das sementes de linho. É fonte de fibras e “gorduras boas”, como ômega 3 e 6. Fornece ainda minerais como magnésio, fósforo e ferro."
+  ],
+  "ingredientes": "Sementes moídas de linhaça dourada.",
+  "alergicos": "ALÉRGICOS: PODE CONTER AMÊNDOA, CASTANHA-DE-CAJU, CASTANHA-DO-PARÁ E SOJA. NÃO CONTÉM GLÚTEN.",
+  "porcao": "15 g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "15 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "520",
+     "78",
+     "4"
+    ],
+    [
+     "Carboidratos (g)",
+     "4",
+     "0,6",
+     "0"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "20",
+     "3",
+     "6"
+    ],
+    [
+     "Gorduras totais (g)",
+     "42",
+     "6,3",
+     "9"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "4",
+     "0,6",
+     "3"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "23",
+     "3,5",
+     "12"
+    ],
+    [
+     "Sódio (mg)",
+     "10",
+     "1,5",
+     "0"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolo-de-banana-com-aveia-2",
+   "pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+   "bolo-de-banana-com-aveia",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/farinha-de-linhaca-dourada/",
+  "imagem": "/img/pacote-farinha-de-linhaca-dourada-720.webp"
+ },
+ {
+  "slug": "farinha-de-linhaca-marrom",
+  "nome": "Farinha de Linhaça",
+  "variante": "Marrom",
+  "nomeCompleto": "Farinha de Linhaça Marrom",
+  "cor": "#4E1F0B",
+  "linhas": [
+   "sem-gluten",
+   "cereais-e-farinhas"
+  ],
+  "selos": [
+   "Sem Glúten",
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Saco Plástico de 200g",
+  "descricao": [
+   "A farinha de linhaça marrom é um produto integral, obtido através da moagem das sementes de linho. É fonte de fibras e “gorduras boas”, como ômega 3 e 6. Fornece ainda minerais como magnésio, fósforo e ferro."
+  ],
+  "ingredientes": "Sementes moídas de linhaça marrom.",
+  "alergicos": "ALÉRGICOS: PODE CONTER AMÊNDOA, CASTANHA-DE-CAJU, CASTANHA-DO-PARÁ E SOJA. NÃO CONTÉM GLÚTEN.",
+  "porcao": "15g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "15 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "520",
+     "78",
+     "4"
+    ],
+    [
+     "Carboidratos (g)",
+     "29",
+     "4,3",
+     "1"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "1,5",
+     "0,2",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "20",
+     "3",
+     "6"
+    ],
+    [
+     "Gorduras totais (g)",
+     "42",
+     "6,3",
+     "10"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "3,6",
+     "0,5",
+     "3"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "27",
+     "4",
+     "16"
+    ],
+    [
+     "Sódio (mg)",
+     "10",
+     "1,5",
+     "0"
+    ],
+    [
+     "Magnésio (mg)",
+     "406",
+     "61",
+     "15"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolo-de-banana-com-aveia-2",
+   "pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+   "bolo-de-banana-com-aveia",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/farinha-de-linhaca-marrom/",
+  "imagem": "/img/pacote-farinha-de-linhaca-marrom-720.webp"
+ },
+ {
+  "slug": "linhaca-dourada",
+  "nome": "Linhaça",
+  "variante": "Dourada",
+  "nomeCompleto": "Linhaça Dourada",
+  "cor": "#A0803E",
+  "linhas": [
+   "sem-gluten",
+   "cereais-e-farinhas"
+  ],
+  "selos": [
+   "Sem Glúten",
+   "Fonte de Fibras",
+   "Vegano"
+  ],
+  "apresentacao": "Saco Plástico de 200g",
+  "descricao": [
+   "A linhaça dourada é a semente do linho. É fonte de fibras e “gorduras boas”, como ômega 3 e 6. Contém ainda minerais como magnésio, fósforo e ferro."
+  ],
+  "ingredientes": "Sementes de linhaça dourada.",
+  "alergicos": "ALÉRGICOS: PODE CONTER AMÊNDOA, CASTANHA DE CAJU, CASTANHA DO PARÁ E SOJA. NÃO CONTÉM GLÚTEN.",
+  "porcao": "15 g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "15 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "520",
+     "78",
+     "4"
+    ],
+    [
+     "Carboidratos (g)",
+     "29",
+     "4,3",
+     "1"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "1,5",
+     "0,2",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "20",
+     "3",
+     "6"
+    ],
+    [
+     "Gorduras totais (g)",
+     "42",
+     "6,3",
+     "10"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "3,6",
+     "0,5",
+     "3"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Gorduras monoinsaturadas (g)",
+     "8",
+     "1,1",
+     "6"
+    ],
+    [
+     "Gorduras poli-insaturadas (g)",
+     "29",
+     "4,3",
+     "22"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "27",
+     "4",
+     "16"
+    ],
+    [
+     "Sódio (mg)",
+     "10",
+     "1,5",
+     "0"
+    ],
+    [
+     "Magnésio (mg)",
+     "406",
+     "61",
+     "15"
+    ],
+    [
+     "Fósforo (mg)",
+     "642",
+     "96",
+     "14"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolo-de-banana-com-aveia-2",
+   "pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+   "bolo-de-banana-com-aveia",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/linhaca-dourada/",
+  "imagem": "/img/pacote-linhaca-dourada-720.webp"
+ },
+ {
+  "slug": "linhaca-marrom",
+  "nome": "Linhaça",
+  "variante": "Marrom",
+  "nomeCompleto": "Linhaça Marrom",
+  "cor": "#B50D34",
+  "linhas": [
+   "sem-gluten",
+   "cereais-e-farinhas"
+  ],
+  "selos": [
+   "Vegano",
+   "Sem Glúten",
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Saco Plástico de 200g",
+  "descricao": [
+   "A linhaça marrom é a semente do linho. É fonte de fibras e “gorduras boas”, como ômega 3 e 6. Fornece ainda minerais como magnésio, fósforo e ferro."
+  ],
+  "ingredientes": "Sementes de linhaça marrom.",
+  "alergicos": "ALÉRGICOS: PODE CONTER AMÊNDOA, CASTANHA DE CAJU, CASTANHA DO PARÁ E SOJA. NÃO CONTÉM GLÚTEN.",
+  "porcao": "15g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "15 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kg)",
+     "534",
+     "80",
+     "4"
+    ],
+    [
+     "Carboidratos (g)",
+     "29",
+     "4,3",
+     "1"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "1,5",
+     "0,2",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "18",
+     "2,7",
+     "5"
+    ],
+    [
+     "Gorduras totais (g)",
+     "42",
+     "6,3",
+     "10"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "3,6",
+     "0,5",
+     "3"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Gorduras monoinsaturadas (g)",
+     "8",
+     "1,1",
+     "6"
+    ],
+    [
+     "Gorduras poli-insaturadas (g)",
+     "29",
+     "4,3",
+     "22"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "27",
+     "4",
+     "16"
+    ],
+    [
+     "Sódio (mg)",
+     "30",
+     "4,5",
+     "18"
+    ],
+    [
+     "Magnésio (mg)",
+     "392",
+     "59",
+     "14"
+    ],
+    [
+     "Fósforo (mg)",
+     "642",
+     "96",
+     "14"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolo-de-banana-com-aveia-2",
+   "pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+   "bolo-de-banana-com-aveia",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/linhaca-marrom/",
+  "imagem": "/img/pacote-linhaca-marrom-720.webp"
+ },
+ {
+  "slug": "semente-de-chia",
+  "nome": "Semente",
+  "variante": "de Chia",
+  "nomeCompleto": "Semente de Chia",
+  "cor": "#ED3C3A",
+  "linhas": [
+   "sem-gluten",
+   "cereais-e-farinhas"
+  ],
+  "selos": [
+   "Sem Glúten",
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Saco Plástico de 200g",
+  "descricao": [
+   "Chamada de “o presente dos Andes”, a semente de chia é reconhecida por seu valor nutricional desde os primeiros habitantes das Américas. É rica em fibras e fonte de minerais como fósforo, magnésio, manganês e selênio. Fornece ainda “gorduras saudáveis”, tais como ômega 3 e 6."
+  ],
+  "ingredientes": "Grãos de chia preta.",
+  "alergicos": "ALÉRGICOS: PODE CONTER AMÊNDOA, CASTANHA DE CAJU, CASTANHA DO PARÁ E SOJA. NÃO CONTÉM GLÚTEN.",
+  "porcao": "15 g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "15 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "382",
+     "57",
+     "3"
+    ],
+    [
+     "Carboidratos (g)",
+     "2,2",
+     "0,3",
+     "0"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "19",
+     "2,8",
+     "6"
+    ],
+    [
+     "Gorduras totais (g)",
+     "33",
+     "5",
+     "8"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "3,3",
+     "0,5",
+     "3"
+    ],
+    [
+     "Gorduras monoinsaturadas (g)",
+     "2,1",
+     "0,3",
+     "2"
+    ],
+    [
+     "Ômega 9 (g)",
+     "2,1",
+     "0,3",
+     ""
+    ],
+    [
+     "Gorduras poli-insaturadas (g)",
+     "28",
+     "4,2",
+     "20"
+    ],
+    [
+     "Ômega 6 (g)",
+     "6",
+     "1",
+     "6"
+    ],
+    [
+     "Ômega 3 (mg)",
+     "18936",
+     "2840",
+     "71"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "32",
+     "4,9",
+     "20"
+    ],
+    [
+     "Sódio (mg)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Cobre (mg)",
+     "1400",
+     "210",
+     "23"
+    ],
+    [
+     "Ferro (mg)",
+     "0,2",
+     "0,9",
+     "7"
+    ],
+    [
+     "Fósforo (mg)",
+     "640",
+     "96",
+     "14"
+    ],
+    [
+     "Manganês (mg)",
+     "5",
+     "0,7",
+     "25"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolo-de-banana-com-aveia-2",
+   "pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+   "bolo-de-banana-com-aveia",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/semente-de-chia/",
+  "imagem": "/img/pacote-semente-de-chia-720.webp"
+ },
+ {
+  "slug": "semente-de-girassol",
+  "nome": "Semente",
+  "variante": "de Girassol",
+  "nomeCompleto": "Semente de Girassol",
+  "cor": "#EE9800",
+  "linhas": [
+   "sem-gluten",
+   "cereais-e-farinhas"
+  ],
+  "selos": [
+   "Sem Glúten"
+  ],
+  "apresentacao": "Saco Plástico de 200g",
+  "descricao": [
+   "Cultivado pelos povos indígenas desde 3.000 a.C., o girassol é extremamente popular em todo o mundo. Suas sementes contêm ácidos graxos como ômega 3 e 6, além de vitaminas e minerais."
+  ],
+  "ingredientes": "Sementes descascadas de girassol.",
+  "alergicos": "ALÉRGICOS: PODE CONTER AMÊNDOA, CASTANHA-DE-CAJU, CASTANHA-DO-PARÁ E SOJA. NÃO CONTÉM GLÚTEN.",
+  "porcao": "15 g (1 colher de sopa)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "15 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "570",
+     "86",
+     "4"
+    ],
+    [
+     "Carboidratos (g)",
+     "19",
+     "2,8",
+     "1"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "2,6",
+     "0,3",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "23",
+     "3,4",
+     "7"
+    ],
+    [
+     "Gorduras totais (g)",
+     "50",
+     "7,4",
+     "11"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "5",
+     "0,7",
+     "4"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "11",
+     "1,5",
+     "6"
+    ],
+    [
+     "Sódio (mg)",
+     "3",
+     "0,4",
+     "0"
+    ],
+    [
+     "Vitamina E (mg)",
+     "35",
+     "5,1",
+     "35"
+    ],
+    [
+     "Ferro (mg)",
+     "6,7",
+     "1",
+     "7"
+    ],
+    [
+     "Fósforo (mg)",
+     "706",
+     "106",
+     "15"
+    ],
+    [
+     "Magnésio (mg)",
+     "354",
+     "53",
+     "13"
+    ],
+    [
+     "Selênio (µg)",
+     "59",
+     "8,9",
+     "15"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolo-de-banana-com-aveia-2",
+   "pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+   "bolo-de-banana-com-aveia",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/semente-de-girassol/",
+  "imagem": "/img/pacote-semente-de-girassol-720.webp"
+ },
+ {
+  "slug": "proteina-de-soja",
+  "nome": "Proteína de Soja",
+  "variante": "",
+  "nomeCompleto": "Proteína de Soja",
+  "cor": "#009079",
+  "linhas": [
+   "sem-gluten",
+   "cereais-e-farinhas"
+  ],
+  "selos": [
+   "Sem Glúten",
+   "Fonte de Fibras"
+  ],
+  "apresentacao": "Saco Plástico de 350g",
+  "descricao": [
+   "A proteína texturizada de soja é um alimento muito versátil. Por ser rica em proteínas, torna-se uma ótima opção para quem busca uma fonte alternativa aos alimentos de origem animal. Além disso, é rica em fibras e possui baixo teor de gorduras, contribuindo assim para um estilo de vida mais saudável."
+  ],
+  "ingredientes": "Farinha desengordurada de soja (Agrobacterium tumefaciens; Arabidopsis thaliana; Bacillus thuringinensis e Streptomyces viridochromogene).",
+  "alergicos": "ALÉRGICOS, CONTÉM DERIVADO DE SOJA. PODE CONTER AMÊNDOA, CASTANHA DE CAJU E CASTANHA DO PARÁ. NÃO CONTÉM GLÚTEN.",
+  "porcao": "50 g (1/4 xícara de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "50 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "340",
+     "170",
+     "9"
+    ],
+    [
+     "Carboidratos (g)",
+     "32",
+     "16",
+     "5"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "16",
+     "0,8",
+     ""
+    ],
+    [
+     "Açúcares adicionados (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Proteínas (g)",
+     "52",
+     "26",
+     "35"
+    ],
+    [
+     "Gorduras totais (g)",
+     "1,2",
+     "0,6",
+     "1"
+    ],
+    [
+     "Gorduras Saturadas (g)",
+     "0,2",
+     "0,1",
+     "1"
+    ],
+    [
+     "Gorduras trans (g)",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Fibras alimentares (g)",
+     "16",
+     "8",
+     "32"
+    ],
+    [
+     "Sódio (mg)",
+     "20",
+     "10",
+     "0"
+    ],
+    [
+     "Cálcio (mg)",
+     "340",
+     "170",
+     "21"
+    ],
+    [
+     "Ferro (mg)",
+     "8",
+     "4",
+     "28"
+    ]
+   ]
+  },
+  "receitas": [
+   "bolo-de-banana-com-aveia-2",
+   "pizza-fit-de-frigideira-com-massa-de-frango-e-farinha-de-aveia-ws",
+   "bolo-de-banana-com-aveia",
+   "bolinho-fit-de-banana-na-frigideira",
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/proteina-de-soja/",
+  "imagem": "/img/pacote-proteina-de-soja-720.webp"
+ },
+ {
+  "slug": "acucar-mascavo",
+  "nome": "Açúcar",
+  "variante": "Mascavo",
+  "nomeCompleto": "Açúcar Mascavo",
+  "cor": "#311B09",
+  "linhas": [
+   "acucar-mascavo"
+  ],
+  "selos": [
+   "Sem Glúten",
+   "Livre de Gordura Trans"
+  ],
+  "apresentacao": "",
+  "descricao": [
+   "O açúcar mascavo é um tipo de açúcar minimamente processado, extraído da cana-de-açúcar, que mantém intactos os seus nutrientes naturais.",
+   "Ao contrário do açúcar refinado, ele não passa por processos de branqueamento ou adição de aditivos químicos, o que o torna uma opção mais saudável para adoçar receitas, sucos, cafés e chás."
+  ],
+  "ingredientes": "Açúcar mascavo integral.",
+  "alergicos": "ALÉRGICOS: PODE CONTER AMÊNDOA, CASTANHA-DE-CAJU, CASTANHA-DO-PARÁ E SOJA. NÃO CONTÉM GLÚTEN.",
+  "porcao": "5g (1 colher de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "5 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "380",
+     "19",
+     "1"
+    ],
+    [
+     "Carboidratos (g)",
+     "98",
+     "4,9",
+     "2"
+    ],
+    [
+     "Açúcares Totais (g)",
+     "97",
+     "4,8",
+     ""
+    ]
+   ]
+  },
+  "receitas": [
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "sorvete-natural-de-frutas"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/acucar-mascavo/",
+  "imagem": "/img/pacote-acucar-mascavo-720.webp"
+ },
+ {
+  "slug": "acucar-demerara",
+  "nome": "Açúcar",
+  "variante": "Demerara",
+  "nomeCompleto": "Açúcar Demerara",
+  "cor": "#136E08",
+  "linhas": [
+   "acucar-mascavo"
+  ],
+  "selos": [
+   "Sem Glúten"
+  ],
+  "apresentacao": "500g",
+  "descricao": [
+   "O açúcar demerara é uma alternativa mais saudável para substituição do açúcar branco. Por ser menos processado, apresenta características nutricionais semelhantes ao açúcar mascavo. Entretanto, sua cor é mais clara e seu sabor é mais suave, o que o torna ideal para suas receitas preferidas. Experimente!"
+  ],
+  "ingredientes": "Açúcar demerara.",
+  "alergicos": "ALÉRGICOS: PODE CONTER AMÊNDOA, CASTANHA DE CAJU, CASTANHA DO PARÁ, NOZES E SOJA. NÃO CONTÉM GLÚTEN.",
+  "porcao": "5 g (1 colher de chá)",
+  "tabela": {
+   "cab": [
+    "100 g",
+    "5 g",
+    "%VD*"
+   ],
+   "linhas": [
+    [
+     "Valor energético (kcal)",
+     "400",
+     "20",
+     "1"
+    ],
+    [
+     "Carboidratos (g)",
+     "100",
+     "5",
+     "2"
+    ],
+    [
+     "Açúcares totais (g)",
+     "100",
+     "5",
+     ""
+    ]
+   ]
+  },
+  "receitas": [
+   "bolinho-de-chocolate-fit-de-microondas",
+   "acai-proteico-com-granola-zero-acucar-ws",
+   "bolinho-fit-de-banana",
+   "receita-overnight-ws-naturais",
+   "pao-proteico-de-aveia-ws-naturais",
+   "sorvete-natural-de-frutas"
+  ],
+  "verso": false,
+  "link_antigo": "https://wsnaturais.com.br/produto/acucar-demerara/",
+  "imagem": "/img/pacote-acucar-demerara-720.webp"
+ }
+]

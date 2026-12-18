@@ -1,0 +1,28 @@
+/* Fale com a gente: a frase com lacunas é o formulário */
+html:not(.js) .contato__caminhos, html:not(.js) .frase { display: none; }
+.contato { padding-bottom: clamp(72px, 10vw, 140px); display: grid; gap: 32px; }
+.contato__caminhos { display: flex; gap: 10px; flex-wrap: wrap; }
+.contato__caminhos .filtro { font-size: 1.05rem; padding: 10px 22px; }
+.contato__caminhos .filtro[aria-pressed='true'] { background: transparent; color: var(--azul); border-width: 2px; }
+.frase[hidden] { display: none; }
+.frase { background: var(--azul); color: var(--creme); border-radius: 40px; padding: clamp(28px, 5vw, 64px); display: grid; gap: 22px; }
+.frase__titulo { font-size: clamp(1.8rem, 3.6vw, 3rem); text-transform: uppercase; }
+.frase__titulo span { display: block; margin-top: 10px; font: 400 1.05rem/1.5 var(--texto); text-transform: none; letter-spacing: 0; max-width: 60ch; }
+.frase__texto { font: 600 clamp(1.4rem, 2.8vw, 2.4rem)/1.6 var(--texto); margin: 0; max-width: 32ch; }
+.frase input, .frase select, .frase textarea { font: inherit; color: var(--verde); background: transparent; border: 0; border-bottom: 2px dashed #B0E696AA; padding: 0 4px; max-width: 100%; }
+.frase select { field-sizing: content; max-width: min(100%, 15em); appearance: none; padding-right: 22px; background: linear-gradient(45deg, transparent 50%, var(--verde) 50%) right 8px top 58% / 7px 7px no-repeat, linear-gradient(-45deg, transparent 50%, var(--verde) 50%) right 2px top 58% / 7px 7px no-repeat; }
+.frase select option { color: var(--azul); }
+.frase input::placeholder, .frase textarea::placeholder { color: #F6FBEFB0; }
+.frase input:focus, .frase select:focus, .frase textarea:focus { outline: none; border-bottom-style: solid; border-bottom-color: var(--verde); }
+.frase__caixa textarea { width: 100%; font: 400 1.15rem/1.5 var(--texto); border: 2px dashed #B0E696AA; border-radius: 20px; padding: 14px 18px; resize: vertical; }
+.frase__fim { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.frase .botao { --cor-botao: var(--creme); --cor-letra: var(--azul); }
+.frase .botao--contorno { color: var(--creme); }
+.frase__estado { margin: 0; flex-basis: 100%; min-height: 1.6em; }
+.frase__estado[data-tipo='falta'] { color: #FFD9CC; font-weight: 600; }
+.frase__estado[data-tipo='ok'] { color: var(--verde); font-weight: 600; }
+.frase__estado a { color: inherit; }
+.contato__direto { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 48px; }
+.contato__direto p { margin: 0; display: grid; gap: 2px; }
+.contato__direto strong { font-size: .85rem; color: var(--azul-texto-suave); font-weight: 600; }
+@media (max-width: 860px) { .contato__direto { grid-template-columns: 1fr; } .frase { border-radius: 28px; } }

@@ -1,0 +1,68 @@
+/* A WS: a câmera recua da placa até a fábrica, missão/visão/valores, a estrada, o trilho do esporte, o vídeo. */
+.cabeca__titulo .variante { display: block; text-transform: none; letter-spacing: 0; font-size: .5em; color: var(--azul-texto-suave); margin-top: .1em; }
+.aws__abre { max-width: 44ch; font-size: clamp(1.1rem, 1.7vw, 1.4rem); margin: 8px 0 0; }
+
+/* Câmera recua (preso, 2 telas no computador, 1,5 no celular) */
+.recua { position: relative; background: var(--azul); color: var(--creme); margin-top: clamp(32px, 5vw, 64px); }
+.recua__palco { position: relative; overflow: hidden; }
+.recua__foto { width: 100%; height: auto; }
+.recua__texto { padding: 32px var(--margem) 8px; }
+.recua__texto h2 { font-size: clamp(1.8rem, 3.6vw, 3.4rem); text-transform: uppercase; max-width: 20ch; margin-bottom: 14px; }
+.recua__texto p { max-width: 42ch; }
+.recua__legenda { padding: 0 var(--margem) 32px; margin: 0; font-size: .9rem; }
+.movimento .recua { height: 300svh; }
+.movimento .recua__palco { position: sticky; top: 0; height: 100svh; }
+.movimento .recua__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.movimento .recua__palco::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #001A7DE0 0%, #001A7D00 55%); pointer-events: none; }
+.movimento .recua__texto { position: absolute; z-index: 1; left: 0; bottom: 64px; opacity: 0; }
+.movimento .recua__legenda { position: absolute; z-index: 1; right: 0; bottom: 24px; opacity: 0; text-align: right; }
+
+.cuidado { padding-top: clamp(72px, 10vw, 140px); padding-bottom: clamp(48px, 6vw, 80px); display: grid; gap: 24px; }
+.cuidado__frase { font: 800 clamp(1.8rem, 4vw, 3.6rem)/1.02 var(--titulo); letter-spacing: -.02em; max-width: 24ch; margin: 0; text-transform: uppercase; }
+.cuidado__apoio { max-width: 52ch; font-size: 1.1rem; color: var(--azul-texto-suave); margin: 0; }
+
+.mvv { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px); padding-bottom: clamp(72px, 10vw, 140px); }
+.mvv__item { display: grid; gap: 12px; align-content: start; border-top: 2px solid var(--azul); padding-top: 24px; }
+.mvv__item img { width: 72px; height: 72px; }
+.mvv__item h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); text-transform: uppercase; }
+.mvv__item p { margin: 0; font-size: 1.08rem; }
+
+.estrada { display: grid; grid-template-columns: 62fr 38fr; grid-template-rows: auto auto; gap: 12px; padding: 0 12px clamp(72px, 10vw, 140px); }
+.estrada figure { margin: 0; overflow: hidden; border-radius: 32px; }
+.estrada img { width: 100%; height: 100%; object-fit: cover; }
+.estrada__grande { grid-row: span 2; aspect-ratio: 4 / 3.4; }
+
+.esporte { background: var(--azul); color: var(--creme); padding: clamp(72px, 10vw, 140px) 0; }
+.esporte__cabeca { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+.esporte__cabeca h2 { font-size: clamp(2rem, 4.6vw, 4.2rem); text-transform: uppercase; max-width: 20ch; }
+.esporte__dica { margin: 0; font-family: var(--variante); font-size: 1.8rem; color: var(--verde); }
+.esporte__trilho { list-style: none; margin: 0; padding: 0 var(--margem) 12px; display: flex; gap: clamp(16px, 2.4vw, 32px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem); scrollbar-color: var(--verde) transparent; }
+.esporte__item { flex: 0 0 min(84vw, 44vw); min-width: 280px; scroll-snap-align: start; display: grid; gap: 10px; align-content: start; }
+.esporte__item img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; }
+.esporte__item h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); text-transform: uppercase; margin-top: 8px; }
+.esporte__item p { margin: 0; max-width: 46ch; }
+.esporte__item a { font-weight: 600; color: var(--verde); }
+
+.video { padding-top: clamp(72px, 10vw, 140px); padding-bottom: clamp(48px, 6vw, 80px); display: grid; gap: 28px; }
+.video h2 { font-size: clamp(2.4rem, 6vw, 5.4rem); text-transform: uppercase; }
+.video__quadro { position: relative; border-radius: 36px; overflow: hidden; background: var(--azul); }
+.video__quadro video { width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
+.video__tocar { position: absolute; left: 50%; top: 50%; translate: -50% -50%; --cor-botao: var(--creme); --cor-letra: var(--azul); font-size: 1.1rem; padding: 1em 1.8em; }
+
+.raizes { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(72px, 10vw, 140px); }
+.raizes img { width: 100%; border-radius: 32px; aspect-ratio: 3 / 2; object-fit: cover; }
+.raizes h2 { font-size: clamp(2.2rem, 5vw, 4.4rem); text-transform: uppercase; margin-bottom: 18px; }
+.raizes a { font-weight: 600; }
+
+.governanca { padding-bottom: clamp(72px, 10vw, 140px); border-top: 2px solid var(--azul); padding-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.governanca h2 { font-size: clamp(2rem, 4vw, 3.4rem); text-transform: uppercase; }
+.governanca ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 1.15rem; font-weight: 600; }
+
+@media (max-width: 860px) {
+  .movimento .recua { height: 250svh; }
+  .mvv { grid-template-columns: 1fr; }
+  .estrada { grid-template-columns: 1fr; }
+  .estrada__grande { grid-row: auto; aspect-ratio: 4 / 3; }
+  .esporte__item { flex-basis: 84vw; }
+  .raizes, .governanca { grid-template-columns: 1fr; }
+}

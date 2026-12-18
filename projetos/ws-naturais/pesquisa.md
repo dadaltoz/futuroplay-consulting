@@ -11,7 +11,7 @@
 - Saber o que tem dentro: ingredientes, alérgicos, açúcar, fibra, proteína.
 - Restrição atendida sem drama: sem glúten, vegano, zero adição de açúcar.
 - Momentos: café da manhã, lanche, pós-treino, receita.
-- Palavras do ofício: granola, cluster/pedacinho, crocante, torradinha, integral, receita caseira, porção (40 g = 1/2 xícara), tabela nutricional, pouch, gôndola.
+- Palavras do ofício: granola, cluster/pedacinho, crocante, torradinha, integral, receita caseira, porção (40 g = 2/5 xícara de chá, no rótulo da Tradicional), tabela nutricional, pouch, gôndola.
 
 ## Concorrentes visitados (prints em `pesquisa/`)
 | Marca | O que vi | Abriu? |

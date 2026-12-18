@@ -1,0 +1,88 @@
+// O que toda aba faz: gaveta do celular, topo que some ao descer, surgir ao entrar,
+// e o painel escondido ?ajuste. Sem JavaScript, tudo continua visível e navegável.
+import '../estilo/base.css';
+import '../estilo/topo.css';
+import '../estilo/toque.css';
+
+document.documentElement.classList.add('js');
+export const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Gaveta de abas (celular). O botão "Abas" da barra de baixo aciona a mesma gaveta.
+const botao = document.querySelector('[data-abrir-menu]');
+const gaveta = document.querySelector('[data-gaveta]');
+const doPolegar = document.querySelector('[data-polegar-abas]');
+const topo = document.querySelector('[data-topo]');
+function abrirOuFechar(abrir) {
+  gaveta.hidden = !abrir;
+  [botao, doPolegar].forEach((b) => b && b.setAttribute('aria-expanded', String(abrir)));
+  document.body.style.overflow = abrir ? 'hidden' : '';
+  if (abrir) gaveta.querySelector('a')?.focus();
+}
+if (gaveta) {
+  [botao, doPolegar].forEach((b) => b && b.addEventListener('click', () => abrirOuFechar(gaveta.hidden)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gaveta.hidden) { abrirOuFechar(false); (doPolegar || botao)?.focus(); } });
+}
+
+// Topo: some quando a pessoa desce, volta quando sobe
+let ultimo = scrollY;
+addEventListener('scroll', () => {
+  if (!topo) return;
+  const y = scrollY;
+  topo.classList.toggle('escondido', y > 200 && y > ultimo);
+  ultimo = y;
+}, { passive: true });
+
+// Topo sobre fundo escuro: troca o logo azul pelo claro (trechos marcados com data-fundo="escuro")
+function conferirFundo() {
+  if (!topo) return;
+  const el = document.elementsFromPoint(innerWidth / 2, 44).find((x) => !topo.contains(x) && x.closest('[data-fundo]'));
+  topo.classList.toggle('sobre-escuro', !!el && el.closest('[data-fundo]').dataset.fundo === 'escuro');
+}
+addEventListener('scroll', conferirFundo, { passive: true });
+addEventListener('load', conferirFundo);
+conferirFundo();
+export { conferirFundo };
+
+// Surgir ao entrar
+const surge = document.querySelectorAll('.surge');
+if ('IntersectionObserver' in window && !movimentoReduzido) {
+  const io = new IntersectionObserver((itens) => itens.forEach((i) => { if (i.isIntersecting) { i.target.classList.add('dentro'); io.unobserve(i.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  surge.forEach((s) => io.observe(s));
+} else surge.forEach((s) => s.classList.add('dentro'));
+
+// Cor de letra que dá leitura sobre a cor do pacote (creme ou azul, o que tiver mais contraste)
+function luminancia(hex) {
+  const [r, g, b] = hex.match(/\w\w/g).map((x) => parseInt(x, 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+export function letraSobre(hex) {
+  const L = luminancia(hex);
+  const comCreme = (luminancia('F6FBEF') + 0.05) / (L + 0.05);
+  const comAzul = (L + 0.05) / (luminancia('001A7D') + 0.05);
+  return comCreme >= comAzul ? 'var(--creme)' : 'var(--azul)';
+}
+// REPINTAR: a página (ou um trecho) toma a cor do pacote
+export function repintar(el, hex) {
+  el.style.setProperty('--pacote', hex);
+  el.style.setProperty('--sobre-pacote', letraSobre(hex.replace('#', '')));
+}
+
+// Progresso de um trecho preso (0 no começo, 1 no fim)
+export function progresso(secao) {
+  const r = secao.getBoundingClientRect();
+  const total = r.height - innerHeight;
+  return total <= 0 ? 0 : Math.min(1, Math.max(0, -r.top / total));
+}
+
+// Painel escondido: com ?ajuste no endereço, muda ao vivo duração, curva e tempo da troca de cor
+if (new URLSearchParams(location.search).has('ajuste')) {
+  const p = document.createElement('div');
+  p.className = 'ajuste';
+  p.innerHTML = `<strong>Ajuste do movimento</strong>
+    <label>Duração <input type="range" min="0.2" max="1.4" step="0.05" value="0.55" data-var="--dur" data-un="s"></label>
+    <label>Troca de cor <input type="range" min="0.2" max="1.6" step="0.05" value="0.7" data-var="--dur-cor" data-un="s"></label>
+    <label>Curva <select data-var="--curva"><option value="cubic-bezier(.2,.8,.2,1)">macia</option><option value="cubic-bezier(.7,0,.2,1)">firme</option><option value="linear">linear</option></select></label>`;
+  p.style.cssText = 'position:fixed;z-index:999;right:12px;top:90px;background:#fff;color:#001A7D;padding:12px 14px;border-radius:12px;font:13px/1.6 system-ui;display:grid;gap:4px;box-shadow:0 6px 24px #0003';
+  p.addEventListener('input', (e) => { const t = e.target; document.documentElement.style.setProperty(t.dataset.var, t.value + (t.dataset.un || '')); });
+  document.body.append(p);
+}

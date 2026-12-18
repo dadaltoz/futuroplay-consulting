@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fale com a gente · WS Naturais</title>
+<meta name="description" content="Revenda, SAC e Ouvidoria da WS Naturais. Monte a sua mensagem e mande pelo WhatsApp ou por e-mail.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#001A7D">
+<link rel="icon" href="/img/selo-ws.png">
+</head>
+<body class="pagina-contato">
+<!--cabecalho:contato-->
+<main id="conteudo">
+  <section class="cabeca miolo">
+    <h1 class="cabeca__titulo">Fale com <span class="variante">a gente</span></h1>
+    <p class="cabeca__texto">Sua opinião é muito importante para nós. Escolha o assunto, complete a frase e a mensagem sai pronta.</p>
+  </section>
+
+  <section class="contato miolo" aria-label="Escolha o assunto e monte a mensagem">
+    <div class="contato__caminhos" role="tablist" aria-label="Assunto">
+      <button type="button" role="tab" class="filtro" data-toque="acender" id="aba-revender" aria-controls="revender" aria-selected="true" aria-pressed="true" data-caminho="revender">Revender</button>
+      <button type="button" role="tab" class="filtro" data-toque="acender" id="aba-sac" aria-controls="sac" aria-selected="false" aria-pressed="false" data-caminho="sac">SAC</button>
+      <button type="button" role="tab" class="filtro" data-toque="acender" id="aba-ouvidoria" aria-controls="ouvidoria" aria-selected="false" aria-pressed="false" data-caminho="ouvidoria">Ouvidoria</button>
+    </div>
+
+    <!-- REVENDER: vai para o WhatsApp do comercial -->
+    <form class="frase" id="revender" role="tabpanel" aria-labelledby="aba-revender" data-frase="whatsapp" novalidate>
+      <h2 class="frase__titulo">Revenda os produtos WS Naturais! <span>Fale diretamente com nossa equipe comercial.</span></h2>
+      <p class="frase__texto">
+        Olá, WS Naturais! Meu nome é
+        <label><span class="visivel-so-leitor">Seu nome</span><input name="nome" required autocomplete="name" placeholder="seu nome" size="12"></label>,
+        e quero revender
+        <label><span class="visivel-so-leitor">Produto</span><select name="produto" data-produtos><option value="os produtos WS">os produtos WS</option></select></label>
+        em
+        <label><span class="visivel-so-leitor">Cidade e estado</span><input name="cidade" required autocomplete="address-level2" placeholder="cidade e estado" size="14"></label>.
+        Meu negócio é
+        <label><span class="visivel-so-leitor">Tipo de negócio</span><input name="negocio" placeholder="mercado, empório, distribuidora…" size="20"></label>.
+      </p>
+      <div class="frase__fim">
+        <button class="botao" data-toque="abrir" type="submit">Montar minha mensagem no WhatsApp</button>
+        <p class="frase__estado" data-estado aria-live="polite"></p>
+      </div>
+    </form>
+
+    <!-- SAC -->
+    <form class="frase" id="sac" role="tabpanel" aria-labelledby="aba-sac" data-frase="escolha" hidden novalidate>
+      <h2 class="frase__titulo">SAC <span>Se você tem alguma sugestão, dúvida, crítica ou elogio, conte para a gente.</span></h2>
+      <p class="frase__texto">
+        Olá, WS Naturais! Meu nome é
+        <label><span class="visivel-so-leitor">Seu nome</span><input name="nome" required autocomplete="name" placeholder="seu nome" size="12"></label>
+        e quero falar sobre
+        <label><span class="visivel-so-leitor">Produto</span><select name="produto" data-produtos><option value="um produto WS">um produto WS</option></select></label>:
+      </p>
+      <label class="frase__caixa"><span class="visivel-so-leitor">Sua mensagem</span><textarea name="mensagem" required rows="4" placeholder="escreva aqui a sua sugestão, dúvida, crítica ou elogio"></textarea></label>
+      <div class="frase__fim">
+        <button class="botao" data-toque="abrir" type="submit" data-canal="whatsapp">Mandar no WhatsApp</button>
+        <button class="botao botao--contorno" type="submit" data-canal="email">Mandar por e-mail</button>
+        <p class="frase__estado" data-estado aria-live="polite"></p>
+      </div>
+    </form>
+
+    <!-- OUVIDORIA -->
+    <form class="frase" id="ouvidoria" role="tabpanel" aria-labelledby="aba-ouvidoria" data-frase="email" data-assunto="Ouvidoria" hidden novalidate>
+      <h2 class="frase__titulo">Ouvidoria <span>O trabalho da Ouvidoria traduz o compromisso da WS Naturais com a transparência e a busca incessante pela qualidade dos seus serviços.</span></h2>
+      <p class="frase__texto">
+        Meu nome é
+        <label><span class="visivel-so-leitor">Seu nome</span><input name="nome" required autocomplete="name" placeholder="seu nome" size="12"></label>
+        e quero registrar:
+      </p>
+      <label class="frase__caixa"><span class="visivel-so-leitor">O que você quer registrar</span><textarea name="mensagem" required rows="5" placeholder="conte o que aconteceu"></textarea></label>
+      <div class="frase__fim">
+        <button class="botao" data-toque="abrir" type="submit">Mandar por e-mail</button>
+        <p class="frase__estado" data-estado aria-live="polite"></p>
+      </div>
+    </form>
+
+    <!-- Os contatos diretos ficam sempre à vista (e funcionam sem JavaScript) -->
+    <div class="contato__direto">
+      <p><strong>Telefone</strong><a href="tel:+552733735705">(27) 3373-5705</a></p>
+      <p><strong>E-mail</strong><a href="mailto:sac@wsnaturais.com.br">sac@wsnaturais.com.br</a></p>
+      <p><strong>Endereço</strong>Rua Artur Pinto Santana, 414, Bairro Interlagos, Linhares - ES</p>
+    </div>
+  </section>
+</main>
+<!--rodape-->
+<script type="module" src="/src/paginas/contato.js"></script>
+</body>
+</html>

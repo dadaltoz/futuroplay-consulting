@@ -1,0 +1,59 @@
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource/caveat/600.css';
+@import '@fontsource/golos-text/400.css';
+@import '@fontsource/golos-text/600.css';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+body { margin: 0; background: var(--creme); color: var(--azul); font: 400 1.0625rem/1.6 var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: .95; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border-radius: 6px; }
+.pular { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--azul); color: var(--creme); padding: 10px 16px; border-radius: var(--raio-pilula); }
+.pular:focus { left: 8px; }
+.visivel-so-leitor { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Textos */
+.variante { font-family: var(--variante); font-weight: 600; letter-spacing: 0; line-height: 1; }
+.apoio { color: var(--azul-texto-suave); font-size: .95rem; }
+.nota { font-size: .8rem; line-height: 1.45; }
+.miolo { padding-inline: var(--margem); }
+
+/* Botões: um principal (cheio) e um secundário (contorno) por tela */
+.botao { --cor-botao: var(--azul); --cor-letra: var(--creme); position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: .6em; min-height: 48px; padding: .75em 1.4em; border-radius: var(--raio-pilula); background: var(--cor-botao); color: var(--cor-letra); font: 600 1rem/1.1 var(--texto); text-decoration: none; border: 2px solid var(--cor-botao); cursor: pointer; }
+.botao--contorno { background: transparent; color: var(--cor-botao); }
+.botao--claro { --cor-botao: var(--creme); --cor-letra: var(--azul); }
+.botao .seta { width: 1.1em; height: 1.1em; flex: none; }
+
+/* Surgir ao entrar (só com JS; sem JS tudo aparece) */
+.js .surge { opacity: 0; transform: translateY(24px); transition: opacity var(--dur) var(--curva), transform var(--dur) var(--curva); }
+.js .surge.dentro { opacity: 1; transform: none; }
+
+/* Chips de selo */
+.selos { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.selos li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--raio-pilula); border: 1.5px solid currentColor; font-size: .85rem; font-weight: 600; line-height: 1; }
+.selos img { width: 22px; height: 22px; }
+
+/* Marca de imagem ilustrativa */
+.ilustrativa { position: relative; }
+.ilustrativa::after { content: 'imagem ilustrativa'; position: absolute; right: 10px; bottom: 10px; font: 600 .7rem/1 var(--texto); color: var(--azul); background: var(--creme); padding: 5px 9px; border-radius: var(--raio-pilula); }
+
+/* Rodapé */
+.rodape { background: var(--azul); color: var(--creme); padding: clamp(48px, 8vw, 96px) var(--margem) 120px; display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; }
+.rodape h2 { font: 600 .95rem/1.2 var(--texto); margin-bottom: 12px; letter-spacing: 0; }
+.rodape p { font-size: .95rem; }
+.rodape a { text-decoration: none; }
+.rodape a:hover { text-decoration: underline; }
+.rodape__slogan { font-family: var(--variante); font-size: 2rem; line-height: 1; margin-top: 16px; }
+.rodape__fim { grid-column: 1 / -1; font-size: .8rem; border-top: 1px solid #FFFFFF55; padding-top: 20px; margin: 0; }
+@media (max-width: 900px) { .rodape { grid-template-columns: 1fr 1fr; } .rodape__marca { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .rodape { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+  .js .surge { opacity: 1; transform: none; }
+}

@@ -1,0 +1,188 @@
+/* Peças das abas Produtos, Receitas, Notícias e das páginas geradas (fichas, receitas, notícias).
+   Regras do DNA: nenhum cartão branco com sombra, uma cor de pacote por tela, o pacote é o maior elemento. */
+
+/* Nome de produto: nome em letra pesada + variante em cursiva, como no pacote */
+.nome-produto { display: flex; flex-direction: column; gap: .1em; font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1; }
+.nome-produto__nome { text-transform: uppercase; letter-spacing: -.01em; }
+.nome-produto .variante { font-size: 1.35em; color: var(--laranja-texto, currentColor); }
+.nome-produto--grande { font-size: clamp(2.6rem, 7vw, 6.4rem); }
+.nome-produto--grande .variante { font-size: .62em; margin-top: .08em; }
+
+/* Cabeça das abas de lista */
+.cabeca { padding-top: clamp(120px, 16vw, 200px); padding-bottom: clamp(24px, 4vw, 48px); display: grid; gap: 18px; }
+.cabeca__titulo { font-size: clamp(3.6rem, 13vw, 11rem); text-transform: uppercase; letter-spacing: -.035em; line-height: .85; }
+.cabeca__texto { max-width: 32ch; font-size: clamp(1.05rem, 1.5vw, 1.3rem); color: var(--azul-texto-suave); margin: 0; }
+.trilha { font-size: .9rem; margin: 0 0 14px; }
+.trilha a { text-decoration: none; border-bottom: 1px solid currentColor; }
+
+/* ---------------------------------------------------------------- vitrine (aba Produtos) */
+.vitrine { padding-bottom: clamp(64px, 9vw, 120px); }
+.vitrine__filtros { position: sticky; top: 0; z-index: 5; display: grid; gap: 10px; padding: 14px 0; background: var(--creme); }
+.vitrine__grupo { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.vitrine__grupo::-webkit-scrollbar { display: none; }
+.filtro { flex: none; min-height: 42px; padding: 8px 16px; border-radius: var(--raio-pilula); border: 1.5px solid var(--azul); background: transparent; color: var(--azul); font-weight: 600; font-size: .92rem; cursor: pointer; }
+.filtro[aria-pressed='true'] { background: var(--azul); color: var(--creme); }
+.filtro--selo { border-style: dashed; }
+.filtro--selo[aria-pressed='true'] { background: transparent; color: var(--azul); border-style: solid; }
+.vitrine__busca input { width: min(100%, 420px); min-height: 46px; padding: 10px 18px; border-radius: var(--raio-pilula); border: 1.5px solid var(--azul); background: var(--branco); color: var(--azul); font: inherit; }
+.vitrine__busca input::placeholder { color: var(--azul-texto-suave); }
+.vitrine__linha-texto { max-width: 52ch; margin: 18px 0 0; font-size: 1.05rem; }
+.vitrine__conta { margin: 22px 0 8px; font-weight: 600; }
+.vitrine__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(38vw, 230px), 1fr)); gap: clamp(28px, 4vw, 56px) clamp(16px, 2.4vw, 36px); }
+.vitrine__item a { display: grid; gap: 10px; text-decoration: none; }
+.vitrine__item[hidden] { display: none; }
+/* A janela em forma de feijão (a gota da marca) na cor do pacote, atrás do pacote */
+.vitrine__janela { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1.1; isolation: isolate; }
+.vitrine__janela::before { content: ''; position: absolute; inset: 14% 0 4%; z-index: -1; background: var(--pacote); opacity: .16; -webkit-mask: url(/img/formas/gota-1.png) center / contain no-repeat; mask: url(/img/formas/gota-1.png) center / contain no-repeat; transition: opacity var(--dur) var(--curva), transform var(--dur) var(--curva); }
+.vitrine__janela img { width: 78%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 18px #001A7D26); transition: transform var(--dur) var(--curva); }
+.vitrine__item a:hover .vitrine__janela::before, .vitrine__item a:focus-visible .vitrine__janela::before { opacity: .9; transform: scale(1.06); }
+.vitrine__item a:hover .vitrine__janela img { transform: translateY(-6px); }
+/* ACENDER: com um selo escolhido, a janela dos pacotes certos acende na cor do pacote */
+.vitrine.com-selo .vitrine__item .vitrine__janela::before { opacity: .9; }
+.vitrine__apresentacao { font-size: .9rem; color: var(--azul-texto-suave); }
+.vitrine__vazio { padding: 40px 0; font-size: 1.1rem; }
+.link { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; font-weight: 600; }
+
+/* ---------------------------------------------------------------- comparador */
+.comparar { background: var(--azul); color: var(--creme); padding: clamp(64px, 9vw, 128px) 0; }
+.comparar__titulo { font-size: clamp(2.4rem, 6vw, 5rem); text-transform: uppercase; }
+.comparar__titulo .variante { display: block; text-transform: none; color: var(--verde); font-size: .8em; }
+.comparar__texto { margin: 18px 0 28px; max-width: 46ch; }
+.comparar__escolha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; max-width: 760px; }
+.comparar__escolha label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; }
+.comparar__escolha select { width: 100%; min-height: 48px; padding: 8px 14px; border-radius: 14px; border: 0; background: var(--creme); color: var(--azul); font: inherit; font-weight: 600; max-width: 100%; }
+.comparar__resultado { margin-top: 36px; }
+.comparar__pacotes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; margin-bottom: 24px; }
+.comparar__pacote { display: grid; justify-items: center; gap: 10px; text-align: center; text-decoration: none; }
+.comparar__pacote img { height: clamp(150px, 26vw, 280px); width: auto; object-fit: contain; filter: drop-shadow(0 14px 20px #0006); }
+.comparar__tabela { width: 100%; max-width: 760px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.comparar__tabela th, .comparar__tabela td { padding: 11px 8px; border-bottom: 1px solid #F6FBEF33; text-align: right; }
+.comparar__tabela th:first-child { text-align: left; font-weight: 400; }
+.comparar__tabela thead th { font-weight: 600; font-size: .85rem; color: var(--verde); }
+.comparar__tabela td.mais { color: var(--verde); font-weight: 600; }
+.comparar__nota { font-size: .8rem; margin-top: 14px; max-width: 760px; }
+
+/* Faixa de revenda (verde broto) */
+.faixa-revenda { background: var(--verde); color: var(--azul); padding: clamp(56px, 8vw, 104px) 0; }
+.faixa-revenda .miolo { display: grid; gap: 14px; justify-items: start; }
+.faixa-revenda h2 { font-size: clamp(2rem, 5vw, 4rem); max-width: 16ch; }
+.faixa-revenda p { margin: 0 0 8px; font-size: 1.1rem; }
+.faixa-revenda .botao--contorno { --cor-botao: var(--azul); }
+
+/* ---------------------------------------------------------------- ficha */
+.ficha-topo { background: var(--pacote); color: var(--sobre-pacote); padding: clamp(110px, 12vw, 150px) var(--margem) clamp(40px, 6vw, 80px); display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(24px, 4vw, 64px); min-height: min(100svh, 980px); }
+.ficha-topo .trilha a { color: inherit; }
+.ficha-topo .nome-produto { margin-bottom: 22px; }
+.ficha-topo .selos { margin-bottom: 18px; }
+.ficha-topo .selos img { filter: none; background: var(--creme); border-radius: 50%; }
+.ficha-topo__apresentacao { font-weight: 600; margin-bottom: 26px; }
+.ficha-topo__botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.ficha-topo .botao--claro { --cor-botao: var(--sobre-pacote); --cor-letra: var(--pacote); }
+.botao--sobre { --cor-botao: var(--sobre-pacote); }
+.ficha-topo__pacote { margin: 0; display: grid; place-items: center; }
+.ficha-topo__pacote img { max-height: min(78svh, 760px); width: auto; filter: drop-shadow(0 30px 40px #0005); }
+.ficha { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); padding-top: clamp(56px, 8vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); align-items: start; }
+.ficha__sub { font-size: clamp(1.8rem, 3.4vw, 2.8rem); text-transform: uppercase; margin-bottom: 20px; }
+.ficha__col p { max-width: 60ch; }
+.ficha__ingredientes { font-size: 1.1rem; }
+.ficha__alergicos { border-left: 4px solid var(--laranja); padding: 4px 0 4px 16px; }
+.ficha__verso { grid-column: 1 / -1; margin: 0; display: grid; justify-items: center; gap: 10px; }
+.ficha__verso img { max-height: 70vh; width: auto; }
+.ficha__verso figcaption { font-size: .85rem; color: var(--azul-texto-suave); }
+.tabela-rolagem { overflow-x: auto; margin-top: 28px; }
+.tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.tabela caption { text-align: left; font-weight: 600; padding-bottom: 10px; }
+.tabela th, .tabela td { padding: 9px 8px; border-bottom: 1px solid #001A7D26; text-align: right; }
+.tabela tbody th { text-align: left; font-weight: 400; }
+.tabela thead th { font-weight: 600; }
+.trilho-receitas { list-style: none; padding: 0; margin: 0; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+.trilho-receitas li { flex: 0 0 min(70vw, 300px); scroll-snap-align: start; }
+.trilho-receitas a { display: grid; gap: 10px; text-decoration: none; font-weight: 600; }
+.trilho-receitas img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; width: 100%; }
+.ficha__receitas { padding-bottom: clamp(56px, 8vw, 112px); }
+.ficha__receitas h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); text-transform: uppercase; margin-bottom: 24px; max-width: 22ch; }
+.vizinhos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: clamp(56px, 8vw, 112px); }
+.vizinho { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; border-radius: 28px; background: var(--pacote); color: var(--sobre-pacote); text-decoration: none; font: 800 clamp(1rem, 1.8vw, 1.4rem)/1.05 var(--titulo); text-transform: uppercase; }
+.vizinho small { display: block; font: 600 .8rem/1.4 var(--texto); text-transform: none; }
+.vizinho img { height: 110px; width: auto; transition: transform var(--dur) var(--curva); }
+.vizinho:hover img { transform: translateY(-6px) rotate(-3deg); }
+.vizinho--prox { text-align: right; }
+
+/* ---------------------------------------------------------------- receitas (aba e página) */
+.receitas { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 80px); padding-bottom: clamp(64px, 9vw, 120px); }
+.palco-receita { position: sticky; top: 90px; height: calc(100svh - 120px); border-radius: 40px; background: var(--pacote, var(--azul)); display: grid; place-items: center; overflow: hidden; transition: background var(--dur-cor) var(--curva); }
+.palco-receita__pacote { grid-area: 1 / 1; max-height: 70%; width: auto; max-width: 70%; object-fit: contain; opacity: 0; transform: translateY(30px) rotate(-4deg); transition: opacity var(--dur) var(--curva), transform var(--dur) var(--curva); filter: drop-shadow(0 26px 34px #0005); }
+.palco-receita__pacote.ativo { opacity: 1; transform: none; }
+.palco-receita__legenda { position: absolute; left: 24px; right: 24px; bottom: 20px; margin: 0; color: var(--sobre-pacote, var(--creme)); font-weight: 600; }
+.receitas__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 3vw, 40px); }
+.receitas__item a { display: grid; grid-template-columns: minmax(120px, 260px) 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: center; text-decoration: none; }
+.receitas__item img, .receitas__sem-foto { aspect-ratio: 1; object-fit: cover; border-radius: 28px; width: 100%; }
+.receitas__sem-foto { display: grid; place-items: center; background: var(--pacote); }
+.receitas__sem-foto img { width: 62%; height: 80%; object-fit: contain; border-radius: 0; aspect-ratio: auto; }
+.receitas__texto { display: grid; gap: 8px; }
+.receitas__titulo { font: 800 clamp(1.4rem, 2.6vw, 2.3rem)/1 var(--titulo); text-transform: uppercase; letter-spacing: -.01em; }
+.receitas__leva { color: var(--azul-texto-suave); font-size: .95rem; }
+.receitas__item a:hover .receitas__titulo { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.receita__topo { background: var(--pacote); color: var(--sobre-pacote); padding-top: clamp(110px, 12vw, 150px); padding-bottom: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.receita__topo .trilha a { color: inherit; }
+.receita__topo h1 { font-size: clamp(2.2rem, 5.4vw, 4.8rem); text-transform: uppercase; }
+.receita__extra { margin: 18px 0 0; font-weight: 600; }
+.receita__foto { margin: 0; }
+.receita__foto img { width: 100%; border-radius: 36px; aspect-ratio: 1; object-fit: cover; }
+.receita__foto--pacote { display: grid; place-items: center; }
+.receita__foto--pacote img { aspect-ratio: auto; object-fit: contain; max-height: 60vh; width: auto; border-radius: 0; filter: drop-shadow(0 24px 30px #0005); }
+.leva { margin-top: 26px; }
+.leva__titulo { font-family: var(--variante); font-size: 1.8rem; margin: 0 0 6px; }
+.leva ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.leva li a { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: var(--raio-pilula); background: var(--creme); color: var(--azul); text-decoration: none; font-weight: 600; font-size: .92rem; }
+.leva li img { width: 40px; height: 48px; object-fit: contain; }
+.leva .leva__linha a { padding: 10px 16px; }
+.receita__texto { max-width: 760px; padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(48px, 7vw, 96px); }
+.receita__texto h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); text-transform: uppercase; margin: 36px 0 18px; }
+.receita__ingredientes { padding-left: 1.1em; display: grid; gap: 6px; }
+.receita__ingredientes li::marker { color: var(--laranja); }
+.receita__passos { counter-reset: passo; list-style: none; padding: 0; display: grid; gap: 18px; }
+.receita__passos li { counter-increment: passo; display: grid; grid-template-columns: 54px 1fr; gap: 12px; }
+.receita__passos li::before { content: counter(passo); font: 800 2.2rem/1 var(--titulo); color: var(--laranja-texto, var(--azul)); }
+.mais-receitas { padding-bottom: clamp(56px, 8vw, 112px); display: grid; gap: 16px; justify-items: start; }
+.mais-receitas h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); text-transform: uppercase; }
+.mais-receitas ul { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; font-size: 1.15rem; }
+
+/* ---------------------------------------------------------------- notícias */
+.destaque { padding-bottom: clamp(48px, 7vw, 96px); }
+.destaque a { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(20px, 4vw, 56px); align-items: center; text-decoration: none; }
+.destaque img { width: 100%; border-radius: 36px; aspect-ratio: 4 / 3; object-fit: cover; }
+.destaque__texto { display: grid; gap: 14px; }
+.destaque__titulo { font: 800 clamp(2rem, 4.4vw, 3.8rem)/.95 var(--titulo); text-transform: uppercase; letter-spacing: -.02em; }
+.linha-tempo { padding-bottom: clamp(64px, 9vw, 120px); display: grid; gap: clamp(40px, 6vw, 72px); }
+.linha-tempo__ano { display: grid; grid-template-columns: minmax(90px, 220px) 1fr; gap: 24px; border-top: 2px solid var(--azul); padding-top: 18px; }
+.linha-tempo__ano h2 { font-size: clamp(2.4rem, 6vw, 5rem); position: sticky; top: 100px; align-self: start; }
+.linha-tempo__ano ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
+.linha-tempo__item a { display: grid; grid-template-columns: minmax(100px, 220px) 1fr; gap: 20px; align-items: center; text-decoration: none; }
+.linha-tempo__item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; }
+.linha-tempo__item time, .destaque time { font-size: .9rem; color: var(--azul-texto-suave); }
+.linha-tempo__titulo { display: block; font: 800 clamp(1.2rem, 2.2vw, 1.8rem)/1.05 var(--titulo); text-transform: uppercase; margin-top: 4px; }
+.linha-tempo__item a:hover .linha-tempo__titulo { text-decoration: underline; }
+.noticia { max-width: 900px; padding-top: clamp(120px, 14vw, 170px); padding-bottom: clamp(56px, 8vw, 112px); }
+.noticia h1 { font-size: clamp(2.2rem, 5vw, 4.2rem); text-transform: uppercase; margin-bottom: 28px; }
+.noticia__foto { margin: 0 0 32px; }
+.noticia__foto img { width: 100%; border-radius: 32px; }
+.noticia__texto { max-width: 66ch; font-size: 1.08rem; margin-bottom: 36px; }
+
+/* ---------------------------------------------------------------- celular */
+@media (max-width: 860px) {
+  .ficha-topo, .ficha, .receita__topo, .destaque a { grid-template-columns: 1fr; }
+  .ficha-topo { min-height: 0; }
+  .ficha-topo__pacote { order: -1; }
+  .ficha-topo__pacote img { max-height: 46svh; }
+  .receitas { grid-template-columns: 1fr; }
+  .palco-receita { display: none; }
+  .receitas__item a { grid-template-columns: 120px 1fr; }
+  .linha-tempo__ano { grid-template-columns: 1fr; }
+  .linha-tempo__ano h2 { position: static; }
+  .linha-tempo__item a { grid-template-columns: 110px 1fr; }
+  .vizinhos { grid-template-columns: 1fr; }
+  .vizinho img { height: 84px; }
+  .comparar__escolha, .comparar__pacotes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

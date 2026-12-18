@@ -1,0 +1,27 @@
+/* Topo: o logo à esquerda, as abas numa pílula creme, "Quero revender" de contorno */
+.topo { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; gap: 20px; padding: 14px var(--margem); transition: transform var(--dur) var(--curva); pointer-events: none; }
+.topo > * { pointer-events: auto; }
+.topo.escondido { transform: translateY(-110%); }
+.topo__marca { position: relative; display: block; }
+.topo__logo { width: 96px; height: auto; transition: opacity var(--dur) var(--curva); }
+.topo__logo--claro { position: absolute; inset: 0; opacity: 0; }
+.topo.sobre-escuro .topo__logo { opacity: 0; }
+.topo.sobre-escuro .topo__logo--claro { opacity: 1; }
+.topo__abas { margin-left: auto; display: flex; gap: 2px; padding: 5px; border-radius: var(--raio-pilula); background: var(--creme); box-shadow: 0 0 0 1.5px var(--azul); }
+.topo__abas a { padding: 9px 16px; border-radius: var(--raio-pilula); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.2; color: var(--azul); transition: background var(--dur) var(--curva), color var(--dur) var(--curva); }
+.topo__abas a:hover { background: var(--verde); }
+.topo__abas a[aria-current='page'] { background: var(--azul); color: var(--creme); }
+.topo__revender { --cor-botao: var(--azul); background: var(--creme); min-height: 46px; }
+.topo__menu { display: none; }
+.gaveta { position: fixed; inset: 0; z-index: 49; background: var(--azul); color: var(--creme); padding: 110px var(--margem) 120px; overflow: auto; }
+.gaveta nav { display: grid; gap: 6px; }
+.gaveta a { font: 800 clamp(2.2rem, 9vw, 3.4rem)/1.05 var(--titulo); text-decoration: none; }
+.polegar { display: none; }
+@media (max-width: 1080px) {
+  .topo__abas, .topo__revender { display: none; }
+  .topo__logo { width: 78px; }
+  .polegar { display: grid; grid-template-columns: 1fr 1fr 1fr; position: fixed; z-index: 60; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); background: var(--azul); border-radius: var(--raio-pilula); padding: 5px; box-shadow: 0 8px 24px #001A7D40; }
+  .polegar a, .polegar button { display: grid; place-items: center; min-height: 46px; border-radius: var(--raio-pilula); color: var(--creme); text-decoration: none; font-weight: 600; font-size: .95rem; background: none; border: 0; }
+  .polegar [aria-current='page'], .polegar [aria-expanded='true'] { background: var(--creme); color: var(--azul); }
+  .rodape { padding-bottom: 130px; }
+}

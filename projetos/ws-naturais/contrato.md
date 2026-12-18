@@ -14,6 +14,6 @@
 | Bricolage Grotesque extra-negrito | voz do "GRANOLA" do pacote | títulos | pesada e arredondada como a embalagem |
 | Caveat | cursiva das variantes e do "naturais" | só nome da variante | eco do pacote, uma vez por tela |
 | Golos Text | site atual | corpo e menu | letra que a marca já usa |
-| 40 g · 1/2 xícara como escalar do trecho preso | porção do rótulo (produtos.json) | contador da queda | grandeza real do ofício |
+| 40 g · 2/5 xícara de chá como escalar do trecho preso | porção do rótulo (produtos.json) | contador da queda | grandeza real do ofício |
 | Fileira com cor por sabor | Olipop (visitado 18/12/2026), referência secundária | mecânica | a cor do pacote vira a página |
 | Produto sobre fundo chapado com benefícios ao lado | Magic Spoon (visitado 18/12/2026), referência primária | composição da ficha | selos ao lado do pacote, sem cartão |

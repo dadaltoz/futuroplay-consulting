@@ -1,0 +1,30 @@
+/* Tokens do DNA (dna.md). Nenhum componente usa cor, letra ou tempo fora daqui. */
+:root {
+  /* Cores medidas da marca (marca.md) */
+  --creme: #F6FBEF;          /* Creme folha: fundo do site atual */
+  --azul: #001A7D;           /* Azul WS: o logo */
+  --azul-texto-suave: #33427F; /* texto de apoio sobre creme (contraste 8:1) */
+  --verde: #B0E696;          /* Verde broto: onda do topo do site atual */
+  --ciano: #01DCF8;          /* campanhas da marca */
+  --amarelo: #FFCF03;        /* campanha das granolas */
+  --laranja: #F96E46;
+  --branco: #FFFFFF;
+  /* Cor do pacote em cena (o JS troca) */
+  --pacote: var(--azul);
+  --sobre-pacote: var(--creme);
+
+  /* Letras */
+  --titulo: 'Bricolage Grotesque Variable', 'Arial Black', sans-serif;
+  --variante: 'Caveat', 'Comic Sans MS', cursive;
+  --texto: 'Golos Text', system-ui, sans-serif;
+
+  /* Medidas */
+  --margem: clamp(20px, 5vw, 80px);
+  --coluna: 34rem;
+  --raio-pilula: 999px;
+
+  /* Movimento (o painel ?ajuste muda estes três) */
+  --dur: .55s;
+  --curva: cubic-bezier(.2, .8, .2, 1);
+  --dur-cor: .7s;
+}

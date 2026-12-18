@@ -1,0 +1,13 @@
+/* Os três verbos de toque (roteiro.md): abrir, acender, repintar. Um efeito por gesto, sem loop. */
+/* ABRIR: a gota da marca se abre por trás do botão, uma vez, da esquerda */
+[data-toque='abrir']::before { content: ''; position: absolute; z-index: -1; left: -30%; top: 50%; width: 80%; aspect-ratio: 700 / 658; transform: translateY(-50%) scale(0); transform-origin: 20% 50%;
+  background: var(--verde); -webkit-mask: url(/img/formas/gota-1.png) center / contain no-repeat; mask: url(/img/formas/gota-1.png) center / contain no-repeat; transition: transform var(--dur) var(--curva); }
+[data-toque='abrir']:hover::before, [data-toque='abrir']:focus-visible::before { transform: translateY(-50%) scale(2.4); }
+.botao--contorno[data-toque='abrir']:hover, .botao--contorno[data-toque='abrir']:focus-visible { color: var(--azul); }
+.botao:not(.botao--contorno)[data-toque='abrir']:hover, .botao:not(.botao--contorno)[data-toque='abrir']:focus-visible { color: var(--azul); }
+/* ACENDER: o chip de selo ganha a gota de cor por trás quando escolhido */
+[data-toque='acender'] { position: relative; isolation: isolate; overflow: hidden; }
+[data-toque='acender']::before { content: ''; position: absolute; inset: -40% -20%; z-index: -1; background: var(--verde); -webkit-mask: url(/img/formas/gota-2.png) center / contain no-repeat; mask: url(/img/formas/gota-2.png) center / contain no-repeat; transform: scale(0); transition: transform var(--dur) var(--curva); }
+[data-toque='acender'][aria-pressed='true']::before { transform: scale(1.6); }
+@media (hover: none) { [data-toque='abrir']:hover::before { transform: translateY(-50%) scale(0); } }
+@media (prefers-reduced-motion: reduce) { [data-toque]::before { transition: none; } }
