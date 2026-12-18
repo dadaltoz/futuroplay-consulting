@@ -52,3 +52,10 @@ No packaging, no jar, no text, no logo, no jewelry, no watermark. Photorealistic
 
 ---
 **Depois que chegarem:** amplio com `ampliar.py` até 3.840 px, confiro forma e cor contra a referência (se a cor fugir, corrijo só na granola com máscara), recorto o que precisar e marco cada uma como "imagem ilustrativa" na lista de peças da entrega.
+
+## Foto 5 · o pacote aberto (herói do Início)
+Referência: `fotos-referencia/granola-tradicional-fechada-referencia.jpg` (a embalagem real, de frente, sobre cinza claro).
+Uso: o herói. O pacote real fechado pousa, troca para esta foto aberta, e a granola sai pela boca, animada em código com recortes da foto real.
+Prompt (ChatGPT, anexar a referência):
+
+> Edit the attached photo. Keep this exact WS Naturais "Granola Tradicional 500g" stand-up pouch, identical: same front angle, same size and position in the frame, same proportions, same colors, same logo, same artwork, and every word of text letter by letter ("GRANOLA", "tradicional", "61% INTEGRAL", "Receita Caseira", "Vegano", "TORRADINHA / MUITO CROCANTE / FONTE EM FIBRAS", the ingredient list, "Peso Líq. 500g"). Do not redraw, restyle, translate or move anything on the label. The only change: the pouch is now opened. The top strip above the zip line (the part with "NOVA EMBALAGEM MESMO PRODUTO" and "Abre fácil") has been torn off along the dashed tear line, leaving a slightly irregular torn edge just above the zipper. The zipper is unzipped and the mouth of the bag is gently pulled open, so we see a little into the opening: dark inside, with real granola (golden oat clusters, cashews, a Brazil nut, almonds, corn flakes) heaped up to the rim, two or three pieces just peeking over the edge. Same soft studio light coming from the top, same subtle plastic sheen and wrinkles as the original. Plain flat light gray background (#ECECEC), no props, no shadow on the floor, no extra text. Photorealistic product photography, ultra sharp, 4K, square 1:1.
