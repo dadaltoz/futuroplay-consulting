@@ -1,5 +1,9 @@
 # Histórico do Pixel (site-de-outro-mundo)
 
+## 2.3.3 · 18/12/2026 (pedido do Lucas, por acréscimo)
+- SKILL.md: bloco "Pedidos do Lucas no site da WS Naturais". A primeira tela é a mais forte do site, com o produto real fazendo o gesto mais divertido dele (a granola derrama do pacote), um brinquedo de toque com física de verdade, pedaços recortados da foto real e conferidos a 200%, títulos curtos brincalhões sem inventar número ou promessa, estado final parado com movimento reduzido, e todo pedido do Lucas gravado na skill e no projeto no mesmo dia.
+- Nada foi apagado.
+
 ## 2.3.2 · 18/12/2026 (pedido do Lucas, por acréscimo)
 - references/protocolo-de-excelencia.md (novo): o "Protocolo de excelência absoluta" que o Lucas mandou, para valer em todo cliente sem ele reenviar. A régua de cada decisão, a tolerância mínima ao genérico, as cinco revisões em ciclo com a ferramenta de cada uma, as 10 perguntas da validação antes de entregar e o modelo do `revisoes.md`.
 - SKILL.md: bloco "Protocolo de excelência" logo no começo; a tabela de leitura manda ler o protocolo no começo de todo projeto, na etapa 9 e na 10; a etapa 9 termina com as cinco revisões em ciclo (estratégica, visual no navegador, técnica, crítica, experiência do cliente) e a validação; a etapa 10 entrega o `revisoes.md`.

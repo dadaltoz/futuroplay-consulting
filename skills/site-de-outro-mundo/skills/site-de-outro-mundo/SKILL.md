@@ -367,3 +367,12 @@ Pedidos do Lucas, com as palavras dele: "mantenha o mesmo nível" depois da prim
   - texto provisório à vista do público.
 
   Use as duas rodadas.
+
+## Pedidos do Lucas no site da WS Naturais (18/12/2026), para TODA empresa
+Palavras dele: "a tela principal é o lugar onde a pessoa vai abrir primeiro, tem que ser o lugar onde chama mais a atenção do cliente... faça animações incríveis e divertidas", "seja mais ousado nas animações... seja divertido atacando o cliente e as estratégias de marketing" e "que tudo o que conversamos esteja gravado para eu não precisar pedir das próximas vezes". Vale para qualquer segmento, sem ele repetir:
+- **A primeira tela é a mais forte do site.** É ali que o produto real faz a coisa mais divertida e inesperada que ele faz de verdade: a granola derrama do pacote, o lanche se monta, a lata sua, o tênis pisa. O movimento começa sozinho ao abrir (curto, que se pula com um toque) e continua na rolagem.
+- **Um brinquedo na primeira tela.** Um toque ou clique no produto faz o gesto do ofício: sacudir o pacote e derramar, girar a lata, apertar o lanche. Física de verdade (peso, queda, quique, giro), uma vez por toque, sem loop. No celular, o toque não trava a rolagem.
+- **Os pedaços que se mexem saem da foto real do produto**, recortados (rembg com o alfa limpo: maior região, borda de 1 px) e conferidos a 200%. Se o recorte não passar, o prompt para o ChatGPT vai ao Lucas (peças soltas sobre fundo liso, fáceis de recortar), nunca desenho de código.
+- **Ousado e divertido, com marketing de ataque:** títulos curtos e brincalhões e gestos que dão vontade de comprar. A brincadeira fica no título curto e no gesto; número, promessa e virtude continuam saindo só do que a empresa já diz.
+- **Com movimento reduzido**, a primeira tela mostra o estado final parado (o produto e os pedaços já pousados), sem nada sumir.
+- **O que o Lucas pede numa conversa vira regra gravada** na skill (por acréscimo, sem apagar) e no `CLAUDE.md` e `aprendizados.md` do projeto, com commit e push no mesmo dia.
