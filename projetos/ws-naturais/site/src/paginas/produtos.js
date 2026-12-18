@@ -3,6 +3,8 @@
 import '../comum/comum.js';
 import '../estilo/paginas.css';
 import produtos from '../dados/produtos.json';
+import { ligarLuzDaVitrine } from '../secoes/vitrine/luz.js';
+import { ligarVoo } from '../comum/voo.js';
 
 const vitrine = document.querySelector('.vitrine');
 const itens = [...document.querySelectorAll('.vitrine__item')];
@@ -45,6 +47,10 @@ botoesSelo.forEach((b) => b.addEventListener('click', () => { selos.has(b.datase
 busca.addEventListener('input', aplicar);
 document.querySelector('[data-limpar]').addEventListener('click', () => { linha = ''; selos.clear(); busca.value = ''; aplicar(); });
 aplicar();
+
+// ------------------------------------------------ a vitrine pega a luz, e o pacote clicado voa até a ficha
+ligarLuzDaVitrine([...document.querySelectorAll('.vitrine__pacote')]);
+ligarVoo((slug) => document.querySelector(`.vitrine__item:not([hidden]) .vitrine__pacote[data-slug="${slug}"] img`));
 
 // ------------------------------------------------ comparador
 const porSlug = Object.fromEntries(produtos.map((p) => [p.slug, p]));

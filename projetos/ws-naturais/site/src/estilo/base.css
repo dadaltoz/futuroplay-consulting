@@ -7,6 +7,17 @@
 /* as importações têm de vir antes de qualquer regra, senão o navegador ignora as letras e as cores */
 html { overflow-x: clip; }   /* nada passa da largura da tela, sem quebrar os trechos presos (sticky) */
 
+/* O PACOTE VOA PARA A FICHA (ideia 10): transição entre páginas do próprio navegador.
+   O pacote com o nome "pacote" (src/comum/voo.js) voa; o resto da página troca com um esmaecer curto.
+   Navegador sem o recurso troca a página como sempre. Com movimento reduzido, nada voa. */
+@view-transition { navigation: auto; }
+::view-transition-group(pacote) { animation-duration: .62s; animation-timing-function: cubic-bezier(.22, .9, .25, 1); }
+::view-transition-old(pacote), ::view-transition-new(pacote) { height: 100%; object-fit: contain; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
 body { margin: 0; background: var(--creme); color: var(--azul); font: 400 1.0625rem/1.6 var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }

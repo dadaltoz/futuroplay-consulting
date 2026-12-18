@@ -33,10 +33,19 @@
 .vitrine__item[hidden] { display: none; }
 /* A janela em forma de feijão (a gota da marca) na cor do pacote, atrás do pacote */
 .vitrine__janela { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1.1; isolation: isolate; }
-.vitrine__janela::before { content: ''; position: absolute; inset: 14% 0 4%; z-index: -1; background: var(--pacote); opacity: .16; -webkit-mask: url(/img/formas/gota-1.png) center / contain no-repeat; mask: url(/img/formas/gota-1.png) center / contain no-repeat; transition: opacity var(--dur) var(--curva), transform var(--dur) var(--curva); }
-.vitrine__janela img { width: 78%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 18px #001A7D26); transition: transform var(--dur) var(--curva); }
+.vitrine__janela::before { content: ''; position: absolute; inset: 14% 0 4%; z-index: -1; background: var(--pacote); opacity: .16; -webkit-mask: url(/img/formas/gota-1.png) center / contain no-repeat; mask: url(/img/formas/gota-1.png) center / contain no-repeat; transition: opacity var(--dur) var(--curva), transform .9s var(--curva); }  /* a janela "respira": cresce devagar no hover */
+/* A VITRINE PEGA A LUZ (ideia 9, src/secoes/vitrine/luz.js): o pacote inclina com o mouse, sobe um pouco,
+   a luz atravessa o plástico uma vez (máscara = a própria foto do pacote) e a sombra no chão encolhe. */
+.vitrine__pacote { position: relative; display: block; width: 78%; transform: perspective(800px) rotateY(var(--incl-y, 0deg)) rotateX(var(--incl-x, 0deg)) translateY(var(--sobe, 0px)); transition: transform .5s var(--curva); }
+.vitrine__pacote img { width: 100%; height: auto; filter: drop-shadow(0 14px 18px #001A7D26); }
+.vitrine__luz { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0; background: linear-gradient(104deg, #fff0 36%, #ffffff30 44%, #ffffff8c 50%, #ffffff30 56%, #fff0 64%) no-repeat; background-size: 260% 100%; background-position: 130% 0; -webkit-mask: var(--mascara) center / 100% 100% no-repeat; mask: var(--mascara) center / 100% 100% no-repeat; }
+.vitrine__luz.passa { animation: vitrine-luz 1.25s cubic-bezier(.45, .05, .35, 1) both; }   /* curva quase constante: a luz atravessa, não dispara */
+@keyframes vitrine-luz { 0% { opacity: 1; background-position: 130% 0; } 100% { opacity: 1; background-position: -30% 0; } }
+/* a sombra de contato no chão da janela: encolhe e clareia quando o pacote sobe */
+.vitrine__janela::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 3%; height: 7%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, #001A7D38, #001A7D00); transition: transform .5s var(--curva), opacity .5s var(--curva); }
 .vitrine__item a:hover .vitrine__janela::before, .vitrine__item a:focus-visible .vitrine__janela::before { opacity: .9; transform: scale(1.06); }
-.vitrine__item a:hover .vitrine__janela img { transform: translateY(-6px); }
+.vitrine__item a:hover .vitrine__janela, .vitrine__item a:focus-visible .vitrine__janela { --sobe: -8px; }
+.vitrine__item a:hover .vitrine__janela::after { transform: scaleX(.78); opacity: .7; }
 /* ACENDER: com um selo escolhido, a janela dos pacotes certos acende na cor do pacote */
 .vitrine.com-selo .vitrine__item .vitrine__janela::before { opacity: .9; }
 .vitrine__apresentacao { font-size: .9rem; color: var(--azul-texto-suave); }
@@ -54,7 +63,7 @@
 .comparar__resultado { margin-top: 36px; }
 .comparar__pacotes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; margin-bottom: 24px; }
 .comparar__pacote { display: grid; justify-items: center; gap: 10px; text-align: center; text-decoration: none; }
-.comparar__pacote img { height: clamp(150px, 26vw, 280px); width: auto; object-fit: contain; filter: drop-shadow(0 14px 20px #0006); }
+.comparar__pacote img { height: clamp(150px, 26vw, 280px); width: auto; aspect-ratio: 1528 / 1980; object-fit: contain;   /* reserva o lugar antes da foto chegar (a maioria dos pacotes tem essa proporção; os potes ficam contidos) */ filter: drop-shadow(0 14px 20px #0006); }
 .comparar__tabela { width: 100%; max-width: 760px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .comparar__tabela th, .comparar__tabela td { padding: 11px 8px; border-bottom: 1px solid #F6FBEF33; text-align: right; }
 .comparar__tabela th:first-child { text-align: left; font-weight: 400; }
@@ -80,7 +89,11 @@
 .ficha-topo .botao--claro { --cor-botao: var(--sobre-pacote); --cor-letra: var(--pacote); }
 .botao--sobre { --cor-botao: var(--sobre-pacote); }
 .ficha-topo__pacote { margin: 0; display: grid; place-items: center; }
+/* a matéria do produto cai em volta do pacote e assenta na base dele (src/paginas/ficha.js) */
+.ficha-topo { position: relative; overflow: hidden; isolation: isolate; }
+.ficha-topo__materia { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .ficha-topo__pacote img { max-height: min(78svh, 760px); width: auto; filter: drop-shadow(0 30px 40px #0005); }
+.ficha-topo__pacote img { view-transition-name: pacote; }   /* o pacote clicado na vitrine ou na fileira pousa aqui (src/comum/voo.js) */
 .ficha { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); padding-top: clamp(56px, 8vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); align-items: start; }
 .ficha__sub { font-size: clamp(1.8rem, 3.4vw, 2.8rem); text-transform: uppercase; margin-bottom: 20px; }
 .ficha__col p { max-width: 60ch; }
@@ -195,3 +208,10 @@
 /* na ficha, as receitas ganham o tom clarinho do próprio pacote */
 .ficha__receitas { background: var(--creme); background: color-mix(in oklch, var(--pacote) 16%, var(--creme)); padding-top: clamp(48px, 7vw, 96px); }
 .pagina-produtos .cabeca, .pagina-receitas .cabeca, .pagina-noticias .cabeca, .pagina-contato .cabeca, .pagina-aws .cabeca { padding-bottom: clamp(40px, 6vw, 80px); margin-bottom: clamp(32px, 5vw, 64px); }
+
+/* movimento reduzido: a vitrine fica parada (sem inclinar, sem subir, sem luz) */
+@media (prefers-reduced-motion: reduce) {
+  .vitrine__pacote { transform: none !important; transition: none; }
+  .vitrine__luz { display: none; }
+  .vitrine__item a:hover .vitrine__janela::after { transform: none; opacity: 1; }
+}

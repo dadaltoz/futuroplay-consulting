@@ -1,9 +1,16 @@
 // Início: abertura, a janela (câmera entra na granola do pacote), a fileira que repinta a página.
 // Sem JavaScript ou com movimento reduzido, tudo aparece parado e em ordem (nada some).
-import { movimentoReduzido, repintar, letraSobre, progresso, conferirFundo } from '../comum/comum.js';
+import { movimentoReduzido, repintar, letraSobre, progresso, conferirFundo, fundoLegivel } from '../comum/comum.js';
 import '../estilo/paginas.css';
 import '../estilo/inicio.css';
 import { iniciarDerrame } from '../secoes/derrame/derrame.js';
+import { criarOnda } from '../secoes/fileira/onda.js';
+import { carregarFiguras, criarPalco, COMPORTAMENTOS } from '../comum/materia.js';
+import MATERIA from '../dados/materia.json';
+import { ligarVoo } from '../comum/voo.js';
+
+// o pacote da fileira voa até a ficha (e volta para o lugar dele)
+ligarVoo((slug) => document.querySelector(`.fileira__item[data-slug="${slug}"] > a img`));
 
 const raiz = document.documentElement;
 if (!movimentoReduzido) raiz.classList.add('movimento');
@@ -101,15 +108,58 @@ const trilho = fileira?.querySelector('[data-fileira-trilho]');
 const itens = fileira ? [...trilho.children] : [];
 const contador = fileira?.querySelector('[data-fileira-n]');
 let ativo = -1;
-function ativar(i) {
-  if (i === ativo || !itens[i]) return;
-  ativo = i;
-  itens.forEach((it, j) => it.classList.toggle('ativo', j === i));
+// Com movimento: a cor nova sobe como iogurte (onda) e o pacote novo espalha a matéria dele (recortes da própria janela)
+const comMovimento = fileira && raiz.classList.contains('movimento');
+const palcoFileira = fileira?.querySelector('.fileira__palco');
+const onda = comMovimento ? criarOnda(palcoFileira) : null;
+const espalha = comMovimento ? criarPalco({ hospedeiro: palcoFileira, classe: 'fileira__materia', parado: false, maximo: 60, comPoeira: false }) : null;
+const figurasDe = {};   // slug -> promessa das figuras (carrega só quando o sabor chega perto)
+function figuras(slug) {
+  if (!figurasDe[slug]) {
+    const m = MATERIA[slug];
+    figurasDe[slug] = m ? carregarFiguras(m.pecas.map(([arq, w, h]) => ({ src: `/img/${arq}.webp` }))) : Promise.resolve([]);
+  }
+  return figurasDe[slug];
+}
+let ultimoEspalhar = 0;
+function espalhar(item) {
+  const agora = performance.now();
+  if (agora - ultimoEspalhar < 380) return;          // rolando muito rápido, não vira chuva
+  ultimoEspalhar = agora;
+  const slug = item.dataset.slug;
+  figuras(slug).then((fig) => {
+    if (!fig.length || itens[ativo] !== item) return;
+    espalha.medir();
+    const r = item.querySelector('img').getBoundingClientRect(), p = palcoFileira.getBoundingClientRect();
+    const de = { x: r.left - p.left + r.width / 2, y: r.top - p.top + r.height * 0.3, largura: r.width * 0.5 };
+    const comportamento = MATERIA[slug].comportamento;
+    const tamanho = COMPORTAMENTOS[comportamento].tamanho * 0.9;
+    espalha.soltar(fig, 7, { de, lado: 1, forca: 0.95, comportamento, tamanho, fila: 1 });
+    espalha.soltar(fig, 7, { de, lado: -1, forca: 0.95, comportamento, tamanho, fila: 1 });
+  });
+}
+function pintar(i) {
   const cor = itens[i].dataset.cor;
   repintar(fileira, cor);
   fileira.dataset.fundo = letraSobre(cor.replace('#', '')).includes('creme') ? 'escuro' : 'claro';
-  contador.textContent = String(i + 1);
   conferirFundo();
+}
+function ativar(i) {
+  if (i === ativo || !itens[i]) return;
+  const primeira = ativo === -1;
+  ativo = i;
+  itens.forEach((it, j) => it.classList.toggle('ativo', j === i));
+  contador.textContent = String(i + 1);
+  if (!onda || primeira) { pintar(i); return; }
+  // a onda enche com a cor já ajustada para a letra (a mesma que o fundo vai ter), e então o fundo vira ela
+  onda.servir(fundoLegivel(itens[i].dataset.cor), () => {
+    fileira.style.transition = 'none';
+    pintar(i);
+    requestAnimationFrame(() => { fileira.style.transition = ''; });
+  });
+  espalhar(itens[i]);
+  // o sabor seguinte já vai carregando
+  if (itens[i + 1]) figuras(itens[i + 1].dataset.slug);
 }
 function pertoDoMeio() {
   const meio = innerWidth / 2;

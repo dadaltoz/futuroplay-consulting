@@ -19,6 +19,14 @@
 @keyframes heroi-inclina { 0% { rotate: 0deg; } 30%, 60% { rotate: 13deg; translate: 8px -10px; } 100% { rotate: 0deg; translate: 0 0; } }
 @keyframes heroi-sacode { 0% { rotate: 0deg; } 15% { rotate: -9deg; translate: 0 -14px; } 35% { rotate: 8deg; } 55% { rotate: -5deg; } 75% { rotate: 3deg; } 100% { rotate: 0deg; translate: 0 0; } }
 .heroi__granola { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+/* O pacote olha para o mouse (pouco) e uma faixa de luz atravessa o plástico: a luz tem a forma exata do pacote */
+.heroi__sacudir { transform: perspective(1100px) rotateY(var(--incl-y, 0deg)) rotateX(var(--incl-x, 0deg)); transition: transform .6s var(--curva); }
+.heroi__brilho { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: .9;
+  background: linear-gradient(104deg, #fff0 38%, #ffffffb0 50%, #fff0 62%) no-repeat; background-size: 260% 100%; background-position: var(--luz, 130%) 0;
+  -webkit-mask: url(/img/ilustrativa-pacote-aberto-granola-tradicional-640.webp) center / 100% 100% no-repeat; mask: url(/img/ilustrativa-pacote-aberto-granola-tradicional-640.webp) center / 100% 100% no-repeat;
+  transition: background-position .9s var(--curva); }
+.heroi__brilho.passa { animation: heroi-luz 1.3s var(--curva) both; }
+@keyframes heroi-luz { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 .heroi__dica { position: absolute; z-index: 3; top: 26%; left: calc(50% - min(33svh, 360px) - 9.5em); margin: 0; font-size: clamp(1.8rem, 2.6vw, 2.6rem); color: var(--ciano, #02D7F8); rotate: -8deg; opacity: 0; translate: 0 10px; transition: opacity .5s, translate .5s var(--curva); pointer-events: none; display: flex; align-items: flex-end; gap: 4px; white-space: nowrap; }
 .heroi__dica.aparece { opacity: 1; translate: 0 0; }
 .heroi__dica.usada { opacity: 0; translate: 0 -10px; }
@@ -79,7 +87,11 @@
 
 /* ---------------------------------------------------------------- 4 · a fileira */
 .fileira { background: var(--pacote); color: var(--sobre-pacote); transition: background var(--dur-cor) var(--curva), color var(--dur-cor) var(--curva); }
-.fileira__palco { padding: 90px 0 56px; }
+.fileira__palco { position: relative; padding: 90px 0 56px; }
+/* a onda de cor fica atrás do conteúdo; a matéria que se espalha, na frente (sem pegar o toque) */
+.fileira__onda { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.fileira__materia { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.fileira__palco > :not(canvas) { position: relative; z-index: 1; }
 .fileira__cabeca { padding-inline: var(--margem); display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .fileira__cabeca h2 { font-size: clamp(2.2rem, 5vw, 4.6rem); text-transform: uppercase; }
 .fileira__conta { margin: 0; font-weight: 600; }
@@ -170,7 +182,7 @@
   .ultimas__lista { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) { .linhas__lista { grid-template-columns: 1fr; } .linhas::before { top: -40px; height: 80px; } .fileira__palco { padding-bottom: 72px; } }
-@media (prefers-reduced-motion: reduce) { .heroi__pacote, .abertura img, .heroi__sacudir { animation: none !important; } .heroi__dica { display: none; } }
+@media (prefers-reduced-motion: reduce) { .heroi__pacote, .abertura img, .heroi__sacudir { animation: none !important; } .heroi__dica, .heroi__brilho { display: none; } .heroi__sacudir { transform: none; } }
 /* Nome à esquerda do ponto (para dois nomes vizinhos não se cobrirem) */
 .movimento .janela__nomes li[data-lado='esq'] { transform: translate(var(--x), var(--y)) translateX(-100%) scale(.6); }
 .movimento .janela__nomes li[data-lado='esq'].visto { transform: translate(var(--x), var(--y)) translateX(-100%) scale(1); }

@@ -341,7 +341,7 @@ def main():
     textos_linha = ''.join(f'<p class="vitrine__linha-texto" data-texto-linha="{s}" hidden>{e(t)}</p>' for s, _, t in LINHAS)
     itens = ''.join(f'''<li class="vitrine__item" data-linhas="{' '.join(d['linhas'])}" data-selos="{' '.join(slug_selo(s) for s in d['selos'])}" data-busca="{e(sem_acento(d['nomeCompleto'] + ' ' + d['ingredientes']))}" style="--pacote:{d['cor']}">
   <a href="/produtos/{d['slug']}.html">
-    <span class="vitrine__janela"><img data-foto="pacote-{d['slug']}" data-largura="360" sizes="(max-width: 600px) 42vw, (max-width: 1100px) 28vw, 260px" alt="" loading="lazy"></span>
+    <span class="vitrine__janela"><span class="vitrine__pacote" data-slug="{d['slug']}"><img data-foto="pacote-{d['slug']}" data-largura="360" sizes="(max-width: 600px) 42vw, (max-width: 1100px) 28vw, 260px" alt="" loading="lazy"><span class="vitrine__luz" aria-hidden="true" style="--mascara:url(/img/pacote-{d['slug']}-360.webp)"></span></span></span>
     {nome_html(d['slug'], 'h3')}
     <span class="vitrine__apresentacao">{e(d['apresentacao'])}</span>
   </a>
