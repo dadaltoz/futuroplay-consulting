@@ -1,17 +1,17 @@
-computador: 0 erros, 0 arquivos que não carregaram, peso 0.6 MB
-   LCP 0.08 s (meta até 2,5) · CLS 0.001 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+computador: 0 erros, 0 arquivos que não carregaram, peso 0.7 MB
+   LCP 0.06 s (meta até 2,5) · CLS 0.012 (meta até 0,1) · 1 h1 · lang 'pt-BR'
    Recusas contáveis (meta zero): 4 seções · fontes Golos Text, Bricolage Grotesque Variable, Caveat
-celular: 0 erros, 0 arquivos que não carregaram, peso 1.1 MB
+celular: 0 erros, 0 arquivos que não carregaram, peso 1.3 MB
    LCP 0.08 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
    !  nenhum botão de ação (pedir, orçamento, WhatsApp, comprar…) na primeira tela
-tablet: 0 erros, 0 arquivos que não carregaram, peso 0.5 MB
-   LCP 0.08 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-tela-grande: 0 erros, 0 arquivos que não carregaram, peso 0.6 MB
-   LCP 0.08 s (meta até 2,5) · CLS 0.001 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-celular-320: 0 erros, 0 arquivos que não carregaram, peso 0.5 MB
-   LCP 0.05 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-movimento-reduzido: 0 erros, 0 arquivos que não carregaram, peso 0.5 MB
-   LCP 0.05 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-sem-javascript: 0 erros, 0 arquivos que não carregaram, peso 0.6 MB
+tablet: 0 erros, 0 arquivos que não carregaram, peso 0.7 MB
+   LCP 0.11 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+tela-grande: 0 erros, 0 arquivos que não carregaram, peso 0.7 MB
+   LCP 0.1 s (meta até 2,5) · CLS 0.032 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+celular-320: 0 erros, 0 arquivos que não carregaram, peso 0.6 MB
+   LCP 0.06 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+movimento-reduzido: 0 erros, 0 arquivos que não carregaram, peso 0.6 MB
+   LCP 0.06 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+sem-javascript: 0 erros, 0 arquivos que não carregaram, peso 0.7 MB
    LCP 0 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
 Prints em conferencia/noticias. Agora olhe um por um.

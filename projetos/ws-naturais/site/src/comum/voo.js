@@ -27,7 +27,7 @@ function visivel(el) {
 }
 
 // o slug do produto a partir de um endereço /produtos/<slug>.html
-const slugDe = (url) => (new URL(url, location.href).pathname.match(/^\/produtos\/([^/]+)\.html$/) || [])[1];
+const slugDe = (url) => (new URL(url, location.href).pathname.match(/\/produtos\/([^/]+)\.html$/) || [])[1];
 
 /**
  * Liga o voo numa página com vários pacotes (vitrine, fileira do Início).

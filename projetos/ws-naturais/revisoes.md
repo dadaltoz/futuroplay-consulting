@@ -30,7 +30,34 @@ Base: commit 207a598 (pacote "sem crédito": ideias 1, 2+3, 7, 9 e 10). Correç�
 | 5 Fidelidade | "Receitas com", linha dos 800 g, produtos das receitas (Bolinho → Zero Açúcar, Sorvete → Granola + Coco, aveia em flocos finos, óleo de coco sem marca) | média | revisao-de-fidelidade.md | Trocados pelo texto e pelo produto que o site antigo diz | refeito |
 
 ## Ciclo 2 · 18/12/2026
-(preenchido depois da nova conferência)
+Revisor de olho fresco (segunda e última rodada permitida): veredito "corrigir", **0 P0, 0 P1**, 7 P2. Os sete foram corrigidos e conferidos no navegador (prints `k1.jpg`, `k2.jpg`, `k3.jpg` no scratchpad da sessão).
+
+| Revisão | Achado | Gravidade | Evidência | Correção | Conferido em |
+|---|---|---|---|---|---|
+| 4 Crítica | Ficha repetia GRANOLA (palavra gigante + h1) | P2 | produtos-granola-tradicional/computador-01, celular-01 | O título embaixo mostra só a variante (o nome segue no h1 para leitor de tela); no celular a palavra desce para o pé do pacote, como no Início | k1, k3 |
+| 4 Crítica | "Descubra mais" com fotos de três sessões; "Amêndoas" mostrava amendoim e cranberry | P2 | inicio/computador-06, celular-05 | As seis linhas viram um conceito só: o pacote real da linha sobre a cor medida dele, no feijão | k1, k3 |
+| 4 Crítica | A WS no celular: uma tela inteira de telhado azulado sem texto | P2 | a-ws/celular-02 | No celular a foto aérea aparece inteira, sem prender, com o texto e o endereço logo abaixo | k3 |
+| 4 Crítica | Metade da tela vazia no computador (receita, notícia, "Sobre") | P2 | receita/computador-02, noticia/computador-02, ficha computador-03 | Receita em duas colunas (ingredientes, preparo); notícia com a foto presa à esquerda e o texto à direita; "Sobre" fecha com o verso ou o pacote no feijão | k2 |
+| 4 Crítica | Teste do enjoo: 10 toques empilhavam pedaços que nunca saíam | P2 | revisor2/p07-10toques | Herói guarda no máximo 44 pedaços; os mais antigos se apagam | código (`derrame.js`) |
+| 4 Crítica | Olhos semicerrados no computador: a pílula do menu era o ponto mais claro | P2 | inicio/computador-01 | Sobre o azul-marinho o menu fica em contorno; o botão do herói é o ponto mais claro | k1 |
+| 4 Crítica | Missão, visão e valores com ícones de modelo pronto | P2 | a-ws/celular-04 | Ícones fora; a palavra grande é a peça | k3 |
+| 4 Crítica | Cursiva duas vezes na receita; exemplo do campo cortado | P3 | receita/celular-03, contato/celular-02 | "Esta receita leva" em letra de texto; exemplo "mercado, empório…" | — |
+| 4 Crítica | Teste às cegas: o nosso vence em "serve só para aquele negócio" nas três folhas, mas a referência mais limpa (um produto, um botão) parece mais cara | P2 (régua) | lado-a-lado/ | Menu em contorno e pilha menor atacam os motivos citados (elementos demais na tela); a régua não foi refeita porque o revisor só tem duas rodadas | pendência registrada |
+| 5 Cliente | Pessoa com pressa: 2 toques da primeira tela ao WhatsApp com a frase pronta; consumidor chega à ficha em 2 toques | ok | revisor2/acao-sheet, caminho | — | — |
+| 2 Visual | Legibilidade depois das trocas de cor e fundo | — | conferencia/legibilidade | ver resultado abaixo | ciclo 2 |
+
+P3 que ficam para depois:
+- foto cobre o acento de NOTÍCIAS no celular;
+- exemplo do contato e frase "Sua opinião é muito importante para nós" (texto do site antigo);
+- chip "Sem glúten" de linha e de selo;
+- lasca do feijão no canto;
+- curva da seção sobre "Ver as 9 granolas" em tela grande;
+- topo transparente sem JavaScript;
+- caixa do contador "10 g";
+- receita "Cestinhas" com foto do pacote (o site antigo não tem foto dela);
+- abertura creme antes do herói azul;
+- aviso "Transition was aborted" ao navegar rápido;
+- nome "Abas" no botão do menu.
 
 ## Validação antes da entrega
 (preenchida no fim do ciclo)

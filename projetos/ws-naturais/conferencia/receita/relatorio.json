@@ -2,13 +2,13 @@
  "alvo": "http://localhost:4173/receitas/acai-proteico-com-granola-zero-acucar-ws.html",
  "telas": {
   "computador": {
-   "altura_px": 2663,
+   "altura_px": 2937,
    "erros": [],
    "falhas_de_carregamento": [],
    "webgl": true,
    "peso_mb": 0.4,
    "auditoria": {
-    "lcp_s": 0.07,
+    "lcp_s": 0.1,
     "cls": 0,
     "mais_largo_que_a_tela_px": 0,
     "h1": 1,
@@ -18,11 +18,11 @@
     "imagens_sem_medida": 0,
     "alvos_menores_que_44px": 0,
     "botao_na_primeira_tela": true,
-    "texto_visivel": 1730,
+    "texto_visivel": 1799,
     "zoom_bloqueado": false
    },
    "recusas": {
-    "secoes": 1,
+    "secoes": 2,
     "mesmo_fundo_seguidas": 1,
     "rotulo_caixa_alta_antes_do_titulo": 0,
     "gradiente_no_texto": 0,
@@ -34,17 +34,17 @@
     ],
     "familias_padrao_de_gerador": [],
     "paragrafos_com_mais_de_45_palavras": 0,
-    "palavras_na_aba": 288
+    "palavras_na_aba": 299
    }
   },
   "celular": {
-   "altura_px": 3435,
+   "altura_px": 3805,
    "erros": [],
    "falhas_de_carregamento": [],
    "webgl": true,
    "peso_mb": 0.4,
    "auditoria": {
-    "lcp_s": 0.06,
+    "lcp_s": 0.08,
     "cls": 0,
     "mais_largo_que_a_tela_px": 0,
     "h1": 1,
@@ -54,11 +54,11 @@
     "imagens_sem_medida": 0,
     "alvos_menores_que_44px": 0,
     "botao_na_primeira_tela": false,
-    "texto_visivel": 1689,
+    "texto_visivel": 1764,
     "zoom_bloqueado": false
    },
    "recusas": {
-    "secoes": 1,
+    "secoes": 2,
     "mesmo_fundo_seguidas": 1,
     "rotulo_caixa_alta_antes_do_titulo": 0,
     "gradiente_no_texto": 0,
@@ -70,17 +70,17 @@
     ],
     "familias_padrao_de_gerador": [],
     "paragrafos_com_mais_de_45_palavras": 0,
-    "palavras_na_aba": 280
+    "palavras_na_aba": 292
    }
   },
   "tablet": {
-   "altura_px": 3150,
+   "altura_px": 3637,
    "erros": [],
    "falhas_de_carregamento": [],
    "webgl": true,
    "peso_mb": 0.4,
    "auditoria": {
-    "lcp_s": 0.07,
+    "lcp_s": 0.08,
     "cls": 0,
     "mais_largo_que_a_tela_px": 0,
     "h1": 1,
@@ -90,11 +90,11 @@
     "imagens_sem_medida": 0,
     "alvos_menores_que_44px": 0,
     "botao_na_primeira_tela": false,
-    "texto_visivel": 1689,
+    "texto_visivel": 1764,
     "zoom_bloqueado": false
    },
    "recusas": {
-    "secoes": 1,
+    "secoes": 2,
     "mesmo_fundo_seguidas": 1,
     "rotulo_caixa_alta_antes_do_titulo": 0,
     "gradiente_no_texto": 0,
@@ -106,17 +106,17 @@
     ],
     "familias_padrao_de_gerador": [],
     "paragrafos_com_mais_de_45_palavras": 0,
-    "palavras_na_aba": 280
+    "palavras_na_aba": 292
    }
   },
   "tela-grande": {
-   "altura_px": 2892,
+   "altura_px": 3138,
    "erros": [],
    "falhas_de_carregamento": [],
    "webgl": true,
    "peso_mb": 0.4,
    "auditoria": {
-    "lcp_s": 0.06,
+    "lcp_s": 0.09,
     "cls": 0,
     "mais_largo_que_a_tela_px": 0,
     "h1": 1,
@@ -126,11 +126,11 @@
     "imagens_sem_medida": 0,
     "alvos_menores_que_44px": 0,
     "botao_na_primeira_tela": true,
-    "texto_visivel": 1730,
+    "texto_visivel": 1799,
     "zoom_bloqueado": false
    },
    "recusas": {
-    "secoes": 1,
+    "secoes": 2,
     "mesmo_fundo_seguidas": 1,
     "rotulo_caixa_alta_antes_do_titulo": 0,
     "gradiente_no_texto": 0,
@@ -142,47 +142,11 @@
     ],
     "familias_padrao_de_gerador": [],
     "paragrafos_com_mais_de_45_palavras": 0,
-    "palavras_na_aba": 288
+    "palavras_na_aba": 299
    }
   },
   "celular-320": {
-   "altura_px": 3694,
-   "erros": [],
-   "falhas_de_carregamento": [],
-   "webgl": true,
-   "peso_mb": 0.3,
-   "auditoria": {
-    "lcp_s": 0.04,
-    "cls": 0,
-    "mais_largo_que_a_tela_px": 0,
-    "h1": 1,
-    "lang": "pt-BR",
-    "botoes_sem_nome": 0,
-    "imagens_sem_alt": [],
-    "imagens_sem_medida": 0,
-    "alvos_menores_que_44px": 0,
-    "botao_na_primeira_tela": false,
-    "texto_visivel": 1689,
-    "zoom_bloqueado": false
-   },
-   "recusas": {
-    "secoes": 1,
-    "mesmo_fundo_seguidas": 1,
-    "rotulo_caixa_alta_antes_do_titulo": 0,
-    "gradiente_no_texto": 0,
-    "emoji_em_botao": 0,
-    "familias": [
-     "Golos Text",
-     "Bricolage Grotesque Variable",
-     "Caveat"
-    ],
-    "familias_padrao_de_gerador": [],
-    "paragrafos_com_mais_de_45_palavras": 0,
-    "palavras_na_aba": 280
-   }
-  },
-  "movimento-reduzido": {
-   "altura_px": 3435,
+   "altura_px": 4079,
    "erros": [],
    "falhas_de_carregamento": [],
    "webgl": true,
@@ -198,11 +162,11 @@
     "imagens_sem_medida": 0,
     "alvos_menores_que_44px": 0,
     "botao_na_primeira_tela": false,
-    "texto_visivel": 1689,
+    "texto_visivel": 1764,
     "zoom_bloqueado": false
    },
    "recusas": {
-    "secoes": 1,
+    "secoes": 2,
     "mesmo_fundo_seguidas": 1,
     "rotulo_caixa_alta_antes_do_titulo": 0,
     "gradiente_no_texto": 0,
@@ -214,15 +178,51 @@
     ],
     "familias_padrao_de_gerador": [],
     "paragrafos_com_mais_de_45_palavras": 0,
-    "palavras_na_aba": 280
+    "palavras_na_aba": 292
    }
   },
-  "sem-javascript": {
-   "altura_px": 2663,
+  "movimento-reduzido": {
+   "altura_px": 3805,
    "erros": [],
    "falhas_de_carregamento": [],
    "webgl": true,
    "peso_mb": 0.3,
+   "auditoria": {
+    "lcp_s": 0.06,
+    "cls": 0,
+    "mais_largo_que_a_tela_px": 0,
+    "h1": 1,
+    "lang": "pt-BR",
+    "botoes_sem_nome": 0,
+    "imagens_sem_alt": [],
+    "imagens_sem_medida": 0,
+    "alvos_menores_que_44px": 0,
+    "botao_na_primeira_tela": false,
+    "texto_visivel": 1764,
+    "zoom_bloqueado": false
+   },
+   "recusas": {
+    "secoes": 2,
+    "mesmo_fundo_seguidas": 1,
+    "rotulo_caixa_alta_antes_do_titulo": 0,
+    "gradiente_no_texto": 0,
+    "emoji_em_botao": 0,
+    "familias": [
+     "Golos Text",
+     "Bricolage Grotesque Variable",
+     "Caveat"
+    ],
+    "familias_padrao_de_gerador": [],
+    "paragrafos_com_mais_de_45_palavras": 0,
+    "palavras_na_aba": 292
+   }
+  },
+  "sem-javascript": {
+   "altura_px": 2937,
+   "erros": [],
+   "falhas_de_carregamento": [],
+   "webgl": true,
+   "peso_mb": 0.4,
    "auditoria": {
     "lcp_s": 0,
     "cls": 0,
@@ -234,11 +234,11 @@
     "imagens_sem_medida": 0,
     "alvos_menores_que_44px": 0,
     "botao_na_primeira_tela": true,
-    "texto_visivel": 1730,
+    "texto_visivel": 1799,
     "zoom_bloqueado": false
    },
    "recusas": {
-    "secoes": 1,
+    "secoes": 2,
     "mesmo_fundo_seguidas": 1,
     "rotulo_caixa_alta_antes_do_titulo": 0,
     "gradiente_no_texto": 0,
@@ -250,7 +250,7 @@
     ],
     "familias_padrao_de_gerador": [],
     "paragrafos_com_mais_de_45_palavras": 0,
-    "palavras_na_aba": 288
+    "palavras_na_aba": 299
    }
   }
  }

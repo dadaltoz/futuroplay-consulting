@@ -171,7 +171,7 @@
 .receita__passos { counter-reset: passo; list-style: none; padding: 0; display: grid; gap: 18px; }
 .receita__passos li { counter-increment: passo; display: grid; grid-template-columns: 54px 1fr; gap: 12px; }
 .receita__passos li::before { content: counter(passo); font: 800 2.2rem/1 var(--titulo); color: var(--laranja-texto, var(--azul)); }
-.mais-receitas { padding-bottom: clamp(56px, 8vw, 112px); display: grid; gap: 16px; justify-items: start; }
+.mais-receitas { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(56px, 8vw, 112px); display: grid; gap: 16px; justify-items: start; }
 .mais-receitas h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); text-transform: uppercase; }
 .mais-receitas ul { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; font-size: 1.15rem; }
 

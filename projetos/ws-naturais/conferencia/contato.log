@@ -1,18 +1,18 @@
 computador: 0 erros, 0 arquivos que não carregaram, peso 0.2 MB
-   LCP 0.05 s (meta até 2,5) · CLS 0.031 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+   LCP 0.06 s (meta até 2,5) · CLS 0.012 (meta até 0,1) · 1 h1 · lang 'pt-BR'
    Recusas contáveis (meta zero): 2 seções · fontes Golos Text, Bricolage Grotesque Variable, Caveat
    x  1 parágrafos com mais de 45 palavras (troque por material)
-celular: 0 erros, 0 arquivos que não carregaram, peso 0.2 MB
+celular: 0 erros, 0 arquivos que não carregaram, peso 0.3 MB
    LCP 0.07 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
    !  nenhum botão de ação (pedir, orçamento, WhatsApp, comprar…) na primeira tela
-tablet: 0 erros, 0 arquivos que não carregaram, peso 0.2 MB
-   LCP 0.06 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-tela-grande: 0 erros, 0 arquivos que não carregaram, peso 0.2 MB
-   LCP 0.04 s (meta até 2,5) · CLS 0.175 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-celular-320: 0 erros, 0 arquivos que não carregaram, peso 0.2 MB
-   LCP 0.04 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-movimento-reduzido: 0 erros, 0 arquivos que não carregaram, peso 0.2 MB
+tablet: 0 erros, 0 arquivos que não carregaram, peso 0.3 MB
    LCP 0.07 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+tela-grande: 0 erros, 0 arquivos que não carregaram, peso 0.3 MB
+   LCP 0.06 s (meta até 2,5) · CLS 0.117 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+celular-320: 0 erros, 0 arquivos que não carregaram, peso 0.2 MB
+   LCP 0.06 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+movimento-reduzido: 0 erros, 0 arquivos que não carregaram, peso 0.2 MB
+   LCP 0.05 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
 sem-javascript: 0 erros, 0 arquivos que não carregaram, peso 0.2 MB
    LCP 0 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
 Prints em conferencia/contato. Agora olhe um por um.
