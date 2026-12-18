@@ -29,3 +29,15 @@
 }
 
 @media (max-width: 360px) { .polegar a, .polegar button { font-size: .84rem; } }
+
+/* sem JavaScript, o Início abre no azul-marinho: o logo claro já vem ligado */
+html:not(.js) .pagina-inicio .topo__logo { opacity: 0; }
+html:not(.js) .pagina-inicio .topo__logo--claro { opacity: 1; }
+
+/* Sobre o azul-marinho (herói e trechos escuros), o menu fica em contorno: o ponto mais claro da tela
+   é o botão do próprio trecho, não o menu (teste dos olhos semicerrados) */
+.topo.sobre-escuro .topo__abas { background: transparent; box-shadow: 0 0 0 1.5px #FFFFFF55; }
+.topo.sobre-escuro .topo__abas a { color: var(--creme); }
+.topo.sobre-escuro .topo__abas a:hover { background: #FFFFFF22; }
+.topo.sobre-escuro .topo__abas a[aria-current='page'] { background: var(--creme); color: var(--azul); }
+.topo.sobre-escuro .topo__revender { --cor-botao: var(--creme); background: transparent; color: var(--creme); }

@@ -1,3 +1,3 @@
-folha-computador.jpg: o nosso é a letra A
-folha-celular.jpg: o nosso é a letra A
-folha-produto.jpg: o nosso é a letra B
+folha-computador.jpg: o nosso é a letra E
+folha-celular.jpg: o nosso é a letra B
+folha-produto.jpg: o nosso é a letra A

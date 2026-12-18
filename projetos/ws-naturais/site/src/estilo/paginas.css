@@ -104,6 +104,9 @@
 .ficha-topo__texto { grid-column: 1; grid-row: 2; position: relative; z-index: 3; align-self: end; }
 .ficha-topo__pacote { grid-column: 2; grid-row: 1 / span 2; align-self: end; position: relative; z-index: 1; }
 .ficha-topo__pacote img { max-height: min(70svh, 700px); }
+/* o nome gigante já diz GRANOLA: o título embaixo mostra só a variante (o nome continua no h1 para leitor de tela) */
+.ficha-topo .nome-produto:has(.variante) .nome-produto__nome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ficha-topo .nome-produto:has(.variante) .variante { font-size: clamp(2.6rem, 5vw, 4.6rem); }
 .ficha { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); padding-top: clamp(56px, 8vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); align-items: start; }
 .ficha__sub { font-size: clamp(1.8rem, 3.4vw, 2.8rem); text-transform: uppercase; margin-bottom: 20px; }
 .ficha__col p { max-width: 60ch; }
@@ -202,9 +205,10 @@
   .ficha-topo { min-height: 0; }
   /* celular: palavra, pacote por cima dela, texto e botão; o pacote é baixo o bastante para o botão
      aparecer acima da barra de baixo sem rolar */
+  /* celular: como no Início, o nome desce para o pé do pacote e o pacote cobre só o alto das letras */
   .ficha-topo { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; padding-top: 96px; padding-bottom: 96px; }
-  .ficha-topo__palavra { grid-row: 1; margin-bottom: 0; }
-  .ficha-topo__pacote { grid-column: 1; grid-row: 1 / span 2; justify-self: center; margin-top: calc(var(--tam-palavra, 15vw) * .45); }
+  .ficha-topo__pacote { grid-column: 1; grid-row: 1; justify-self: center; }
+  .ficha-topo__palavra { grid-row: 2; margin: -6vw 0 0; }
   .ficha-topo__pacote img { max-height: 36svh; }
   .ficha-topo__texto { grid-row: 3; margin-top: 18px; }
   .receitas { grid-template-columns: 1fr; }
@@ -275,7 +279,7 @@
 /* fim da receita: o pacote que ela leva, sobre a cor dele, com "Quero revender" e "Ver a ficha" */
 .fim-receita { background: var(--pacote); color: var(--sobre-pacote); display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 56px); padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(40px, 6vw, 80px); }
 .fim-receita img { width: 100%; height: auto; filter: drop-shadow(0 24px 30px #0005); }
-.fim-receita__rotulo { font-family: var(--variante); font-size: 1.8rem; margin: 0; }
+.fim-receita__rotulo { font: 600 1rem/1.2 var(--texto); margin: 0; }
 .fim-receita__nome { font: 900 clamp(2rem, 5vw, 4.2rem)/.9 var(--titulo); text-transform: uppercase; margin: 4px 0 24px; }
 .fim-receita__botoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .fim-receita .botao--claro { --cor-botao: var(--sobre-pacote); --cor-letra: var(--pacote); }
@@ -285,3 +289,19 @@
 /* Contra o "cartão arredondado": as fotos-chave levam o feijão da marca (as gotas do site antigo) */
 .receita__foto img { border-radius: 0; -webkit-mask: url(/img/formas/gota-2.png) center / 100% 100% no-repeat; mask: url(/img/formas/gota-2.png) center / 100% 100% no-repeat; }
 .destaque img { border-radius: 0; -webkit-mask: url(/img/formas/gota-3.png) center / 100% 100% no-repeat; mask: url(/img/formas/gota-3.png) center / 100% 100% no-repeat; }
+
+/* Computador sem metade vazia: receita em duas colunas (ingredientes | preparo), notícia com a foto
+   presa à esquerda e o texto à direita, e o "Sobre" da ficha fechando com o verso ou o pacote */
+@media (min-width: 861px) {
+  .receita__texto { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .receita__col > h2:first-child { margin-top: 0; }
+  .noticia { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .noticia > * { grid-column: 1 / -1; }
+  .noticia h1 { max-width: 22ch; }
+  .noticia .noticia__foto { grid-column: 1; grid-row: span 2; position: sticky; top: 110px; }
+  .noticia .noticia__texto, .noticia .noticia__fim { grid-column: 2; }
+  .noticia:not(:has(.noticia__foto)) .noticia__texto, .noticia:not(:has(.noticia__foto)) .noticia__fim { grid-column: 1 / -1; }
+}
+.ficha__col .ficha__verso { margin: 32px 0 0; }
+.ficha__verso--pacote { background: var(--pacote); display: grid; place-items: center; aspect-ratio: 1.1; max-width: 420px; -webkit-mask: url(/img/formas/gota-1.png) center / 100% 100% no-repeat; mask: url(/img/formas/gota-1.png) center / 100% 100% no-repeat; }
+.ficha__verso--pacote img { height: 80%; width: auto; filter: drop-shadow(0 16px 20px #0004); }

@@ -1,6 +1,6 @@
 // Início: abertura, a janela (câmera entra na granola do pacote), a fileira que repinta a página.
 // Sem JavaScript ou com movimento reduzido, tudo aparece parado e em ordem (nada some).
-import { movimentoReduzido, repintar, letraSobre, progresso, conferirFundo, fundoLegivel } from '../comum/comum.js';
+import { movimentoReduzido, repintar, letraSobre, progresso, conferirFundo, fundoLegivel, lembrar, guardar } from '../comum/comum.js';
 import '../estilo/paginas.css';
 import '../estilo/inicio.css';
 import { iniciarDerrame } from '../secoes/derrame/derrame.js';
@@ -19,8 +19,8 @@ const limitar = (x) => Math.min(1, Math.max(0, x));
 const suave = (x) => x * x * (3 - 2 * x);   // começa e termina devagar
 
 // ---------------------------------------------------------------- abertura: o selo WS, uma vez por visita, pula no clique
-if (!movimentoReduzido && !sessionStorage.getItem('ws-abertura')) {
-  sessionStorage.setItem('ws-abertura', '1');
+if (!movimentoReduzido && !lembrar('ws-abertura')) {
+  guardar('ws-abertura');
   const ab = document.createElement('div');
   ab.className = 'abertura';
   ab.setAttribute('aria-hidden', 'true');

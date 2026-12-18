@@ -17,3 +17,7 @@
 | 40 g · 2/5 xícara de chá como escalar do trecho preso | porção do rótulo (produtos.json) | contador da queda | grandeza real do ofício |
 | Fileira com cor por sabor | Olipop (visitado 18/12/2026), referência secundária | mecânica | a cor do pacote vira a página |
 | Produto sobre fundo chapado com benefícios ao lado | Magic Spoon (visitado 18/12/2026), referência primária | composição da ficha | selos ao lado do pacote, sem cartão |
+| "Sacode o pacote!" em Caveat no herói | pedido do Lucas (gesto do herói) | dica do gesto, some depois do primeiro toque | exceção à cursiva só na variante: é a única instrução escrita à mão, aparece uma vez e some |
+| Ficha na gramática do herói (nome de ponta a ponta, pacote por cima) | revisão crítica do ciclo 1 (P2-13) | composição da ficha | a ficha repete a primeira tela que a pessoa já entendeu, com o produto dela |
+| Matéria da ficha cai uma vez por ficha na sessão | revisão crítica do ciclo 1 | movimento | ideia 7 aprovada pelo Lucas, sem virar repetição ao voltar |
+| Fotos-chave no feijão da marca | DNA (proíbe cartão arredondado igual em tudo) | máscara de foto | as gotas do site antigo no lugar do cartão |

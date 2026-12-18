@@ -11,7 +11,8 @@ const suave = (x) => x * x * (3 - 2 * x);
 // Onde está a placa "Saudável como a vida deve ser" na foto aérea (fração da imagem)
 const PLACA = { x: 0.21, y: 0.45 };
 const recua = document.querySelector('[data-recua]');
-if (recua && raiz.classList.contains('movimento')) {
+// No celular a foto aérea (larga) aparece inteira, sem prender: presa na vertical ela só mostrava telhado.
+if (recua && raiz.classList.contains('movimento') && !matchMedia('(max-width: 860px)').matches) {
   const foto = recua.querySelector('[data-recua-foto]');
   const texto = recua.querySelector('[data-recua-texto]');
   const legenda = recua.querySelector('[data-recua-legenda]');

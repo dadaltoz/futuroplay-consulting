@@ -22,3 +22,12 @@
 - Vídeo institucional com tarja preta; recortado para 1440 × 540.
 - A regra de largura (`html { overflow-x: clip }`) entrou antes dos `@import` do CSS e o navegador ignorou as letras e as cores: a legibilidade acusou 162 trechos. Regra movida para depois das importações.
 - A tigela em cor de cacau deixou emenda suja com o fundo azul da foto; voltou para o azul da foto.
+
+## Conferência final, ciclo 1 (18/12/2026)
+- **Página interna não pode ser a primeira tela empobrecida.** As cinco aberturas internas eram iguais (palavra + parágrafo + metade vazia). Virou "abertura com peça": palavra medida de ponta a ponta (`data-encher`) e a peça real da aba.
+- **A ficha repete a gramática do herói.** Nome de ponta a ponta, pacote por cima e texto embaixo. No celular, o pacote é baixo o bastante para o botão aparecer acima da barra.
+- **`will-change: transform` em foto com zoom deixa a foto borrada no Chrome.** A camada é rasterizada pequena e esticada. Zoom menor e sem `will-change`.
+- **Física com chão em toda a largura faz a granola pousar sobre texto e botão.** Agora só há chão na palavra e no pacote; o resto cai para fora da tela.
+- **Uma ação, um nome:** "Quero revender" em todo lugar. A barra de baixo da ficha leva o produto escolhido (`?produto=`).
+- **Cor de texto em `oklch`/`color-mix` engana o `legibilidade.py`.** Texto sempre em hex.
+- **Script de print roda no scratchpad,** nunca dentro de `site/`: dez `cab-*.png` foram parar na pasta do site e tiveram de ser apagados.

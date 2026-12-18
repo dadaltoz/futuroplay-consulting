@@ -26,7 +26,7 @@
 .mvv { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px); padding-bottom: clamp(72px, 10vw, 140px); }
 .mvv__item { display: grid; gap: 12px; align-content: start; border-top: 2px solid var(--azul); padding-top: 24px; }
 .mvv__item img { width: 72px; height: 72px; }
-.mvv__item h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); text-transform: uppercase; }
+.mvv__item h2 { font-size: clamp(2.4rem, 4.4vw, 4rem); text-transform: uppercase; }   /* sem ícone de modelo pronto: a palavra é a peça */
 .mvv__item p { margin: 0; font-size: 1.08rem; }
 
 .estrada { display: grid; grid-template-columns: 62fr 38fr; grid-template-rows: auto auto; gap: 12px; padding: 0 12px clamp(72px, 10vw, 140px); }
@@ -61,7 +61,12 @@
 .governanca ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 1.15rem; font-weight: 600; }
 
 @media (max-width: 860px) {
-  .movimento .recua { height: 250svh; }
+  .movimento .recua { height: auto; }
+  .movimento .recua__palco { position: relative; height: auto; }
+  .movimento .recua__palco::after { display: none; }
+  .movimento .recua__foto { position: static; height: auto; object-fit: initial; transform: none !important; }
+  .movimento .recua__texto { position: static; opacity: 1 !important; transform: none !important; }
+  .movimento .recua__texto h2, .movimento .recua__texto p { text-shadow: none; }
   .mvv { grid-template-columns: 1fr; }
   .estrada { grid-template-columns: 1fr; }
   .estrada__grande { grid-row: auto; aspect-ratio: 4 / 3; }
@@ -76,7 +81,7 @@
 
 /* celular: o endereço sai do canto da foto e desce para baixo dela, sem cobrir o parágrafo */
 @media (max-width: 860px) {
-  .movimento .recua__legenda { position: static; opacity: 1; text-align: left; padding: 14px var(--margem); background: var(--azul); color: var(--creme); text-shadow: none; }
+  .movimento .recua__legenda { position: static; opacity: 1 !important; text-align: left; padding: 0 var(--margem) 32px; background: none; color: var(--creme); text-shadow: none; }
 }
 
 .raizes img { border-radius: 0; -webkit-mask: url(/img/formas/gota-1.png) center / 100% 100% no-repeat; mask: url(/img/formas/gota-1.png) center / 100% 100% no-repeat; }

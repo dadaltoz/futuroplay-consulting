@@ -351,6 +351,7 @@ def main():
   <div class="ficha__col">
     <h2 class="ficha__sub">Sobre</h2>
     {desc}
+    {verso_html or f'<figure class="ficha__verso ficha__verso--pacote" {fundo(d["cor"])}><img data-foto="pacote-{slug}" data-largura="720" sizes="(max-width: 700px) 60vw, 300px" alt="" loading="lazy"></figure>'}
   </div>
   <div class="ficha__col">
     <h2 class="ficha__sub">O que tem dentro</h2>
@@ -358,7 +359,6 @@ def main():
     {f'<p class="ficha__alergicos"><strong>Alérgicos.</strong> {e(frase_alergicos(d["alergicos"]))}</p>' if d['alergicos'] else ''}
     {tabela}
   </div>
-  {verso_html}
 </section>
 {receitas_html}
 <nav class="vizinhos miolo" aria-label="Outros produtos">
@@ -451,9 +451,9 @@ def main():
     {foto}
   </header>
   <div class="receita__texto miolo">
-    {''.join(f'<p>{e(x)}</p>' for x in intro)}
-    {ing_html}
-    {prep_html}
+    <div class="receita__col">{''.join(f'<p>{e(x)}</p>' for x in intro)}
+    {ing_html}</div>
+    <div class="receita__col">{prep_html}</div>
   </div>
 </article>
 {fim_receita}<nav class="mais-receitas miolo" aria-label="Mais receitas"><h2>Mais receitas</h2><ul>{mais}</ul><a class="botao" data-toque="abrir" href="/receitas.html">Ver todas as receitas</a></nav>'''

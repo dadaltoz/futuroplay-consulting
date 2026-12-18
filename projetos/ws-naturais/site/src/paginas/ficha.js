@@ -4,7 +4,7 @@
 // Os pedaços saem da janela real da própria embalagem (ferramentas/materia.py → src/dados/materia.json).
 // Um toque no pacote derrama mais. Com movimento reduzido, a matéria já aparece assentada.
 // O óleo de coco não tem pedaço (é líquido transparente no pote): a ficha dele fica em silêncio.
-import { movimentoReduzido } from '../comum/comum.js';
+import { movimentoReduzido, lembrar, guardar } from '../comum/comum.js';
 import '../estilo/paginas.css';
 import { carregarFiguras, criarPalco, PORCAO, COMPORTAMENTOS } from '../comum/materia.js';
 import MATERIA from '../dados/materia.json';
@@ -13,9 +13,12 @@ const topo = document.querySelector('.ficha-topo');
 const pacote = topo?.querySelector('.ficha-topo__pacote img');
 const slug = location.pathname.split('/').pop().replace(/\.html$/, '');
 const materia = MATERIA[slug];
+// A matéria cai só na primeira visita a cada ficha na sessão; ao voltar, ela já está pousada (menos repetição).
+const jaAbriu = lembrar(`ws-ficha-${slug}`);
+guardar(`ws-ficha-${slug}`);
 
 // Na ficha, o "Quero revender" do menu e da barra de baixo já leva o produto escolhido para o formulário.
-document.querySelectorAll('a[href="/contato.html#revender"]').forEach((a) => { a.href = `/contato.html?produto=${slug}#revender`; });
+document.querySelectorAll('a[href$="contato.html#revender"]').forEach((a) => { a.href = a.getAttribute('href').replace('#revender', `?produto=${slug}#revender`); });
 
 if (topo && pacote && materia && materia.pecas.length) {
   const comportamento = materia.comportamento;
@@ -31,7 +34,7 @@ if (topo && pacote && materia && materia.pecas.length) {
     for (let x = Math.max(0, Math.floor(p.left - r.left)); x < Math.min(largura, p.right - r.left); x++) chao[x] = base;
     return chao;
   }
-  const palco = criarPalco({ hospedeiro: topo, classe: 'ficha-topo__materia', parado: movimentoReduzido, maximo: Math.round(PORCAO[comportamento] * 2.4), chao: medirChao });
+  const palco = criarPalco({ hospedeiro: topo, classe: 'ficha-topo__materia', parado: movimentoReduzido || jaAbriu, maximo: Math.round(PORCAO[comportamento] * 2.4), chao: medirChao });
 
   const deCima = () => {
     const p = pacote.getBoundingClientRect(), r = topo.getBoundingClientRect();

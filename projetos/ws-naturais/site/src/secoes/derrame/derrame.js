@@ -69,7 +69,7 @@ export function iniciarDerrame({ heroi, palavra, botaoPacote, dica, parado }) {
     return chao;
   }
 
-  const palco = criarPalco({ hospedeiro: heroi, classe: 'heroi__granola', parado, maximo: 80, chao: medirChao });
+  const palco = criarPalco({ hospedeiro: heroi, classe: 'heroi__granola', parado, maximo: 44, chao: medirChao });
 
   // ---------------------------------------------------------------- a luz e a inclinação do pacote
   const brilho = document.createElement('span');

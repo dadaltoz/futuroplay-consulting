@@ -139,3 +139,8 @@ if (document.querySelector('[data-encher]')) {
   addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(encherPalavras, 120); });
 }
 export { encherPalavras };
+
+// Memória da sessão (abertura vista, ficha já aberta). Na prévia privada o navegador pode bloquear o
+// sessionStorage e dar erro; aqui o erro vira "não lembro" e a página segue funcionando.
+export function lembrar(chave) { try { return sessionStorage.getItem(chave) === '1'; } catch { return false; } }
+export function guardar(chave) { try { sessionStorage.setItem(chave, '1'); } catch { /* sem memória: tudo bem */ } }

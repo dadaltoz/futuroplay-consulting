@@ -80,7 +80,7 @@
 .tigela__foto { margin: 0; height: 100%; }
 .tigela__foto img { width: 100%; height: 100%; max-height: 110svh; object-fit: cover; -webkit-mask: linear-gradient(90deg, #000 70%, #0000); mask: linear-gradient(90deg, #000 70%, #0000); }
 .tigela__texto { padding: 80px var(--margem); max-width: 620px; }
-.tigela__slogan { font-size: clamp(2.2rem, 4.4vw, 3.8rem); color: var(--verde); margin-bottom: 18px; }
+.tigela__slogan { font: 600 clamp(1rem, 1.4vw, 1.2rem)/1.3 var(--texto); letter-spacing: .02em; color: var(--verde); margin-bottom: 14px; }   /* o slogan em letra de texto: a manuscrita fica só no nome da variante */
 .tigela__texto h2 { font-size: clamp(2rem, 4.4vw, 4rem); text-transform: none; letter-spacing: -.02em; line-height: 1; margin-bottom: 20px; }
 .tigela__texto p:not(.tigela__slogan) { font-size: 1.08rem; margin-bottom: 28px; }
 .botao--creme { --cor-botao: var(--creme); }
@@ -121,12 +121,16 @@
 .linhas { position: relative; padding: clamp(80px, 10vw, 140px) 0; background: var(--creme); overflow-x: clip; }
 .linhas::before { content: ''; position: absolute; left: -10%; right: -10%; top: -90px; height: 180px; background: var(--creme); -webkit-mask: url(/img/formas/gota-3.png) center top / 100% 100% no-repeat; mask: url(/img/formas/gota-3.png) center top / 100% 100% no-repeat; }
 .linhas__titulo { font-size: clamp(2.4rem, 6vw, 5.4rem); text-transform: uppercase; margin-bottom: clamp(40px, 6vw, 80px); }
-.linhas__titulo .variante { display: block; text-transform: none; font-size: .75em; color: var(--azul-texto-suave); }
+.linhas__titulo .linhas__resto { display: block; text-transform: none; font-size: .55em; letter-spacing: -.02em; color: var(--azul-texto-suave); }
 .linhas__lista { list-style: none; padding: 0; margin: 0 0 clamp(40px, 6vw, 72px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(40px, 6vw, 80px) clamp(24px, 4vw, 56px); }
 .linha a { display: grid; gap: 12px; text-decoration: none; }
 .linha__janela { display: block; aspect-ratio: 1.1; overflow: hidden; -webkit-mask: var(--gota) center / contain no-repeat; mask: var(--gota) center / contain no-repeat; }
 .linha__janela img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--curva); }
 .linha a:hover .linha__janela img { transform: scale(1.08); }
+/* "Descubra mais": um conceito só, o pacote real da linha sobre a cor medida dele, dentro do feijão */
+.linha__janela--pacote { background: var(--pacote); display: grid; place-items: center; }
+.linha__janela--pacote img { width: auto; height: 78%; object-fit: contain; filter: drop-shadow(0 18px 22px #0004); }
+.linha a:hover .linha__janela--pacote img { transform: translateY(-4%) rotate(-3deg); }
 .linha__quadro { position: relative; display: block; }
 .selo-ilustrativa { position: absolute; z-index: 1; right: 8%; bottom: 10%; font: 600 .7rem/1 var(--texto); color: var(--azul); background: var(--creme); padding: 5px 9px; border-radius: var(--raio-pilula); }
 .linha h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); text-transform: uppercase; margin-top: 6px; }
