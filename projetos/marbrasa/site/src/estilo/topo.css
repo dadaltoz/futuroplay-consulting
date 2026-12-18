@@ -49,7 +49,8 @@
   .topo__zap,.topo__abrir{display:none!important}
   .polegar{display:grid;grid-template-columns:1fr 1.6fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--preto-sao-gabriel);border-top:1px solid var(--linha-escuro);padding-bottom:env(safe-area-inset-bottom)}
   .polegar>*{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:0;background:none;color:var(--giz);font:500 15px/1 var(--letra-texto);text-decoration:none;cursor:pointer}
-  .polegar__vendas{background:var(--giz);color:var(--preto-sao-gabriel)!important}
+  /* O botão fica recuado dentro da barra escura: assim ele não se funde com página clara atrás */
+  .polegar__vendas{background:var(--giz);color:var(--preto-sao-gabriel)!important;margin:7px 8px 7px 0;min-height:42px!important}
   body{padding-bottom:56px}
 }
 @media (max-width:980px){.gaveta{padding-bottom:calc(56px + 28px + env(safe-area-inset-bottom))}}

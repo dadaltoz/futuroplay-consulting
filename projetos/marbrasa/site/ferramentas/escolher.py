@@ -85,6 +85,7 @@ secao = f'''<!--escolher-->
       <header class="escolher__cabeca">
         <h2 id="t-escolher">Escolha a sua pedra.</h2>
         <p class="apoio">Três famílias, das rochas clássicas às exóticas.</p>
+        <p class="escolher__dica apoio" data-dica-fileira>Deslize as chapas de lado. Toque numa para ver a ficha.</p>
         <p class="escolher__dica apoio" data-dica-arco hidden>Role para girar as chapas. Clique numa para ver a ficha.</p>
       </header>
       <ol class="escolher__familias">

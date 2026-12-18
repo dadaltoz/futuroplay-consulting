@@ -38,6 +38,18 @@
 - O Contato não leva IA: usa uma das 18 fotos reais de ambientes em Preto São Gabriel.
 - O fundo do arco "Escolha a sua pedra" é a cor medida de cada chapa real (`site/ferramentas/escolher.py`), escurecida até o texto passar no contraste. Não é imagem gerada.
 
+## Última revisão (18/12/2026)
+- **Legibilidade da letra:** `legibilidade.py` da skill, em todas as 6 abas, no computador e no celular, rolando a página inteira e medindo o contraste da letra sobre o fundo real (foto, vídeo, véu). Começou com 17 trechos abaixo do mínimo e terminou com 0. Corrigido: textos cinza e translúcidos do "Escolha a sua pedra", o botão preto "Polir a chapa inteira", os nomes da régua do menu, a etiqueta das capas, as legendas sobre foto (bloco, cozinha, luz) e o tom da cor Etiqueta.
+- **Revisor de olho fresco**, com estas correções:
+  - dica no celular para as chapas ("Deslize as chapas de lado. Toque numa para ver a ficha.") e menos vão preto antes delas;
+  - sombra na borda do tear, para que a emenda com o bloco pareça uma chapa entrando por cima;
+  - o botão "Falar com vendas" da barra do celular fica recuado dentro da barra escura;
+  - a mesma ação com um nome só, "Falar com vendas", com o complemento quando ajuda ("sobre esta pedra", "sobre meu projeto");
+  - a sombra do texto saiu da capa clara da Marmoraria, onde borrava a letra;
+  - saiu a frase de bastidor "Os textos são do próprio blog da Marbrasa";
+  - no computador, o texto da luz foi para a direita, sobre a parede lisa, longe da planta.
+- O painel da chapa da frente já estava alinhado com o título (72 px nos dois); o desalinhamento do print foi de outra largura de tela.
+
 ## Pedidos à empresa
 **Urgente: segurança do site atual**
 - A página inicial de marbrasa.com.br tem texto de apostas injetado (cassino, "Paripesa"), visto em 17/12/2026. É sinal de invasão no WordPress. Quem responde: quem cuida do site e da TI.

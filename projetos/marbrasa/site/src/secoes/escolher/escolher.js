@@ -33,6 +33,8 @@ export function iniciarEscolher(secao) {
   // No arco, o teclado usa o painel da frente (botão da ficha e índice); as chapas saem da ordem do Tab
   chapas.forEach((c) => { c.querySelector('a').tabIndex = -1; });
   secao.querySelector('[data-dica-arco]').hidden = false;
+  // no arco a dica da fileira (deslizar de lado) não vale: some
+  secao.querySelector('[data-dica-fileira]').hidden = true;
 
   // O painel da frente: família, nome, origem e os botões, sempre da chapa da frente
   const frente = secao.querySelector('[data-frente]');

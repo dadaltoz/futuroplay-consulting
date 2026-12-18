@@ -4,6 +4,8 @@
 .escolher{position:relative;background:var(--fundo,var(--preto-sao-gabriel));color:var(--tinta,var(--giz));
   transition:background-color 600ms var(--curva-saida),color 600ms var(--curva-saida)}
 .escolher__palco{padding:clamp(72px,10vw,128px) 0}
+/* no celular a seção anterior já termina com respiro: sem isso ficava um vão preto de quase meia tela */
+@media (max-width:699px){.escolher:not(.escolher--arco) .escolher__palco{padding-top:24px}}
 .escolher__cabeca{padding:0 var(--margem);max-width:46rem;margin-bottom:clamp(32px,5vw,64px)}
 .escolher__cabeca h2{font-size:var(--t4)}
 .escolher__cabeca .apoio{margin-top:.6em;font-size:var(--t1)}

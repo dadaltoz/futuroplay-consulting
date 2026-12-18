@@ -1,7 +1,8 @@
 /* ===== O tear: a chapa fosca, o símbolo polido nela e a mão que pole o resto ===== */
 /* o fundo do tear é a própria Forest Wave escurecida (mediana da chapa, 40%, sobre o Preto São Gabriel):
    entre o estúdio preto do bloco e a cozinha, o material muda */
-.tear{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#193337;color:var(--giz);touch-action:pan-y}
+/* z-index e sombra no topo: o tear entra como uma chapa por cima da última chapa do bloco, a emenda vira borda */
+.tear{position:relative;z-index:1;box-shadow:0 -22px 44px rgba(0,0,0,.5);height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#193337;color:var(--giz);touch-action:pan-y}
 .tear picture,.tear img,.tear__tela{position:absolute;inset:0;width:100%;height:100%}
 .tear img{object-fit:cover}
 .tear__polido{z-index:1}

@@ -64,7 +64,7 @@ export function rodape() {
     <div><h2>Fale com a gente</h2><ul>
       <li><a href="${c.telefoneLink}">${c.telefone}</a></li>
       <li><a href="mailto:${c.email}">${c.email}</a></li>
-      <li><a href="${zap('Olá! Vim pelo site e quero falar com vendas.')}" target="_blank" rel="noopener">Falar com vendas (WhatsApp)</a></li>
+      <li><a href="${zap('Olá! Vim pelo site e quero falar com vendas.')}" target="_blank" rel="noopener">Falar com vendas</a></li>
     </ul></div>
     <div><h2>Onde estamos</h2><p>${c.endereco}.</p></div>
     <div><h2>Acompanhe</h2><ul>
