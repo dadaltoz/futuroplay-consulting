@@ -1,5 +1,11 @@
 # Histórico do Pixel (site-de-outro-mundo)
 
+## 2.3.2 · 18/12/2026 (pedido do Lucas, por acréscimo)
+- references/protocolo-de-excelencia.md (novo): o "Protocolo de excelência absoluta" que o Lucas mandou, para valer em todo cliente sem ele reenviar. A régua de cada decisão, a tolerância mínima ao genérico, as cinco revisões em ciclo com a ferramenta de cada uma, as 10 perguntas da validação antes de entregar e o modelo do `revisoes.md`.
+- SKILL.md: bloco "Protocolo de excelência" logo no começo; a tabela de leitura manda ler o protocolo no começo de todo projeto, na etapa 9 e na 10; a etapa 9 termina com as cinco revisões em ciclo (estratégica, visual no navegador, técnica, crítica, experiência do cliente) e a validação; a etapa 10 entrega o `revisoes.md`.
+- references/checklist-qualidade.md: item do protocolo.
+- Nada foi apagado: as ferramentas que já existiam (conferir, legibilidade, lado a lado, olho fresco, índice, fidelidade) viraram o "como fazer" de cada revisão.
+
 ## 2.3.1 · 18/12/2026 (pedido do Lucas, por acréscimo)
 - scripts/legibilidade.py (novo): mede o contraste de cada letra contra os pixels reais atrás dela (prints com e sem texto), em todas as abas, no computador e no celular, e salva o relatório com os recortes. A meta é zero.
 - SKILL.md, etapa 9: a legibilidade da letra passa a ser revisada SEMPRE, a cada mudança de cor, fundo ou foto e antes de mostrar ao Lucas.

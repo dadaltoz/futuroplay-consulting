@@ -8,6 +8,15 @@ description: Use quando pedirem para refazer, redesenhar ou criar do zero o site
 Entra: o link do site atual de uma empresa e, se houver, o que ela quer com o site novo.
 Sai: um site com várias abas que faz a pessoa pensar "quem foi o gênio que fez isso?". Ele é feito para AQUELE negócio, com a marca dele em primeiro lugar e tudo o que o site antigo tinha, em versão viva.
 
+## Protocolo de excelência (vale em todo projeto, sem o Lucas reenviar)
+Pedido do Lucas em 18/12/2026: "a metodologia de revisão deve fazer parte da sua maneira de trabalhar, não ser uma etapa opcional". O texto inteiro está em `references/protocolo-de-excelencia.md`; leia no começo de todo projeto e de novo na etapa 9. O essencial:
+- **A skill é o fundamento, não o teto.** O primeiro resultado satisfatório é rascunho: questione, compare alternativas e refine. Trabalhe como uma equipe de diretor criativo, designer premiado, engenheiro sênior, especialista em comportamento do consumidor e estrategista.
+- **Personalização absoluta:** o padrão de qualidade é constante; a solução é única para aquela empresa.
+- **Tolerância mínima ao genérico:** cara de modelo pronto, texto raso, imagem que não é da empresa, enfeite sem função, funcionalidade pela metade, animação sem propósito, decisão tomada por ser mais fácil e cara de "feito rápido por IA" são reprovados.
+- **Cinco revisões em ciclo, obrigatórias na etapa 9:** estratégica, visual (no navegador de verdade, nunca pela leitura do código), técnica, crítica (diretor criativo exigente que não participou, o revisor de olho fresco) e experiência do cliente (quem conhece a empresa agora). Corrige, volta à primeira e repete até uma volta inteira não achar nada P0, P1 ou P2. Registro em `projetos/<empresa>/revisoes.md`.
+- **Validação antes de entregar:** as 10 perguntas do protocolo, respondidas com evidência no `revisoes.md`. "Estou entregando porque está excelente ou só porque terminei?" Se for a segunda, volta para a construção.
+- **Nada é declarado testado sem prova** (print, relatório ou saída do script). Nunca confunda concluir uma tarefa com alcançar a excelência.
+
 ## Onde estão os scripts e o que ler em cada etapa
 Os scripts ficam na pasta `scripts/` ao lado deste arquivo. Antes de rodar, descubra a pasta da skill (instalada como plugin, ela fica em `${CLAUDE_PLUGIN_ROOT}/skills/site-de-outro-mundo`):
 ```bash
@@ -16,6 +25,7 @@ PASTA_DA_SKILL="$(dirname "$(find / -path '*site-de-outro-mundo/SKILL.md' 2>/dev
 
 | Etapa | Leia agora | Não precisa ler ainda |
 |---|---|---|
+| Começo de todo projeto | `references/protocolo-de-excelencia.md` (a régua e as cinco revisões) | — |
 | Missão do painel | `references/missao-do-painel.md` | o resto até a etapa certa |
 | 1 a 3 (raio-x, marca, diagnóstico) | `references/marca-e-inventario.md`, `references/descoberta-do-negocio.md` | receitas, checklist |
 | 3b (DNA digital) | `references/dna-digital.md`, `references/registro-de-projetos.md` | receitas |
@@ -23,8 +33,8 @@ PASTA_DA_SKILL="$(dirname "$(find / -path '*site-de-outro-mundo/SKILL.md' 2>/dev
 | 5 (conceitos) | `references/direcao-criativa.md` (três caminhos com matriz), `references/biblioteca-criativa/_indice.md` (e só as linguagens que o negócio pede), `references/anti-generico.md`, `references/ousadia-por-segmento.md` (a aposta ousada do segmento), `references/cena-por-segmento.md`, `references/biblioteca-de-gestos.md`, `references/fazer-desejar.md`, `references/padrao-internacional.md`, `references/formas-de-descer-e-detalhes.md` | receitas, SEO |
 | 6 (roteiro) | `references/interface-premium.md` (e os prints de `references/regua/`), `references/direcao-de-arte.md`, `references/arquitetura-da-informacao.md`, `references/formas-de-descer-e-detalhes.md` (a forma de cada trecho) | receitas |
 | 7 e 8 (imagens e construção) | `references/fazer-desejar.md` (acabamento e "código ou Nim"), `references/receitas-tecnicas.md`, `references/seo-e-publicacao.md`, `references/arquitetura-tecnica.md` | pesquisa |
-| 9 (conferência) | `references/interface-premium.md` (teste lado a lado), `references/checklist-qualidade.md`, `references/direcao-de-arte.md` (autocrítica), `references/pixel-quality-index.md` | — |
-| 10 (entrega) e depois | `references/evolucao-da-skill.md` (aprendizados e propostas) | — |
+| 9 (conferência) | `references/protocolo-de-excelencia.md` (as cinco revisões em ciclo), `references/interface-premium.md` (teste lado a lado), `references/checklist-qualidade.md`, `references/direcao-de-arte.md` (autocrítica), `references/pixel-quality-index.md` | — |
+| 10 (entrega) e depois | `references/protocolo-de-excelencia.md` (as 10 perguntas da validação), `references/evolucao-da-skill.md` (aprendizados e propostas) | — |
 
 ## Quando vem do painel (missão "Refazer site a partir de um link")
 Se o pedido for `/site-de-outro-mundo missao <id>` ou falar de "missão do painel", leia antes `references/missao-do-painel.md`. Quem constrói é você, o Claude Code. O painel só abre a missão, mostra o andamento e guarda as aprovações.
@@ -265,6 +275,14 @@ Rode também em cada aba (`/produtos.html` etc.).
   2. Abra um agente novo, sem o histórico, que compara frase por frase com o material do raio-x e escreve `projetos/<empresa>/revisao-de-fidelidade.md` com a tabela "sem origem ou sentido mudado".
   3. Cada linha sai com uma de três decisões: cortar, trocar pelo texto antigo ou virar pedido de confirmação à empresa.
   4. Nenhuma linha de gravidade alta (princípio, número ou promessa inventados) chega ao Lucas.
+- **As cinco revisões em ciclo (protocolo de excelência, obrigatório):** tudo o que está acima é a ferramenta; o protocolo é a ordem. Passe as cinco, nesta ordem, e registre cada achado em `projetos/<empresa>/revisoes.md`:
+  1. **Estratégica:** o site serve ao objetivo, ao posicionamento e ao público (`diagnostico.md`, `descoberta.md`, `dna.md`)?
+  2. **Visual:** composição, proporção, tipografia, espaçamento, cor, imagem, hierarquia e direção de arte, **olhando no navegador** (prints, vídeo, legibilidade, lado a lado, zoom a 200%).
+  3. **Técnica:** funcionalidades, responsividade, desempenho, acessibilidade, segurança, navegação e erros (`conferir.py`, `testar_links.py`, teclado, voltar do navegador, formulários, console).
+  4. **Crítica:** o revisor de olho fresco como diretor criativo exigente que não participou, caçando defeito, decisão medíocre e elemento genérico.
+  5. **Experiência do cliente:** um segundo subagente novo faz o papel de quem conhece a empresa agora e diz se sente profissionalismo, confiança, autoridade, clareza e diferença; a revisão de fidelidade entra aqui.
+  Corrija, volte à revisão 1 e repita até uma volta inteira não achar nada P0, P1 ou P2. O que sobrar e depender da empresa vira pendência na entrega.
+- **Validação antes de entregar:** responda no fim do `revisoes.md` as 10 perguntas de `references/protocolo-de-excelencia.md`, cada uma com sim ou não e a evidência. Um "não" relevante volta para a construção.
 - Depois mostre ao Lucas.
 
 ### 10. Entrega (`apresentacao.md`)
@@ -273,6 +291,7 @@ Rode também em cada aba (`/produtos.html` etc.).
 - Prints de antes e depois, lado a lado, por aba.
 - O link de visualização.
 - **O Índice Pixel (N/100)** com as pendências que ainda tiram ponto, o `dna.md` e o `contrato.md`.
+- **O `revisoes.md`:** os ciclos das cinco revisões, o que foi corrigido em cada um e as 10 perguntas da validação respondidas com evidência.
 - A linha nova em `references/registro-de-projetos.md` e o `aprendizados.md` do projeto (`references/evolucao-da-skill.md`).
 - A lista de pedidos à empresa (da etapa 3).
 - **A lista das peças ilustrativas:** cada imagem ou vídeo gerado por IA numa linha, com o arquivo e o pedido à empresa ("trocar pela foto real do copinho verde", "filmar a calda no balcão"). É o que separa a entrega do 10.
