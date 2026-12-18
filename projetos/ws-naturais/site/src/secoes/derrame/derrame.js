@@ -34,7 +34,8 @@ export function iniciarDerrame({ heroi, palavra, botaoPacote, dica, parado }) {
   // O chão é a palavra GRANOLA de verdade: ela é escrita escondida com a mesma fonte, e cada coluna
   // guarda o pixel mais alto da letra. Na faixa do pacote, o chão é a base do pacote (a granola cai na frente dele).
   function medirChao({ largura, altura }, r) {
-    const chao = new Float32Array(largura).fill(altura - 4);
+    // fora da palavra e do pacote não há chão: o pedaço que erra a palavra cai para fora da tela (nunca pousa no texto nem no botão)
+    const chao = new Float32Array(largura).fill(altura + 400);
     const estilo = getComputedStyle(palavra);
     const caixa = palavra.getBoundingClientRect();
     const rascunho = document.createElement('canvas');

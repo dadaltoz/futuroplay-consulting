@@ -7,12 +7,12 @@
 .recua__palco { position: relative; overflow: hidden; }
 .recua__foto { width: 100%; height: auto; }
 .recua__texto { padding: 32px var(--margem) 8px; }
-.recua__texto h2 { font-size: clamp(1.8rem, 3.6vw, 3.4rem); text-transform: uppercase; max-width: 20ch; margin-bottom: 14px; }
+.recua__texto h2 { font-size: clamp(1.8rem, 3.6vw, 3.4rem); text-transform: none; line-height: 1.02; max-width: 20ch; margin-bottom: 14px; }
 .recua__texto p { max-width: 42ch; }
 .recua__legenda { padding: 0 var(--margem) 32px; margin: 0; font-size: .9rem; }
 .movimento .recua { height: 300svh; }
 .movimento .recua__palco { position: sticky; top: 0; height: 100svh; }
-.movimento .recua__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.movimento .recua__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }   /* sem will-change: com ele o navegador amplia uma cópia borrada */
 .movimento .recua__palco::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #001A7DF2 0%, #001A7DE0 42%, #001A7D99 62%, #001A7D00 85%); pointer-events: none; }
 /* o véu escuro atrás do texto garante a leitura mesmo sobre o telhado branco da fábrica */
 .movimento .recua__texto h2, .movimento .recua__texto p { text-shadow: 0 2px 14px #000A; }
@@ -36,7 +36,7 @@
 
 .esporte { background: var(--azul); color: var(--creme); padding: clamp(72px, 10vw, 140px) 0; }
 .esporte__cabeca { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
-.esporte__cabeca h2 { font-size: clamp(2rem, 4.6vw, 4.2rem); text-transform: uppercase; max-width: 20ch; }
+.esporte__cabeca h2 { font-size: clamp(2rem, 4.6vw, 4.2rem); text-transform: none; line-height: 1; max-width: 20ch; }
 .esporte__dica { margin: 0; font-family: var(--variante); font-size: 1.8rem; color: var(--verde); }
 .esporte__trilho { list-style: none; margin: 0; padding: 0 var(--margem) 12px; display: flex; gap: clamp(16px, 2.4vw, 32px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem); scrollbar-color: var(--verde) transparent; }
 .esporte__item { flex: 0 0 min(84vw, 44vw); min-width: 280px; scroll-snap-align: start; display: grid; gap: 10px; align-content: start; }
@@ -73,3 +73,13 @@
 .pagina-aws .cabeca { background: var(--tinta-cacau); }
 .mvv { background: var(--tinta-select); padding-top: clamp(56px, 8vw, 112px); }
 .raizes { background: var(--tinta-coco); }
+
+/* celular: o endereço sai do canto da foto e desce para baixo dela, sem cobrir o parágrafo */
+@media (max-width: 860px) {
+  .movimento .recua__legenda { position: static; opacity: 1; text-align: left; padding: 14px var(--margem); background: var(--azul); color: var(--creme); text-shadow: none; }
+}
+
+.raizes img { border-radius: 0; -webkit-mask: url(/img/formas/gota-1.png) center / 100% 100% no-repeat; mask: url(/img/formas/gota-1.png) center / 100% 100% no-repeat; }
+
+/* frase longa da empresa em caixa normal (caixa-alta só nos títulos curtos) */
+.cuidado__frase { text-transform: none; letter-spacing: -.01em; }

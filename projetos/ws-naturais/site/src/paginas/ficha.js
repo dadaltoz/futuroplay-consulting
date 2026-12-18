@@ -14,6 +14,9 @@ const pacote = topo?.querySelector('.ficha-topo__pacote img');
 const slug = location.pathname.split('/').pop().replace(/\.html$/, '');
 const materia = MATERIA[slug];
 
+// Na ficha, o "Quero revender" do menu e da barra de baixo já leva o produto escolhido para o formulário.
+document.querySelectorAll('a[href="/contato.html#revender"]').forEach((a) => { a.href = `/contato.html?produto=${slug}#revender`; });
+
 if (topo && pacote && materia && materia.pecas.length) {
   const comportamento = materia.comportamento;
 

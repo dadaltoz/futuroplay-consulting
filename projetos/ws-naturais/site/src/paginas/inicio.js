@@ -61,7 +61,7 @@ const ALVO = { x: 0.533, y: 0.651 };
 function desenharJanela() {
   const p = progresso(janela);
   const zoom = suave(limitar((p - 0.08) / 0.42));                     // 0,08 a 0,50: a câmera entra
-  const escala = 1 + (noCelular() ? 2.4 : 1.9) * zoom;
+  const escala = 1 + (noCelular() ? 1.7 : 1.6) * zoom;
   const w = pacote.offsetWidth, h = pacote.offsetHeight;
   // a escala acontece em volta da pilha; depois ela é trazida para o meio da tela
   // no computador a pilha para um pouco à direita, para o texto do fim caber à esquerda
@@ -73,6 +73,10 @@ function desenharJanela() {
   const r = pacote.getBoundingClientRect();
   const palco = janela.firstElementChild.getBoundingClientRect();
   const fase = limitar((p - 0.46) / 0.34);
+  // no celular a tela é estreita: um nome nunca cobre outro nem o contador (troca de lado ou, sem lugar, fica de fora)
+  const ocupados = [];
+  if (noCelular()) { const c = conta.getBoundingClientRect(); ocupados.push({ l: c.left - palco.left, t: c.top - palco.top, r: c.right - palco.left, b: c.bottom - palco.top }); }
+  const bate = (a) => ocupados.some((o) => a.l < o.r + 4 && a.r > o.l - 4 && a.t < o.b + 4 && a.b > o.t - 4);
   nomes.forEach((li, i) => {
     const x = r.left - palco.left + Number(li.dataset.x) * r.width;
     const y = r.top - palco.top + Number(li.dataset.y) * r.height;
@@ -80,9 +84,21 @@ function desenharJanela() {
     const larg = li.offsetWidth, borda = palco.width - 8;
     if (li.dataset.ladoFixo === undefined) li.dataset.ladoFixo = li.dataset.lado || '';
     li.dataset.lado = li.dataset.ladoFixo === 'esq' ? (x - larg < 8 ? '' : 'esq') : (x + larg > borda ? 'esq' : '');
+    const topo = y - li.offsetHeight - (noCelular() ? 16 : 22);
+    let semLugar = false;
+    if (noCelular()) {
+      const caixa = (lado) => ({ l: lado === 'esq' ? x - larg : x, r: lado === 'esq' ? x : x + larg, t: topo, b: topo + li.offsetHeight });
+      if (bate(caixa(li.dataset.lado))) {
+        const outro = li.dataset.lado === 'esq' ? '' : 'esq';
+        const c = caixa(outro);
+        if (c.l >= 8 && c.r <= borda && !bate(c)) li.dataset.lado = outro;
+        else semLugar = true;
+      }
+      if (!semLugar) ocupados.push(caixa(li.dataset.lado));
+    }
     li.style.setProperty('--x', `${x}px`);
-    li.style.setProperty('--y', `${y - li.offsetHeight - (noCelular() ? 16 : 22)}px`);
-    li.classList.toggle('visto', fase > i / nomes.length);
+    li.style.setProperty('--y', `${topo}px`);
+    li.classList.toggle('visto', !semLugar && fase > i / nomes.length);
   });
   // o contador anda até a porção do rótulo (40 g)
   const g = Math.round(40 * limitar((p - 0.46) / 0.38));
@@ -134,8 +150,9 @@ function espalhar(item) {
     const de = { x: r.left - p.left + r.width / 2, y: r.top - p.top + r.height * 0.3, largura: r.width * 0.5 };
     const comportamento = MATERIA[slug].comportamento;
     const tamanho = COMPORTAMENTOS[comportamento].tamanho * 0.9;
-    espalha.soltar(fig, 7, { de, lado: 1, forca: 0.95, comportamento, tamanho, fila: 1 });
-    espalha.soltar(fig, 7, { de, lado: -1, forca: 0.95, comportamento, tamanho, fila: 1 });
+    // poucos pedaços e pouca força para o lado: caem em volta do próprio pacote e saem por baixo, sem passar pelo texto
+    espalha.soltar(fig, 5, { de, lado: 1, forca: 0.45, comportamento, tamanho, fila: 1 });
+    espalha.soltar(fig, 5, { de, lado: -1, forca: 0.45, comportamento, tamanho, fila: 1 });
   });
 }
 function pintar(i) {

@@ -33,10 +33,10 @@
 .heroi__pacote { display: block; height: min(66svh, 720px); width: auto; filter: drop-shadow(0 40px 50px #0008); animation: heroi-pousa 1.1s var(--curva) .2s both; }
 @keyframes heroi-pousa { from { transform: translateY(40px) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
 .heroi__variante { position: absolute; z-index: 1; top: 60%; right: var(--margem); margin: 0; font-size: clamp(2.6rem, 6vw, 5.6rem); color: var(--laranja); rotate: -6deg; text-shadow: 0 2px 0 var(--pacote); }
-.heroi__rodape { grid-row: 2; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.heroi__rodape { grid-row: 2; position: relative; z-index: 3; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .heroi__frase { max-width: 30ch; margin: 0; font-size: clamp(1rem, 1.3vw, 1.15rem); }
 .heroi__frase sup a { text-decoration: none; display: inline-block; padding: 14px 12px; margin: -14px -8px; }
-.heroi__fonte { position: absolute; left: var(--margem); bottom: 6px; margin: 0; opacity: .75; font-size: .72rem; }
+.heroi__fonte { position: absolute; z-index: 3; left: var(--margem); bottom: 6px; margin: 0; opacity: .75; font-size: .72rem; }
 
 /* ---------------------------------------------------------------- 2 · a janela */
 .janela { position: relative; background: #1B2B78; color: var(--creme); }
@@ -54,7 +54,7 @@
 /* Com movimento: o palco prende e a rolagem vira a câmera (2 telas no computador, 1,5 no celular) */
 .movimento .janela { height: 300svh; }
 .movimento .janela__palco { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; display: block; }
-.movimento .janela__pacote { position: absolute; left: 50%; top: 50%; height: 86svh; aspect-ratio: 1887 / 2447; translate: -50% -46%; will-change: transform; transform-origin: 53.3% 65.1%; }
+.movimento .janela__pacote { position: absolute; left: 50%; top: 50%; height: 86svh; aspect-ratio: 1887 / 2447; translate: -50% -46%; transform-origin: 53.3% 65.1%; }   /* sem will-change: com ele o zoom amplia uma cópia borrada do pacote */
 .movimento .janela__pacote img { width: 100%; height: 100%; max-height: none; object-fit: contain; filter: drop-shadow(0 30px 40px #0007); }
 .movimento .janela__texto { position: absolute; left: var(--margem); top: 50%; translate: 0 -50%; z-index: 2; max-width: 30vw; }
 .movimento .janela__nomes { position: absolute; inset: 0; z-index: 3; pointer-events: none; display: block; }
@@ -81,7 +81,7 @@
 .tigela__foto img { width: 100%; height: 100%; max-height: 110svh; object-fit: cover; -webkit-mask: linear-gradient(90deg, #000 70%, #0000); mask: linear-gradient(90deg, #000 70%, #0000); }
 .tigela__texto { padding: 80px var(--margem); max-width: 620px; }
 .tigela__slogan { font-size: clamp(2.2rem, 4.4vw, 3.8rem); color: var(--verde); margin-bottom: 18px; }
-.tigela__texto h2 { font-size: clamp(2rem, 4.4vw, 4rem); text-transform: uppercase; margin-bottom: 20px; }
+.tigela__texto h2 { font-size: clamp(2rem, 4.4vw, 4rem); text-transform: none; letter-spacing: -.02em; line-height: 1; margin-bottom: 20px; }
 .tigela__texto p:not(.tigela__slogan) { font-size: 1.08rem; margin-bottom: 28px; }
 .botao--creme { --cor-botao: var(--creme); }
 
@@ -154,14 +154,21 @@
 /* ---------------------------------------------------------------- celular */
 @media (max-width: 860px) {
   .heroi { padding-top: 96px; }
-  .heroi__pacote { height: min(50svh, 480px); }
+  .heroi__pacote { height: min(42svh, 440px); }
+  /* celular: a palavra GRANOLA desce para o pé do pacote e o pacote cobre só o alto das letras
+     (antes cobria o miolo da palavra); a granola continua pousando nela (derrame.js mede onde ela está) */
+  .heroi { grid-template-rows: 1fr auto auto auto; }
+  .heroi__sacudir { align-self: end; }
+  .heroi__titulo { position: relative; inset: auto; grid-row: 2; z-index: 0; margin-top: -7vw; margin-bottom: 18px; }
+  .heroi__palavra { transform: none; font-size: calc((100vw - 2 * var(--margem)) / 4.65); }   /* GRANOLA mede 4,57 vezes o tamanho da letra: cabe entre as margens */
+  .heroi__rodape { grid-row: 3; }
+  .heroi__fonte { grid-row: 4; }
   .heroi__dica { top: 34px; left: auto; right: var(--margem); font-size: 1.45rem; rotate: -4deg; }
   .heroi__dica svg { width: 40px; height: 28px; transform: scaleX(-1) rotate(-60deg); margin-left: -6px; }
   .heroi__variante { display: none; }
   .heroi { padding-bottom: 118px; }
   .heroi__rodape { flex-direction: column; align-items: flex-start; padding-bottom: 28px; }
-  .heroi__fonte { position: static; grid-row: 3; margin-top: 12px; }
-  .heroi { grid-template-rows: 1fr auto auto; }
+  .heroi__fonte { position: static; grid-row: 4; margin-top: 12px; }
   .movimento .janela { height: 250svh; }
   .movimento .janela__pacote { height: auto; width: 74vw; top: 64%; }
   .movimento .janela__texto { top: 96px; translate: none; max-width: none; right: var(--margem); }
@@ -182,6 +189,7 @@
   .ultimas__lista { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) { .linhas__lista { grid-template-columns: 1fr; } .linhas::before { top: -40px; height: 80px; } .fileira__palco { padding-bottom: 72px; } }
+@media (max-width: 860px) and (max-height: 700px) { .heroi__pacote { height: 30svh; } }
 @media (prefers-reduced-motion: reduce) { .heroi__pacote, .abertura img, .heroi__sacudir { animation: none !important; } .heroi__dica, .heroi__brilho { display: none; } .heroi__sacudir { transform: none; } }
 /* Nome à esquerda do ponto (para dois nomes vizinhos não se cobrirem) */
 .movimento .janela__nomes li[data-lado='esq'] { transform: translate(var(--x), var(--y)) translateX(-100%) scale(.6); }

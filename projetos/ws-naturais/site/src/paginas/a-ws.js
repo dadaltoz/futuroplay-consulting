@@ -18,7 +18,7 @@ if (recua && raiz.classList.contains('movimento')) {
   const desenhar = () => {
     const p = progresso(recua);
     const t = suave(limitar((p - 0.05) / 0.7));       // 1 = a fábrica inteira
-    const inicio = matchMedia('(max-width: 860px)').matches ? 4.2 : 2.7;
+    const inicio = matchMedia('(max-width: 860px)').matches ? 1.35 : 1.45;   // zoom curto: a foto aérea nunca passa do tamanho real dela (nada borrado)
     const escala = inicio + (1 - inicio) * t;
     // A foto cobre o palco (object-fit: cover): converte a posição da placa na imagem para a posição na caixa
     const w = foto.offsetWidth, h = foto.offsetHeight;

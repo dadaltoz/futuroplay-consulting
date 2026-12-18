@@ -42,6 +42,27 @@ def limpar(t):
 def paragrafos(t):
     return [p for p in (limpar(x) for x in (t or '').split('\n')) if p]
 
+# Palavras que a pessoa digita na busca para o que o selo diz (só sinônimo do selo que o produto TEM)
+SINONIMOS_SELO = {'Zero Adição Açúcar': 'sem acucar zero acucar sem adicao de acucar', 'Sem Glúten': 'sem gluten', 'Vegano': 'vegana vegetariano',
+                  'Fonte de Fibras': 'fibra fibras', 'Livre de Gordura Trans': 'sem gordura trans'}
+def sinonimos_dos_selos(selos):
+    return ' '.join(SINONIMOS_SELO.get(x, '') for x in selos)
+
+def quebrar_longos(lista, maximo=45):
+    """Parágrafo com mais de 45 palavras vira dois, no fim da frase mais perto do meio.
+    O texto continua o do site antigo, palavra por palavra; só a quebra de parágrafo muda (leitura no celular)."""
+    saida = []
+    for p in lista:
+        frases = re.split(r'(?<=[.!?])\s+(?=[A-ZÀ-Ú“"])', p)
+        if len(p.split()) <= maximo or len(frases) < 2:
+            saida.append(p); continue
+        total, conta, corte = len(p.split()), 0, 1
+        for i, f in enumerate(frases[:-1], 1):
+            conta += len(f.split())
+            if abs(conta - total / 2) < abs(sum(len(x.split()) for x in frases[:corte]) - total / 2): corte = i
+        saida += quebrar_longos([' '.join(frases[:corte])], maximo) + quebrar_longos([' '.join(frases[corte:])], maximo)
+    return saida
+
 # ---------------------------------------------------------------- nomes de vitrine
 # Nome da embalagem dividido em "nome" (letra pesada) e "variante" (cursiva, como no pacote).
 # Escrito à mão a partir do nome oficial; a ordem das palavras é a mesma.
@@ -105,9 +126,12 @@ FILEIRA = ORDEM[:9]
 
 # Receita → produto: palavras que a própria receita usa (só liga quando o texto cita o produto)
 PALAVRAS_PRODUTO = [
-    ('granola zero acucar', 'granola-zero-acucar'), ('granola de cacau', 'granola-cacau'), ('granola cacau', 'granola-cacau'),
+    ('granola zero acucar', 'granola-zero-acucar'), ('granola zero adicao de acucar', 'granola-zero-acucar'),
+    ('granola de cacau', 'granola-cacau'), ('granola cacau', 'granola-cacau'), ('granola + coco', 'granola-com-coco'),
     ('chips de coco', 'chips-de-coco-zero-acucar'), ('farelo de aveia', 'farelo-de-aveia'), ('farinha de aveia', 'farinha-de-aveia'),
-    ('aveia em flocos', 'aveia-em-flocos-finos'), ('oleo de coco', 'oleo-de-coco'), ('coco crocante', 'coco-crocante'),
+    # "aveia em flocos" sem dizer finos ou laminados vira a linha (abaixo), sem escolher um pacote pela receita;
+    # o óleo de coco das receitas não leva a marca WS, então não aponta para o produto
+    ('aveia em flocos finos', 'aveia-em-flocos-finos'), ('aveia em flocos laminad', 'aveia-em-flocos-laminados'), ('coco crocante', 'coco-crocante'),
     ('acucar mascavo', 'acucar-mascavo'), ('acucar demerara', 'acucar-demerara'), ('semente de chia', 'semente-de-chia'),
     ('sementes de chia', 'semente-de-chia'), ('linhaca', 'linhaca-dourada'), ('proteina de soja', 'proteina-de-soja'),
     ('castanha de caju', 'castanha-de-caju'), ('castanha-de-caju', 'castanha-de-caju'), ('mix de amendoas', 'mix-de-amendoas'),
@@ -201,7 +225,7 @@ def tabela_html(t, porcao):
     return f'''<div class="tabela-rolagem"><table class="tabela">
 <caption>{leg}</caption>
 <thead><tr><td></td>{cab}</tr></thead><tbody>{corpo}</tbody></table></div>
-<p class="nota">*% Valores Diários de referência com base em uma dieta de 2.000 kcal ou 8.400 kJ. Seus valores diários podem ser maiores ou menores dependendo de suas necessidades energéticas.</p>'''
+<p class="nota">*Percentual de valores diários fornecidos pela porção.</p>'''
 
 def frase_alergicos(t):
     """O rótulo escreve em caixa-alta; aqui vira frase normal, com os nomes próprios em maiúscula."""
@@ -236,8 +260,16 @@ def produtos_da_receita(texto, titulo):
         if i >= 0: posicoes[slug] = min(i, posicoes.get(slug, i))
     achados = sorted(posicoes, key=posicoes.get)   # na ordem em que a receita cita
     # "granola WS" sem sabor dito: aponta para a linha das granolas, sem escolher um sabor por ela
-    generica = bool(re.search(r'granola', t)) and not any(s.startswith('granola-') for s in achados)
-    return achados, generica
+    genericas = []
+    # as palavras da própria receita: "granola WS Naturais de sua preferência", ou "produtos WS Naturais de sua preferência"
+    if 'produtos ws naturais de sua preferencia' in t:
+        genericas.append(('Produtos WS Naturais de sua preferência', '/produtos.html'))
+    elif re.search(r'granola', t) and not any(s.startswith('granola-') for s in achados):
+        texto = 'Granola WS Naturais de sua preferência' if 'granola ws naturais de sua preferencia' in t else 'Granola WS Naturais'
+        genericas.append((texto, '/produtos.html?linha=granolas'))
+    if re.search(r'aveia em flocos', t) and not any(s.startswith('aveia-em-flocos') for s in achados):
+        genericas.append(('Aveia em flocos WS Naturais', '/produtos.html?linha=cereais-e-farinhas'))
+    return achados, genericas
 
 # ---------------------------------------------------------------- principal
 def main():
@@ -258,8 +290,8 @@ def main():
     # Receitas: dados e produtos que levam
     dados_receitas = []
     for r in receitas:
-        usados, generica = produtos_da_receita(r['texto'], r['titulo'])
-        dados_receitas.append({'slug': r['slug'], 'titulo': limpar(r['titulo']), 'data': r['data'], 'usa': usados, 'granola_generica': generica,
+        usados, genericas = produtos_da_receita(r['texto'], r['titulo'])
+        dados_receitas.append({'slug': r['slug'], 'titulo': limpar(r['titulo']), 'data': r['data'], 'usa': usados, 'genericas': genericas,
                                'foto': f"post-{r['slug']}" if tem_foto(f"post-{r['slug']}") else None,
                                'cor': CORES[usados[0]] if usados else CORES['granola-tradicional']})
     rec_por_slug = {r['slug']: r for r in dados_receitas}
@@ -274,7 +306,7 @@ def main():
         dados.append({
             'slug': slug, 'nome': NOMES[slug][0], 'variante': NOMES[slug][1], 'nomeCompleto': nome_texto(slug),
             'cor': CORES[slug], 'linhas': linhas, 'selos': p['selos'], 'apresentacao': limpar(p['apresentacao']),
-            'descricao': paragrafos(p['descricao']), 'ingredientes': ingred, 'alergicos': limpar(p['alergicos']),
+            'descricao': quebrar_longos(paragrafos(p['descricao'])), 'ingredientes': ingred, 'alergicos': limpar(p['alergicos']),
             'porcao': porcoes.get(slug, ''), 'tabela': tabela_dados(p['tabela'][0]) if p['tabela'] else None,
             'receitas': ligadas, 'verso': tem_foto(f'verso-{slug}'), 'link_antigo': p['link'],
             'imagem': '/img/pacote-%s-%d.webp' % (slug, next((w for w in imagens[f'pacote-{slug}']['larguras'] if w >= 720), imagens[f'pacote-{slug}']['larguras'][-1])),
@@ -293,20 +325,21 @@ def main():
             itens = ''.join(
                 f'<li><a href="/receitas/{r}.html">' + (f'<img data-foto="{rec_por_slug[r]["foto"]}" data-largura="640" sizes="(max-width: 700px) 70vw, 300px" alt="" loading="lazy">' if rec_por_slug[r]['foto'] else '') +
                 f'<span>{e(rec_por_slug[r]["titulo"])}</span></a></li>' for r in d['receitas'])
-            receitas_html = f'<section class="ficha__receitas miolo" aria-labelledby="rec-titulo"><h2 id="rec-titulo">Receitas com {e(d["nomeCompleto"])}</h2><ul class="trilho-receitas">{itens}</ul></section>'
+            receitas_html = f'<section class="ficha__receitas miolo" aria-labelledby="rec-titulo"><h2 id="rec-titulo">Sugestão de consumo</h2><ul class="trilho-receitas">{itens}</ul></section>'
         verso_html = ''
         if d['verso']:
             verso_html = f'''<figure class="ficha__verso"><img data-foto="verso-{slug}" data-largura="720" sizes="(max-width: 700px) 80vw, 420px" alt="Verso da embalagem de {e(d['nomeCompleto'])}" loading="lazy"><figcaption>O verso da embalagem.</figcaption></figure>'''
         desc = ''.join(f'<p>{e(x)}</p>' for x in d['descricao'])
         tabela = tabela_html(d['tabela'], d['porcao']) if d['tabela'] else ''
         corpo = f'''<section class="ficha-topo" {fundo(d['cor'])}>
+  <p class="ficha-topo__palavra" aria-hidden="true"><span data-encher>{e(NOMES[slug][0])}</span></p>
   <div class="ficha-topo__texto">
     <p class="trilha"><a href="/produtos.html">Produtos</a> <span aria-hidden="true">/</span> <a href="/produtos.html?linha={linha_principal[0]}">{e(linha_principal[1])}</a></p>
     {nome_html(slug, 'h1', 'nome-produto nome-produto--grande')}
     {selos_html(d['selos'])}
     {f'<p class="ficha-topo__apresentacao">{e(d["apresentacao"])}</p>' if d['apresentacao'] else ''}
     <div class="ficha-topo__botoes">
-      <a class="botao botao--claro" data-toque="abrir" href="/contato.html?produto={slug}#revender">Quero revender este produto</a>
+      <a class="botao botao--claro" data-toque="abrir" href="/contato.html?produto={slug}#revender">Quero revender</a>
       <a class="botao botao--contorno botao--sobre" href="/produtos.html?comparar={slug}#comparar">Comparar com outro</a>
     </div>
   </div>
@@ -339,7 +372,7 @@ def main():
         f'<button type="button" class="filtro" data-linha="{s}" aria-pressed="false">{e(n)}</button>' for s, n, _ in LINHAS)
     filtros_selo = ''.join(f'<button type="button" class="filtro filtro--selo" data-toque="acender" data-selo="{slug_selo(s)}" aria-pressed="false">{e(s)}</button>' for s in SELOS)
     textos_linha = ''.join(f'<p class="vitrine__linha-texto" data-texto-linha="{s}" hidden>{e(t)}</p>' for s, _, t in LINHAS)
-    itens = ''.join(f'''<li class="vitrine__item" data-linhas="{' '.join(d['linhas'])}" data-selos="{' '.join(slug_selo(s) for s in d['selos'])}" data-busca="{e(sem_acento(d['nomeCompleto'] + ' ' + d['ingredientes']))}" style="--pacote:{d['cor']}">
+    itens = ''.join(f'''<li class="vitrine__item" data-linhas="{' '.join(d['linhas'])}" data-selos="{' '.join(slug_selo(s) for s in d['selos'])}" data-busca="{e(sem_acento(d['nomeCompleto'] + ' ' + ' '.join(d['selos']) + ' ' + sinonimos_dos_selos(d['selos']) + ' ' + d['ingredientes']))}" style="--pacote:{d['cor']}">
   <a href="/produtos/{d['slug']}.html">
     <span class="vitrine__janela"><span class="vitrine__pacote" data-slug="{d['slug']}"><img data-foto="pacote-{d['slug']}" data-largura="360" sizes="(max-width: 600px) 42vw, (max-width: 1100px) 28vw, 260px" alt="" loading="lazy"><span class="vitrine__luz" aria-hidden="true" style="--mascara:url(/img/pacote-{d['slug']}-360.webp)"></span></span></span>
     {nome_html(d['slug'], 'h3')}
@@ -347,8 +380,10 @@ def main():
   </a>
 </li>''' for d in dados)
     opcoes = ''.join(f'<option value="{d["slug"]}">{e(d["nomeCompleto"])}</option>' for d in dados)
-    corpo = f'''<section class="cabeca miolo">
-  <h1 class="cabeca__titulo">Produtos</h1>
+    leque = ''.join(f'<img data-foto="pacote-{x}" data-largura="720" sizes="(max-width: 860px) 34vw, 17vw" alt="">' for x in ['granola-cacau', 'granola-zero-acucar', 'granola-tradicional', 'granola-acai', 'granola-select-tradicional'])
+    corpo = f'''<section class="cabeca cabeca--peca miolo">
+  <h1 class="cabeca__titulo"><span class="cabeca__palavra" data-encher>Produtos</span></h1>
+  <div class="cabeca__peca cabeca__peca--leque" aria-hidden="true">{leque}</div>
   <p class="cabeca__texto">{len(dados)} produtos em seis linhas. Escolha pelo que você procura: o selo acende os pacotes certos.</p>
 </section>
 <section class="vitrine miolo" aria-label="Todos os produtos">
@@ -387,8 +422,7 @@ def main():
         dr = rec_por_slug[r['slug']]
         intro, ing, prep, extra = partes_receita(r['texto'])
         leva = ''.join(f'''<li style="--pacote:{por_slug[s]['cor']}"><a href="/produtos/{s}.html"><img data-foto="pacote-{s}" data-largura="360" sizes="96px" alt="" loading="lazy"><span>{e(por_slug[s]['nomeCompleto'])}</span></a></li>''' for s in dr['usa'])
-        if dr['granola_generica']:
-            leva += '<li class="leva__linha"><a href="/produtos.html?linha=granolas"><span>Granola WS Naturais, a que você preferir</span></a></li>'
+        leva += ''.join(f'<li class="leva__linha"><a href="{link}"><span>{e(texto)}</span></a></li>' for texto, link in dr['genericas'])
         foto = f'<figure class="receita__foto"><img data-foto="{dr["foto"]}" data-largura="1280" sizes="(max-width: 900px) 100vw, 50vw" alt="{e(dr["titulo"])}" fetchpriority="high"></figure>' if dr['foto'] else \
             (f'<figure class="receita__foto receita__foto--pacote" style="--pacote:{por_slug[dr["usa"][0]]["cor"]}"><img data-foto="pacote-{dr["usa"][0]}" data-largura="720" sizes="40vw" alt="Embalagem de {e(por_slug[dr["usa"][0]]["nomeCompleto"])}"></figure>' if dr['usa'] else '')
         ing_html = f'<h2>Ingredientes</h2><ul class="receita__ingredientes">{"".join(f"<li>{e(x)}</li>" for x in ing)}</ul>' if ing else ''
@@ -396,6 +430,16 @@ def main():
         extra_html = f'<p class="receita__extra">{" · ".join(e(x) for x in extra)}</p>' if extra else ''
         outras = [x for x in dados_receitas if x['slug'] != r['slug']][:3]
         mais = ''.join(f'<li><a href="/receitas/{x["slug"]}.html">{e(x["titulo"])}</a></li>' for x in outras)
+        # fim da receita: o pacote do produto que ela leva, com o caminho até a ficha e o "Quero revender"
+        fim_receita = ''
+        if dr['usa']:
+            s0 = dr['usa'][0]
+            fim_receita = f'''<section class="fim-receita miolo" {fundo(por_slug[s0]['cor'])}>
+  <img data-foto="pacote-{s0}" data-largura="720" sizes="(max-width: 860px) 46vw, 260px" alt="Embalagem de {e(por_slug[s0]['nomeCompleto'])}" loading="lazy">
+  <div><p class="fim-receita__rotulo">Esta receita leva</p><p class="fim-receita__nome">{e(por_slug[s0]['nomeCompleto'])}</p>
+  <p class="fim-receita__botoes"><a class="botao botao--claro" data-toque="abrir" href="/contato.html?produto={s0}#revender">Quero revender</a> <a class="botao botao--contorno botao--sobre" href="/produtos/{s0}.html">Ver a ficha</a></p></div>
+</section>
+'''
         corpo = f'''<article class="receita">
   <header class="receita__topo miolo" {fundo(dr['cor'])}>
     <div class="receita__cabeca">
@@ -412,7 +456,7 @@ def main():
     {prep_html}
   </div>
 </article>
-<nav class="mais-receitas miolo" aria-label="Mais receitas"><h2>Mais receitas</h2><ul>{mais}</ul><a class="botao" data-toque="abrir" href="/receitas.html">Ver todas as receitas</a></nav>'''
+{fim_receita}<nav class="mais-receitas miolo" aria-label="Mais receitas"><h2>Mais receitas</h2><ul>{mais}</ul><a class="botao" data-toque="abrir" href="/receitas.html">Ver todas as receitas</a></nav>'''
         gravar(f'receitas/{r["slug"]}.html', pagina(f"{dr['titulo']} · Receitas WS Naturais", (intro or ing or [dr['titulo']])[0][:155], 'receitas', corpo, '/src/paginas/leitura.js', dr['cor'], 'pagina-receita'))
 
     # ------------------------------------------------ aba Receitas: o palco do pacote à esquerda repinta conforme a receita
@@ -420,12 +464,13 @@ def main():
   <a href="/receitas/{x['slug']}.html">
     {f'<img data-foto="{x["foto"]}" data-largura="640" sizes="(max-width: 900px) 40vw, 260px" alt="" loading="lazy">' if x['foto'] else f'<span class="receitas__sem-foto" style="--pacote:{x["cor"]}"><img data-foto="pacote-{x["usa"][0]}" data-largura="360" sizes="120px" alt="" loading="lazy"></span>'}
     <span class="receitas__texto"><span class="receitas__titulo">{e(x['titulo'])}</span>
-    <span class="receitas__leva">{e(', '.join(por_slug[s]['nomeCompleto'] for s in x['usa']) or 'Granola WS Naturais')}</span></span>
+    <span class="receitas__leva">{e(', '.join([por_slug[s]['nomeCompleto'] for s in x['usa']] + [t for t, _ in x['genericas']]) or 'Produtos WS Naturais')}</span></span>
   </a>
 </li>''' for x in dados_receitas)
     palco = ''.join(f'<img class="palco-receita__pacote" data-pacote-palco="{s}" data-foto="pacote-{s}" data-largura="720" sizes="30vw" alt="" loading="lazy">' for s in sorted({(x['usa'][0] if x['usa'] else 'granola-tradicional') for x in dados_receitas}))
-    corpo = f'''<section class="cabeca miolo">
-  <h1 class="cabeca__titulo">Receitas</h1>
+    corpo = f'''<section class="cabeca cabeca--peca miolo">
+  <h1 class="cabeca__titulo"><span class="cabeca__palavra" data-encher>Receitas</span></h1>
+  <figure class="cabeca__peca"><img data-foto="post-acai-proteico-com-granola-zero-acucar-ws" data-largura="1280" sizes="(max-width: 860px) 86vw, 46vw" alt="Açaí proteico com Granola Zero Açúcar WS"></figure>
   <p class="cabeca__texto">Aqui você encontra as melhores receitas para se aventurar na culinária com os produtos WS Naturais.</p>
 </section>
 <section class="receitas miolo" aria-label="Todas as receitas">
@@ -437,13 +482,13 @@ def main():
     # ------------------------------------------------ notícias
     for n in noticias:
         foto = f'<figure class="noticia__foto"><img data-foto="post-{n["slug"]}" data-largura="1280" sizes="(max-width: 900px) 100vw, 900px" alt="" fetchpriority="high"></figure>' if tem_foto(f'post-{n["slug"]}') else ''
-        texto = ''.join(f'<p>{e(x)}</p>' for x in paragrafos(n['texto']))
+        texto = ''.join(f'<p>{e(x)}</p>' for x in quebrar_longos(paragrafos(n['texto'])))
         corpo = f'''<article class="noticia miolo">
   <p class="trilha"><a href="/noticias.html">Notícias</a> <span aria-hidden="true">/</span> <time datetime="{n['data']}">{data_br(n['data'])}</time></p>
   <h1>{e(limpar(n['titulo']))}</h1>
   {foto}
   <div class="noticia__texto">{texto}</div>
-  <p><a class="botao botao--contorno" href="/noticias.html">Voltar para as notícias</a></p>
+  <p class="noticia__fim"><a class="botao" data-toque="abrir" href="/produtos.html">Ver os produtos</a> <a class="botao botao--contorno" href="/noticias.html">Voltar para as notícias</a></p>
 </article>'''
         gravar(f'noticias/{n["slug"]}.html', pagina(f"{limpar(n['titulo'])} · WS Naturais", (paragrafos(n['texto']) or [''])[0][:155], 'noticias', corpo, '/src/paginas/leitura.js', classe='pagina-noticia'))
 
@@ -455,9 +500,10 @@ def main():
     anos = {}
     for n in outras: anos.setdefault(n['data'][:4], []).append(n)
     blocos = ''.join(f'<section class="linha-tempo__ano"><h2>{a}</h2><ul>{"".join(item_noticia(n) for n in ns)}</ul></section>' for a, ns in sorted(anos.items(), reverse=True))
-    corpo = f'''<section class="cabeca miolo">
-  <h1 class="cabeca__titulo">Notícias</h1>
-  <p class="cabeca__texto">Todo ser humano merece ter uma vida saudável, se sentir disposto, com vitalidade e desfrutar de uma existência plena.</p>
+    corpo = f'''<section class="cabeca cabeca--peca miolo">
+  <h1 class="cabeca__titulo"><span class="cabeca__palavra" data-encher>Notícias</span></h1>
+  <figure class="cabeca__peca"><img data-foto="aninha-nazare" data-largura="1920" sizes="(max-width: 860px) 86vw, 46vw" alt="A atleta WS Aninha Dagostini surfando em Nazaré"></figure>
+  <p class="cabeca__texto">Lançamentos, esporte, eventos e a vida na WS Naturais.</p>
 </section>
 <section class="destaque miolo" aria-label="Destaque">
   <a href="/noticias/{destaque['slug']}.html">
@@ -486,7 +532,7 @@ def main():
     ultimas = ''.join(f'<li><a href="/receitas/{x["slug"]}.html">' + (f'<img data-foto="{x["foto"]}" data-largura="640" sizes="(max-width: 700px) 80vw, 30vw" alt="" loading="lazy">' if x['foto'] else f'<span class="receitas__sem-foto" style="--pacote:{x["cor"]}"><img data-foto="pacote-{x["usa"][0]}" data-largura="360" sizes="160px" alt="" loading="lazy"></span>') + f'<span>{e(x["titulo"])}</span></a></li>' for x in dados_receitas[:3])
     gravar('src/partes/ultimas-receitas.html', ultimas)
     print(f'{len(dados)} fichas, {len(receitas)} receitas, {len(noticias)} notícias')
-    for x in dados_receitas: print('  receita', x['slug'][:40], '→', x['usa'], '(granola genérica)' if x['granola_generica'] else '')
+    for x in dados_receitas: print('  receita', x['slug'][:40], '→', x['usa'], x['genericas'] or '')
 
 if __name__ == '__main__':
     main()

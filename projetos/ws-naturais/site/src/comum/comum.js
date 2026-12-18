@@ -29,14 +29,26 @@ addEventListener('scroll', () => {
   if (!topo) return;
   const y = scrollY;
   topo.classList.toggle('escondido', y > 200 && y > ultimo);
+  topo.classList.toggle('rolado', y > 24);   // depois de rolar, o topo ganha o fundo do trecho atrás dele (nunca fica por cima do texto)
   ultimo = y;
 }, { passive: true });
 
 // Topo sobre fundo escuro: troca o logo azul pelo claro (trechos marcados com data-fundo="escuro")
 function conferirFundo() {
   if (!topo) return;
-  const el = document.elementsFromPoint(innerWidth / 2, 44).find((x) => !topo.contains(x) && x.closest('[data-fundo]'));
+  const atras = document.elementsFromPoint(innerWidth / 2, 44).filter((x) => !topo.contains(x));
+  const el = atras.find((x) => x.closest('[data-fundo]'));
   topo.classList.toggle('sobre-escuro', !!el && el.closest('[data-fundo]').dataset.fundo === 'escuro');
+  // a cor do fundo do topo é a do primeiro trecho opaco atrás dele (a cor da aba, do pacote ou o creme da página)
+  let cor = '';
+  for (const x of atras) {
+    for (let a = x; a && a !== document.documentElement; a = a.parentElement) {
+      const c = getComputedStyle(a).backgroundColor;
+      if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) { cor = c; break; }
+    }
+    if (cor) break;
+  }
+  topo.style.setProperty('--fundo-topo', cor || 'var(--creme)');
 }
 addEventListener('scroll', conferirFundo, { passive: true });
 addEventListener('load', conferirFundo);
@@ -104,3 +116,26 @@ if (new URLSearchParams(location.search).has('ajuste')) {
   p.addEventListener('input', (e) => { const t = e.target; document.documentElement.style.setProperty(t.dataset.var, t.value + (t.dataset.un || '')); });
   document.body.append(p);
 }
+
+// PALAVRA DE PONTA A PONTA: a palavra marcada com data-encher ganha o tamanho exato para ocupar a largura
+// da coluna (como GRANOLA no herói). Mede depois que as letras carregam e de novo quando a tela muda de largura.
+function encherPalavras() {
+  document.querySelectorAll('[data-encher]').forEach((el) => {
+    el.style.fontSize = '';
+    const alvo = el.parentElement.clientWidth;
+    const base = parseFloat(getComputedStyle(el).fontSize);
+    const largura = el.getBoundingClientRect().width;
+    if (!alvo || !largura) return;
+    const maximo = Number(el.dataset.encherMaximo) || Infinity;   // em px: para a palavra curta não virar um muro
+    const tamanho = Math.min(maximo, base * (alvo * 0.995) / largura);
+    el.style.fontSize = `${tamanho}px`;
+    el.closest('section')?.style.setProperty('--tam-palavra', `${tamanho * 0.82}px`);   // a altura da palavra, para a peça encostar na medida
+  });
+}
+if (document.querySelector('[data-encher]')) {
+  encherPalavras();
+  document.fonts?.ready.then(encherPalavras);
+  let espera;
+  addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(encherPalavras, 120); });
+}
+export { encherPalavras };

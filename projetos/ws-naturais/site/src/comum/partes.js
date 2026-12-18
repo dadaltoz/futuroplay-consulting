@@ -27,7 +27,7 @@ export function cabecalho(aba) {
 </div>
 <nav class="polegar" aria-label="Atalhos">
   <a href="/produtos.html"${aba === 'produtos' ? ' aria-current="page"' : ''}>Produtos</a>
-  <a href="/contato.html#revender"${aba === 'contato' ? ' aria-current="page"' : ''}>Revender</a>
+  <a href="/contato.html#revender"${aba === 'contato' ? ' aria-current="page"' : ''}>Quero revender</a>
   <button type="button" data-polegar-abas aria-expanded="false" aria-controls="gaveta">Abas</button>
 </nav>`;
 }

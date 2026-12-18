@@ -1,0 +1,342 @@
+{
+ "alvo": "http://localhost:4173",
+ "total": 28.0,
+ "blocos": {
+  "Qualidade técnica": {
+   "pontos": 14.0,
+   "maximo": 15
+  },
+  "Responsividade e acessibilidade": {
+   "pontos": 10.0,
+   "maximo": 10
+  },
+  "Originalidade": {
+   "pontos": 4,
+   "maximo": 10
+  },
+  "Identidade e direção artística": {
+   "pontos": 0,
+   "maximo": 20
+  },
+  "Adequação ao segmento": {
+   "pontos": 0,
+   "maximo": 15
+  },
+  "Experiência do usuário": {
+   "pontos": 0,
+   "maximo": 15
+  },
+  "Estratégia comercial": {
+   "pontos": 0,
+   "maximo": 15
+  }
+ },
+ "itens": [
+  {
+   "bloco": "Qualidade técnica",
+   "criterio": "Zero erro de console e zero arquivo que não carrega",
+   "pontos": 4,
+   "maximo": 4,
+   "evidencia": "0 erros, 0 falhas de carregamento"
+  },
+  {
+   "bloco": "Qualidade técnica",
+   "criterio": "LCP até 2,5 s e CLS até 0,1 no celular",
+   "pontos": 4,
+   "maximo": 4,
+   "evidencia": "LCP 0.12 s · CLS 0"
+  },
+  {
+   "bloco": "Qualidade técnica",
+   "criterio": "Links respondendo",
+   "pontos": 2,
+   "maximo": 3,
+   "evidencia": "35 no relatório: 0 quebrados, 4 não testáveis daqui (rede bloqueada)"
+  },
+  {
+   "bloco": "Qualidade técnica",
+   "criterio": "Peso da primeira tela até 3 MB",
+   "pontos": 2,
+   "maximo": 2,
+   "evidencia": "0.92 MB na primeira tela, 1.37 MB no total"
+  },
+  {
+   "bloco": "Qualidade técnica",
+   "criterio": "lang, um h1, título, descrição e imagens com medida",
+   "pontos": 2.0,
+   "maximo": 2,
+   "evidencia": "lang 'pt-BR', 1 h1, descrição sim, 0 imagens sem medida"
+  },
+  {
+   "bloco": "Responsividade e acessibilidade",
+   "criterio": "Nada mais largo que a tela de 320 a 1920 px",
+   "pontos": 2,
+   "maximo": 2,
+   "evidencia": "sem estouro"
+  },
+  {
+   "bloco": "Responsividade e acessibilidade",
+   "criterio": "Contraste ≥ 4,5:1 (3:1 em texto grande)",
+   "pontos": 2,
+   "maximo": 2,
+   "evidencia": "125 textos medidos, 0 abaixo do mínimo, 0 sobre imagem (conferir no print)"
+  },
+  {
+   "bloco": "Responsividade e acessibilidade",
+   "criterio": "Teclado alcança tudo e o foco aparece",
+   "pontos": 2,
+   "maximo": 2,
+   "evidencia": "59 de 57 alcançados com Tab, 0 sem foco visível"
+  },
+  {
+   "bloco": "Responsividade e acessibilidade",
+   "criterio": "Campos com rótulo; botões e links com nome",
+   "pontos": 2,
+   "maximo": 2,
+   "evidencia": "0 campos sem rótulo, 0 botões/links sem nome"
+  },
+  {
+   "bloco": "Responsividade e acessibilidade",
+   "criterio": "Movimento reduzido e sem JavaScript mostram o conteúdo; zoom livre",
+   "pontos": 2.0,
+   "maximo": 2,
+   "evidencia": "reduzido 3901 caracteres, sem JS 3919, zoom livre"
+  },
+  {
+   "bloco": "Originalidade",
+   "criterio": "Zero sinais contáveis de página de IA (ou justificados no livro de decisões)",
+   "pontos": 4,
+   "maximo": 4,
+   "evidencia": "nenhum"
+  },
+  {
+   "bloco": "Identidade e direção artística",
+   "criterio": "A primeira tela cumpre o contrato",
+   "pontos": 0,
+   "maximo": 5,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Identidade e direção artística",
+   "criterio": "Logo, cores e letras do DNA, nada fora do plano",
+   "pontos": 0,
+   "maximo": 4,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Identidade e direção artística",
+   "criterio": "Um conceito fotográfico só",
+   "pontos": 0,
+   "maximo": 4,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Identidade e direção artística",
+   "criterio": "Cada seção com forma própria do mundo do cliente",
+   "pontos": 0,
+   "maximo": 4,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Identidade e direção artística",
+   "criterio": "Teste da troca de logo",
+   "pontos": 0,
+   "maximo": 3,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Adequação ao segmento",
+   "criterio": "Arquitetura de acordo com o modelo de negócio",
+   "pontos": 0,
+   "maximo": 4,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Adequação ao segmento",
+   "criterio": "A informação que esse mercado procura está à mão",
+   "pontos": 0,
+   "maximo": 4,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Adequação ao segmento",
+   "criterio": "Nível de movimento igual ao do DNA",
+   "pontos": 0,
+   "maximo": 3,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Adequação ao segmento",
+   "criterio": "Tom e vocabulário do ofício",
+   "pontos": 0,
+   "maximo": 4,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Experiência do usuário",
+   "criterio": "Da primeira tela à ação em até 3 toques no celular",
+   "pontos": 0,
+   "maximo": 4,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Experiência do usuário",
+   "criterio": "Heurísticas de Nielsen (média 0-4 × 1,5)",
+   "pontos": 0,
+   "maximo": 6,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Experiência do usuário",
+   "criterio": "Primeira vez, testa limites, celular com uma mão",
+   "pontos": 0,
+   "maximo": 3,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Experiência do usuário",
+   "criterio": "Estados de erro, vazio e carregando",
+   "pontos": 0,
+   "maximo": 2,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Estratégia comercial",
+   "criterio": "A ação está na primeira tela na forma em que funciona",
+   "pontos": 0,
+   "maximo": 4,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Estratégia comercial",
+   "criterio": "Objeções respondidas perto da ação, só com fatos",
+   "pontos": 0,
+   "maximo": 4,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Estratégia comercial",
+   "criterio": "Prova real e nenhuma inventada",
+   "pontos": 0,
+   "maximo": 4,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Estratégia comercial",
+   "criterio": "Uma ação com um nome só; contatos reais",
+   "pontos": 0,
+   "maximo": 3,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Originalidade",
+   "criterio": "Não repete o projeto anterior",
+   "pontos": 0,
+   "maximo": 3,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  },
+  {
+   "bloco": "Originalidade",
+   "criterio": "Um momento que só esse negócio teria",
+   "pontos": 0,
+   "maximo": 3,
+   "evidencia": "SEM EVIDÊNCIA: vale zero"
+  }
+ ],
+ "medidas": {
+  "larguras": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1440": 0,
+   "1920": 0
+  },
+  "erros": [],
+  "falhas": [],
+  "lcp_s": 0.12,
+  "peso_primeira_tela_mb": 0.92,
+  "cls": 0,
+  "peso_total_mb": 1.37,
+  "medidas": {
+   "contraste": {
+    "medidos": 125,
+    "falhas": [],
+    "total_falhas": 0,
+    "sobre_imagem_nao_medidos": 0
+   },
+   "campos": 0,
+   "campos_sem_rotulo": 0,
+   "botoes_links_sem_nome": 0,
+   "formularios": [],
+   "generico": {
+    "grades_de_cartoes": 0,
+    "vidro_fosco": 0,
+    "degrade_roxo_azul": 0,
+    "texto_em_degrade": 0,
+    "raio_dominante_pct": 75,
+    "elementos_arredondados": 57,
+    "rotulo_caixa_alta_sobre_titulo": 0,
+    "emoji_em_botao_ou_titulo": 0,
+    "icones_pequenos": 1,
+    "familias": [
+     "Golos Text",
+     "Bricolage Grotesque Variable",
+     "Caveat"
+    ],
+    "familias_padrao_de_gerador": [],
+    "cores_distintas": 18,
+    "titulos_dois_fragmentos": 0,
+    "frases_nao_x_mas_y": 0
+   },
+   "rotulos_de_botao": [
+    "pular para o conteúdo",
+    "produtos",
+    "revender",
+    "abas",
+    "1",
+    "escolher minha granola",
+    "ver as receitas",
+    "ver a granola tradicional",
+    "ver a granola zero açúcar",
+    "ver a granola premium",
+    "ver a granola cacau",
+    "ver a granola coco",
+    "ver a granola active",
+    "ver a granola + açaí",
+    "ver a granola sem glúten",
+    "ver a granola select tradicional",
+    "ver as 9 granolas lado a lado",
+    "ver todos os produtos",
+    "conheça a ws",
+    "bolo de banana com aveia",
+    "mais receitas",
+    "quero revender",
+    "sac@wsnaturais.com.br",
+    "(27) 3373-5705",
+    "início",
+    "receitas",
+    "a ws",
+    "notícias",
+    "fale com a gente",
+    "política de privacidade",
+    "instagram",
+    "facebook",
+    "linkedin",
+    "youtube"
+   ],
+   "lang": "pt-BR",
+   "h1": 1,
+   "titulo": "WS Naturais · Saudável como a vida deve ser",
+   "descricao": true,
+   "imagens_sem_medida": 0,
+   "zoom_bloqueado": false
+  },
+  "teclado": {
+   "focaveis": 57,
+   "alcancados": 59,
+   "sem_foco_visivel": 0
+  },
+  "movimento_reduzido_caracteres": 3901,
+  "sem_js_caracteres": 3919
+ }
+}

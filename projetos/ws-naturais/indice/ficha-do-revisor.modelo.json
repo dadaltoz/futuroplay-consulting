@@ -1,0 +1,165 @@
+{
+ "revisor": "subagente de olho fresco",
+ "data": "",
+ "criterios": {
+  "i_contrato": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 5,
+   "o_que_e": "A primeira tela cumpre o contrato"
+  },
+  "i_marca_dna": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 4,
+   "o_que_e": "Logo, cores e letras do DNA, nada fora do plano"
+  },
+  "i_foto_unica": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 4,
+   "o_que_e": "Um conceito fotográfico só"
+  },
+  "i_secoes_proprias": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 4,
+   "o_que_e": "Cada seção com forma própria do mundo do cliente"
+  },
+  "i_troca_logo": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 3,
+   "o_que_e": "Teste da troca de logo"
+  },
+  "s_arquitetura": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 4,
+   "o_que_e": "Arquitetura de acordo com o modelo de negócio"
+  },
+  "s_info_a_mao": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 4,
+   "o_que_e": "A informação que esse mercado procura está à mão"
+  },
+  "s_movimento": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 3,
+   "o_que_e": "Nível de movimento igual ao do DNA"
+  },
+  "s_vocabulario": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 4,
+   "o_que_e": "Tom e vocabulário do ofício"
+  },
+  "u_tres_toques": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 4,
+   "o_que_e": "Da primeira tela à ação em até 3 toques no celular"
+  },
+  "u_nielsen": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 6,
+   "o_que_e": "Heurísticas de Nielsen (média 0-4 × 1,5)"
+  },
+  "u_tres_pessoas": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 3,
+   "o_que_e": "Primeira vez, testa limites, celular com uma mão"
+  },
+  "u_estados": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 2,
+   "o_que_e": "Estados de erro, vazio e carregando"
+  },
+  "c_acao_funciona": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 4,
+   "o_que_e": "A ação está na primeira tela na forma em que funciona"
+  },
+  "c_objecoes": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 4,
+   "o_que_e": "Objeções respondidas perto da ação, só com fatos"
+  },
+  "c_prova_real": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 4,
+   "o_que_e": "Prova real e nenhuma inventada"
+  },
+  "c_acao_um_nome": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 3,
+   "o_que_e": "Uma ação com um nome só; contatos reais"
+  },
+  "o_nao_repete": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 3,
+   "o_que_e": "Não repete o projeto anterior"
+  },
+  "o_momento_unico": {
+   "nota": 0,
+   "evidencia": "",
+   "maximo": 3,
+   "o_que_e": "Um momento que só esse negócio teria"
+  }
+ },
+ "sinais_justificados": {
+  "(nome do sinal, igual ao relatório)": "(linha do livro de decisões que justifica)"
+ },
+ "nielsen": {
+  "visibilidade do estado": {
+   "nota": null,
+   "achado": ""
+  },
+  "linguagem do mundo real": {
+   "nota": null,
+   "achado": ""
+  },
+  "controle e liberdade": {
+   "nota": null,
+   "achado": ""
+  },
+  "consistência": {
+   "nota": null,
+   "achado": ""
+  },
+  "prevenção de erro": {
+   "nota": null,
+   "achado": ""
+  },
+  "reconhecer em vez de lembrar": {
+   "nota": null,
+   "achado": ""
+  },
+  "flexibilidade": {
+   "nota": null,
+   "achado": ""
+  },
+  "estética e minimalismo": {
+   "nota": null,
+   "achado": ""
+  },
+  "recuperar de erro": {
+   "nota": null,
+   "achado": ""
+  },
+  "ajuda": {
+   "nota": null,
+   "achado": ""
+  }
+ }
+}

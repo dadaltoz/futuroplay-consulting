@@ -1,0 +1,169 @@
+{
+ "revisor": "subagente de olho fresco",
+ "data": "2026-12-18",
+ "criterios": {
+  "i_contrato": {
+   "nota": 4,
+   "evidencia": "conferencia/inicio/computador-01.jpg: pacote real ~70% da altura sobre o azul-marinho, GRANOLA creme de borda a borda, 'Tradicional' em cursiva, liderança com fonte (Super Varejo/Scanntech) e 'Escolher minha granola' = contrato item 4. Perde 1: há dois botões na tela (nav 'Quero revender' com o mesmo peso), duas cursivas ('Sacode o pacote!' + 'Tradicional') e no celular (conferencia/inicio/celular-01.jpg, revisor/live/m-heroi.jpg) o pacote esconde a palavra: sobra 'G...A', e a granola não quica em palavra nenhuma.",
+   "maximo": 5,
+   "o_que_e": "A primeira tela cumpre o contrato"
+  },
+  "i_marca_dna": {
+   "nota": 2,
+   "evidencia": "Famílias medidas (relatorio.json: Bricolage, Caveat, Golos) e cores de pacote batem com dna.md. Mas o DNA proíbe 'cartões retangulares com cantos iguais em tudo' e o site tem cartão arredondado igual em receitas (receitas/computador-02), anterior/próximo (produtos-granola-tradicional/computador-06), formulário (contato/computador-04) e miniaturas de notícias; o DNA limita a Caveat ao nome da variante e o Início usa 4 cursivas ('Sacode o pacote!', 'Tradicional', 'Saudável como a vida deve ser', 'alternativas saudáveis' — inicio/computador-01, -03, -06); sem JS o logo azul-escuro some no azul-marinho (inicio/sem-javascript-02).",
+   "maximo": 4,
+   "o_que_e": "Logo, cores e letras do DNA, nada fora do plano"
+  },
+  "i_foto_unica": {
+   "nota": 1,
+   "evidencia": "Não há conceito único: tigela de IA no azul (inicio/computador-03), coco na areia da praia, mão com castanhas no ciano (inicio/computador-06), aveia em macro, receitas do site antigo com luzes diferentes (receitas/computador-03), fábrica aérea em duotom borrado (a-ws/computador-02), caminhão no pôr do sol, pacotes sobre amarelo (a-ws/computador-05). O pacote recortado sobre cor chapada é o único fio; o resto parece de sessões diferentes.",
+   "maximo": 4,
+   "o_que_e": "Um conceito fotográfico só"
+  },
+  "i_secoes_proprias": {
+   "nota": 2,
+   "evidencia": "Início tem formas próprias (janela com nomes e contador 4→40 g, tigela, fileira que repinta: revisor/desce-sheet-0.jpg e -1.jpg). As abas internas repetem o mesmo bloco: palavra grande à esquerda + parágrafo + metade direita vazia numa faixa pastel (produtos/computador-01, receitas/computador-01, noticias/computador-01, a-ws/computador-01, contato/computador-01); receita e notícia são uma coluna estreita com 60% da tela vazia (receita/computador-05, noticia/computador-05); 'Descubra mais' é grade de 3 colunas genérica (inicio/computador-06).",
+   "maximo": 4,
+   "o_que_e": "Cada seção com forma própria do mundo do cliente"
+  },
+  "i_troca_logo": {
+   "nota": 2,
+   "evidencia": "Com o logo de um concorrente quebraria: os 9 pacotes da fileira e o pacote do herói são WS, e a página toma a cor de cada embalagem WS (desce-sheet-1.jpg). Mas a mecânica (pacote derrama granola sobre a palavra GRANOLA, cor por sabor) serviria a qualquer marca de granola com o próprio pacote; o resto das abas (hero pastel + texto) serviria a qualquer marca.",
+   "maximo": 3,
+   "o_que_e": "Teste da troca de logo"
+  },
+  "s_arquitetura": {
+   "nota": 3,
+   "evidencia": "D2C sem loja + revenda: catálogo dos 31 com filtro por linha e por selo, busca, ficha com tabela, comparador e receitas ligadas (produtos/computador-01..06, revisor/live2-0.jpg); revenda em todas as abas (nav e barra de baixo -> /contato.html#revender, conferido no HTML). Perde 1: a receita não leva à ficha nem à revenda além de um chip 'Leva' (receita/computador-01) e a notícia termina em 'Voltar para as notícias' sem produto.",
+   "maximo": 4,
+   "o_que_e": "Arquitetura de acordo com o modelo de negócio"
+  },
+  "s_info_a_mao": {
+   "nota": 3,
+   "evidencia": "Ingredientes, alérgicos, selos, tamanhos e tabela inteira na ficha (produtos-granola-tradicional/computador-03..05) e 'Em verde, quem tem mais proteína ou fibra' no comparador (produtos/computador-06). Falta 'onde encontrar' e condição de revenda (pendência honesta da empresa, descoberta.md), e no celular a ficha põe a ação abaixo da barra (produtos-granola-tradicional/celular-01).",
+   "maximo": 4,
+   "o_que_e": "A informação que esse mercado procura está à mão"
+  },
+  "s_movimento": {
+   "nota": 2,
+   "evidencia": "DNA pede nível 2 com UM momento orquestrado. Há: abertura com selo (~1,8 s, revisor/heroi-sheet.jpg), derrame + sacode, zoom da janela com contador, tigela, fileira com chuva de pedaços a cada rolagem, borda em onda, derrame de novo em TODA ficha ao chegar (revisor/vt.jpg) e zoom preso na fábrica (a-ws/celular-01..02). A chuva da fileira cobre botões e textos (inicio/computador-04 e -05). Mais que o nível 2.",
+   "maximo": 3,
+   "o_que_e": "Nível de movimento igual ao do DNA"
+  },
+  "s_vocabulario": {
+   "nota": 2,
+   "evidencia": "Frases da empresa: 'Torradinha. Muito crocante. Fonte em fibras.' (inicio/computador-03), 'Saudável como a vida deve ser', '40 g · 2/5 xícara de chá'. Mas o texto grande é enchimento: 'Viver de uma maneira mais saudável!' (inicio/computador-03), 'Qualidade é o nosso principal compromisso' (a-ws/computador-04), 'Sua opinião é muito importante para nós' (contato/computador-01), 'Todo ser humano merece...' (noticias/computador-01 e a-ws/computador-01), 'Oferecer soluções em alimentação saudável' (a-ws/celular-04).",
+   "maximo": 4,
+   "o_que_e": "Tom e vocabulário do ofício"
+  },
+  "u_tres_toques": {
+   "nota": 4,
+   "evidencia": "Celular: Início -> toque em 'Revender' na barra de baixo (1) -> /contato.html#revender com a frase a completar; preencher e tocar 'Montar minha mensagem no WhatsApp' (2) -> abre wa.me/552733735705 com 'Olá, WS Naturais! Meu nome é Maria Teste, e quero revender Granola Cacau em Vitória ES. Meu negócio é empório.' (teste em revisor/live3.js, link capturado).",
+   "maximo": 4,
+   "o_que_e": "Da primeira tela à ação em até 3 toques no celular"
+  },
+  "u_nielsen": {
+   "nota": 4.2,
+   "evidencia": "Média 2,8 × 1,5 = 4,2 (tabela 'nielsen' abaixo).",
+   "maximo": 6,
+   "o_que_e": "Heurísticas de Nielsen (média 0-4 × 1,5)"
+  },
+  "u_tres_pessoas": {
+   "nota": 2,
+   "evidencia": "Primeira vez: entende em 3 s (pacote + GRANOLA). Testa limites: formulário vazio responde 'Falta preencher: seu nome.' (revisor/live2-3.jpg), busca sem resultado responde 'Nenhum produto com tudo isso junto. Limpar a escolha' (revisor/live2-0.jpg); MAS ao subir a rolagem na ficha o logo fixo fica por cima de 'Quero revender este produto' e intercepta o clique (elementFromPoint = IMG.topo__logo, revisor/live3.jpg). Uma mão no celular: barra de baixo ok, mas o botão da ficha nasce escondido sob ela (produtos-granola-tradicional/celular-01).",
+   "maximo": 3,
+   "o_que_e": "Primeira vez, testa limites, celular com uma mão"
+  },
+  "u_estados": {
+   "nota": 2,
+   "evidencia": "Erro do formulário (revisor/live2-3.jpg, direita) e vazio da busca (revisor/live2-0.jpg, baixo à direita) escritos e testados; carregando = selo de abertura (revisor/heroi-sheet.jpg). O envio abre o WhatsApp na hora, sem estado intermediário necessário.",
+   "maximo": 2,
+   "o_que_e": "Estados de erro, vazio e carregando"
+  },
+  "c_acao_funciona": {
+   "nota": 3,
+   "evidencia": "Primeira tela do Início: 'Escolher minha granola' (leva à fileira) e 'Quero revender' no menu/'Revender' na barra, que levam ao formulário que funciona (wa.me conferido). Perde 1: a revenda não está na primeira tela na forma em que funciona (o formulário fica em outra aba) e na ficha do celular o 'Quero revender este produto' fica sob a barra (produtos-granola-tradicional/celular-01).",
+   "maximo": 4,
+   "o_que_e": "A ação está na primeira tela na forma em que funciona"
+  },
+  "c_objecoes": {
+   "nota": 2,
+   "evidencia": "Respondidas perto da ação: o que tem dentro, alérgicos e tabela ao lado de 'Quero revender este produto' (ficha); qual escolher pela necessidade (filtros por selo). Não respondidas perto do 'Quero revender': pedido mínimo, região, prazo (pendência da empresa, sem nada no lugar além de 'Fale diretamente com nossa equipe comercial', inicio/computador-08); o DNA pede a liderança perto da fileira e ela está só no herói.",
+   "maximo": 4,
+   "o_que_e": "Objeções respondidas perto da ação, só com fatos"
+  },
+  "c_prova_real": {
+   "nota": 4,
+   "evidencia": "Liderança com fonte (Ranking de Faturamento 2026, Revista Super Varejo, Scanntech jun-nov 2025: inicio/computador-01 e noticias/computador-01); atletas e eventos reais com nome (a-ws/computador-06, noticia/computador-01); fábrica real; imagens de IA marcadas 'imagem ilustrativa' (inicio/computador-06) e rodapé explica. Nenhum número, depoimento ou cliente inventado encontrado.",
+   "maximo": 4,
+   "o_que_e": "Prova real e nenhuma inventada"
+  },
+  "c_acao_um_nome": {
+   "nota": 1,
+   "evidencia": "Rótulos da mesma ação: 'Quero revender' (menu), 'Revender' (barra do celular), 'Quero revender este produto' (ficha), 'Revenda os produtos WS Naturais!' (faixa), 'Montar minha mensagem no WhatsApp' (formulário), aba 'Revender' no contato. Contatos reais (tel, e-mail, endereço e WhatsApp do site antigo, inventario.md linha 19).",
+   "maximo": 3,
+   "o_que_e": "Uma ação com um nome só; contatos reais"
+  },
+  "o_nao_repete": {
+   "nota": 2,
+   "evidencia": "Contra a Marbrasa (registro-de-projetos.md) muda tudo: azul-marinho e cor por pacote × preto; Bricolage × Marcellus; pílula × régua; derrame × tear. Mas repete a Fioretto de dois projetos atrás: vitrine de produto, 'peça que cai e pousa' (bola no copinho × granola na palavra) e 'uma tela por sabor' (fileira que repinta), sobre fundo creme.",
+   "maximo": 3,
+   "o_que_e": "Não repete o projeto anterior"
+  },
+  "o_momento_unico": {
+   "nota": 2,
+   "evidencia": "A fileira em que a página toma a cor de cada um dos 9 pacotes WS (revisor/desce-sheet-1.jpg) só a WS tem, porque a gôndola dela já é um sistema de cor. O derrame do pacote em si (heroi-sheet.jpg) é genérico da categoria granola e se repete em toda ficha, o que gasta o momento.",
+   "maximo": 3,
+   "o_que_e": "Um momento que só esse negócio teria"
+  }
+ },
+ "sinais_justificados": {
+  "caixa-alta em todos os títulos, inclusive frases longas (a-ws/computador-04, noticias)": "livro de decisões: 'Bricolage extra-negrito, voz do GRANOLA do pacote' — justifica título curto em caixa-alta, NÃO frase de 6 linhas",
+  "ponto médio ligando dados ('2/5 xícara de chá · a porção do rótulo', '1 de 9 · deslize ou role')": "sem linha no livro de decisões (não justificado)",
+  "cartões arredondados iguais (receitas, anterior/próximo, formulário)": "sem justificativa; o dna.md proíbe explicitamente",
+  "cursiva mais de uma vez por aba (Início: 4)": "livro: 'Caveat só nome da variante, uma vez por tela' — contrariado",
+  "menu 'logo à esquerda, pílula de links, botão à direita'": "dna.md: 'pacote fechado (pílula creme com borda em feijão)' — a pílula existe, a borda em feijão não aparece"
+ },
+ "nielsen": {
+  "visibilidade do estado": {
+   "nota": 3,
+   "achado": "Aba ativa marcada no menu, contador '31 produtos'/'16 produtos', filtro ativo pintado (live2-0). Falta: nada indica em que sabor da fileira se está além da cor."
+  },
+  "linguagem do mundo real": {
+   "nota": 3,
+   "achado": "Selos do rótulo, porção em xícara, 'Quero revender'. Perde por enchimento de agência ('Viver de uma maneira mais saudável!', 'Sua opinião é muito importante')."
+  },
+  "controle e liberdade": {
+   "nota": 3,
+   "achado": "'Limpar a escolha', X na busca, 'Voltar para as notícias', menu 'Abas' no celular. A abertura com o selo não se pula com um toque visível."
+  },
+  "consistência": {
+   "nota": 2,
+   "achado": "Dois filtros 'Sem glúten' e 'Sem Glúten' lado a lado (produtos/computador-02); título em caixa-alta em tudo menos 'Revenda os produtos WS Naturais!'; seis nomes para a ação de revenda."
+  },
+  "prevenção de erro": {
+   "nota": 3,
+   "achado": "Campos obrigatórios com aviso antes de abrir o WhatsApp; produto vem num select (não digita errado). O placeholder 'mercado, empório, distrib' aparece cortado."
+  },
+  "reconhecer em vez de lembrar": {
+   "nota": 3,
+   "achado": "Pacote real em toda escolha, trilha 'Produtos / Granolas', receita mostra o pacote que leva. No celular o filtro corta os chips ('Ce', 'Zero Adição Açú') sem sinal de que rola."
+  },
+  "flexibilidade": {
+   "nota": 3,
+   "achado": "Busca por ingrediente ('chia' acha 8, live2-1), filtros, comparador, teclado com foco visível (live3, foco laranja)."
+  },
+  "estética e minimalismo": {
+   "nota": 2,
+   "achado": "Pedaços de granola por cima de textos e botões (inicio/computador-04/05, ficha), duas cursivas na primeira tela, metade direita vazia nas abas internas, paredes de título em caixa-alta (noticias)."
+  },
+  "recuperar de erro": {
+   "nota": 3,
+   "achado": "'Falta preencher: seu nome.' e 'Nenhum produto com tudo isso junto. Limpar a escolha' dizem o que fazer. O aviso lista só o primeiro campo que falta."
+  },
+  "ajuda": {
+   "nota": 3,
+   "achado": "'Sacode o pacote!', 'deslize ou role', telefone/e-mail/endereço visíveis no contato. No celular a seta do 'Sacode o pacote!' aponta para o canto, não para o pacote (inicio/celular-01)."
+  }
+ }
+}

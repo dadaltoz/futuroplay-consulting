@@ -2,6 +2,8 @@
 .topo { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; gap: 20px; padding: 14px var(--margem); transition: transform var(--dur) var(--curva); pointer-events: none; }
 .topo > * { pointer-events: auto; }
 .topo.escondido { transform: translateY(-110%); }
+/* depois de rolar, o topo vira uma faixa com o fundo do trecho atrás (src/comum/comum.js): o logo nunca fica por cima de texto nem de botão */
+.topo.rolado { background: var(--fundo-topo, var(--creme)); transition: transform var(--dur) var(--curva), background-color .3s; }
 .topo__marca { position: relative; display: block; }
 .topo__logo { width: 96px; height: auto; transition: opacity var(--dur) var(--curva); }
 .topo__logo--claro { position: absolute; inset: 0; opacity: 0; }
@@ -21,7 +23,9 @@
   .topo__abas, .topo__revender { display: none; }
   .topo__logo { width: 78px; }
   .polegar { display: grid; grid-template-columns: 1fr 1fr 1fr; position: fixed; z-index: 60; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); background: var(--azul); border-radius: var(--raio-pilula); padding: 5px; box-shadow: 0 8px 24px #001A7D40; }
-  .polegar a, .polegar button { display: grid; place-items: center; min-height: 46px; border-radius: var(--raio-pilula); color: var(--creme); text-decoration: none; font-weight: 600; font-size: .95rem; background: none; border: 0; }
+  .polegar a, .polegar button { display: grid; place-items: center; min-height: 46px; border-radius: var(--raio-pilula); color: var(--creme); text-decoration: none; font-weight: 600; font-size: .95rem; background: none; border: 0; white-space: nowrap; }
   .polegar [aria-current='page'], .polegar [aria-expanded='true'] { background: var(--creme); color: var(--azul); }
   .rodape { padding-bottom: 130px; }
 }
+
+@media (max-width: 360px) { .polegar a, .polegar button { font-size: .84rem; } }

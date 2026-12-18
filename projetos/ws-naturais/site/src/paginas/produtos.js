@@ -19,6 +19,16 @@ let linha = params.get('linha') || '';
 const selos = new Set((params.get('selo') || '').split(',').filter(Boolean));
 const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+// A busca procura cada palavra digitada; as expressões dos selos contam inteiras
+// ("granola sem acucar" = "granola" + "sem acucar", e não "sem" e "acucar" soltos, que achariam o açúcar mascavo sem glúten)
+const EXPRESSOES = ['sem adicao de acucar', 'sem acucar', 'zero acucar', 'sem gluten', 'sem gordura trans', 'livre de gordura trans', 'fonte de fibras', 'low carb'];
+function pedacosDaBusca(termo) {
+  let resto = ` ${termo} `;
+  const pedacos = [];
+  for (const ex of EXPRESSOES) if (resto.includes(ex)) { pedacos.push(ex); resto = resto.replace(ex, ' '); }
+  return pedacos.concat(resto.split(/\s+/).filter(Boolean));
+}
+
 function aplicar() {
   const termo = semAcento(busca.value.trim());
   let n = 0;
@@ -26,7 +36,7 @@ function aplicar() {
     const okLinha = !linha || it.dataset.linhas.split(' ').includes(linha);
     const meus = it.dataset.selos.split(' ');
     const okSelo = [...selos].every((s) => meus.includes(s));
-    const okBusca = !termo || it.dataset.busca.includes(termo);
+    const okBusca = !termo || pedacosDaBusca(termo).every((x) => it.dataset.busca.includes(x));
     it.hidden = !(okLinha && okSelo && okBusca);
     if (!it.hidden) n++;
   }

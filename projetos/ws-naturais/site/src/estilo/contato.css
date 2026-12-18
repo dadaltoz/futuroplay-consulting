@@ -26,3 +26,7 @@ html:not(.js) .contato__caminhos, html:not(.js) .frase { display: none; }
 .contato__direto p { margin: 0; display: grid; gap: 2px; }
 .contato__direto strong { font-size: .85rem; color: var(--azul-texto-suave); font-weight: 600; }
 @media (max-width: 860px) { .contato__direto { grid-template-columns: 1fr; } .frase { border-radius: 28px; } }
+
+/* o formulário vira faixa de ponta a ponta (sem caixa arredondada no meio da página) */
+.frase { border-radius: 0; margin-inline: calc(var(--margem) * -1); padding-inline: var(--margem); }
+@media (max-width: 860px) { .frase { border-radius: 0; } }

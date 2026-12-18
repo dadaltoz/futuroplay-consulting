@@ -1,25 +1,17 @@
 computador: 0 erros, 0 arquivos que não carregaram, peso 1.5 MB
-   LCP 0.1 s (meta até 2,5) · CLS 0.001 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-   !  2 imagens sem width/height ou aspect-ratio
+   LCP 0.13 s (meta até 2,5) · CLS 0.001 (meta até 0,1) · 1 h1 · lang 'pt-BR'
    Recusas contáveis (meta zero): 4 seções · fontes Golos Text, Bricolage Grotesque Variable, Caveat
 celular: 0 erros, 0 arquivos que não carregaram, peso 1.5 MB
-   LCP 0.12 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-   !  2 imagens sem width/height ou aspect-ratio
-   !  2 alvos de toque menores que 44 px
+   LCP 0.14 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
    !  nenhum botão de ação (pedir, orçamento, WhatsApp, comprar…) na primeira tela
 tablet: 0 erros, 0 arquivos que não carregaram, peso 1.5 MB
-   LCP 0.1 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-   !  página 2 px mais larga que a tela
-   !  2 imagens sem width/height ou aspect-ratio
+   LCP 0.14 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
 tela-grande: 0 erros, 0 arquivos que não carregaram, peso 1.5 MB
    LCP 0.07 s (meta até 2,5) · CLS 0.001 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-   !  2 imagens sem width/height ou aspect-ratio
 celular-320: 0 erros, 0 arquivos que não carregaram, peso 1.5 MB
-   LCP 0.09 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-   !  2 imagens sem width/height ou aspect-ratio
+   LCP 0.1 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
 movimento-reduzido: 0 erros, 0 arquivos que não carregaram, peso 1.5 MB
-   LCP 0.12 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-   !  2 imagens sem width/height ou aspect-ratio
-sem-javascript: 0 erros, 0 arquivos que não carregaram, peso 1.2 MB
+   LCP 0.1 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
+sem-javascript: 0 erros, 0 arquivos que não carregaram, peso 1.3 MB
    LCP 0 s (meta até 2,5) · CLS 0 (meta até 0,1) · 1 h1 · lang 'pt-BR'
-Prints em projetos/ws-naturais/conferencia/produtos. Agora olhe um por um.
+Prints em conferencia/produtos. Agora olhe um por um.
