@@ -8,11 +8,11 @@
 5. Isso vende mais porque a pessoa vê o produto de verdade antes de ler qualquer coisa. O concorrente pode copiar a mecânica, mas não o pacote, as cores nem a porção do rótulo (40 g).
 
 ## Prévia
-- Link privado: (preenchido na entrega)
+- Link privado (só o dono abre): https://claude.ai/artifact/6YPm5QdfYMQDodwPSChBi9 — a prévia tem limite de 512 arquivos, então entrou sem os tamanhos extremos de foto (2560/1800 e os menores) e sem fontes de outros alfabetos; o site completo continua em `site/`.
 - Contra a régua (teste às cegas): `lado-a-lado/` (resultado no `revisoes.md`).
 
 ## Índice de Qualidade Pixel
-(preenchido no fim do ciclo 2: `indice/pqi.md`)
+Cerca de 87/100 (máquina 28 + ficha do revisor 59,1/71). Meta é 90: o que ainda tira ponto é o teste às cegas (o nosso ganha em "só serve para este negócio", mas não parece o mais caro em nenhuma folha) e as pendências que dependem da empresa.
 
 ## O que o site tem
 - **Início:** o derrame no herói, a janela (zoom nos ingredientes, com o contador de 4 a 40 g), a tigela, a fileira das 9 granolas, as linhas e as últimas receitas e notícias.
