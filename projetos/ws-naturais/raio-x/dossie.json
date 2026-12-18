@@ -1,0 +1,347 @@
+{
+ "url": "https://wsnaturais.com.br/",
+ "titulo": "WS Naturais",
+ "descricao": "",
+ "og_imagem": "",
+ "favicon": "https://wsnaturais.com.br/wp-content/uploads/2025/05/ico-150x150.png",
+ "idioma": "pt-BR",
+ "titulos": [
+  "H2 SUA PROTEÍNA DIÁRIA. ENERGIA REAL, ESCOLHAS INTELIGENTES.",
+  "H2 A GRANOLA QUE VOCÊ AMA EM NOVOS TAMANHOS!",
+  "H2 SUA PROTEÍNA DIÁRIA. ENERGIA REAL, ESCOLHAS INTELIGENTES.",
+  "H2 A GRANOLA QUE VOCÊ AMA EM NOVOS TAMANHOS!",
+  "H2 Granolas",
+  "H2 Sem glúten",
+  "H2 Cereais e Farinhas",
+  "H2 Amêndoas",
+  "H2 Coco",
+  "H2 Açúcar Mascavo",
+  "H2 Descubra mais alternativas saudáveis.",
+  "H2 Viver de uma maneira mais saudável!",
+  "H2 ÚLTIMAS RECEITAS",
+  "H3 Cestinhas de Aveia com Iogurte, Chips de Coco e Cereja",
+  "H3 Pizza Fit de Frigideira com Massa de Frango e Farinha de Aveia WS",
+  "H3 Bolo de banana com aveia",
+  "H2 BLOG",
+  "H3 A WS Naturais atravessou o mundo e chegou ao Havaí!",
+  "H3 Verão e fim de ano: como manter uma alimentação equilibrada sem abrir mão das celebrações",
+  "H3 Relatório de Transparência e Igualdade Salarial",
+  "H3 WS Naturais inicia parceria com os apresentadores Mário e Fabíola",
+  "H2 Fale com a gente"
+ ],
+ "paragrafos": [
+  ".hero-slide-33135 h2.hero-title-mobile { font-size: 20px !important; line-height: 1.1 !important; margin-left: 0 !important; margin-right: 0 !important; display: block !important; } @media (min-width: 1280px) { .hero-slide-33135 h2.hero-title-mobile { font-size: 52px !important; } } SUA PROTEÍNA DIÁRIA. ENERGIA REAL, ESCOLHAS INTELIGENTES.",
+  ".hero-slide-33084 h2.hero-title-mobile { font-size: 20px !important; line-height: 1.1 !important; margin-left: 0 !important; margin-right: 0 !important; display: block !important; } @media (min-width: 1280px) { .hero-slide-33084 h2.hero-title-mobile { font-size: 47px !important; } } A GRANOLA QUE VOCÊ AMA EM NOVOS TAMANHOS!",
+  ".hero-slide-33190 h2.hero-title-mobile { font-size: 40px !important; line-height: 1.1 !important; margin-left: 0 !important; margin-right: 0 !important; display: block !important; } @media (min-width: 1280px) { .hero-slide-33190 h2.hero-title-mobile { font-size: 64px !important; } }",
+  ".hero-slide-33167 h2.hero-title-mobile { font-size: 40px !important; line-height: 1.1 !important; margin-left: 0 !important; margin-right: 0 !important; display: block !important; } @media (min-width: 1280px) { .hero-slide-33167 h2.hero-title-mobile { font-size: 64px !important; } }",
+  ".hero-slide-33135 h2.hero-title-mobile { font-size: 20px !important; line-height: 1.1 !important; margin-left: 0 !important; margin-right: 0 !important; display: block !important; } @media (min-width: 1280px) { .hero-slide-33135 h2.hero-title-mobile { font-size: 52px !important; } } SUA PROTEÍNA DIÁRIA. ENERGIA REAL, ESCOLHAS INTELIGENTES.",
+  ".hero-slide-33084 h2.hero-title-mobile { font-size: 20px !important; line-height: 1.1 !important; margin-left: 0 !important; margin-right: 0 !important; display: block !important; } @media (min-width: 1280px) { .hero-slide-33084 h2.hero-title-mobile { font-size: 47px !important; } } A GRANOLA QUE VOCÊ AMA EM NOVOS TAMANHOS!",
+  ".hero-slide-33190 h2.hero-title-mobile { font-size: 40px !important; line-height: 1.1 !important; margin-left: 0 !important; margin-right: 0 !important; display: block !important; } @media (min-width: 1280px) { .hero-slide-33190 h2.hero-title-mobile { font-size: 64px !important; } }",
+  ".hero-slide-33167 h2.hero-title-mobile { font-size: 40px !important; line-height: 1.1 !important; margin-left: 0 !important; margin-right: 0 !important; display: block !important; } @media (min-width: 1280px) { .hero-slide-33167 h2.hero-title-mobile { font-size: 64px !important; } }",
+  "Granolas crocantes e nutritivas, produzidas a partir de cereais nobres e com aquele sabor especial da nossa receita caseira.",
+  "Conheça nossos produtos da linha sem glúten.",
+  "Confira o que há de melhor nesse grupo de alimentos que constitui a base de uma dieta mais saudável.",
+  "Além de deliciosas, as amêndoas são uma excelente fonte de \"gorduras boas\", aquelas que ajudam a proteger o coração.",
+  "Extremamente versátil, o coco faz parte do cotidiano das pessoas há muitas gerações. Conheça a linha de produtos que a WS NATURAIS preparou para você.",
+  "Sem aditivos químicos e livre do processo de refino, é uma ótima alternativa para quem busca uma alimentação mais natural.",
+  "Nós acreditamos que isso começa pela escolha de uma alimentação mais equilibrada. Por isso, temos diversas opções de produtos saudáveis, seja para um lanche rápido ou para aquela receita especial. Conte com o sabor e a qualidade dos produtos WS Naturais.",
+  "Nosso influenciador @lucasmedeiros está acompanhando de perto o Lexus Pipe Masters, a grande etapa que encerra o Championship Tour 2026 da World Surf League @wslbrasil &nbsp; Realizada em Pipeline, a competição reúne alguns dos melhores surfistas do mundo em um dos picos mais tradicionais e desafiadores do esporte. E tem ainda mais emoção: é nas...",
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.",
+  "Copyright WS Naturais - 2026. Todos os Direitos Reservados."
+ ],
+ "botoes": [
+  "Conheça",
+  "Conheça",
+  "Conheça",
+  "Conheça",
+  "Conheça",
+  "Conheça",
+  "Ver mais",
+  "Saiba mais",
+  "Mais receitas",
+  "Mais artigos"
+ ],
+ "cores": [
+  [
+   "fundo rgb(0, 0, 0)",
+   4400640
+  ],
+  [
+   "fundo rgb(246, 251, 239)",
+   1144476
+  ],
+  [
+   "fundo rgb(1, 220, 248)",
+   834000
+  ],
+  [
+   "fundo rgb(255, 207, 3)",
+   773500
+  ],
+  [
+   "fundo rgb(0, 26, 125)",
+   339558
+  ],
+  [
+   "fundo rgb(249, 110, 70)",
+   228475
+  ],
+  [
+   "fundo rgb(176, 230, 150)",
+   228475
+  ],
+  [
+   "fundo rgb(35, 207, 243)",
+   228475
+  ],
+  [
+   "fundo rgb(170, 109, 55)",
+   228475
+  ],
+  [
+   "fundo rgb(240, 170, 2)",
+   228475
+  ],
+  [
+   "texto rgb(0, 26, 125)",
+   74280
+  ],
+  [
+   "texto rgb(246, 251, 239)",
+   29200
+  ],
+  [
+   "fundo rgb(255, 255, 255)",
+   7720
+  ],
+  [
+   "fundo rgb(2, 187, 238)",
+   6680
+  ]
+ ],
+ "fontes": [
+  "Golos Text",
+  "Roboto Flex"
+ ],
+ "imagens": [],
+ "contatos": {
+  "telefones": [],
+  "emails": [
+   "sac@wsnaturais.com.br"
+  ],
+  "whatsapp": [
+   "https://wa.me/2733735705"
+  ],
+  "redes": [
+   "https://www.facebook.com/people/WSnaturais/100069487419407/",
+   "https://www.instagram.com/wsnaturais/",
+   "https://www.linkedin.com/company/ws-naturais/",
+   "https://www.youtube.com/@wsnaturais"
+  ],
+  "telefones_no_texto": [
+   "(27) 3373-5705"
+  ],
+  "ceps": []
+ },
+ "tem_video": true,
+ "videos": [
+  "https://www.youtube-nocookie.com/embed/Lhauhp0Zkyw?autoplay=1&mute=1&loop=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1&origin=https%3A%2F%2Fwsnaturais.com.br",
+  "https://www.youtube-nocookie.com/embed/z37JFWwSiF0?autoplay=1&mute=1&loop=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1&origin=https%3A%2F%2Fwsnaturais.com.br",
+  "https://wsnaturais.com.br/wp-content/uploads/2025/05/INSTITUCIONAL-WS-NATURAIS-MARCO_2022.mp4"
+ ],
+ "svg_logos": [],
+ "tamanho_texto": 2963,
+ "paginas_internas": [
+  {
+   "url": "https://wsnaturais.com.br/empresa/",
+   "titulos": [
+    "H2 Bem-vindo ao nosso Mundo Saudável",
+    "H2 Bem-vindo ao nosso Mundo Saudável",
+    "H2 MISSÃO",
+    "H2 VISÃO",
+    "H2 VALORES",
+    "H2 INSTALAÇÕES",
+    "H2 Fale com a gente"
+   ],
+   "paragrafos": [
+    "Todo ser humano merece ter uma vida saudável, sentir-se disposto, com vitalidade, e desfrutar de uma existência plena.",
+    "A WS Naturais acredita que uma boa alimentação constitui a base desse conceito. Afinal, você é o que você come.",
+    "Pensando nisso, produzimos alimentos que vão ao encontro dessa filosofia: integrais, pouco processados, preservando as propriedades nutricionais, sem conservantes e sem aromatizantes artificiais.",
+    "Cada etapa da produção é executada com todo cuidado e carinho por pessoas que gostam do que fazem. Afinal, qualidade é o nosso principal compromisso.",
+    "O respeito ao próximo, ao meio ambiente e a transparência nos relacionamentos são os princípios fundamentais defendidos por nossa dedicada equipe.",
+    "Oferecer soluções em alimentação saudável, contribuindo para a qualidade de vida das pessoas.",
+    "Ser referência em alimentação saudável, oferecendo soluções que atendam as necessidades do mercado.",
+    "Ética, Pessoas, Dedicação, Transparência, Comprometimento.",
+    "Copyright WS Naturais - 2026. Todos os Direitos Reservados."
+   ]
+  },
+  {
+   "url": "https://wsnaturais.com.br/produtos/",
+   "titulos": [
+    "H2 Produtos",
+    "H2 Granolas",
+    "H2 Sem glúten",
+    "H2 Cereais e Farinhas",
+    "H2 Amêndoas",
+    "H2 Coco",
+    "H2 Açúcar Mascavo"
+   ],
+   "paragrafos": [
+    "Granolas crocantes e nutritivas, produzidas a partir de cereais nobres e com aquele sabor especial da nossa receita caseira.",
+    "Conheça nossos produtos da linha sem glúten.",
+    "Confira o que há de melhor nesse grupo de alimentos que constitui a base de uma dieta mais saudável.",
+    "Além de deliciosas, as amêndoas são uma excelente fonte de \"gorduras boas\", aquelas que ajudam a proteger o coração.",
+    "Extremamente versátil, o coco faz parte do cotidiano das pessoas há muitas gerações. Conheça a linha de produtos que a WS NATURAIS preparou para você.",
+    "Sem aditivos químicos e livre do processo de refino, é uma ótima alternativa para quem busca uma alimentação mais natural.",
+    "Copyright WS Naturais - 2026. Todos os Direitos Reservados."
+   ]
+  },
+  {
+   "url": "https://wsnaturais.com.br/contato/",
+   "titulos": [
+    "H2 Fale com a gente",
+    "H2 CONTATO"
+   ],
+   "paragrafos": [
+    "Se você tem alguma sugestão, dúvida, crítica ou elogio preencha o formulário abaixo e envie sua mensagem.",
+    "Motivo do contatoRevendaSeja um distribuidor",
+    "Selecione o produtoGRANOLA SELECT TRADICIONALFARELO DE AVEIAAÇÚCAR MASCAVOCHIPS DE COCO - ZERO ADIÇÃO DE AÇÚCARGRANOLA CACAUAÇÚCAR DEMERARACHIPS DE COCO - CACAUCHIPS DE COCO - CANELAAVEIA EM FLOCOS LAMINADOSMIX DE AMÊNDOAS COM CRANBERRYÓLEO DE COCOCOCO CROCANTEMIX DE AMÊNDOASCASTANHA DO PARÁCASTANHA DE CAJUFARINHA DE LINHAÇA MARROMFARINHA DE LINHAÇA DOURADAFARINHA DE AVEIASEMENTE DE GIRASSOLSEMENTE DE CHIAPROTEÍNA DE SOJALINHAÇA MARROMLINHAÇA DOURADAAVEIA EM FLOCOS FINOSGRANOLA TRADICIONALGRANOLA PREMIUMGRANOLA ZERO AÇÚCARGRANOLA COCOGRANOLA SEM GLÚTENGRANOLA ACTIVEGRANOLA + AÇAÍ",
+    "Copyright WS Naturais - 2026. Todos os Direitos Reservados."
+   ]
+  },
+  {
+   "url": "https://wsnaturais.com.br/produtos/listagem/?cats[]=granolas",
+   "titulos": [
+    "H1 Listagem",
+    "H3 GRANOLA SELECT TRADICIONAL",
+    "H3 GRANOLA CACAU",
+    "H3 GRANOLA TRADICIONAL",
+    "H3 GRANOLA PREMIUM",
+    "H3 GRANOLA ZERO AÇÚCAR",
+    "H3 GRANOLA COCO",
+    "H3 GRANOLA SEM GLÚTEN",
+    "H3 GRANOLA ACTIVE",
+    "H3 GRANOLA + AÇAÍ",
+    "H3 Não foram encontrados resultados, altere suas filtragens e tente novamente."
+   ],
+   "paragrafos": [
+    "Copyright WS Naturais - 2026. Todos os Direitos Reservados."
+   ]
+  },
+  {
+   "url": "https://wsnaturais.com.br/produtos/listagem/?cats[]=sem-gluten",
+   "titulos": [
+    "H1 Listagem",
+    "H3 GRANOLA SELECT TRADICIONAL",
+    "H3 CHIPS DE COCO - CACAU",
+    "H3 CHIPS DE COCO - CANELA",
+    "H3 MIX DE AMÊNDOAS COM CRANBERRY",
+    "H3 ÓLEO DE COCO",
+    "H3 COCO CROCANTE",
+    "H3 CASTANHA DO PARÁ",
+    "H3 CASTANHA DE CAJU",
+    "H3 FARINHA DE LINHAÇA MARROM",
+    "H3 FARINHA DE LINHAÇA DOURADA",
+    "H3 SEMENTE DE GIRASSOL",
+    "H3 SEMENTE DE CHIA",
+    "H3 Não foram encontrados resultados, altere suas filtragens e tente novamente."
+   ],
+   "paragrafos": [
+    "Copyright WS Naturais - 2026. Todos os Direitos Reservados."
+   ]
+  },
+  {
+   "url": "https://wsnaturais.com.br/produtos/listagem/?cats[]=cereais-e-farinhas",
+   "titulos": [
+    "H1 Listagem",
+    "H3 FARELO DE AVEIA",
+    "H3 AVEIA EM FLOCOS LAMINADOS",
+    "H3 FARINHA DE LINHAÇA MARROM",
+    "H3 FARINHA DE LINHAÇA DOURADA",
+    "H3 FARINHA DE AVEIA",
+    "H3 SEMENTE DE GIRASSOL",
+    "H3 SEMENTE DE CHIA",
+    "H3 PROTEÍNA DE SOJA",
+    "H3 LINHAÇA MARROM",
+    "H3 LINHAÇA DOURADA",
+    "H3 AVEIA EM FLOCOS FINOS",
+    "H3 Não foram encontrados resultados, altere suas filtragens e tente novamente."
+   ],
+   "paragrafos": [
+    "Copyright WS Naturais - 2026. Todos os Direitos Reservados."
+   ]
+  }
+ ],
+ "cores_hex": [
+  [
+   "fundo",
+   "#000000",
+   4400640
+  ],
+  [
+   "fundo",
+   "#F6FBEF",
+   1144476
+  ],
+  [
+   "fundo",
+   "#01DCF8",
+   834000
+  ],
+  [
+   "fundo",
+   "#FFCF03",
+   773500
+  ],
+  [
+   "fundo",
+   "#001A7D",
+   339558
+  ],
+  [
+   "fundo",
+   "#F96E46",
+   228475
+  ],
+  [
+   "fundo",
+   "#B0E696",
+   228475
+  ],
+  [
+   "fundo",
+   "#23CFF3",
+   228475
+  ],
+  [
+   "fundo",
+   "#AA6D37",
+   228475
+  ],
+  [
+   "fundo",
+   "#F0AA02",
+   228475
+  ],
+  [
+   "texto",
+   "#001A7D",
+   74280
+  ],
+  [
+   "texto",
+   "#F6FBEF",
+   29200
+  ],
+  [
+   "fundo",
+   "#FFFFFF",
+   7720
+  ],
+  [
+   "fundo",
+   "#02BBEE",
+   6680
+  ]
+ ]
+}
